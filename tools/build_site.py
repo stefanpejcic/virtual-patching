@@ -176,7 +176,7 @@ Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">gith
 
 <div id="testing" class="panel">
 <h3>In testing</h3>
-<p>Vulnerabilities collected from the daily CVE feed (priority) and from the plugins in use on OpenPanel sites, queued to run through the test pipeline. Each moves to one of the other lists once verified.</p>
+<p>Vulnerabilities collected from the daily CVE feed (priority) and from the plugins in use on OpenPanel servers, queued to run through the test pipeline. Each moves to one of the other lists once verified.</p>
 <table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Severity</th><th>Class</th><th>Affected up to</th><th>Fix</th></tr></thead><tbody>
 {testing_rows or '<tr class="empty"><td colspan="7">Queue is empty.</td></tr>'}
 </tbody></table>
@@ -200,13 +200,27 @@ Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">gith
 
 <script>
 const tabs = [...document.querySelectorAll('.tabs button')];
-tabs.forEach(b => b.onclick = () => {{
-  tabs.forEach(x => x.classList.toggle('active', x === b));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === b.dataset.tab));
-}});
+const HASH = {{published: 'published', testing: 'testing', awaiting: 'awaiting', crs: 'owasp'}};
+const TAB_OF = {{published: 'published', testing: 'testing', awaiting: 'awaiting', owasp: 'crs'}};
+
+function updateUrl() {{
+  const p = new URLSearchParams(location.search);
+  const t = q.value.trim();
+  if (t) p.set('search', t); else p.delete('search');
+  const active = (tabs.find(x => x.classList.contains('active')) || {{}}).dataset;
+  const hash = active ? '#' + HASH[active.tab] : '';
+  history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p.toString() : '') + hash);
+}}
+
+function activateTab(id) {{
+  tabs.forEach(x => x.classList.toggle('active', x.dataset.tab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === id));
+}}
+
+tabs.forEach(b => b.onclick = () => {{ activateTab(b.dataset.tab); updateUrl(); }});
 
 const q = document.getElementById('q');
-q.oninput = () => {{
+function applySearch() {{
   const t = q.value.trim().toLowerCase();
   document.body.classList.toggle('searching', t !== '');
   let any = false;
@@ -222,7 +236,16 @@ q.oninput = () => {{
     if (hits > 0) any = true;
   }});
   document.getElementById('noresults').classList.toggle('show', t !== '' && !any);
-}};
+}}
+q.oninput = () => {{ applySearch(); updateUrl(); }};
+
+// restore tab + search from the URL on load
+(function initFromUrl() {{
+  const hash = (location.hash || '').replace('#', '');
+  if (TAB_OF[hash]) activateTab(TAB_OF[hash]);
+  const s = new URLSearchParams(location.search).get('search');
+  if (s) {{ q.value = s; applySearch(); }}
+}})();
 
 // sortable columns
 document.querySelectorAll('table').forEach(table => {{
