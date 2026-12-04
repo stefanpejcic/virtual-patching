@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-04T17:55:09Z",
-  "last_checked": "2026-12-04T17:55:09Z",
+  "generated": "2026-12-04T18:04:06Z",
+  "last_checked": "2026-12-04T18:04:06Z",
   "rules": [],
   "crs_covered": [
     {
@@ -9,6 +9,17 @@
       "slug": "wp-statistics",
       "class": "sqli",
       "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "13.1.4",
+      "affected_op": "le",
+      "fixed_version": "13.1.5",
+      "first_seen": "2026-12-04",
+      "published": "2022-02-16",
+      "title": "WP Statistics <= 13.1.4 Unauthenticated Blind SQL Injection via exclusion_reason",
+      "description": "The WP Statistics WordPress plugin is vulnerable to SQL Injection due to insufficient escaping and parameterization of the exclusion_reason parameter found in the ~/includes/class-wp-statistics-exclusion.php file which allows attackers without authentication to inject arbitrary SQL queries to obtain sensitive information, in versions up to and including 13.1.4. This requires the \"Record Exclusions\" option to be enabled on the vulnerable site.",
+      "state": "crs-covered",
       "crs_rules": [
         "942100",
         "942160",
@@ -22,6 +33,17 @@
       "slug": "wp-statistics",
       "class": "lfi",
       "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "14.16.19",
+      "affected_op": "le",
+      "fixed_version": "14.16.20",
+      "first_seen": "2026-12-04",
+      "published": "2026-11-26",
+      "title": "WP Statistics <= 14.16.19 - Authenticated (Subscriber+) Local File Inclusion via 'tab' Parameter",
+      "description": "The WP Statistics \u2013 Simple, privacy-friendly Google Analytics alternative plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 14.16.19 via the 'tab' parameter parameter. This makes it possible for authenticated attackers, with subscriber-level access and above, to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. The exploitability of this vulnerability depends on the Minimum Role to View Statistics setting; when set to a low-privilege role such as Subscriber (read capability), unauthenticated-equivalent access is effectively granted to any registered user, while the default Administrator setting limits exposure to higher-privileged accounts.",
+      "state": "crs-covered",
       "crs_rules": [
         "930100",
         "930110",
@@ -37,8 +59,17 @@
       "slug": "advanced-custom-fields",
       "class": "xss",
       "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
       "affected_max": null,
-      "first_seen": "2026-12-04"
+      "affected_op": null,
+      "fixed_version": null,
+      "first_seen": "2026-12-04",
+      "published": "2024-09-04",
+      "title": "",
+      "description": "Cross-site scripting vulnerability exists in Advanced Custom Fields versions 6.3.5 and earlier and Advanced Custom Fields Pro versions 6.3.5 and earlier. If an attacker with the 'capability' setting privilege which is set in the product settings stores an arbitrary script in the field label, the script may be executed on the web browser of the logged-in user with the same privilege as the attacker's.",
+      "state": "awaiting"
     },
     {
       "cve": "CVE-2024-49593",
@@ -46,8 +77,17 @@
       "slug": "advanced-custom-fields",
       "class": "xss",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": null,
-      "first_seen": "2026-12-04"
+      "affected_op": null,
+      "fixed_version": null,
+      "first_seen": "2026-12-04",
+      "published": "2024-10-17",
+      "title": "",
+      "description": "In Advanced Custom Fields (ACF) before 6.3.9 and Secure Custom Fields before 6.3.6.3 (plugins for WordPress), using the Field Group editor to edit one of the plugin's fields can result in execution of a stored XSS payload. NOTE: if you wish to use the WP Engine alternative update mechanism for the free version of ACF, then you can follow the process shown at the advancedcustomfields.com blog URL within the References section below.",
+      "state": "awaiting"
     }
   ],
   "testing": [
@@ -57,9 +97,17 @@
       "slug": "advanced-custom-fields",
       "class": "lfi",
       "score": 10.0,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "3.5.1",
+      "affected_op": "le",
       "fixed_version": "3.5.2",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2025-08-05",
+      "title": "WordPress Plugin Advanced Custom Fields <= 3.5.1 Remote File Inclusion",
+      "description": "The WordPress plugin Advanced Custom Fields (ACF) version 3.5.1 and below contains a remote file inclusion (RFI) vulnerability in core/actions/export.php. When the PHP configuration directive allow_url_include is enabled (default: Off), an unauthenticated attacker can exploit the acf_abspath POST parameter to include and execute arbitrary remote PHP code. This leads to remote code execution under the web server\u2019s context, allowing full compromise of the host.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2022-38074",
@@ -67,9 +115,17 @@
       "slug": "wp-statistics",
       "class": "sqli",
       "score": 9.9,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:L",
+      "pr": "L",
+      "ui": "N",
       "affected_max": "13.2.10",
+      "affected_op": "le",
       "fixed_version": "13.2.11",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2023-03-13",
+      "title": "WordPress WP Statistics Plugin <= 13.2.10 is vulnerable to SQL Injection",
+      "description": "SQL Injection vulnerability in VeronaLabs WP Statistics plugin\u00a0<= 13.2.10 versions.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2025-13486",
@@ -77,9 +133,17 @@
       "slug": "acf-extended",
       "class": "rce",
       "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.1.1",
+      "affected_op": "le",
       "fixed_version": "0.9.2",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2025-12-03",
+      "title": "Advanced Custom Fields: Extended 0.9.0.5 - 0.9.1.1 - Unauthenticated Remote Code Execution in prepare_form",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Remote Code Execution in versions 0.9.0.5 through 0.9.1.1 via the prepare_form() function. This is due to the function accepting user input and then passing that through call_user_func_array(). This makes it possible for unauthenticated attackers to execute arbitrary code on the server, which can be leveraged to inject backdoors or create new administrative user accounts.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2025-14533",
@@ -87,9 +151,17 @@
       "slug": "acf-extended",
       "class": "privesc",
       "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.2.1",
+      "affected_op": "le",
       "fixed_version": "0.9.2.2",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-01-20",
+      "title": "Advanced Custom Fields: Extended <= 0.9.2.1 - Unauthenticated Privilege Escalation via Insert User Form Action",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 0.9.2.1. This is due to the 'insert_user' function not restricting the roles with which a user can register. This makes it possible for unauthenticated attackers to supply the 'administrator' role during registration and gain administrator access to the site. Note: The vulnerability can only be exploited if 'role' is mapped to the custom field.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-8809",
@@ -97,9 +169,17 @@
       "slug": "acf-extended",
       "class": "privesc",
       "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.2.5",
+      "affected_op": "le",
       "fixed_version": "0.9.2.6",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-05-28",
+      "title": "Advanced Custom Fields: Extended <= 0.9.2.5 - Unauthenticated Privilege Escalation via Validation Bypass to '_acf_post_id' Parameter",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Privilege Escalation via Validation Bypass in all versions up to and including 0.9.2.5. The vulnerability exists due to the after_validate_save_post() function unconditionally trusting the attacker-controlled _acf_post_id POST parameter \u2014 with no authentication or integrity verification \u2014 to select a cleanup branch that silently discards all validation errors not prefixed with acfe:. This makes it possible for unauthenticated attackers to suppress both the role allow-list validation error added by acfe_field_user_roles::validate_front_value() and the administrator-role capability guard error added by acfe_module_form_action_user::validate_action(), causing wp_insert_user() to execute with an attacker-supplied administrator role argument and resulting in the creation of a new administrator-level user account. Exploitation requires the target site to expose a public ACFE frontend form configured with a Create User action that maps a role field.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2024-1358",
@@ -107,9 +187,17 @@
       "slug": "addon-elements-for-elementor-page-builder",
       "class": "lfi",
       "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
       "affected_max": "1.12.12",
+      "affected_op": "le",
       "fixed_version": "1.13",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2024-03-13",
+      "title": "Elementor Addon Elements <= 1.12.12 - Directory Traversal to Local File Inclusion",
+      "description": "The Elementor Addon Elements plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 1.12.12 via the render function. This makes it possible for authenticated attackers, with contributor access or higher, to include the contents of arbitrary PHP files on the server, which may expose sensitive information.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-12242",
@@ -117,9 +205,17 @@
       "slug": "adrotate",
       "class": "rce",
       "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
       "affected_max": "5.17.7",
+      "affected_op": "le",
       "fixed_version": "5.17.8",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-06-24",
+      "title": "AdRotate Banner Manager <= 5.17.7 - Authenticated (Contributor+) PHP Code Injection via 'banner' Shortcode Attribute",
+      "description": "The AdRotate Banner Manager plugin for WordPress is vulnerable to PHP Code Injection in all versions up to, and including, 5.17.7 via the 'banner' attribute of the adrotate shortcode. This is due to insufficient input validation and sanitization of the banner shortcode attribute before concatenation into a PHP code string wrapped in W3 Total Cache mfunc or Borlabs Cache fragment markers. This makes it possible for authenticated attackers, with Contributor-level access and above, to execute arbitrary PHP code on the server. This vulnerability requires W3 Total Cache or Borlabs Cache support to be enabled in AdRotate settings.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-136988",
@@ -127,9 +223,17 @@
       "slug": "wordpress",
       "class": "upload",
       "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "7.6.2",
+      "affected_op": "le",
       "fixed_version": null,
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-12-04",
+      "title": "Extra Product Options & Add-Ons for WooCommerce <= 7.6.2 - Unauthenticated Arbitrary File Upload via 'wc_bookings_calculate_costs' AJAX Action",
+      "description": "The Extra Product Options & Add-Ons for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 7.6.2 via the `upload_file()` function called through the `wc_bookings_calculate_costs` AJAX action. This is due to the plugin's extension and MIME allow-list check existing exclusively inside the `woocommerce_add_to_cart_validation()` callback, which is never triggered when EPO's `adjust_booking_cost()` method calls `tm_add_cart_item_data()` directly \u2014 a path that reaches `wp_handle_upload()` with `test_type=false` and `ALLOW_UNFILTERED_UPLOADS` defined as `true`, fully bypassing WordPress core's filetype checks. This makes it possible for unauthenticated attackers to upload files of any extension, including `.php`, to the `wp-content/uploads/extra_product_options/` directory, potentially enabling remote code execution on the server. Exploitation requires WooCommerce Bookings or Easy Booking to be active and at least one bookable product to be configured with an EPO file-upload element.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-125301",
@@ -137,9 +241,17 @@
       "slug": "wpfront-user-role-editor",
       "class": "privesc",
       "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
       "affected_max": "4.2.5",
+      "affected_op": "le",
       "fixed_version": "4.2.6",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-12-02",
+      "title": "WPFront User Role Editor <= 4.2.5 - Authenticated (Subscriber+) Privilege Escalation via Account Takeover to User Switching Cache Short-Circuit",
+      "description": "The WPFront User Role Editor plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 4.2.5 The vulnerability exists because the User Switching feature writes the switch-back user stack to the object cache under a site-wide, user-agnostic key (`wpfront_ure_user_switching_stack_<COOKIEHASH>`) with no TTL, while `get_switched_users_stack()` short-circuits all validation on a cache hit \u2014 returning the cached administrator stack after only confirming that a cookie with the matching name is present, bypassing `Utils::decrypt()`, the COOKIEHASH comparison, and the 12-hour expiry check \u2014 and `admin_bar_menu_actions()` renders the switch-back UI node with no `current_user_can()` check, and the `current_user_can(self::CAP)` gate in `switch_user()` executes only after `wp_set_current_user($admin_id)` has already replaced the request context, causing it to evaluate against the administrator's capabilities rather than the attacker's. This makes it possible for authenticated attackers with Subscriber-level access and above to obtain a valid switch-back nonce bound to their own ID, trigger `wp_set_auth_cookie()` for an administrator account, and achieve complete site takeover \u2014 including the ability to manage options, install plugins, edit themes, and manipulate user accounts. Exploitation requires that a persistent object cache (e.g., Redis or Memcached) is active on the site and that an administrator has used the Switch To feature at least once while the attacker maintains an active authenticated session. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2023-46630",
@@ -147,9 +259,17 @@
       "slug": "admin-site-enhancements",
       "class": "auth-bypass",
       "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "5.7.1",
+      "affected_op": "le",
       "fixed_version": "5.8.0",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2024-06-04",
+      "title": "WordPress Admin and Site Enhancements (ASE) plugin <= 5.7.1 - Password Protected View Bypass Vulnerability vulnerability",
+      "description": "Improper Authentication vulnerability in wpase Admin and Site Enhancements (ASE) allows Accessing Functionality Not Properly Constrained by ACLs.This issue affects Admin and Site Enhancements (ASE): from n/a through 5.7.1.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2025-24648",
@@ -157,9 +277,17 @@
       "slug": "admin-site-enhancements",
       "class": "privesc",
       "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
       "affected_max": "7.6.2.1",
+      "affected_op": "le",
       "fixed_version": "7.6.3",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2025-02-04",
+      "title": "WordPress Admin and Site Enhancements (ASE) Plugin <= 7.6.2.1 - Privilege Escalation vulnerability",
+      "description": "Incorrect Privilege Assignment vulnerability in Bowo Admin and Site Enhancements (ASE) admin-site-enhancements allows Privilege Escalation.This issue affects Admin and Site Enhancements (ASE): from n/a through <= 7.6.2.1.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-112312",
@@ -167,9 +295,17 @@
       "slug": "acf-extended",
       "class": "authz",
       "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.2.7",
+      "affected_op": "le",
       "fixed_version": "0.9.2.8",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-22",
+      "title": "WordPress ACF Extended plugin <= 0.9.2.7 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in ACF Extended ACF Extended acf-extended allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ACF Extended: from n/a through 0.9.2.7.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-137141",
@@ -177,9 +313,17 @@
       "slug": "contact-form-entries",
       "class": "xss",
       "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "1.5.6",
+      "affected_op": "le",
       "fixed_version": "1.5.7",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-12-02",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.6 - Unauthenticated Stored Cross-Site Scripting via Form Field Values",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'your-name (any CF7 text field)' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful execution requires ThickBox to be enqueued on admin pages, as occurs when Elementor or Image Optimization by Elementor is active, since the reconstructed viewport-covering anchor element relies on ThickBox's delegated click handler to inject the payload from the decoded title attribute as raw HTML into the administrator's DOM.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2025-9816",
@@ -187,9 +331,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "14.15.4",
+      "affected_op": "le",
       "fixed_version": "14.15.5",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2025-09-27",
+      "title": "WP Statistics <= 14.5.4 - Unauthenticated Stored Cross-Site Scripting via User-Agent Header",
+      "description": "The WP Statistics \u2013 The Most Popular Privacy-Friendly Analytics Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the User-Agent Header in all versions up to, and including, 14.5.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-15780",
@@ -197,9 +349,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "14.16.8",
+      "affected_op": "le",
       "fixed_version": "14.16.9",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-08-19",
+      "title": "WP Statistics <= 14.16.8 - Unauthenticated Stored Cross-Site Scripting via 'utm_campaign' Parameter",
+      "description": "The WP Statistics \u2013 Simple, privacy-friendly Google Analytics alternative plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'utm_campaign' parameter in all versions up to, and including, 14.16.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload can be planted without authentication via the public /wp-statistics/v2/hit REST endpoint, because the required signature is exposed on the public homepage and a base64-encoded page_uri POST parameter overrides the previously sanitized REQUEST_URI, allowing the malicious utm_campaign value to bypass sanitization and be stored in the database.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-5231",
@@ -207,9 +367,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "14.16.4",
+      "affected_op": "le",
       "fixed_version": "14.16.5",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-04-17",
+      "title": "WP Statistics <= 14.16.4 - Unauthenticated Stored Cross-Site Scripting via 'utm_source' Parameter",
+      "description": "The WP Statistics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'utm_source' parameter in all versions up to, and including, 14.16.4. This is due to insufficient input sanitization and output escaping. The plugin's referral parser copies the raw utm_source value into the source_name field when a wildcard channel domain matches, and the chart renderer later inserts this value into legend markup via innerHTML without escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in admin pages that will execute whenever an administrator accesses the Referrals Overview or Social Media analytics pages.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-112313",
@@ -217,9 +385,17 @@
       "slug": "acf-extended",
       "class": "xss",
       "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "0.9.2.7",
+      "affected_op": "le",
       "fixed_version": "0.9.2.8",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-22",
+      "title": "WordPress ACF Extended plugin <= 0.9.2.7 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ACF Extended ACF Extended acf-extended allows Stored XSS.This issue affects ACF Extended: from n/a through 0.9.2.7.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-48839",
@@ -227,9 +403,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "14.16.6",
+      "affected_op": "le",
       "fixed_version": "14.16.7",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-06-01",
+      "title": "WordPress WP Statistics plugin <= 14.16.6 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VeronaLabs WP Statistics allows DOM-Based XSS.\n\nThis issue affects WP Statistics: from n/a through 14.16.6.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-93770",
@@ -237,9 +421,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "14.16.13",
+      "affected_op": "le",
       "fixed_version": "14.16.14",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-09-30",
+      "title": "WordPress WP Statistics plugin <= 14.16.13 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in WP Statistics <= 14.16.13 versions.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-97276",
@@ -247,9 +439,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "14.16.14",
+      "affected_op": "le",
       "fixed_version": "14.16.15",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-04",
+      "title": "WordPress WP Statistics plugin <= 14.16.14 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VeronaLabs WP Statistics wp-statistics allows Reflected XSS.This issue affects WP Statistics: from n/a through 14.16.14.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2025-15463",
@@ -257,9 +457,17 @@
       "slug": "acf-extended",
       "class": "rce",
       "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.2.3",
+      "affected_op": "le",
       "fixed_version": "0.9.2.4",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-05-12",
+      "title": "Advanced Custom Fields: Extended <= 0.9.2.3 - Unauthenticated Arbitrary Shortcode Execution",
+      "description": "The The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 0.9.2.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-112311",
@@ -267,9 +475,17 @@
       "slug": "acf-extended",
       "class": "lfi",
       "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.2.7",
+      "affected_op": "le",
       "fixed_version": "0.9.2.8",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-22",
+      "title": "WordPress ACF Extended plugin <= 0.9.2.7 - Arbitrary File Deletion vulnerability",
+      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in ACF Extended ACF Extended acf-extended allows Path Traversal.This issue affects ACF Extended: from n/a through 0.9.2.7.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-3488",
@@ -277,9 +493,17 @@
       "slug": "wp-statistics",
       "class": "authz",
       "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "14.16.4",
+      "affected_op": "le",
       "fixed_version": "14.16.5",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-04-17",
+      "title": "WP Statistics <= 14.16.4 - Missing Authorization to Authenticated (Subscriber+) Sensitive Information Exposure and Privacy Audit Manipulation",
+      "description": "The WP Statistics plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 14.16.4. This is due to missing capability checks on multiple AJAX handlers including `wp_statistics_get_filters`, `wp_statistics_getPrivacyStatus`, `wp_statistics_updatePrivacyStatus`, and `wp_statistics_dismiss_notices`. These endpoints only verify a `wp_rest` nonce via `check_ajax_referer()` but do not enforce any capability checks such as `current_user_can()` or the plugin's own `User::Access()` method. Since the `wp_rest` nonce is available to all authenticated WordPress users, this makes it possible for authenticated attackers, with Subscriber-level access and above, to access sensitive analytics data (user IDs, usernames, emails, visitor tracking data), retrieve and modify privacy audit compliance status, and dismiss administrative notices.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-136481",
@@ -287,9 +511,17 @@
       "slug": "supportcandy",
       "class": "xss",
       "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "3.5.6",
+      "affected_op": "le",
       "fixed_version": "3.5.7",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-12-03",
+      "title": "SupportCandy <= 3.5.6 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'description' Parameter",
+      "description": "The SupportCandy \u2013 Helpdesk, Support Ticket System & AI Chatbot plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'description' parameter in all versions up to, and including, 3.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload does not execute on page load; it requires a SupportCandy agent to click the attacker-planted .wpsc-qf-btn element while viewing the stored ticket in wp-admin, and guest ticket submission is enabled by default, making the initial vector trivially reachable by unauthenticated visitors. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2024-0251",
@@ -297,9 +529,17 @@
       "slug": "advanced-woo-search",
       "class": "xss",
       "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "2.96",
+      "affected_op": "le",
       "fixed_version": "2.97",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2024-01-13",
+      "title": "Advanced Woo Search <= 2.96 - Reflected Cross-Site Scripting",
+      "description": "The Advanced Woo Search plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the search parameter in all versions up to, and including, 2.96 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. This only affects sites when the Dynamic Content for Elementor plugin is also installed.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-84774",
@@ -307,9 +547,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "14.16.11",
+      "affected_op": "le",
       "fixed_version": "14.16.12",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-09-03",
+      "title": "WordPress WP Statistics plugin <= 14.16.11 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in WP Statistics <= 14.16.11 versions.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-97652",
@@ -317,9 +565,17 @@
       "slug": "wp-statistics",
       "class": "xss",
       "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "14.16.14",
+      "affected_op": "le",
       "fixed_version": "14.16.15",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-02",
+      "title": "WP Statistics <= 14.16.14 - Reflected Cross-Site Scripting via REQUEST_URI Query-Parameter Key",
+      "description": "The WP Statistics \u2013 Simple, privacy-friendly Google Analytics alternative plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via REQUEST_URI Query-Parameter Key in all versions up to, and including, 14.16.14 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-132612",
@@ -327,9 +583,17 @@
       "slug": "jeg-elementor-kit",
       "class": "xss",
       "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "3.3.1",
+      "affected_op": "le",
       "fixed_version": "3.3.2",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-12-02",
+      "title": "Jeg Kit for Elementor <= 3.3.1 - Unauthenticated Stored Cross-Site Scripting via Comment via jkit_post_block / jkit_post_list Shortcode Attributes",
+      "description": "The Jeg Kit for Elementor \u2013 Powerful Addons for Elementor, Widgets & Templates for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.3.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the targeted post uses the plugin's Post Comment widget in an Elementor layout and that the attacker has at least one previously approved comment, after which WordPress's default comment_previously_approved behavior auto-approves subsequent comments without moderation.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2023-4723",
@@ -337,9 +601,17 @@
       "slug": "addon-elements-for-elementor-page-builder",
       "class": "authz",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "1.12.7",
+      "affected_op": "le",
       "fixed_version": "1.12.8",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2023-11-15",
+      "title": "Elementor Addon Elements <= 1.12.7 - Missing Authorization to Sensitive Information Exposure",
+      "description": "The Elementor Addon Elements plugin for WordPress is vulnerable to Sensitive Information Exposure in versions up to, and including, 1.12.7 via the ajax_eae_post_data function. This can allow unauthenticated attackers to extract sensitive data including post/page ids and titles including  those of with pending/draft/future/private status.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2024-4319",
@@ -347,9 +619,17 @@
       "slug": "advanced-cf7-db",
       "class": "authz",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "2.0.2",
+      "affected_op": "le",
       "fixed_version": "2.0.3",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2024-06-11",
+      "title": "Advanced Contact form 7 DB <= 2.0.2 - Missing Authorization to Unauthenticated Information Disclosure",
+      "description": "The Advanced Contact form 7 DB plugin for WordPress is vulnerable to unauthorized access of data due to a missing capability check on the 'vsz_cf7_export_to_excel' function in versions up to, and including, 2.0.2. This makes it possible for unauthenticated attackers to download the entry data for submitted forms.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2025-2074",
@@ -357,9 +637,17 @@
       "slug": "advanced-google-recaptcha",
       "class": "sqli",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
       "affected_max": "1.29",
+      "affected_op": "le",
       "fixed_version": "1.30",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2025-03-28",
+      "title": "Advanced Google reCAPTCHA <= 1.29 - Authenticated (Subscriber+) Limited SQL Injection via 'sSearch' Parameter",
+      "description": "The Advanced Google reCAPTCHA plugin for WordPress is vulnerable to generic SQL Injection via the \u2018sSearch\u2019 parameter in all versions up to, and including, 1.29 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Subscriber-level access and above, to append additional SQL queries into already existing queries, particularly when the plugin\u2019s settings page hasn\u2019t been visited and its welcome message has not been dismissed. This issue can be used to extract sensitive information from the database.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-100518",
@@ -367,9 +655,17 @@
       "slug": "advanced-google-recaptcha",
       "class": "auth-bypass",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "5.40",
+      "affected_op": "le",
       "fixed_version": "5.41",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-06",
+      "title": "WordPress Advanced Google reCAPTCHA plugin <= 5.40 - Broken Authentication vulnerability",
+      "description": "Unauthenticated Broken Authentication in Advanced Google reCAPTCHA <= 5.40 versions.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-2839",
@@ -377,9 +673,17 @@
       "slug": "acf-extended",
       "class": "authz",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.2.7",
+      "affected_op": "le",
       "fixed_version": "0.9.2.8",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-28",
+      "title": "Advanced Custom Fields: Extended <= 0.9.2.7 - Missing Authorization to Unauthenticated Data Exposure via Multiple AJAX Endpoints",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to unauthorized access of data and triggering of server-side actions in all versions up to, and including, 0.9.2.7. This is due to multiple AJAX handlers registered for unauthenticated users (`wp_ajax_nopriv_*`) that fail to implement proper `current_user_can()` authorization checks. While these handlers use ACF's `acf_verify_ajax()` function to validate cryptographic nonces, the `acf_nonce` values are generated for guest users and publicly exposed in the page source of any frontend page utilizing an ACF form. This makes it possible for unauthenticated attackers to extract the guest nonce and bypass WordPress visibility permissions, leading to the unauthorized disclosure of post titles and internal Flexible Content layout structures. The vulnerability was partially patched in version 0.9.2.4.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-32469",
@@ -387,9 +691,17 @@
       "slug": "advanced-nocaptcha-recaptcha",
       "class": "auth-bypass",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "7.6.0",
+      "affected_op": "le",
       "fixed_version": "7.6.1",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-08-06",
+      "title": "WordPress CAPTCHA 4WP plugin <= 7.6.0 - Captcha Bypass vulnerability",
+      "description": "Unauthenticated Bypass Vulnerability in CAPTCHA 4WP <= 7.6.0 versions.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-4812",
@@ -397,9 +709,17 @@
       "slug": "advanced-custom-fields",
       "class": "authz",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "6.7.0",
+      "affected_op": "le",
       "fixed_version": "6.7.1",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-04-15",
+      "title": "Advanced Custom Fields (ACF\u00ae) <= 6.7.0 - Unauthenticated Missing Authorization to Arbitrary Post/Page Disclosure via AJAX Field Query Parameters",
+      "description": "The Advanced Custom Fields (ACF) plugin for WordPress is vulnerable to Missing Authorization to Arbitrary Post/Page Disclosure in versions up to and including 6.7.0. This is due to AJAX field query endpoints accepting user-supplied filter parameters that override field-configured restrictions without proper authorization checks. This makes it possible for unauthenticated attackers with access to a frontend ACF form to enumerate and disclose information about draft/private posts, restricted post types, and other data that should be restricted by field configuration.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-8382",
@@ -407,9 +727,17 @@
       "slug": "advanced-custom-fields",
       "class": "authz",
       "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "6.8.1",
+      "affected_op": "le",
       "fixed_version": "6.8.2",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-05-31",
+      "title": "Advanced Custom Fields (ACF\u00ae) <= 6.8.1 - Unauthenticated Arbitrary Post Modification via Front-End Form '_post_title' and '_post_content' Parameters",
+      "description": "The Advanced Custom Fields (ACF\u00ae) plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.8.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to overwrite the post_title and post_content of any post bound to a publicly accessible acf_form() instance by injecting values into the _post_title and _post_content parameters of a form submission request.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-10752",
@@ -417,9 +745,17 @@
       "slug": "acf-extended",
       "class": "authz",
       "score": 4.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "0.9.2.6",
+      "affected_op": "le",
       "fixed_version": "0.9.2.7",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-10-27",
+      "title": "Advanced Custom Fields: Extended <= 0.9.2.6 - Missing Authorization to Unauthenticated Arbitrary Attachment Deletion via Email Action Dynamic File Field",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 0.9.2.6. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to permanently delete arbitrary WordPress media library attachments by supplying a numeric attachment ID in the form submission without any ownership or capability verification. Exploitation requires a site administrator to have configured a public-facing ACFE form with an Email action whose attachment row uses a dynamic {field:...} source bound to a submittable field with the Delete option enabled.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2026-1356",
@@ -427,9 +763,17 @@
       "slug": "webp-converter-for-media",
       "class": "ssrf",
       "score": 4.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
       "affected_max": "6.5.1",
+      "affected_op": "le",
       "fixed_version": "6.5.2",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2026-02-12",
+      "title": "Converter for Media \u2013 Optimize images | Convert WebP & AVIF <= 6.5.1 - Unauthenticated Server-Side Request Forgery via src",
+      "description": "The Converter for Media \u2013 Optimize images | Convert WebP & AVIF plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 6.5.1 via the PassthruLoader::load_image_source function. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
+      "state": "testing"
     },
     {
       "cve": "CVE-2022-29408",
@@ -437,9 +781,17 @@
       "slug": "advanced-cf7-db",
       "class": "xss",
       "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
       "affected_max": "1.8.7",
+      "affected_op": "le",
       "fixed_version": "1.8.8",
-      "first_seen": "2026-12-04"
+      "first_seen": "2026-12-04",
+      "published": "2022-05-25",
+      "title": "WordPress Advanced Contact form 7 DB plugin <= 1.8.7 - Unauthenticated Persistent Cross-Site Scripting (XSS) vulnerability",
+      "description": "Persistent Cross-Site Scripting (XSS) vulnerability in Vsourz Digital's Advanced Contact form 7 DB plugin <= 1.8.7 at WordPress.",
+      "state": "testing"
     }
   ]
 }
