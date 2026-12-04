@@ -58,6 +58,7 @@ status = json.load(open(status_path)) if os.path.exists(status_path) else {}
 crs_covered = status.get('crs_covered', [])
 awaiting = status.get('awaiting_fix', [])
 testing = status.get('testing', [])
+openpanel_version = status.get('openpanel_version')
 last_checked = status.get('last_checked') or status.get('generated') or manifest['released']
 
 
@@ -302,7 +303,11 @@ def cve_page(e):
     if ev.get('reproduce'):
         what_we_did.append('Reproduction: ' + esc(ev['reproduce']))
     if ev.get('env'):
-        what_we_did.append('Tested with OWASP CRS %s on Coraza.' % esc(ev['env'].get('crs')))
+        op = ''
+        opv = ev['env'].get('openpanel') or openpanel_version
+        if opv:
+            op = ' and <a href="https://openpanel.com" target="_blank" rel="noopener">OpenPanel</a> %s' % esc(opv)
+        what_we_did.append('Tested with OWASP CRS %s on Coraza%s.' % (esc(ev['env'].get('crs')), op))
 
     jsonld = json.dumps({
         '@context': 'https://schema.org', '@type': 'TechArticle',
