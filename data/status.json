@@ -1,21 +1,442 @@
 {
-  "generated": "2026-12-04T17:22:00Z",
-  "last_checked": "2026-12-04T17:22:00Z",
+  "generated": "2026-12-04T17:49:13Z",
+  "last_checked": "2026-12-04T17:49:13Z",
+  "rules": [],
   "crs_covered": [
     {
       "cve": "CVE-2022-0513",
       "type": "plugin",
       "slug": "wp-statistics",
       "class": "sqli",
+      "score": 9.8,
       "crs_rules": [
         "942100",
         "942160",
         "942170"
       ],
-      "note": "generic SQL injection signature on ARGS, blocked at paranoia level 1",
-      "tested": "2026-12-04",
-      "score": 9.8
+      "tested": "2026-12-04"
     }
   ],
-  "awaiting_fix": []
+  "awaiting_fix": [
+    {
+      "cve": "CVE-2024-45429",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "xss",
+      "score": 6.1,
+      "affected_max": null,
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2024-49593",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "xss",
+      "score": 5.3,
+      "affected_max": null,
+      "first_seen": "2026-12-04"
+    }
+  ],
+  "testing": [
+    {
+      "cve": "CVE-2012-10025",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "lfi",
+      "score": 10.0,
+      "affected_max": "3.5.1",
+      "fixed_version": "3.5.2",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2022-38074",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "sqli",
+      "score": 9.9,
+      "affected_max": "13.2.10",
+      "fixed_version": "13.2.11",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2025-13486",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "rce",
+      "score": 9.8,
+      "affected_max": "0.9.1.1",
+      "fixed_version": "0.9.2",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2025-14533",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "privesc",
+      "score": 9.8,
+      "affected_max": "0.9.2.1",
+      "fixed_version": "0.9.2.2",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-8809",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "privesc",
+      "score": 9.8,
+      "affected_max": "0.9.2.5",
+      "fixed_version": "0.9.2.6",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2024-1358",
+      "type": "plugin",
+      "slug": "addon-elements-for-elementor-page-builder",
+      "class": "lfi",
+      "score": 8.8,
+      "affected_max": "1.12.12",
+      "fixed_version": "1.13",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-12242",
+      "type": "plugin",
+      "slug": "adrotate",
+      "class": "rce",
+      "score": 8.8,
+      "affected_max": "5.17.7",
+      "fixed_version": "5.17.8",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-136988",
+      "type": "core",
+      "slug": "wordpress",
+      "class": "upload",
+      "score": 8.1,
+      "affected_max": "7.6.2",
+      "fixed_version": null,
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-125301",
+      "type": "plugin",
+      "slug": "wpfront-user-role-editor",
+      "class": "privesc",
+      "score": 7.5,
+      "affected_max": "4.2.5",
+      "fixed_version": "4.2.6",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2023-46630",
+      "type": "plugin",
+      "slug": "admin-site-enhancements",
+      "class": "auth-bypass",
+      "score": 7.5,
+      "affected_max": "5.7.1",
+      "fixed_version": "5.8.0",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2025-24648",
+      "type": "plugin",
+      "slug": "admin-site-enhancements",
+      "class": "privesc",
+      "score": 7.5,
+      "affected_max": "7.6.2.1",
+      "fixed_version": "7.6.3",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-112312",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "authz",
+      "score": 7.5,
+      "affected_max": "0.9.2.7",
+      "fixed_version": "0.9.2.8",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-130331",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "lfi",
+      "score": 7.5,
+      "affected_max": "14.16.19",
+      "fixed_version": "14.16.20",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-137141",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "xss",
+      "score": 7.2,
+      "affected_max": "1.5.6",
+      "fixed_version": "1.5.7",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2025-9816",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 7.2,
+      "affected_max": "14.15.4",
+      "fixed_version": "14.15.5",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-15780",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 7.2,
+      "affected_max": "14.16.8",
+      "fixed_version": "14.16.9",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-5231",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 7.2,
+      "affected_max": "14.16.4",
+      "fixed_version": "14.16.5",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-112313",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "xss",
+      "score": 7.1,
+      "affected_max": "0.9.2.7",
+      "fixed_version": "0.9.2.8",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-48839",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 7.1,
+      "affected_max": "14.16.6",
+      "fixed_version": "14.16.7",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-93770",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 7.1,
+      "affected_max": "14.16.13",
+      "fixed_version": "14.16.14",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-97276",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 7.1,
+      "affected_max": "14.16.14",
+      "fixed_version": "14.16.15",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2025-15463",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "rce",
+      "score": 6.5,
+      "affected_max": "0.9.2.3",
+      "fixed_version": "0.9.2.4",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-112311",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "lfi",
+      "score": 6.5,
+      "affected_max": "0.9.2.7",
+      "fixed_version": "0.9.2.8",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-3488",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "authz",
+      "score": 6.5,
+      "affected_max": "14.16.4",
+      "fixed_version": "14.16.5",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-136481",
+      "type": "plugin",
+      "slug": "supportcandy",
+      "class": "xss",
+      "score": 6.1,
+      "affected_max": "3.5.6",
+      "fixed_version": "3.5.7",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2024-0251",
+      "type": "plugin",
+      "slug": "advanced-woo-search",
+      "class": "xss",
+      "score": 6.1,
+      "affected_max": "2.96",
+      "fixed_version": "2.97",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-84774",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 6.1,
+      "affected_max": "14.16.11",
+      "fixed_version": "14.16.12",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-97652",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 6.1,
+      "affected_max": "14.16.14",
+      "fixed_version": "14.16.15",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-132612",
+      "type": "plugin",
+      "slug": "jeg-elementor-kit",
+      "class": "xss",
+      "score": 5.4,
+      "affected_max": "3.3.1",
+      "fixed_version": "3.3.2",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2023-4723",
+      "type": "plugin",
+      "slug": "addon-elements-for-elementor-page-builder",
+      "class": "authz",
+      "score": 5.3,
+      "affected_max": "1.12.7",
+      "fixed_version": "1.12.8",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2024-4319",
+      "type": "plugin",
+      "slug": "advanced-cf7-db",
+      "class": "authz",
+      "score": 5.3,
+      "affected_max": "2.0.2",
+      "fixed_version": "2.0.3",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2025-2074",
+      "type": "plugin",
+      "slug": "advanced-google-recaptcha",
+      "class": "sqli",
+      "score": 5.3,
+      "affected_max": "1.29",
+      "fixed_version": "1.30",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-100518",
+      "type": "plugin",
+      "slug": "advanced-google-recaptcha",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "affected_max": "5.40",
+      "fixed_version": "5.41",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-2839",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "authz",
+      "score": 5.3,
+      "affected_max": "0.9.2.7",
+      "fixed_version": "0.9.2.8",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-32469",
+      "type": "plugin",
+      "slug": "advanced-nocaptcha-recaptcha",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "affected_max": "7.6.0",
+      "fixed_version": "7.6.1",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-4812",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "authz",
+      "score": 5.3,
+      "affected_max": "6.7.0",
+      "fixed_version": "6.7.1",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-8382",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "authz",
+      "score": 5.3,
+      "affected_max": "6.8.1",
+      "fixed_version": "6.8.2",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-10752",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "authz",
+      "score": 4.8,
+      "affected_max": "0.9.2.6",
+      "fixed_version": "0.9.2.7",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-1356",
+      "type": "plugin",
+      "slug": "webp-converter-for-media",
+      "class": "ssrf",
+      "score": 4.8,
+      "affected_max": "6.5.1",
+      "fixed_version": "6.5.2",
+      "first_seen": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2022-29408",
+      "type": "plugin",
+      "slug": "advanced-cf7-db",
+      "class": "xss",
+      "score": 4.7,
+      "affected_max": "1.8.7",
+      "fixed_version": "1.8.8",
+      "first_seen": "2026-12-04"
+    }
+  ]
 }
