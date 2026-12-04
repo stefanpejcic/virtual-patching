@@ -1,12 +1,17 @@
 {
   "generated": "2026-12-04T17:22:00Z",
+  "last_checked": "2026-12-04T17:22:00Z",
   "crs_covered": [
     {
       "cve": "CVE-2022-0513",
       "type": "plugin",
       "slug": "wp-statistics",
       "class": "sqli",
-      "crs_rules": ["942100", "942160", "942170"],
+      "crs_rules": [
+        "942100",
+        "942160",
+        "942170"
+      ],
       "note": "generic SQL injection signature on ARGS, blocked at paranoia level 1",
       "tested": "2026-12-04"
     }

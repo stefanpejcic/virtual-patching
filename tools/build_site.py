@@ -59,6 +59,7 @@ status_path = os.path.join(ROOT, 'data', 'status.json')
 status = json.load(open(status_path)) if os.path.exists(status_path) else {}
 crs_covered = status.get('crs_covered', [])
 awaiting = status.get('awaiting_fix', [])
+last_checked = status.get('last_checked') or status.get('generated') or manifest['released']
 
 
 def esc(v):
@@ -88,22 +89,22 @@ page = f'''<!DOCTYPE html>
 body{{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#111;line-height:1.5}}
 table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}}
 code{{background:#f4f4f4;padding:1px 4px;border-radius:3px}}input{{width:100%;padding:8px;margin:8px 0 12px;box-sizing:border-box}}
-.tabs{{display:flex;gap:4px;border-bottom:2px solid #ddd;margin:16px 0 4px;flex-wrap:wrap}}
-.tabs button{{font:inherit;background:none;border:none;padding:8px 14px;cursor:pointer;color:#555;border-bottom:2px solid transparent;margin-bottom:-2px}}
+.tabs{{display:flex;gap:4px;border-bottom:2px solid #ddd;margin:16px 0 4px}}
+.tabs button{{flex:1;font:inherit;background:none;border:none;padding:10px 14px;cursor:pointer;color:#555;border-bottom:2px solid transparent;margin-bottom:-2px;text-align:center;white-space:nowrap}}
 .tabs button.active{{color:#111;font-weight:600;border-bottom-color:#111}}
 .badge{{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:10px;background:#e0a800;color:#fff;font-size:12px;font-weight:600;text-align:center}}
 .panel{{display:none}}.panel.active{{display:block}}
 </style></head><body>
 <h1>AI Virtual Patching for WordPress</h1>
-<p>AI-generated WAF rules (Coraza / ModSecurity syntax) that block exploitation of known vulnerabilities in WordPress core, plugins and themes until the site is updated.
-For each CVE, AI writes the rule and a separate AI step verifies before and after that it stops the exploit without breaking normal use; rules are only written for attacks the OWASP Core Rule Set does not already block.
+<p>AI-generated WAF rules (Coraza / ModSecurity syntax) that block exploitation of known WordPress vulnerabilities until the site is updated, only for attacks the OWASP Core Rule Set does not already block.
 Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">github.com/stefanpejcic/virtual-patching</a>.</p>
-<p>Version <code>{version}</code> &middot; {len(rules)} rules &middot; <a href="wordpress.conf">wordpress.conf</a> &middot; <a href="manifest.json">manifest.json</a></p>
+<p>Version <code>{version}</code> &middot; {len(rules)} rules &middot; <a href="wordpress.conf">wordpress.conf</a> &middot; <a href="manifest.json">manifest.json</a><br>
+Updated hourly &middot; CVE lists last checked {last_checked}</p>
 
 <div class="tabs">
   <button class="active" data-tab="published">Published rules</button>
-  <button data-tab="crs">Already blocked by OWASP CRS</button>
   <button data-tab="awaiting">Awaiting a fix{('<span class="badge">%d</span>' % len(awaiting)) if awaiting else ''}</button>
+  <button data-tab="crs">Already blocked by OWASP CRS</button>
 </div>
 
 <div id="published" class="panel active">
@@ -114,19 +115,19 @@ Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">gith
 </tbody></table>
 </div>
 
+<div id="awaiting" class="panel">
+<p>Vulnerabilities with no released fix yet. A rule can only be verified against a fixed version, so these are rechecked hourly and move to one of the other lists once a fix is published.</p>
+<input class="q" placeholder="Filter by CVE or plugin">
+<table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Class</th><th>Affected up to</th><th>First seen</th></tr></thead><tbody>
+{awaiting_rows or '<tr><td colspan="6">Nothing waiting.</td></tr>'}
+</tbody></table>
+</div>
+
 <div id="crs" class="panel">
 <p>These CVEs were reproduced in a test install and the generic OWASP Core Rule Set blocked the attack on its own, so no dedicated rule is shipped. The CRS rule that blocked it and the test date are shown.</p>
 <input class="q" placeholder="Filter by CVE or plugin">
 <table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Class</th><th>CRS rule</th><th>Tested</th></tr></thead><tbody>
 {crs_rows or '<tr><td colspan="6">Nothing recorded yet.</td></tr>'}
-</tbody></table>
-</div>
-
-<div id="awaiting" class="panel">
-<p>Vulnerabilities with no released fix yet. A rule can only be verified against a fixed version, so these are rechecked daily and move to one of the lists above once a fix is published.</p>
-<input class="q" placeholder="Filter by CVE or plugin">
-<table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Class</th><th>Affected up to</th><th>First seen</th></tr></thead><tbody>
-{awaiting_rows or '<tr><td colspan="6">Nothing waiting.</td></tr>'}
 </tbody></table>
 </div>
 
