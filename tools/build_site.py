@@ -156,7 +156,7 @@ footer{{margin-top:auto;padding-top:12px;border-top:1px solid #eee;color:#888;fo
 Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">github.com/stefanpejcic/virtual-patching</a>.</p>
 <p>Version <code>{version}</code> &middot; {len(rules)} rules &middot; <a href="wordpress.conf">wordpress.conf</a> &middot; <a href="manifest.json">manifest.json</a></p>
 
-<input id="q" placeholder="Search all lists by CVE, plugin, class or rule ID">
+<input id="q" autofocus placeholder="Search all lists by CVE, plugin, class or rule ID">
 
 <div class="tabs">
   <button class="active" data-tab="published">Published rules ({len(rules)})</button>
