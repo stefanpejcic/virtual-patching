@@ -146,7 +146,7 @@ body.searching .panel h3{{display:block}}
 th{{cursor:pointer;user-select:none;white-space:nowrap}}
 th.sorted-asc::after{{content:" \\2191"}}th.sorted-desc::after{{content:" \\2193"}}
 footer{{margin-top:auto;padding-top:12px;border-top:1px solid #eee;color:#888;font-size:13px}}
-.sev{{display:inline-block;padding:2px 8px;border-radius:4px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:.3px}}
+.sev{{display:inline-block;width:92px;text-align:center;padding:2px 0;border-radius:4px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:.3px}}
 #noresults{{display:none;color:#888;padding:12px 0}}body.searching #noresults.show{{display:block}}
 </style></head><body>
 <h1>AI Virtual Patching for WordPress</h1>
