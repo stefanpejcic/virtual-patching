@@ -1,13 +1,16 @@
-# Virtual Patching for WordPress
+# AI Virtual Patching for WordPress
 
-WAF rules that block exploitation of known vulnerabilities in WordPress core, plugins and themes, until the site is updated.
+AI-generated WAF rules that block exploitation of known vulnerabilities in WordPress core, plugins and themes, until the site is updated.
 
-The ruleset is built daily by the OpenPanel virtual patching pipeline from public data only:
+The ruleset is built by an automated pipeline from public data only. For each new CVE, AI writes the rule and a separate AI step verifies it before and after — confirming the rule actually stops the exploit and does not break normal use:
 
 1. new CVEs from the [CVE List](https://github.com/CVEProject/cvelistV5) for WordPress core, plugins and themes,
 2. the code change that fixed the vulnerability (wordpress.org SVN / Trac changesets),
-3. a rule written for that change, then tested against the **vulnerable** and the **fixed** version of the plugin in a disposable WordPress install:
-   - the attack request must reach the vulnerable code without the rule and be blocked with it,
+3. a check that the generic [OWASP Core Rule Set](https://github.com/coreruleset/coreruleset) does **not** already block the attack — if it does, no rule is written, so the ruleset only covers what CRS misses,
+4. AI writes a rule for that specific change,
+5. the rule is tested against the **vulnerable** and the **fixed** version of the plugin in a disposable WordPress install, and AI verifies the result:
+   - the attack must reach the vulnerable code **before** the rule (proven, e.g. a time-based payload that measurably runs),
+   - the attack must be blocked **after** the rule is loaded,
    - normal use of the plugin must still pass.
 
 Only free plugins and themes from wordpress.org are covered, because the fix has to be verifiable.
