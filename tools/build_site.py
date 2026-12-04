@@ -48,7 +48,7 @@ open(os.path.join(OUT, 'CNAME'), 'w').write(DOMAIN + '\n')
 def cve_links(cves):
     if isinstance(cves, str):
         cves = [cves]
-    return ', '.join('<a href="https://www.cve.org/CVERecord?id=%s">%s</a>' % (c, c) for c in cves) or '-'
+    return ', '.join('<a href="https://www.cve.org/CVERecord?id=%s" target="_blank" rel="noopener">%s</a>' % (c, c) for c in cves) or '-'
 
 
 rows = '\n'.join('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (r['id'], cve_links(r['cves']), html.escape(r['msg']), r['mode'])
@@ -67,7 +67,7 @@ def esc(v):
 
 def crs_rule_links(ids):
     base = 'https://github.com/coreruleset/coreruleset/search?q='
-    return ', '.join('<a href="%s%s">%s</a>' % (base, i, i) for i in ids) or '-'
+    return ', '.join('<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (base, i, i) for i in ids) or '-'
 
 
 crs_rows = '\n'.join(
