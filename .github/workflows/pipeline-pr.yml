@@ -1,0 +1,30 @@
+name: Pipeline pull request
+
+# the pipeline server can only push pipeline/* branches (deploy key), this opens the PR for review
+on:
+  push:
+    branches:
+      - 'pipeline/**'
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  open-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          existing=$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            echo "PR #$existing already open for $BRANCH"
+            exit 0
+          fi
+          gh pr create --repo "$REPO" --base main --head "$BRANCH" \
+            --title "Virtual patching: $BRANCH" \
+            --body "Rules generated and tested by the pipeline. Details per CVE are in the commit messages."
