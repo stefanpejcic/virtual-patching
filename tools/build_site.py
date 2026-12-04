@@ -94,12 +94,12 @@ code{{background:#f4f4f4;padding:1px 4px;border-radius:3px}}input{{width:100%;pa
 .tabs button.active{{color:#111;font-weight:600;border-bottom-color:#111}}
 .badge{{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:10px;background:#e0a800;color:#fff;font-size:12px;font-weight:600;text-align:center}}
 .panel{{display:none}}.panel.active{{display:block}}
+footer{{margin-top:32px;padding-top:12px;border-top:1px solid #eee;color:#888;font-size:13px}}
 </style></head><body>
 <h1>AI Virtual Patching for WordPress</h1>
 <p>AI-generated WAF rules (Coraza / ModSecurity syntax) that block exploitation of known WordPress vulnerabilities until the site is updated, only for attacks the OWASP Core Rule Set does not already block.
 Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">github.com/stefanpejcic/virtual-patching</a>.</p>
-<p>Version <code>{version}</code> &middot; {len(rules)} rules &middot; <a href="wordpress.conf">wordpress.conf</a> &middot; <a href="manifest.json">manifest.json</a><br>
-Updated hourly &middot; CVE lists last checked {last_checked}</p>
+<p>Version <code>{version}</code> &middot; {len(rules)} rules &middot; <a href="wordpress.conf">wordpress.conf</a> &middot; <a href="manifest.json">manifest.json</a></p>
 
 <div class="tabs">
   <button class="active" data-tab="published">Published rules</button>
@@ -141,6 +141,7 @@ for (const q of document.querySelectorAll('input.q')) q.oninput = () => {{
     r.hidden = !r.textContent.toLowerCase().includes(q.value.toLowerCase());
 }};
 </script>
+<footer>Updated hourly &middot; CVE lists last checked {last_checked}</footer>
 </body></html>
 '''
 open(os.path.join(OUT, 'index.html'), 'w').write(page)
