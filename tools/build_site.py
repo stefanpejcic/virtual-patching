@@ -53,15 +53,15 @@ rows = '\n'.join('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (r['i
                  for r in rules)
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Virtual Patching for WordPress</title>
+<title>AI Virtual Patching for WordPress</title>
 <style>
 body{{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#111;line-height:1.5}}
 table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}}
 code{{background:#f4f4f4;padding:1px 4px;border-radius:3px}}input{{width:100%;padding:8px;margin:8px 0 12px;box-sizing:border-box}}
 </style></head><body>
-<h1>Virtual Patching for WordPress</h1>
-<p>WAF rules (Coraza / ModSecurity syntax) that block exploitation of known vulnerabilities in WordPress core, plugins and themes until the site is updated.
-Built from public CVE data and tested against the vulnerable and the fixed version of each plugin.
+<h1>AI Virtual Patching for WordPress</h1>
+<p>AI-generated WAF rules (Coraza / ModSecurity syntax) that block exploitation of known vulnerabilities in WordPress core, plugins and themes until the site is updated.
+For each CVE, AI writes the rule and a separate AI step verifies before and after that it stops the exploit without breaking normal use; rules are only written for attacks the OWASP Core Rule Set does not already block.
 Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">github.com/stefanpejcic/virtual-patching</a>.</p>
 <p>Version <code>{version}</code> &middot; {len(rules)} rules &middot; <a href="wordpress.conf">wordpress.conf</a> &middot; <a href="manifest.json">manifest.json</a></p>
 <input id="q" placeholder="Filter by CVE, plugin or rule ID" oninput="for(const r of document.querySelectorAll('tbody tr'))r.hidden=!r.textContent.toLowerCase().includes(this.value.toLowerCase())">
