@@ -72,8 +72,9 @@ def severity(score):
     except (TypeError, ValueError):
         return '-'
     label = 'Critical' if s >= 9 else 'High' if s >= 7 else 'Medium' if s >= 4 else 'Low'
-    color = {'Critical': '#d63638', 'High': '#e0a800', 'Medium': '#0073aa', 'Low': '#888'}[label]
-    return '<span style="color:%s;font-weight:600">%s</span> %s' % (color, label, ('%.1f' % s))
+    # NVD/CVSS convention: white text on a solid severity-coloured pill
+    color = {'Critical': '#c0202a', 'High': '#df3d03', 'Medium': '#f9a009', 'Low': '#6c757d'}[label]
+    return '<span class="sev" style="background:%s">%s %s</span>' % (color, label.upper(), ('%.1f' % s))
 
 
 def crs_rule_links(ids):
@@ -121,6 +122,7 @@ code{{background:#f4f4f4;padding:1px 4px;border-radius:3px}}input{{width:100%;pa
 .badge{{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:10px;background:#e0a800;color:#fff;font-size:12px;font-weight:600;text-align:center}}
 .panel{{display:none}}.panel.active{{display:block}}
 footer{{margin-top:auto;padding-top:12px;border-top:1px solid #eee;color:#888;font-size:13px}}
+.sev{{display:inline-block;padding:2px 8px;border-radius:4px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:.3px}}
 </style></head><body>
 <h1>AI Virtual Patching for WordPress</h1>
 <p>AI-generated WAF rules (Coraza / ModSecurity syntax) that block exploitation of known WordPress vulnerabilities until the site is updated, only for attacks the OWASP Core Rule Set does not already block.
