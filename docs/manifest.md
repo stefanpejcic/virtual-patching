@@ -7,7 +7,7 @@ Servers fetch `manifest.json` daily (with `If-None-Match`) and only download the
   "version": "2026.12.05-1",
   "released": "2026-12-05T04:10:00Z",
   "file": "wordpress.conf",
-  "url": "https://<pages-domain>/2026.12.05-1/wordpress.conf",
+  "url": "https://virtual-patching.openpanel.com/wordpress.conf",
   "sha256": "9f2c...",
   "size": 412345,
   "sig": "<base64 ed25519 signature of the file>",
