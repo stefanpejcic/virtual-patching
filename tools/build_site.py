@@ -86,7 +86,7 @@ page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Virtual Patching for WordPress</title>
 <style>
-body{{font-family:system-ui,sans-serif;max-width:980px;margin:2rem auto;padding:0 1rem;color:#111;line-height:1.5}}
+body{{font-family:system-ui,sans-serif;max-width:980px;margin:0 auto;padding:2rem 1rem;color:#111;line-height:1.5;min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column}}
 table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{border-bottom:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}}
 code{{background:#f4f4f4;padding:1px 4px;border-radius:3px}}input{{width:100%;padding:8px;margin:8px 0 12px;box-sizing:border-box}}
 .tabs{{display:flex;gap:4px;border-bottom:2px solid #ddd;margin:16px 0 4px}}
@@ -94,7 +94,7 @@ code{{background:#f4f4f4;padding:1px 4px;border-radius:3px}}input{{width:100%;pa
 .tabs button.active{{color:#111;font-weight:600;border-bottom-color:#111}}
 .badge{{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:10px;background:#e0a800;color:#fff;font-size:12px;font-weight:600;text-align:center}}
 .panel{{display:none}}.panel.active{{display:block}}
-footer{{margin-top:32px;padding-top:12px;border-top:1px solid #eee;color:#888;font-size:13px}}
+footer{{margin-top:auto;padding-top:12px;border-top:1px solid #eee;color:#888;font-size:13px}}
 </style></head><body>
 <h1>AI Virtual Patching for WordPress</h1>
 <p>AI-generated WAF rules (Coraza / ModSecurity syntax) that block exploitation of known WordPress vulnerabilities until the site is updated, only for attacks the OWASP Core Rule Set does not already block.
