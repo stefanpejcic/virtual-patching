@@ -66,22 +66,48 @@ def esc(v):
     return html.escape(str(v)) if v not in (None, '') else '-'
 
 
+def severity(score):
+    try:
+        s = float(score)
+    except (TypeError, ValueError):
+        return '-'
+    label = 'Critical' if s >= 9 else 'High' if s >= 7 else 'Medium' if s >= 4 else 'Low'
+    color = {'Critical': '#d63638', 'High': '#e0a800', 'Medium': '#0073aa', 'Low': '#888'}[label]
+    return '<span style="color:%s;font-weight:600">%s</span> %s' % (color, label, ('%.1f' % s))
+
+
 def crs_rule_links(ids):
     base = 'https://github.com/coreruleset/coreruleset/search?q='
     return ', '.join('<a href="%s%s" target="_blank" rel="noopener">%s</a>' % (base, i, i) for i in ids) or '-'
 
 
 crs_rows = '\n'.join(
-    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
-    % (cve_links(c.get('cve')), esc(c.get('slug')), esc(c.get('type')), esc(c.get('class')),
-       crs_rule_links(c.get('crs_rules', [])), esc(c.get('tested')))
+    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+    % (cve_links(c.get('cve')), esc(c.get('slug')), esc(c.get('type')), severity(c.get('score')),
+       esc(c.get('class')), crs_rule_links(c.get('crs_rules', [])), esc(c.get('tested')))
     for c in crs_covered)
 
 awaiting_rows = '\n'.join(
-    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
-    % (cve_links(a.get('cve')), esc(a.get('slug')), esc(a.get('type')), esc(a.get('class')),
-       esc(a.get('affected_max')), esc(a.get('first_seen')))
+    '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+    % (cve_links(a.get('cve')), esc(a.get('slug')), esc(a.get('type')), severity(a.get('score')),
+       esc(a.get('class')), esc(a.get('affected_max')), esc(a.get('first_seen')))
     for a in awaiting)
+
+# score lookup for the published-rules table, keyed by CVE
+score_by_cve = {}
+for e in crs_covered + awaiting + status.get('rules', []):
+    for c in ([e['cve']] if isinstance(e.get('cve'), str) else e.get('cve', [])):
+        score_by_cve[c] = e.get('score')
+
+
+def rule_score(cves):
+    vals = [score_by_cve.get(c) for c in cves if score_by_cve.get(c) is not None]
+    return max(vals) if vals else None
+
+
+rows = '\n'.join('<tr><td>%d</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
+                 % (r['id'], cve_links(r['cves']), severity(rule_score(r['cves'])), html.escape(r['msg']), r['mode'])
+                 for r in rules)
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Virtual Patching for WordPress</title>
@@ -110,24 +136,24 @@ Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">gith
 <div id="published" class="panel active">
 <p>Specific rules for attacks the OWASP Core Rule Set does not already block. {len(rules)} published.</p>
 <input class="q" placeholder="Filter by CVE, plugin or rule ID">
-<table><thead><tr><th>ID</th><th>CVE</th><th>Rule</th><th>Mode</th></tr></thead><tbody>
-{rows or '<tr><td colspan="4">No rules published yet.</td></tr>'}
+<table><thead><tr><th>ID</th><th>CVE</th><th>Severity</th><th>Rule</th><th>Mode</th></tr></thead><tbody>
+{rows or '<tr><td colspan="5">No rules published yet.</td></tr>'}
 </tbody></table>
 </div>
 
 <div id="awaiting" class="panel">
 <p>Vulnerabilities with no released fix yet. A rule can only be verified against a fixed version, so these are rechecked hourly and move to one of the other lists once a fix is published.</p>
 <input class="q" placeholder="Filter by CVE or plugin">
-<table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Class</th><th>Affected up to</th><th>First seen</th></tr></thead><tbody>
-{awaiting_rows or '<tr><td colspan="6">Nothing waiting.</td></tr>'}
+<table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Severity</th><th>Class</th><th>Affected up to</th><th>First seen</th></tr></thead><tbody>
+{awaiting_rows or '<tr><td colspan="7">Nothing waiting.</td></tr>'}
 </tbody></table>
 </div>
 
 <div id="crs" class="panel">
 <p>These CVEs were reproduced in a test install and the generic OWASP Core Rule Set blocked the attack on its own, so no dedicated rule is shipped. The CRS rule that blocked it and the test date are shown.</p>
 <input class="q" placeholder="Filter by CVE or plugin">
-<table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Class</th><th>CRS rule</th><th>Tested</th></tr></thead><tbody>
-{crs_rows or '<tr><td colspan="6">Nothing recorded yet.</td></tr>'}
+<table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Type</th><th>Severity</th><th>Class</th><th>CRS rule</th><th>Tested</th></tr></thead><tbody>
+{crs_rows or '<tr><td colspan="7">Nothing recorded yet.</td></tr>'}
 </tbody></table>
 </div>
 

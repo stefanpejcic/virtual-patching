@@ -13,7 +13,8 @@
         "942170"
       ],
       "note": "generic SQL injection signature on ARGS, blocked at paranoia level 1",
-      "tested": "2026-12-04"
+      "tested": "2026-12-04",
+      "score": 9.8
     }
   ],
   "awaiting_fix": []
