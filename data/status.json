@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T09:25:00Z",
-  "last_checked": "2026-12-10T09:25:00Z",
+  "generated": "2026-12-10T09:46:03Z",
+  "last_checked": "2026-12-10T09:46:03Z",
   "openpanel_version": "2.0.33",
   "rules": [],
   "crs_covered": [
@@ -1062,6 +1062,24 @@
       "published": "2025-08-20",
       "title": "WordPress ReachShip WooCommerce Multi-Carrier & Conditional Shipping <= 4.3.1 - Arbitrary File Upload Vulnerability",
       "description": "Unrestricted Upload of File with Dangerous Type vulnerability in ELEXtensions ReachShip WooCommerce Multi-Carrier & Conditional Shipping elex-reachship-multi-carrier-conditional-shipping allows Using Malicious Files.This issue affects ReachShip WooCommerce Multi-Carrier & Conditional Shipping: from n/a through <= 4.3.1.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2025-13486",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "rce",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.9.1.1",
+      "affected_op": "le",
+      "fixed_version": "0.9.2",
+      "first_seen": "2026-12-04",
+      "published": "2025-12-03",
+      "title": "Advanced Custom Fields: Extended 0.9.0.5 - 0.9.1.1 - Unauthenticated Remote Code Execution in prepare_form",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Remote Code Execution in versions 0.9.0.5 through 0.9.1.1 via the prepare_form() function. This is due to the function accepting user input and then passing that through call_user_func_array(). This makes it possible for unauthenticated attackers to execute arbitrary code on the server, which can be leveraged to inject backdoors or create new administrative user accounts.",
       "state": "testing"
     },
     {
