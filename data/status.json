@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T10:14:01Z",
-  "last_checked": "2026-12-10T10:14:01Z",
+  "generated": "2026-12-10T10:37:56Z",
+  "last_checked": "2026-12-10T10:37:56Z",
   "openpanel_version": "2.0.33",
   "rules": [],
   "crs_covered": [
@@ -5783,24 +5783,6 @@
       "published": "2026-12-04",
       "title": "Extra Product Options & Add-Ons for WooCommerce <= 7.6.2 - Unauthenticated Arbitrary File Upload via 'wc_bookings_calculate_costs' AJAX Action",
       "description": "The Extra Product Options & Add-Ons for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 7.6.2 via the `upload_file()` function called through the `wc_bookings_calculate_costs` AJAX action. This is due to the plugin's extension and MIME allow-list check existing exclusively inside the `woocommerce_add_to_cart_validation()` callback, which is never triggered when EPO's `adjust_booking_cost()` method calls `tm_add_cart_item_data()` directly \u2014 a path that reaches `wp_handle_upload()` with `test_type=false` and `ALLOW_UNFILTERED_UPLOADS` defined as `true`, fully bypassing WordPress core's filetype checks. This makes it possible for unauthenticated attackers to upload files of any extension, including `.php`, to the `wp-content/uploads/extra_product_options/` directory, potentially enabling remote code execution on the server. Exploitation requires WooCommerce Bookings or Easy Booking to be active and at least one bookable product to be configured with an EPO file-upload element.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136028",
-      "type": "plugin",
-      "slug": "give",
-      "class": "privesc",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.20.0",
-      "affected_op": "lt",
-      "fixed_version": "4.20.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress GiveWP plugin < 4.20.0 - Privilege Escalation vulnerability",
-      "description": "Incorrect Privilege Assignment vulnerability in Liquid Web / StellarWP GiveWP give allows Privilege Escalation.This issue affects GiveWP: from n/a before 4.20.0.",
       "state": "testing"
     },
     {
