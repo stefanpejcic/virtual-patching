@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-10T15:20:14Z",
-  "last_checked": "2026-12-10T15:20:14Z",
-  "openpanel_version": "2.0.33",
+  "generated": "2026-12-10T15:34:09Z",
+  "last_checked": "2026-12-10T15:34:09Z",
+  "openpanel_version": "2.0.34",
   "rules": [
     {
       "cve": "CVE-2026-109694",
@@ -28905,24 +28905,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-141026",
-      "type": "plugin",
-      "slug": "advanced-google-recaptcha",
-      "class": "auth-bypass",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.43",
-      "affected_op": "lt",
-      "fixed_version": "5.43",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress Advanced Google reCAPTCHA plugin < 5.43 - Bypass Vulnerability vulnerability",
-      "description": "Authentication Bypass by Spoofing vulnerability in WebFactory Ltd. Advanced Google reCAPTCHA advanced-google-recaptcha allows Identity Spoofing.This issue affects Advanced Google reCAPTCHA: from n/a before 5.43.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -30329,6 +30311,27 @@
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "/home/wafbot/vp/testenv/testenv.sh wp eval \"$d=WPMU_PLUGIN_DIR; if(!is_dir($d)) mkdir($d,0755,true); file_put_contents($d.'/zz-login-url.php', '<?php add_filter(\\\"login_url\\\", function($u){return home_url(\\\"/member-login/\\\");},999);');\"",
+      "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-141026",
+      "type": "plugin",
+      "slug": "advanced-google-recaptcha",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.43",
+      "affected_op": "lt",
+      "fixed_version": "5.43",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress Advanced Google reCAPTCHA plugin < 5.43 - Bypass Vulnerability vulnerability",
+      "description": "Authentication Bypass by Spoofing vulnerability in WebFactory Ltd. Advanced Google reCAPTCHA advanced-google-recaptcha allows Identity Spoofing.This issue affects Advanced Google reCAPTCHA: from n/a before 5.43.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw lets an attacker defeat the plugin's built-in math CAPTCHA (used to protect the login and comment forms against bots and brute force). In version 5.42 the CAPTCHA \"proof\" sent back by the browser is just a fixed hash of the small answer number, with no server-side record that the challenge was issued, is unused, or is still valid. An attacker who solves one CAPTCHA can replay that same answer-and-token pair forever, so the protection can be bypassed with ordinary-looking form submissions. A web application firewall cannot stop this: a forged submission contains exactly the s",
       "tested": "2026-12-10"
     }
   ]
