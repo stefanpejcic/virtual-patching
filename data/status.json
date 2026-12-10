@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T16:19:11Z",
-  "last_checked": "2026-12-10T16:19:11Z",
+  "generated": "2026-12-10T16:47:43Z",
+  "last_checked": "2026-12-10T16:47:43Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -28797,24 +28797,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-148653",
-      "type": "plugin",
-      "slug": "recaptcha-woo",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.1",
-      "affected_op": "lt",
-      "fixed_version": "1.5.1",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-09",
-      "title": "WordPress reCAPTCHA for WooCommerce plugin < 1.5.1 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in RelyWP reCAPTCHA for WooCommerce recaptcha-woo allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects reCAPTCHA for WooCommerce: from n/a before 1.5.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-30522",
       "type": "plugin",
       "slug": "newsletter",
@@ -30293,6 +30275,27 @@
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "/home/wafbot/vp/testenv/testenv.sh wp eval \"$d=WPMU_PLUGIN_DIR; if(!is_dir($d)) mkdir($d,0755,true); file_put_contents($d.'/zz-login-url.php', '<?php add_filter(\\\"login_url\\\", function($u){return home_url(\\\"/member-login/\\\");},999);');\"",
+      "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-148653",
+      "type": "plugin",
+      "slug": "recaptcha-woo",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.1",
+      "affected_op": "lt",
+      "fixed_version": "1.5.1",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-09",
+      "title": "WordPress reCAPTCHA for WooCommerce plugin < 1.5.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in RelyWP reCAPTCHA for WooCommerce recaptcha-woo allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects reCAPTCHA for WooCommerce: from n/a before 1.5.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw lets an attacker slip past the plugin's Google reCAPTCHA check on the login, registration and lost-password forms. The plugin decided which visitors to exempt from reCAPTCHA by reading proxy headers such as X-Forwarded-For and CF-Connecting-IP, which any client can set, so an attacker could forge the IP of a whitelisted visitor and have the reCAPTCHA skipped. A WAF cannot fix this: a forged header is byte-for-byte identical to the X-Forwarded-For that every genuine site behind a reverse proxy or Cloudflare sends on every request, and the WAF has no way to know which IP the s",
       "tested": "2026-12-10"
     },
     {
