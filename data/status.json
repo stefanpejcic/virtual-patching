@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T12:30:34Z",
-  "last_checked": "2026-12-10T12:30:34Z",
+  "generated": "2026-12-10T12:45:29Z",
+  "last_checked": "2026-12-10T12:45:29Z",
   "openpanel_version": "2.0.33",
   "rules": [
     {
@@ -388,6 +388,24 @@
       "published": "2025-08-13",
       "title": "Multiple elFinder Plugins <= (Various Versions) - Directory Traversal to Arbitrary File Deletion",
       "description": "Several WordPress plugins using elFinder versions 2.1.64 and prior are vulnerable to Directory Traversal in various versions. This makes it possible for unauthenticated attackers to delete arbitrary files. Successful exploitation of this vulnerability requires a site owner to explicitly make an instance of the file manager available to users.",
+      "state": "awaiting"
+    },
+    {
+      "cve": "CVE-2026-114705",
+      "type": "plugin",
+      "slug": "insta-gallery",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.0.16",
+      "affected_op": "le",
+      "fixed_version": null,
+      "first_seen": "2026-12-07",
+      "published": "2026-10-24",
+      "title": "WordPress WP Social Feed Gallery plugin <= 5.0.13 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in quadlayers WP Social Feed Gallery insta-gallery allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Social Feed Gallery: from n/a through 5.0.13.",
       "state": "awaiting"
     },
     {
@@ -18120,24 +18138,6 @@
       "published": "2025-12-09",
       "title": "WordPress GiveWP plugin <= 4.13.1 - Arbitrary Shortocde Execution vulnerability",
       "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Liquid Web / StellarWP GiveWP give allows Code Injection.This issue affects GiveWP: from n/a through 4.13.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-114705",
-      "type": "plugin",
-      "slug": "insta-gallery",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.0.13",
-      "affected_op": "le",
-      "fixed_version": "5.0.14",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-24",
-      "title": "WordPress WP Social Feed Gallery plugin <= 5.0.13 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in quadlayers WP Social Feed Gallery insta-gallery allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Social Feed Gallery: from n/a through 5.0.13.",
       "state": "testing"
     },
     {
