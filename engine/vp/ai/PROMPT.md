@@ -105,6 +105,11 @@ Write exactly two files, then run the runner and iterate until it is happy:
 5. Otherwise write ~/vp/cases/{{CVE}}.conf, load it (testenv.sh rules ...), then confirm: the attack is blocked (403) WITH the rule and a legitimate request still passes (200). Then run the runner.
 6. Run `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json`. Iterate on the rule/case until verdict is `rule-verified`. Then write CONCLUSION.txt starting with `rule-verified:` and a one-paragraph explanation of the rule and why it is safe.
 
+CONCLUSION.txt format: the first paragraph (up to the first blank line) is published on the public site next to
+the CVE. After the verdict prefix, write it as 1-3 plain sentences a site owner understands: what the flaw is and
+why the verdict (e.g. why a WAF cannot tell the attack from normal use). No file paths, commands or internal
+details there; put the technical analysis after a blank line.
+
 You have at most 30 minutes; if you cannot get a verdict in time, write CONCLUSION.txt with the best supported conclusion before then.
 
 Think carefully, work step by step, and keep the rule tight. Only localhost; never read ~/.ssh or ~/.claude.
