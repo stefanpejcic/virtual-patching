@@ -1,0 +1,52 @@
+#!/bin/bash
+# Log in as a WordPress role in the disposable test env, without the login form (no WAF involved).
+# usage: auth <role|anon> [nonce-action ...]
+#   role: subscriber | contributor | author | editor | administrator | any role a plugin registers
+#         (e.g. customer, shop_manager); "anon" = not logged in (nonces for user 0).
+# Prints JSON: {"role","user_id","user_login","cookie":"<Cookie header value>","nonces":{action:nonce}}
+# The user vp_<role> is created on first use. The session is cached in ~/vp/testenv/auth/<role>.json
+# until the env is reset, so nonces stay valid across calls (they are bound to the session).
+set -euo pipefail
+role="${1:?usage: auth <role|anon> [nonce-action ...]}"; shift
+[[ "$role" =~ ^[a-z0-9_-]+$ ]] || { echo "bad role: $role" >&2; exit 2; }
+dir=$HOME/vp/testenv/auth; mkdir -p "$dir"
+cache="$dir/$role.json"
+b64=$(python3 -I - "$role" "$cache" "$@" <<'PY'
+import base64, json, os, sys
+role, cache, actions = sys.argv[1], sys.argv[2], sys.argv[3:]
+prev = json.load(open(cache)) if os.path.exists(cache) else {}
+print(base64.b64encode(json.dumps({'role': role, 'actions': actions, 'li': prev.get('li', ''),
+                                   'auth': prev.get('auth', '')}).encode()).decode())
+PY
+)
+php='$a = json_decode(base64_decode("'"$b64"'"), true);
+$role = $a["role"];
+$out = ["role" => $role, "user_id" => 0, "user_login" => "", "cookie" => "", "li" => "", "auth" => "", "nonces" => []];
+if ($role !== "anon") {
+    if (!get_role($role)) { fwrite(STDERR, "unknown role $role; roles here: " . implode(", ", array_keys(wp_roles()->roles)) . "\n"); exit(2); }
+    $login = "vp_" . $role; $pass = wp_generate_password(24);   /* never used: login is by cookie */
+    $u = get_user_by("login", $login);
+    if (!$u) {
+        $id = wp_insert_user(["user_login" => $login, "user_pass" => $pass, "user_email" => $login . "@wp.test", "role" => $role]);
+        if (is_wp_error($id)) { fwrite(STDERR, $id->get_error_message() . "\n"); exit(2); }
+        $u = get_user_by("id", $id);
+    } elseif (!in_array($role, (array) $u->roles, true)) { $u->set_role($role); }
+    $uid = $a["li"] ? wp_validate_auth_cookie($a["li"], "logged_in") : false;
+    if ($uid === $u->ID && wp_validate_auth_cookie($a["auth"], "auth") === $u->ID) {
+        $li = $a["li"]; $auth = $a["auth"];
+    } else {
+        $exp = time() + 7 * DAY_IN_SECONDS;
+        $tok = WP_Session_Tokens::get_instance($u->ID)->create($exp);
+        $auth = wp_generate_auth_cookie($u->ID, $exp, "auth", $tok);
+        $li = wp_generate_auth_cookie($u->ID, $exp, "logged_in", $tok);
+    }
+    $_COOKIE[LOGGED_IN_COOKIE] = $li;
+    wp_set_current_user($u->ID);
+    $out = array_merge($out, ["user_id" => $u->ID, "user_login" => $login, "li" => $li, "auth" => $auth,
+        "cookie" => AUTH_COOKIE . "=" . rawurlencode($auth) . "; " . LOGGED_IN_COOKIE . "=" . rawurlencode($li)]);
+}
+foreach ($a["actions"] as $act) { $out["nonces"][$act] = wp_create_nonce($act); }
+echo json_encode($out);'
+json=$("$HOME/vp/testenv/testenv.sh" wp eval "$php")
+[ "$role" = anon ] || printf '%s' "$json" > "$cache"
+printf '%s\n' "$json"
