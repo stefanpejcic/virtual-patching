@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T16:47:43Z",
-  "last_checked": "2026-12-10T16:47:43Z",
+  "generated": "2026-12-10T17:17:44Z",
+  "last_checked": "2026-12-10T17:17:44Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -28617,24 +28617,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-136091",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.3.3",
-      "affected_op": "lt",
-      "fixed_version": "5.3.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-12-08",
-      "title": "WordPress User Registration plugin < 5.3.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-136098",
       "type": "plugin",
       "slug": "user-registration",
@@ -30275,6 +30257,27 @@
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "/home/wafbot/vp/testenv/testenv.sh wp eval \"$d=WPMU_PLUGIN_DIR; if(!is_dir($d)) mkdir($d,0755,true); file_put_contents($d.'/zz-login-url.php', '<?php add_filter(\\\"login_url\\\", function($u){return home_url(\\\"/member-login/\\\");},999);');\"",
+      "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-136091",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.3",
+      "affected_op": "lt",
+      "fixed_version": "5.3.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-12-08",
+      "title": "WordPress User Registration plugin < 5.3.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The advisory reports a missing authorization check in User Registration before 5.3.3, but the 5.3.3 update does not contain any access-control fix, so the vulnerable feature could not be identified or demonstrated. Without a known vulnerable request there is nothing a firewall rule could be safely written against; updating the plugin to 5.3.3 or later is the recommended action.",
       "tested": "2026-12-10"
     },
     {
