@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T20:19:21Z",
-  "last_checked": "2026-12-10T20:19:21Z",
+  "generated": "2026-12-10T20:31:55Z",
+  "last_checked": "2026-12-10T20:31:55Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -28599,24 +28599,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-136101",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.3.3",
-      "affected_op": "lt",
-      "fixed_version": "5.3.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-12-08",
-      "title": "WordPress User Registration plugin < 5.3.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-144015",
       "type": "plugin",
       "slug": "the-events-calendar",
@@ -30284,6 +30266,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The official 5.3.3 release of User Registration contains no access-control fix. Comparing the full 5.3.2 and 5.3.3 plugin code shows the only changes are a cosmetic update to an admin-notice bundled library (the 5.3.3 changelog states just \"Images in admin notices now show correctly\") plus version bumps; the vulnerable 5.3.2 already enforces capability and nonce checks on every AJAX and REST endpoint. With no attacker-controllable request and no missing-authorization endpoint that the update actually repairs, the reported broken-access-control issue cannot be demonstrated her",
+      "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-136101",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.3",
+      "affected_op": "lt",
+      "fixed_version": "5.3.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-12-08",
+      "title": "WordPress User Registration plugin < 5.3.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The advisory reports a missing authorization check in User Registration & Membership before 5.3.3, but the 5.3.3 update contains no access-control change, so the vulnerable feature cannot be identified or demonstrated. Without knowing which request is affected, no targeted firewall rule can be written; updating the plugin to the latest version is the recommended fix.",
       "tested": "2026-12-10"
     },
     {
