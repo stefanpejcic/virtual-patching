@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T09:46:03Z",
-  "last_checked": "2026-12-10T09:46:03Z",
+  "generated": "2026-12-10T09:49:33Z",
+  "last_checked": "2026-12-10T09:49:33Z",
   "openpanel_version": "2.0.33",
   "rules": [],
   "crs_covered": [
@@ -2376,6 +2376,24 @@
       "published": "2026-06-15",
       "title": "WordPress Happyforms plugin <= 1.26.13 - PHP Object Injection vulnerability",
       "description": "Unauthenticated PHP Object Injection in Happyforms <= 1.26.13 versions.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-138545",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "sqli",
+      "score": 9.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.7",
+      "affected_op": "le",
+      "fixed_version": "1.5.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Contact Form Entries plugin <= 1.5.7 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in CRM Perks Contact Form Entries contact-form-entries allows Blind SQL Injection.This issue affects Contact Form Entries: from n/a through 1.5.7.",
       "state": "testing"
     },
     {
