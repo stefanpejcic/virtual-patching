@@ -58,6 +58,7 @@ status = json.load(open(status_path)) if os.path.exists(status_path) else {}
 crs_covered = status.get('crs_covered', [])
 awaiting = status.get('awaiting_fix', [])
 testing = status.get('testing', [])
+reviewed = status.get('reviewed', [])
 openpanel_version = status.get('openpanel_version')
 last_checked = status.get('last_checked') or status.get('generated') or manifest['released']
 
@@ -113,9 +114,15 @@ testing_rows = '\n'.join(
        esc(t.get('class')), esc(t.get('affected_max')), esc(t.get('fixed_version')))
     for t in testing)
 
+reviewed_rows = '\n'.join(
+    '<tr><td>%s</td><td>%s</td>%s<td>%s</td><td><strong>%s</strong><br><span class="why">%s</span></td><td>%s</td></tr>'
+    % (cve_links(r.get('cve')), esc(r.get('slug')), sev_td(r.get('score')), esc(r.get('class')),
+       esc(r.get('result')), esc(r.get('reason')), esc(r.get('tested')))
+    for r in reviewed)
+
 # score lookup for the published-rules table, keyed by CVE
 score_by_cve = {}
-for e in crs_covered + awaiting + testing + status.get('rules', []):
+for e in crs_covered + awaiting + testing + reviewed + status.get('rules', []):
     for c in ([e['cve']] if isinstance(e.get('cve'), str) else e.get('cve', [])):
         score_by_cve[c] = e.get('score')
 
@@ -149,6 +156,7 @@ th{{cursor:pointer;user-select:none;white-space:nowrap}}
 th.sorted-asc::after{{content:" \\2191"}}th.sorted-desc::after{{content:" \\2193"}}
 footer{{margin-top:auto;padding-top:12px;border-top:1px solid #eee;color:#888;font-size:13px}}
 .sev{{display:inline-block;width:92px;text-align:center;padding:2px 0;border-radius:4px;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;letter-spacing:.3px}}
+.why{{color:#555;font-size:13px}}
 #noresults{{display:none;color:#888;padding:12px 0}}body.searching #noresults.show{{display:block}}
 </style></head><body>
 <h1>AI Virtual Patching for WordPress</h1>
@@ -163,6 +171,7 @@ Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">gith
   <button data-tab="testing">In testing{('<span class="badge">%d</span>' % len(testing)) if testing else ''}</button>
   <button data-tab="awaiting">Awaiting a fix{('<span class="badge">%d</span>' % len(awaiting)) if awaiting else ''}</button>
   <button data-tab="crs">Blocked by OWASP CRS ({len(crs_covered)})</button>
+  <button data-tab="reviewed">Reviewed, no rule ({len(reviewed)})</button>
 </div>
 <p id="noresults">No matches in any list.</p>
 
@@ -198,10 +207,18 @@ Source and docs: <a href="https://github.com/stefanpejcic/virtual-patching">gith
 </tbody></table>
 </div>
 
+<div id="reviewed" class="panel">
+<h3>Reviewed, no rule</h3>
+<p>These CVEs went through the test pipeline but no rule is shipped: the flaw cannot be told apart from normal use at the HTTP level (logic and access-control flaws a WAF cannot see), the exploit could not be reproduced, the vulnerable version is no longer downloadable, or the test was inconclusive. The reason is shown for each. Updating the plugin is the fix.</p>
+<table><thead><tr><th>CVE</th><th>Plugin / theme</th><th>Severity</th><th>Class</th><th>Result</th><th>Tested</th></tr></thead><tbody>
+{reviewed_rows or '<tr class="empty"><td colspan="6">Nothing reviewed yet.</td></tr>'}
+</tbody></table>
+</div>
+
 <script>
 const tabs = [...document.querySelectorAll('.tabs button')];
-const HASH = {{published: 'published', testing: 'testing', awaiting: 'awaiting', crs: 'owasp'}};
-const TAB_OF = {{published: 'published', testing: 'testing', awaiting: 'awaiting', owasp: 'crs'}};
+const HASH = {{published: 'published', testing: 'testing', awaiting: 'awaiting', crs: 'owasp', reviewed: 'reviewed'}};
+const TAB_OF = {{published: 'published', testing: 'testing', awaiting: 'awaiting', owasp: 'crs', reviewed: 'reviewed'}};
 
 function updateUrl() {{
   const p = new URLSearchParams(location.search);
@@ -278,13 +295,14 @@ open(os.path.join(OUT, 'index.html'), 'w').write(page)
 DOMAIN_URL = 'https://' + DOMAIN
 os.makedirs(os.path.join(OUT, 'cve'), exist_ok=True)
 ev_dir = os.path.join(ROOT, 'evidence')
-all_entries = {e['cve']: e for e in (rules + crs_covered + awaiting + testing) if isinstance(e.get('cve'), str)}
+all_entries = {e['cve']: e for e in (rules + crs_covered + awaiting + testing + reviewed) if isinstance(e.get('cve'), str)}
 
 STATE_LABEL = {
     'published': ('Patched', '#459605', 'A dedicated virtual-patch rule is published and active.'),
     'crs-covered': ('Blocked by OWASP CRS', '#0073aa', 'The generic OWASP Core Rule Set already blocks this attack, so no dedicated rule is needed.'),
     'awaiting': ('Awaiting a fix', '#e0a800', 'No upstream fix has been released yet; a rule can only be verified against a fixed version.'),
     'testing': ('In testing', '#6c757d', 'Collected and queued to run through the automated test pipeline.'),
+    'reviewed': ('Reviewed, no rule', '#555', 'Tested, but no rule is shipped; see the reason below.'),
 }
 
 
@@ -319,6 +337,9 @@ def cve_page(e):
     elif e.get('state') == 'crs-covered':
         rids = ', '.join(e.get('crs_rules', [])) or 'the OWASP CRS'
         what_we_did.append('We reproduced the attack in a test install and confirmed the OWASP Core Rule Set already blocks it (rule %s), so no dedicated rule is shipped.' % rids)
+    elif e.get('state') == 'reviewed':
+        what_we_did.append('Result: <strong>%s</strong>. %s' % (esc(e.get('result')), esc(e.get('reason'))))
+        what_we_did.append('No virtual patch is shipped for this CVE: update %s to %s or later.' % (esc(e.get('slug')), esc(e.get('fixed_version'))))
     elif e.get('state') == 'awaiting':
         what_we_did.append('No upstream fix is available yet. We recheck hourly and will verify a rule as soon as a fixed version is released.')
     else:

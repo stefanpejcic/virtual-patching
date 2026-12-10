@@ -51,6 +51,12 @@ def limit_reset(text, t=None):
     return int(max(ts, t)) + 120
 
 
+def conclusion_summary(concl):
+    """First paragraph of CONCLUSION.txt (the AI writes it as the public one-paragraph summary)."""
+    para = concl.strip().split('\n\n', 1)[0]
+    return ' '.join(para.split())[:600]
+
+
 def now():
     return time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
 
@@ -175,7 +181,7 @@ def finish(cve):
         else:
             # AI claimed something the runner could not confirm (no case file) -> not trusted
             verdict = 'ai-error'
-        reason = (concl.splitlines()[0] if concl else 'no conclusion written')[:300]
+        reason = conclusion_summary(concl) if concl else 'no conclusion written'
         save_verdict({'cve': cve, 'verdict': verdict, 'tested': tested, 'reason': reason})
 
     if verdict == 'rule-verified':
