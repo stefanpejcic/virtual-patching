@@ -175,6 +175,29 @@ def attack_payload(case):
     return s.get('payload', 'x').replace('{SLEEP}', str(s.get('seconds', 0)))
 
 
+def shape_variants(case):
+    """The same attack in the other request shapes PHP accepts. $_REQUEST (what WordPress admin-ajax and most
+    plugins read) merges the query string and the body, so a rule that only looks at one of them is bypassable.
+    Yields (name, case copy). JSON / raw / multipart bodies have no equivalent shape and are not varied."""
+    a = case['attack']
+    if any(k in a for k in ('json', 'raw', 'files')):
+        return
+    method = a.get('method', 'GET').upper()
+    allp = {**a.get('query', {}), **a.get('params', {})}
+    if not allp:
+        return
+    def variant(**kw):
+        c = json.loads(json.dumps(case))
+        c['attack'] = {k: v for k, v in a.items() if k not in ('query', 'params', 'method')}
+        c['attack'].update(kw)
+        return c
+    if method != 'GET':
+        yield 'params in query string, same method', variant(method=method, query=allp, params={})
+        yield 'GET with params in query string', variant(method='GET', query=allp)
+    else:
+        yield 'POST with params in body', variant(method='POST', params=allp, query={})
+
+
 def crs_rule_ids():
     """CRS rule ids from the last audit log transaction (excluding our 41xxxxx)."""
     if not os.path.exists(AUDIT):
@@ -230,6 +253,20 @@ def run(case_path):
         v['verdict'] = 'rule-failed'
         return v
 
+    # 4b. every other request shape that exploits without the WAF must be blocked by the rule too
+    v['shapes'] = {}
+    for name, var in shape_variants(case):
+        works, _ = attack_succeeds(var, DIRECT)
+        if not works:
+            v['shapes'][name] = 'not exploitable'
+            continue
+        code, _, _ = send(WAF, var, 'attack', attack_payload(var))
+        v['shapes'][name] = 'blocked' if code == 403 else f'BYPASS (http {code})'
+    if any(s.startswith('BYPASS') for s in v['shapes'].values()):
+        v['verdict'] = 'rule-failed'
+        v['reason'] = 'rule bypassed: ' + ', '.join(k for k, s in v['shapes'].items() if s.startswith('BYPASS'))
+        return v
+
     # 5. fixed version no longer exploitable
     wp('plugin', 'install', slug, f'--version={fixed}', '--force')
     set_rules(None)
@@ -264,7 +301,7 @@ def evidence(case, v):
         'reproduce': v.get('reproduce'),
         'crs_gate': {'covered': v['verdict'] == 'crs-covered', 'crs_rules': v.get('crs_rules', [])},
         'rule': {'attack_blocked': v.get('attack_blocked'), 'legit_ok': v.get('legit_ok'),
-                 'fixed_safe': v.get('fixed_safe')},
+                 'other_request_shapes': v.get('shapes'), 'fixed_safe': v.get('fixed_safe')},
         'request': {'method': case['attack'].get('method', 'GET').upper(), 'path': case['attack']['path'],
                     'auth': case['attack'].get('auth', case.get('auth')) or 'anonymous',
                     'param': sorted(set(case['attack'].get('params', {})) | set(case['attack'].get('query', {}))

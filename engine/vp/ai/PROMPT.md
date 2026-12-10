@@ -65,6 +65,10 @@ Write exactly two files, then run the runner and iterate until it is happy:
 - Tag every rule `virtual-patching` and with the CVE id, e.g. tag:'{{CVE}}', plus tag:'wp-{{SLUG}}'.
 - Coraza uses Go RE2: NO lookahead/lookbehind, NO backreferences, NO possessive quantifiers. Keep regex simple and anchored to the vulnerable parameter/path. Prefer matching a specific ARGS/ARGS_POST field over broad matches.
 - Match as narrowly as possible (specific path + parameter) to avoid false positives on normal plugin use.
+- Match parameters the way the plugin reads them. WordPress admin-ajax reads `action` from $_REQUEST and most
+  plugins read fields from $_REQUEST (query string AND body), so use `ARGS:name`, not `ARGS_POST:name` /
+  `ARGS_GET:name`, unless the code really reads only $_POST or only $_GET. The runner replays your attack with the
+  parameters moved between query string and body (and as GET) and fails the rule if any shape gets through.
 
 # Procedure
 1. Read cve.json and fix.diff. Identify the exact sink, the request that reaches it, and the parameter the attacker controls.
