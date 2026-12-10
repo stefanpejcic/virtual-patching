@@ -26,10 +26,21 @@ if [ -f "$cool" ] && [ "$(cat "$cool")" -gt "$(date +%s)" ]; then
     echo "$(ts) AI in cooldown until $(date -u -d @"$(cat "$cool")" +%FT%TZ); skipping the AI step this cycle"
 fi
 
+# credit cap: at most VP_AI_PER_HOUR AI runs (one CVE each) in any rolling hour, default 2.
+# Every AI start is logged in .ai_runs (epoch per line); manual starts count too.
+runs="$P/.ai_runs"
+max=${VP_AI_PER_HOUR:-2}
+recent=$(awk -v t=$(( $(date +%s) - 3600 )) '$1 > t' "$runs" 2>/dev/null | wc -l)
+if [ "$ai_ready" = 1 ] && [ "$recent" -ge "$max" ]; then
+    ai_ready=0
+    echo "$(ts) already $recent AI runs in the last hour (max $max); skipping the AI step this cycle"
+fi
+
 if [ "$ai_ready" = 1 ] && next=$(python3 -I "$P/queue.py" next 9>&-); then
     read -r CVE SLUG VULN FIXED IDBASE <<<"$next"
     echo "$(ts) testing $CVE ($SLUG $VULN -> $FIXED, rule ids from $IDBASE)"
     python3 -I "$P/queue.py" mark "$CVE" running 9>&-
+    date +%s >> "$runs"; tail -n 200 "$runs" > "$runs.tmp" && mv "$runs.tmp" "$runs"
     "$HOME/ai_rule.sh" "$CVE" "$SLUG" "$VULN" "$FIXED" "$IDBASE" > "$HOME/vp/ai/$CVE.run.log" 2>&1 9>&-
     python3 -I "$P/queue.py" finish "$CVE" 9>&-
 else
