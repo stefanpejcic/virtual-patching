@@ -77,7 +77,31 @@ Write exactly two files, then run the runner and iterate until it is happy:
    As soon as it reproduces, write the case file `~/vp/cases/{{CVE}}.json` (attack, legit, success): every
    verdict except cannot-reproduce / not-waf is only accepted when the runner confirms it from that file.
 3. CRS gate: send the SAME attack to port 18080 with NO candidate rule (write an empty candidate.conf and `testenv.sh reload`). If CRS already blocks it (403): make sure the case file exists, do NOT write a .conf, run `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json` and check that it prints verdict `crs-covered`; then write CONCLUSION.txt starting with `crs-covered:` and the CRS rule id(s) from `~/vp/testenv/log/audit.log`.
-4. If this vulnerability is a logic/state flaw with no attacker payload a WAF can match on (e.g. the malicious request is byte-for-byte a legitimate one), stop and write CONCLUSION.txt starting with `not-waf:` and why.
+   crs-covered means CRS blocks the exploit, not just your first payload. Before concluding it, try the variants a
+   real attacker would use to get the same effect past CRS: other SQL/JS syntax without the keywords CRS keys on,
+   boolean/time techniques, encodings the plugin decodes (base64, json, url-encoding twice, serialized strings),
+   the other request shapes the endpoint accepts (JSON body, query vs body, array params like p[]=), case and
+   whitespace tricks. If ANY variant still exploits through 18080, the verdict is NOT crs-covered: put that
+   variant in the case "success" payload and continue with step 5 (write a rule that blocks it and the base attack).
+4. Missing authorization / authentication (cve.json class authz, auth-bypass, privesc, or a missing
+   current_user_can / nonce check in the diff):
+   - If the attacker needs NO account (cve.json "pr": "N") and the vulnerable action/route is meant for logged-in
+     users only, write an ACCESS-CONTROL rule: block that exact action/route when the request carries no
+     WordPress login cookie. Template (verified in this environment):
+       SecRule REQUEST_FILENAME "@endsWith /wp-admin/admin-ajax.php" "id:{{IDBASE}},phase:2,deny,status:403,log,msg:'{{CVE}}: <action> requires login',tag:'virtual-patching',tag:'{{CVE}}',tag:'wp-{{SLUG}}',tag:'access-control',chain"
+           SecRule ARGS:action "@streq <the_vulnerable_action>" "t:none,chain"
+               SecRule &REQUEST_COOKIES_NAMES:/^wordpress_logged_in_[0-9a-f]{32}$/ "@eq 0" "t:none"
+     (REST: match REQUEST_FILENAME/ARGS:rest_route for the route + method instead of admin-ajax + action.)
+     The case: "attack" without "auth" (logged out) with an observable effect ("effect" success type is usually
+     right: option changed, user created, data returned); "legit" = the same request with "auth" set to the
+     role that legitimately uses it (it must still pass). Only do this when legitimate logged-out visitors never
+     need that action; if they do (a public form, a nopriv action the site front end calls), it is not-waf.
+     Say in CONCLUSION.txt that this is an access-control rule: it stops logged-out (mass) exploitation; a WAF
+     cannot verify the cookie, so it is not a replacement for updating the plugin.
+   - If the attacker needs an account (pr L/H) and the only problem is that a low role may call something meant
+     for a higher role, a WAF cannot tell the roles apart: not-waf.
+   Any other logic/state flaw with no attacker payload a WAF can match on (the malicious request is byte-for-byte
+   a legitimate one): stop and write CONCLUSION.txt starting with `not-waf:` and why.
 5. Otherwise write ~/vp/cases/{{CVE}}.conf, load it (testenv.sh rules ...), then confirm: the attack is blocked (403) WITH the rule and a legitimate request still passes (200). Then run the runner.
 6. Run `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json`. Iterate on the rule/case until verdict is `rule-verified`. Then write CONCLUSION.txt starting with `rule-verified:` and a one-paragraph explanation of the rule and why it is safe.
 

@@ -1,9 +1,10 @@
 [Unit]
-Description=Run the virtual patching pipeline hourly
+Description=Run the virtual patching pipeline every 15 minutes
 
 [Timer]
-OnCalendar=hourly
-RandomizedDelaySec=120
+# every 15 min: a cycle that finds the previous one still running exits at once (flock)
+OnCalendar=*:0/15
+RandomizedDelaySec=30
 Persistent=true
 
 [Install]

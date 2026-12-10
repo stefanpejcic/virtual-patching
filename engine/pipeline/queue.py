@@ -6,7 +6,9 @@
   queue.py mark CVE STATUS
   queue.py finish CVE        read the AI/runner result for CVE and record the final status
 
-Priority: CVEs from the daily feed (source 'delta') first, then the backlog; highest CVSS first.
+Priority: CVEs from the daily feed (source 'delta') first, then the backlog. Within each, the attack
+classes where OWASP CRS is weakest come first (that is where our own rules add protection), see TIER_SQL;
+then highest CVSS.
 Final statuses (never overwritten by collect.py): rule-verified, crs-covered, cannot-reproduce,
 not-applicable, rule-failed, needs-rule, fix-mismatch, timeout, no-version, ai-error.
 """
@@ -111,11 +113,25 @@ def vulnerable_version(c, r):
     return max(below, key=safe_vkey) if below else None
 
 
+# 0  broken access control an attacker uses without an account: no payload for CRS to see, but a rule can
+#    require a login for that action/route
+# 1  upload / deserialization / ssrf: CRS has only partial generic coverage
+# 2  lfi / rce: CRS covers the common forms (traversal, shell syntax), not every sink
+# 3  sqli / xss and anything else: CRS covers these well, expect crs-covered
+# 4  access control that needs an account: a WAF cannot tell a subscriber from an admin, expect not-waf
+TIER_SQL = """CASE
+    WHEN class IN ('authz', 'auth-bypass', 'privesc') AND pr = 'N' THEN 0
+    WHEN class IN ('upload', 'deserialization', 'ssrf') THEN 1
+    WHEN class IN ('lfi', 'rce') THEN 2
+    WHEN class IN ('authz', 'auth-bypass', 'privesc') THEN 4
+    ELSE 3 END"""
+
+
 def next_():
     c = db()
-    rows = c.execute("""SELECT * FROM cves WHERE status='ready' AND type='plugin' AND slug IS NOT NULL
+    rows = c.execute(f"""SELECT * FROM cves WHERE status='ready' AND type='plugin' AND slug IS NOT NULL
                         AND fixed_version IS NOT NULL
-                        ORDER BY (source='delta') DESC, score DESC, published DESC""").fetchall()
+                        ORDER BY (source='delta') DESC, {TIER_SQL}, score DESC, published DESC""").fetchall()
     for r in rows:
         vuln = vulnerable_version(c, r)
         if not vuln:

@@ -1,7 +1,7 @@
 # engine
 
-The code that produces everything else in this repository: it runs hourly on the pipeline server
-(systemd user timer), not in GitHub Actions.
+The code that produces everything else in this repository: it runs on the pipeline server
+(systemd user timer, every 15 minutes; one CVE per cycle), not in GitHub Actions.
 
 One cycle (`pipeline/cycle.sh`):
 
@@ -35,3 +35,5 @@ from the next cycle.
 
 Not in git, by design: `~/pipeline/config.env` (feed access), `~/pipeline/state.db`,
 `~/vp/testenv/.secrets` (random credentials of the throwaway test env), work dirs and logs.
+
+Changes to `engine/systemd/*` need `engine/install.sh` to be run again on the server (units are copied).
