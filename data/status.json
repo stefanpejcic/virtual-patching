@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T12:45:29Z",
-  "last_checked": "2026-12-10T12:45:29Z",
+  "generated": "2026-12-10T13:15:29Z",
+  "last_checked": "2026-12-10T13:15:29Z",
   "openpanel_version": "2.0.33",
   "rules": [
     {
@@ -28920,6 +28920,24 @@
       "published": "2026-12-10",
       "title": "WordPress Advanced Google reCAPTCHA plugin < 5.43 - Broken Authentication vulnerability",
       "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in WebFactory Ltd. Advanced Google reCAPTCHA advanced-google-recaptcha allows Authentication Abuse.This issue affects Advanced Google reCAPTCHA: from n/a before 5.43.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-141026",
+      "type": "plugin",
+      "slug": "advanced-google-recaptcha",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.43",
+      "affected_op": "lt",
+      "fixed_version": "5.43",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress Advanced Google reCAPTCHA plugin < 5.43 - Bypass Vulnerability vulnerability",
+      "description": "Authentication Bypass by Spoofing vulnerability in WebFactory Ltd. Advanced Google reCAPTCHA advanced-google-recaptcha allows Identity Spoofing.This issue affects Advanced Google reCAPTCHA: from n/a before 5.43.",
       "state": "testing"
     },
     {
