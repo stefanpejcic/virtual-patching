@@ -1,0 +1,67 @@
+#!/bin/bash
+# localhost-only HTTP probe for the AI rule-writer: can only reach the test env on 127.0.0.1.
+# usage: probe <18080|18090> <path> [options]          (Host: wp.test; prints status line, headers, body, timing)
+#   --as <role>            send the request logged in as that role (see `auth`; e.g. subscriber, administrator)
+#   --post | --method M    HTTP method (default GET; --data/--form/--json/--raw without a method imply POST)
+#   --query k=v            add a url-encoded query parameter (or put ?a=b in <path> yourself)
+#   --data k=v             url-encoded form field (request body; with an explicit GET it goes in the query)
+#   --form k=v             multipart field (value taken literally)
+#   --file field=<path>[;filename=x.php][;type=image/png]   multipart file upload; <path> must be under ~/vp/ai or /tmp
+#   --json '<json>'        raw JSON body, Content-Type: application/json
+#   --raw '<body>'         raw body (set Content-Type yourself with --header)
+#   --header 'K: V'        extra request header (Host is fixed)
+#   --cookie 'k=v'         extra cookie
+# Placeholders in <path> and in every value: {NONCE} = wp_rest nonce, {NONCE:<action>} = nonce for <action>,
+# both for the --as role (or for logged-out user 0).
+set -euo pipefail
+port="${1:?port}"; shift
+case "$port" in 18080|18090) ;; *) echo "port must be 18080 (WAF) or 18090 (direct)"; exit 2;; esac
+path="${1:?path}"; shift
+[[ "$path" == /* ]] || { echo "path must start with /"; exit 2; }
+role=anon; method=""; body=(); query=(); headers=(); cookies=(); bodykind=""
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --as) shift; role="$1";;
+    --post) method=POST;;
+    --method) shift; method="${1^^}";;
+    --query) shift; query+=("$1");;
+    --data) shift; body+=(--data-urlencode "$1"); bodykind=${bodykind:-data};;
+    --form) shift; body+=(--form-string "$1"); bodykind=form;;
+    --file) shift; f="${1#*=}"; f="${f%%;*}"; rp=$(realpath -m -- "$f")
+            case "$rp" in "$HOME"/vp/ai/*|/tmp/*) ;; *) echo "--file path must be under ~/vp/ai or /tmp"; exit 2;; esac
+            [ -f "$rp" ] || { echo "no such file: $f"; exit 2; }
+            body+=(--form "${1%%=*}=@${1#*=}"); bodykind=form;;
+    --json) shift; body+=(--data-raw "$1"); headers+=(-H "Content-Type: application/json"); bodykind=raw;;
+    --raw) shift; body+=(--data-raw "$1"); bodykind=raw;;
+    --header) shift; [[ "${1,,}" == host:* ]] && { echo "Host is fixed"; exit 2; }; headers+=(-H "$1");;
+    --cookie) shift; cookies+=("$1");;
+    *) echo "unknown arg $1"; exit 2;;
+  esac; shift
+done
+# collect the nonce actions used anywhere, then fetch cookie + nonces in one call
+all="$path ${query[*]:-} ${body[*]:-} ${headers[*]:-} ${cookies[*]:-}"
+mapfile -t actions < <(grep -oE '\{NONCE(:[^}]+)?\}' <<<"$all" | sed -E 's/^\{NONCE:?//; s/\}$//; s/^$/wp_rest/' | sort -u)
+need_auth=0; [ "$role" != anon ] && need_auth=1; [ ${#actions[@]} -gt 0 ] && need_auth=1
+if [ $need_auth = 1 ]; then
+  a=$("$HOME/vp/bin/auth" "$role" "${actions[@]}") || { echo "auth failed for role $role"; exit 2; }
+  subst() { python3 -I -c '
+import json, re, sys
+a = json.loads(sys.argv[1]); s = sys.argv[2]
+print(re.sub(r"\{NONCE(?::([^}]+))?\}", lambda m: a["nonces"][m.group(1) or "wp_rest"], s), end="")' "$a" "$1"; }
+  path=$(subst "$path")
+  for i in "${!query[@]}"; do query[$i]=$(subst "${query[$i]}"); done
+  for i in "${!body[@]}"; do body[$i]=$(subst "${body[$i]}"); done
+  for i in "${!headers[@]}"; do headers[$i]=$(subst "${headers[$i]}"); done
+  for i in "${!cookies[@]}"; do cookies[$i]=$(subst "${cookies[$i]}"); done
+  c=$(python3 -I -c 'import json,sys; print(json.loads(sys.argv[1])["cookie"], end="")' "$a")
+  [ -n "$c" ] && cookies=("$c" "${cookies[@]}")
+fi
+args=(-s -i -A "Mozilla/5.0 (Windows NT 10.0) Chrome/120" -H "Host: wp.test" --max-time 30 -w '\n[probe] http %{http_code} in %{time_total}s\n')
+if [ ${#query[@]} -gt 0 ]; then
+  qs=$(python3 -I -c 'import sys,urllib.parse; print(urllib.parse.urlencode([tuple(q.split("=",1)) if "=" in q else (q,"") for q in sys.argv[1:]]), end="")' "${query[@]}")
+  if [[ "$path" == *\?* ]]; then path="$path&$qs"; else path="$path?$qs"; fi
+fi
+if [ "$method" = GET ] && [ "$bodykind" = data ]; then args+=(-G); fi
+[ -n "$method" ] && [ "$method" != GET ] && args+=(-X "$method")
+[ ${#cookies[@]} -gt 0 ] && args+=(-H "Cookie: $(IFS=';'; echo "${cookies[*]}" | sed 's/;/; /g')")
+exec curl "${args[@]}" "${headers[@]}" "${body[@]}" "http://127.0.0.1:$port$path"

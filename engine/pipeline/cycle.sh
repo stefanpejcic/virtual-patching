@@ -1,0 +1,41 @@
+#!/bin/bash
+# One pipeline cycle, run hourly by the vp-pipeline.timer (systemd --user):
+#   1. collect      new CVEs (daily feed first) + a backlog slice  -> state.db
+#   2. one CVE      next 'ready' CVE through the AI rule-writer (30 min cap) + runner.py adjudication
+#   3. publish      regenerate status.json / rules / evidence on top of origin/main, push pipeline/updates
+set -uo pipefail
+export PATH="$HOME/.local/bin:/usr/local/bin:/usr/bin:/bin"
+P=$HOME/pipeline
+exec 9>"$P/.cycle.lock"
+flock -n 9 || { echo "previous cycle still running, skipping"; exit 0; }
+# Every child below runs with fd 9 closed (9>&-): the AI step starts a podman pod whose
+# conmon processes outlive the cycle, and if they inherit fd 9 they hold the lock forever
+# (that stalled every cycle from 2026-12-09 11:00 to 2026-12-10 09:00 UTC).
+ts() { date -u +%FT%TZ; }
+echo "$(ts) cycle start"
+
+echo "$(ts) collect"
+python3 -I "$P/collect.py" 9>&- || echo "$(ts) collect failed, continuing with the existing queue"
+
+python3 -I "$P/queue.py" sync 9>&-
+
+cool="$P/.ai_cooldown_until"
+ai_ready=1
+if [ -f "$cool" ] && [ "$(cat "$cool")" -gt "$(date +%s)" ]; then
+    ai_ready=0
+    echo "$(ts) AI in cooldown until $(date -u -d @"$(cat "$cool")" +%FT%TZ); skipping the AI step this cycle"
+fi
+
+if [ "$ai_ready" = 1 ] && next=$(python3 -I "$P/queue.py" next 9>&-); then
+    read -r CVE SLUG VULN FIXED IDBASE <<<"$next"
+    echo "$(ts) testing $CVE ($SLUG $VULN -> $FIXED, rule ids from $IDBASE)"
+    python3 -I "$P/queue.py" mark "$CVE" running 9>&-
+    "$HOME/ai_rule.sh" "$CVE" "$SLUG" "$VULN" "$FIXED" "$IDBASE" > "$HOME/vp/ai/$CVE.run.log" 2>&1 9>&-
+    python3 -I "$P/queue.py" finish "$CVE" 9>&-
+else
+    echo "$(ts) nothing to test"
+fi
+
+echo "$(ts) publish"
+"$P/publish.sh" 9>&- || echo "$(ts) publish failed"
+echo "$(ts) cycle end"

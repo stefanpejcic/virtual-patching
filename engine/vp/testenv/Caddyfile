@@ -1,0 +1,25 @@
+{
+	admin off
+	auto_https off
+	order coraza_waf first
+	log {
+		level ERROR
+	}
+}
+
+:8080 {
+	coraza_waf {
+		directives `
+			Include /vp/coraza-base.conf
+			Include /crs/crs-setup.conf
+			Include /vp/rules/candidate.conf
+			Include /crs/rules/*.conf
+			SecRuleEngine On
+			SecAuditEngine RelevantOnly
+			SecAuditLog /vp/log/audit.log
+			SecAuditLogParts AHFZ
+			SecAuditLogFormat json
+		`
+	}
+	reverse_proxy 127.0.0.1:80
+}

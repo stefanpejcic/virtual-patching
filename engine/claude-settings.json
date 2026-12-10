@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Edit(~/.ssh/**)",
+      "Read(~/.claude/**)",
+      "Edit(~/.claude/**)",
+      "Read(~/pipeline/state.db)",
+      "Read(/etc/**)",
+      "WebFetch",
+      "WebSearch",
+      "Bash(ssh:*)",
+      "Bash(scp:*)",
+      "Bash(git:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)"
+    ]
+  },
+  "theme": "auto"
+}

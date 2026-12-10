@@ -1,0 +1,14 @@
+[Unit]
+Description=Virtual patching pipeline cycle (collect, one CVE through AI + runner, publish)
+
+[Service]
+Type=oneshot
+# server-only settings (VP_FEED_HOST, ...): see engine/config.env.example
+EnvironmentFile=-%h/pipeline/config.env
+# code comes from the repo checkout ~/vp-engine (engine/install.sh links it in); update it before each cycle
+ExecStartPre=-/usr/bin/git -C %h/vp-engine pull -q --ff-only
+ExecStart=%h/pipeline/cycle.sh
+TimeoutStartSec=55min
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+Nice=5
+KillMode=process
