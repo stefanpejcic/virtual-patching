@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-10T13:15:29Z",
-  "last_checked": "2026-12-10T13:15:29Z",
+  "generated": "2026-12-10T15:20:14Z",
+  "last_checked": "2026-12-10T15:20:14Z",
   "openpanel_version": "2.0.33",
   "rules": [
     {
@@ -9066,24 +9066,6 @@
       "published": "2026-12-10",
       "title": "BuddyPress <= 14.5.2 - Authenticated (Subscriber+) PHP Object Injection via get_profile_field_unserialized_value Function",
       "description": "The BuddyPress plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 14.5.2 via deserialization of untrusted input within the get_profile_field_unserialized_value() function. This makes it possible for authenticated attackers, with Subscriber-level access and above, to inject a PHP Object. The additional presence of a POP chain allows attackers to achieve remote code execution.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136088",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.3.3",
-      "affected_op": "lt",
-      "fixed_version": "5.3.3",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress User Registration plugin < 5.3.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
       "state": "testing"
     },
     {
@@ -30305,6 +30287,27 @@
       "state": "reviewed",
       "result": "Vulnerable version unavailable",
       "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-136088",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.3",
+      "affected_op": "lt",
+      "fixed_version": "5.3.3",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress User Registration plugin < 5.3.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This advisory describes a broken access control / unauthenticated information-disclosure issue in User Registration before 5.3.3, but the exploit could not be reproduced on the affected version. The data-exposing endpoints the plugin adds (the read-only \"AI abilities\" that list members, membership plans, subscriptions and payments) already reject anonymous visitors with a \"not allowed\" error in 5.3.2, and version 5.3.3 ships no change to how the plugin authorizes those requests. Because the attack cannot be demonstrated and the fix adds no request the WAF could distinguish, n",
       "tested": "2026-12-10"
     },
     {
