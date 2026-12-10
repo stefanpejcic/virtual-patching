@@ -8,6 +8,7 @@ EnvironmentFile=-%h/pipeline/config.env
 # code comes from the repo checkout ~/vp-engine (engine/install.sh links it in); update it before each cycle
 ExecStartPre=-/usr/bin/git -C %h/vp-engine pull -q --ff-only
 ExecStart=%h/pipeline/cycle.sh
+# the AI step is capped at 30 min per CVE in ai_rule.sh
 TimeoutStartSec=55min
 Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 Nice=5
