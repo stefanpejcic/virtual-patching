@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T21:18:59Z",
-  "last_checked": "2026-12-11T21:18:59Z",
+  "generated": "2026-12-11T21:32:37Z",
+  "last_checked": "2026-12-11T21:32:37Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -12572,24 +12572,6 @@
       "published": "2026-10-02",
       "title": "Relevanssi <= 4.28.3 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
       "description": "The Relevanssi \u2013 A Better Search plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content in all versions up to, and including, 4.28.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is only exploitable when the administrator has configured a non-empty value for the \"Allowable tags in excerpts\" setting, such as the default example value of &lt;p&gt;&lt;a&gt;&lt;strong&gt;, as the prefix-matching regex must have an allowable tag whose name is a prefix of the injected tag name.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-137044",
-      "type": "plugin",
-      "slug": "woo-rfq-for-woocommerce",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.4.19",
-      "affected_op": "le",
-      "fixed_version": "2.4.20",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-09",
-      "title": "NP Quote Request for WooCommerce <= 2.4.19 - Unauthenticated Stored Cross-Site Scripting via 'rfq_message' Parameter",
-      "description": "The NP Quote Request for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'rfq_message' parameter in all versions up to, and including, 2.4.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce gating the anonymous checkout handler is publicly emitted on the Quote Request page to every visitor, making it obtainable without authentication; script execution is triggered when a shop administrator opens the resulting order on the WooCommerce order edit screen.",
       "state": "testing"
     },
     {
@@ -30223,6 +30205,27 @@
       "published": "2026-12-10",
       "title": "wpDataTables <= 6.6.1.2 - Unauthenticated Stored Cross-Site Scripting via IvyForms Integration 'User agent' Entry Column",
       "description": "The wpDataTables \u2013 WordPress Data Table, Dynamic Tables & Table Charts Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'userAgent (entry metadata column)' parameter in all versions up to, and including, 6.6.1.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the IvyForms\u2013wpDataTables integration to be enabled both globally and for the targeted form, and the affected table to be published on a front-end page; once those conditions are met, a single unauthenticated REST request to /ivyforms/v1/form/submission/ with a crafted User-Agent is sufficient to store the payload.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-137044",
+      "type": "plugin",
+      "slug": "woo-rfq-for-woocommerce",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.4.19",
+      "affected_op": "le",
+      "fixed_version": "2.4.20",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-09",
+      "title": "NP Quote Request for WooCommerce <= 2.4.19 - Unauthenticated Stored Cross-Site Scripting via 'rfq_message' Parameter",
+      "description": "The NP Quote Request for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'rfq_message' parameter in all versions up to, and including, 2.4.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nonce gating the anonymous checkout handler is publicly emitted on the Quote Request page to every visitor, making it obtainable without authentication; script execution is triggered when a shop administrator opens the resulting order on the WooCommerce order edit screen.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
