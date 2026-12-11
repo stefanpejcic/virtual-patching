@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T14:49:54Z",
-  "last_checked": "2026-12-11T14:49:54Z",
+  "generated": "2026-12-11T15:31:55Z",
+  "last_checked": "2026-12-11T15:31:55Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -9030,24 +9030,6 @@
       "published": "2026-10-17",
       "title": "WP Booking System <= 2.1.0.3 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via 'wpbs_action=email_logs' Action",
       "description": "The WP Booking System \u2013 Booking Calendar plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.1.0.3 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to read the stored notification email body of any booking by iterating booking_id and email_log_id, exposing customer PII including names, email addresses, phone numbers, messages, and booking dates intended to be visible only to administrators. This is exploitable by any Subscriber-level user because admin_init fires on profile.php, a wp-admin page accessible to all authenticated users.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-132624",
-      "type": "plugin",
-      "slug": "so-widgets-bundle",
-      "class": "lfi",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.76.0",
-      "affected_op": "le",
-      "fixed_version": "1.77.0",
-      "first_seen": "2026-12-09",
-      "published": "2026-12-09",
-      "title": "SiteOrigin Widgets Bundle <= 1.76.0 - Unauthenticated Local File Inclusion via 'siteorigin_widget' Shortcode",
-      "description": "The SiteOrigin Widgets Bundle plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.76.0 via the 'siteorigin_widget' shortcode. This is due to the Price Table widget using the shortcode-supplied 'design.theme' value as its template name without restricting the resolved path to the plugin's template directory. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. Successful exploitation requires the Price Table widget to be enabled, and an administrator to approve a comment whose author name carries the shortcode so that it is rendered by a Recent Comments block placed in a widget area (such as a classic theme's sidebar or footer); the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
@@ -30161,6 +30143,27 @@
       "published": "2026-12-10",
       "title": "FakerPress <= 0.11.0 - Authenticated (Author+) Arbitrary Media File Deletion to Arbitrary File Deletion via 'meta' Parameter",
       "description": "The FakerPress plugin for WordPress is vulnerable to Media File Deletion in all versions up to, and including, 0.11.0 via the `meta` parameter of the `fakerpress/v1/attachments/generate` REST API endpoint. The vulnerability exists because the `meta` parameter is typed as a bare `object` with no inner property constraints, causing WordPress's schema sanitizer to pass attacker-chosen keys and values through untouched, while `update_attachment_fields()` iterates those keys without any allowlist check \u2014 allowing the WordPress-internal metadata entries `_wp_attached_file` and `_wp_attachment_metadata` to be overwritten with attacker-controlled, path-traversing values via the `raw` meta type. This makes it possible for authenticated attackers, with author-level access and above, to delete files recorded against the poisoned attachment outside the `wp-content/uploads` directory \u2014 including `wp-config.php` \u2014 because `wp_delete_attachment_files()` derives file paths directly from the attacker-controlled metadata values and passes them to `unlink()` without further validation. The attacker first creates a FakerPress-flagged attachment with a crafted `meta` payload, then triggers deletion either through the plugin's Settings erase feature or directly via `DELETE /wp-json/wp/v2/media/{id}?force=true` against their own attachment, requiring no action from a higher-privileged user.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-132624",
+      "type": "plugin",
+      "slug": "so-widgets-bundle",
+      "class": "lfi",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.76.0",
+      "affected_op": "le",
+      "fixed_version": "1.77.0",
+      "first_seen": "2026-12-09",
+      "published": "2026-12-09",
+      "title": "SiteOrigin Widgets Bundle <= 1.76.0 - Unauthenticated Local File Inclusion via 'siteorigin_widget' Shortcode",
+      "description": "The SiteOrigin Widgets Bundle plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.76.0 via the 'siteorigin_widget' shortcode. This is due to the Price Table widget using the shortcode-supplied 'design.theme' value as its template name without restricting the resolved path to the plugin's template directory. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. Successful exploitation requires the Price Table widget to be enabled, and an administrator to approve a comment whose author name carries the shortcode so that it is rendered by a Recent Comments block placed in a widget area (such as a classic theme's sidebar or footer); the attacker cannot trigger the vulnerability on their own.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
