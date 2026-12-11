@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T19:07:54Z",
-  "last_checked": "2026-12-11T19:07:54Z",
+  "generated": "2026-12-11T19:26:01Z",
+  "last_checked": "2026-12-11T19:26:01Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -117,6 +117,31 @@
         "930120"
       ],
       "tested": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-139941",
+      "type": "plugin",
+      "slug": "webp-express",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.25.16",
+      "affected_op": "le",
+      "fixed_version": "0.25.17",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WebP Express <= 0.25.16 - Unauthenticated Stored Cross-Site Scripting via 'img' Attribute Reserialization",
+      "description": "The WebP Express plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'alt_text' parameter in all versions up to, and including, 0.25.16 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the 'Alter HTML' feature with 'picture' mode enabled in WebP Express, and a payload stored via an Author-level (or higher) account that sets a quote-carrying value as an image attachment's alt text through the WordPress REST API. Exploitation by unauthenticated attackers requires that wordPress Multisite enabled AND network setting 'Both sites and user accounts can be registered' active AND deliverable mail to attacker-controlled address so Core's standard email activation completes. On a default installation, where that is not configured, the vulnerability requires attackers with author-level access and above.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-92250",
@@ -12745,24 +12770,6 @@
       "published": "2026-12-10",
       "title": "PayPal Brasil para WooCommerce <= 1.8.2 - Unauthenticated Stored Cross-Site Scripting via 'wc-bcdc-brasil-error' Parameter",
       "description": "The PayPal Brasil para WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wc-bcdc-brasil-error' parameter in all versions up to, and including, 1.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the merchant has enabled and credential-validated the BCDC credit/debit card gateway; any unauthenticated visitor can then trigger the vulnerability via a single guest-checkout POST request to the publicly accessible wc-ajax=checkout endpoint using the nonce emitted on the guest checkout page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-139941",
-      "type": "plugin",
-      "slug": "webp-express",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "0.25.16",
-      "affected_op": "le",
-      "fixed_version": "0.25.17",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WebP Express <= 0.25.16 - Unauthenticated Stored Cross-Site Scripting via 'img' Attribute Reserialization",
-      "description": "The WebP Express plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'alt_text' parameter in all versions up to, and including, 0.25.16 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the 'Alter HTML' feature with 'picture' mode enabled in WebP Express, and a payload stored via an Author-level (or higher) account that sets a quote-carrying value as an image attachment's alt text through the WordPress REST API. Exploitation by unauthenticated attackers requires that wordPress Multisite enabled AND network setting 'Both sites and user accounts can be registered' active AND deliverable mail to attacker-controlled address so Core's standard email activation completes. On a default installation, where that is not configured, the vulnerability requires attackers with author-level access and above.",
       "state": "testing"
     },
     {
