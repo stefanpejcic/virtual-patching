@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T07:08:06Z",
-  "last_checked": "2026-12-11T07:08:06Z",
+  "generated": "2026-12-11T07:47:24Z",
+  "last_checked": "2026-12-11T07:47:24Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -30711,6 +30711,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets an attacker defeat the plugin's built-in math CAPTCHA (used to protect the login and comment forms against bots and brute force). In version 5.42 the CAPTCHA \"proof\" sent back by the browser is just a fixed hash of the small answer number, with no server-side record that the challenge was issued, is unused, or is still valid. An attacker who solves one CAPTCHA can replay that same answer-and-token pair forever, so the protection can be bypassed with ordinary-looking form submissions. A web application firewall cannot stop this: a forged submission contains exactly the s",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-148772",
+      "type": "plugin",
+      "slug": "rometheme-for-elementor",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.0.2",
+      "affected_op": "lt",
+      "fixed_version": "3.0.2",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "WordPress RTMKit plugin < 3.0.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Rometheme RTMKit rometheme-for-elementor allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects RTMKit: from n/a before 3.0.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This is a broken-access-control / missing-authorization flaw inside RTMKit's Elementor widgets and theme builder: when rendering a page they output saved-template content and password-protected post content without checking the template's post type, publish status, password protection or the viewer's read capability. The attacker simply loads a normal page (or a password-protected post) and the server reveals content it should have gated, so the malicious request is byte-for-byte identical to an ordinary page view and carries no attacker-chosen payload a WAF could match without blocki",
+      "tested": "2026-12-11"
     }
   ]
 }
