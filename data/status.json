@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T16:32:53Z",
-  "last_checked": "2026-12-11T16:32:53Z",
+  "generated": "2026-12-11T17:09:25Z",
+  "last_checked": "2026-12-11T17:09:25Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -9102,24 +9102,6 @@
       "published": "2026-10-03",
       "title": "Ultimate Member <= 2.13.1 - Missing Authorization to Unauthenticated Sensitive Profile Field Disclosure via Member Directory Field Privacy Bypass",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.13.1 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to view privacy-restricted member profile field values \u2014 including fields explicitly configured as owner-only, members-only, or role-restricted \u2014 by querying the publicly accessible wp_ajax_nopriv_um_get_members endpoint. The nonce required by the endpoint ('um-frontend-nonce') is emitted to all unauthenticated visitors via wp_localize_script, meaning it provides no meaningful access control and any anonymous visitor can satisfy the endpoint's authentication requirements.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-149121",
-      "type": "plugin",
-      "slug": "gamipress",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.2.3",
-      "affected_op": "le",
-      "fixed_version": "8.2.4",
-      "first_seen": "2026-12-11",
-      "published": "2026-12-11",
-      "title": "GamiPress <= 8.2.3 - Unauthenticated SQL Injection via 'filter[date_query]' Parameter",
-      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]' parameter in all versions up to, and including, 8.2.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The REST endpoint GET /wp/v2/gamipress-posts is accessible without authentication because its permission callback returns true for any non-edit context, and the X-WP-Total response header provides a reliable boolean oracle for blind extraction.",
       "state": "testing"
     },
     {
@@ -30258,6 +30240,27 @@
       "result": "Could not reproduce",
       "reason": "This advisory describes a broken access control / unauthenticated information-disclosure issue in User Registration before 5.3.3, but the exploit could not be reproduced on the affected version. The data-exposing endpoints the plugin adds (the read-only \"AI abilities\" that list members, membership plans, subscriptions and payments) already reject anonymous visitors with a \"not allowed\" error in 5.3.2, and version 5.3.3 ships no change to how the plugin authorizes those requests. Because the attack cannot be demonstrated and the fix adds no request the WAF could distinguish, n",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-149121",
+      "type": "plugin",
+      "slug": "gamipress",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.2.3",
+      "affected_op": "le",
+      "fixed_version": "8.2.4",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "GamiPress <= 8.2.3 - Unauthenticated SQL Injection via 'filter[date_query]' Parameter",
+      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]' parameter in all versions up to, and including, 8.2.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The REST endpoint GET /wp/v2/gamipress-posts is accessible without authentication because its permission callback returns true for any non-edit context, and the X-WP-Total response header provides a reliable boolean oracle for blind extraction.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-127338",
