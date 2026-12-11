@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T11:48:44Z",
-  "last_checked": "2026-12-11T11:48:44Z",
+  "generated": "2026-12-11T12:32:53Z",
+  "last_checked": "2026-12-11T12:32:53Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -3252,24 +3252,6 @@
       "published": "2026-12-05",
       "title": "WordPress Enable Media Replace plugin < 5.0.0 - PHP Object Injection vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in ShortPixel Enable Media Replace enable-media-replace allows Object Injection.This issue affects Enable Media Replace: from n/a before 5.0.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136104",
-      "type": "plugin",
-      "slug": "all-in-one-wp-migration",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "7.114",
-      "affected_op": "lt",
-      "fixed_version": "7.114",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-06",
-      "title": "WordPress All-in-One WP Migration plugin < 7.114 - PHP Object Injection vulnerability",
-      "description": "Deserialization of Untrusted Data vulnerability in ServMask, Inc All-in-One WP Migration all-in-one-wp-migration allows Object Injection.This issue affects All-in-One WP Migration: from n/a before 7.114.",
       "state": "testing"
     },
     {
@@ -30168,6 +30150,27 @@
       "result": "Not fixable by a WAF",
       "reason": "CVE-2026-141060 (WooCommerce Multilingual & Multicurrency < 5.9.2, \"Arbitrary Code Execution\" / Code Injection).",
       "tested": "2026-12-09"
+    },
+    {
+      "cve": "CVE-2026-136104",
+      "type": "plugin",
+      "slug": "all-in-one-wp-migration",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "7.114",
+      "affected_op": "lt",
+      "fixed_version": "7.114",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-06",
+      "title": "WordPress All-in-One WP Migration plugin < 7.114 - PHP Object Injection vulnerability",
+      "description": "Deserialization of Untrusted Data vulnerability in ServMask, Inc All-in-One WP Migration all-in-one-wp-migration allows Object Injection.This issue affects All-in-One WP Migration: from n/a before 7.114.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw is a PHP object-injection bug in All-in-One WP Migration's backup-import routine: when the plugin rebuilds your database from a \".wpress\" backup it mis-parses crafted serialized values while rewriting table prefixes, which an attacker can abuse to inject PHP objects. The malicious data lives inside the compressed backup archive that an administrator uploads and imports, so from the outside the request looks exactly like a normal, legitimate migration. A WAF cannot open the archive to inspect the serialized payload hidden inside it, and it has no safe way to tell a poisoned b",
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-119633",
