@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T18:05:43Z",
-  "last_checked": "2026-12-11T18:05:43Z",
+  "generated": "2026-12-11T19:07:54Z",
+  "last_checked": "2026-12-11T19:07:54Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -117,6 +117,31 @@
         "930120"
       ],
       "tested": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-92250",
+      "type": "plugin",
+      "slug": "wptouch",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.3.62",
+      "affected_op": "le",
+      "fixed_version": "4.3.63",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WPtouch <= 4.3.62 - Unauthenticated Stored Cross-Site Scripting via 'post_content' Parameter",
+      "description": "The WPtouch \u2013 Make your WordPress Website Mobile-Friendly plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_content' parameter in all versions up to, and including, 4.3.62 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The 'Process desktop shortcodes' plugin setting must be enabled for the stored payload to be rendered on front-end pages; this setting defaults to disabled, which limits prevalence, but it is a standard product option and not a security boundary.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941110",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-11"
     }
   ],
   "awaiting_fix": [
@@ -12738,24 +12763,6 @@
       "published": "2026-12-10",
       "title": "WebP Express <= 0.25.16 - Unauthenticated Stored Cross-Site Scripting via 'img' Attribute Reserialization",
       "description": "The WebP Express plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'alt_text' parameter in all versions up to, and including, 0.25.16 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the 'Alter HTML' feature with 'picture' mode enabled in WebP Express, and a payload stored via an Author-level (or higher) account that sets a quote-carrying value as an image attachment's alt text through the WordPress REST API. Exploitation by unauthenticated attackers requires that wordPress Multisite enabled AND network setting 'Both sites and user accounts can be registered' active AND deliverable mail to attacker-controlled address so Core's standard email activation completes. On a default installation, where that is not configured, the vulnerability requires attackers with author-level access and above.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-92250",
-      "type": "plugin",
-      "slug": "wptouch",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.3.62",
-      "affected_op": "le",
-      "fixed_version": "4.3.63",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WPtouch <= 4.3.62 - Unauthenticated Stored Cross-Site Scripting via 'post_content' Parameter",
-      "description": "The WPtouch \u2013 Make your WordPress Website Mobile-Friendly plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_content' parameter in all versions up to, and including, 4.3.62 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The 'Process desktop shortcodes' plugin setting must be enabled for the stored payload to be rendered on front-end pages; this setting defaults to disabled, which limits prevalence, but it is a standard product option and not a security boundary.",
       "state": "testing"
     },
     {
