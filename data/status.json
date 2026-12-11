@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T19:26:01Z",
-  "last_checked": "2026-12-11T19:26:01Z",
+  "generated": "2026-12-11T20:20:50Z",
+  "last_checked": "2026-12-11T20:20:50Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -12752,24 +12752,6 @@
       "published": "2026-10-02",
       "title": "Newsletter <= 9.4.0 - Unauthenticated Stored Cross-Site Scripting via 'np1' Custom Field Parameter",
       "description": "The Newsletter \u2013 Send awesome emails from WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'np1' Custom Field Parameter in all versions up to, and including, 9.4.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The subscription endpoint (na=sa) requires no nonce, no capability check, and no CAPTCHA, and the payload can be smuggled past email-address validation by embedding the {profile_1} placeholder in the local part of the submitted address, since WordPress's is_email() permits curly braces there.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136886",
-      "type": "plugin",
-      "slug": "paypal-brasil-para-woocommerce",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.8.2",
-      "affected_op": "le",
-      "fixed_version": "1.8.3",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "PayPal Brasil para WooCommerce <= 1.8.2 - Unauthenticated Stored Cross-Site Scripting via 'wc-bcdc-brasil-error' Parameter",
-      "description": "The PayPal Brasil para WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wc-bcdc-brasil-error' parameter in all versions up to, and including, 1.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the merchant has enabled and credential-validated the BCDC credit/debit card gateway; any unauthenticated visitor can then trigger the vulnerability via a single guest-checkout POST request to the publicly accessible wc-ajax=checkout endpoint using the nonce emitted on the guest checkout page.",
       "state": "testing"
     },
     {
@@ -30235,6 +30217,27 @@
       "published": "2026-12-11",
       "title": "GamiPress <= 8.2.3 - Unauthenticated SQL Injection via 'filter[date_query]' Parameter",
       "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]' parameter in all versions up to, and including, 8.2.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The REST endpoint GET /wp/v2/gamipress-posts is accessible without authentication because its permission callback returns true for any non-edit context, and the X-WP-Total response header provides a reliable boolean oracle for blind extraction.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-136886",
+      "type": "plugin",
+      "slug": "paypal-brasil-para-woocommerce",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.8.2",
+      "affected_op": "le",
+      "fixed_version": "1.8.3",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "PayPal Brasil para WooCommerce <= 1.8.2 - Unauthenticated Stored Cross-Site Scripting via 'wc-bcdc-brasil-error' Parameter",
+      "description": "The PayPal Brasil para WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wc-bcdc-brasil-error' parameter in all versions up to, and including, 1.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the merchant has enabled and credential-validated the BCDC credit/debit card gateway; any unauthenticated visitor can then trigger the vulnerability via a single guest-checkout POST request to the publicly accessible wc-ajax=checkout endpoint using the nonce emitted on the guest checkout page.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
