@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T13:33:21Z",
-  "last_checked": "2026-12-11T13:33:21Z",
+  "generated": "2026-12-11T13:52:01Z",
+  "last_checked": "2026-12-11T13:52:01Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -17583,24 +17583,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-127338",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "deserialization",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "R",
-      "affected_max": "4.2.0",
-      "affected_op": "le",
-      "fixed_version": "4.2.1",
-      "first_seen": "2026-12-11",
-      "published": "2026-12-11",
-      "title": "Tutor LMS Pro <= 4.2.0 - Authenticated (Subscriber+) PHP Object Injection via 'assignment_content' Parameter Deserialization via Export Job",
-      "description": "The Tutor LMS Pro plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 4.2.0 via deserialization of untrusted input . This makes it possible for authenticated attackers, with subscriber-level access and above, to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. The deserialization sink is only reached when an administrator runs the Tools \u2192 Export action with the \"Keep user data\" option enabled on a course that contains the attacker's submission, meaning the attacker cannot trigger the vulnerable code path unilaterally. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134750",
       "type": "plugin",
       "slug": "members",
@@ -30303,6 +30285,27 @@
       "result": "Could not reproduce",
       "reason": "This advisory describes a broken access control / unauthenticated information-disclosure issue in User Registration before 5.3.3, but the exploit could not be reproduced on the affected version. The data-exposing endpoints the plugin adds (the read-only \"AI abilities\" that list members, membership plans, subscriptions and payments) already reject anonymous visitors with a \"not allowed\" error in 5.3.2, and version 5.3.3 ships no change to how the plugin authorizes those requests. Because the attack cannot be demonstrated and the fix adds no request the WAF could distinguish, n",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-127338",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "deserialization",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "R",
+      "affected_max": "4.2.0",
+      "affected_op": "le",
+      "fixed_version": "4.2.1",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "Tutor LMS Pro <= 4.2.0 - Authenticated (Subscriber+) PHP Object Injection via 'assignment_content' Parameter Deserialization via Export Job",
+      "description": "The Tutor LMS Pro plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 4.2.0 via deserialization of untrusted input . This makes it possible for authenticated attackers, with subscriber-level access and above, to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. The deserialization sink is only reached when an administrator runs the Tools \u2192 Export action with the \"Keep user data\" option enabled on a course that contains the attacker's submission, meaning the attacker cannot trigger the vulnerable code path unilaterally. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This flaw is in Tutor LMS Pro, the paid add-on, not the free \"tutor\" plugin published on WordPress.org. The vulnerable feature \u2014 a student submitting assignment answers that are later deserialized when an administrator runs an export with \"Keep user data\" \u2014 only exists in the Pro version, so the attack cannot be performed or observed on the free plugin available for testing. It also only has any effect if a separate vulnerable plugin or theme supplies a usable object-injection chain, and it still requires an administrator to launch the export, neither of which can be exercise",
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-134748",
