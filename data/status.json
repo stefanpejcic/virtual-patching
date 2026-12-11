@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T15:31:55Z",
-  "last_checked": "2026-12-11T15:31:55Z",
+  "generated": "2026-12-11T16:02:02Z",
+  "last_checked": "2026-12-11T16:02:02Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -22083,24 +22083,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-132598",
-      "type": "plugin",
-      "slug": "independent-analytics",
-      "class": "lfi",
-      "score": 5.9,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.16.3",
-      "affected_op": "le",
-      "fixed_version": "2.16.4",
-      "first_seen": "2026-12-09",
-      "published": "2026-12-09",
-      "title": "Independent Analytics \u2013 WordPress Analytics Plugin <= 2.16.3 - Unauthenticated Arbitrary File Read via 'referrer_url' Parameter",
-      "description": "The Independent Analytics \u2013 WordPress Analytics Plugin plugin for WordPress is vulnerable to Arbitrary File Read in all versions up to, and including, 2.16.3 via the 'referrer_url' parameter. This is due to the plugin accepting an unsigned referrer URL on its public tracking REST endpoint, fetching that attacker-controlled host server-side during its daily favicon job, and passing the downloaded icon to Imagick::readImageBlob() without restricting the image format. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information such as the database credentials in wp-config.php, through a crafted SVG favicon whose rendered output is saved as a publicly accessible image. Successful exploitation requires that the site processes images with the Imagick extension backed by an ImageMagick build that decodes SVG and permits the 'text:' coder (for example ImageMagick 6 as packaged on Ubuntu LTS). File contents are disclosed in small fragments, one per attacker-controlled referrer domain, each time the daily favicon job runs.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-141032",
       "type": "plugin",
       "slug": "woo-product-filter",
@@ -30332,6 +30314,27 @@
       "published": "2026-12-11",
       "title": "WordPress Elementor Addon Elements plugin < 1.15.2 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in WPVibes Elementor Addon Elements addon-elements-for-elementor-page-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Elementor Addon Elements: from n/a before 1.15.2.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-132598",
+      "type": "plugin",
+      "slug": "independent-analytics",
+      "class": "lfi",
+      "score": 5.9,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.16.3",
+      "affected_op": "le",
+      "fixed_version": "2.16.4",
+      "first_seen": "2026-12-09",
+      "published": "2026-12-09",
+      "title": "Independent Analytics \u2013 WordPress Analytics Plugin <= 2.16.3 - Unauthenticated Arbitrary File Read via 'referrer_url' Parameter",
+      "description": "The Independent Analytics \u2013 WordPress Analytics Plugin plugin for WordPress is vulnerable to Arbitrary File Read in all versions up to, and including, 2.16.3 via the 'referrer_url' parameter. This is due to the plugin accepting an unsigned referrer URL on its public tracking REST endpoint, fetching that attacker-controlled host server-side during its daily favicon job, and passing the downloaded icon to Imagick::readImageBlob() without restricting the image format. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information such as the database credentials in wp-config.php, through a crafted SVG favicon whose rendered output is saved as a publicly accessible image. Successful exploitation requires that the site processes images with the Imagick extension backed by an ImageMagick build that decodes SVG and permits the 'text:' coder (for example ImageMagick 6 as packaged on Ubuntu LTS). File contents are disclosed in small fragments, one per attacker-controlled referrer domain, each time the daily favicon job runs.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
