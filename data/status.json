@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T06:47:31Z",
-  "last_checked": "2026-12-11T06:47:31Z",
+  "generated": "2026-12-11T07:08:06Z",
+  "last_checked": "2026-12-11T07:08:06Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -12939,6 +12939,42 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-136997",
+      "type": "plugin",
+      "slug": "wp-photo-album-plus",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "9.3.08.001",
+      "affected_op": "le",
+      "fixed_version": "9.3.08.002",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "WP Photo Album Plus <= 9.3.08.001 - Unauthenticated Stored Cross-Site Scripting via 'wppa-shortcode' Parameter",
+      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-shortcode' parameter in all versions up to, and including, 9.3.08.001 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires first obtaining the wppa-check nonce, which is trivially available to unauthenticated users as it is emitted on every public frontend page.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-144400",
+      "type": "plugin",
+      "slug": "jetformbuilder",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.8.3",
+      "affected_op": "le",
+      "fixed_version": "3.6.8.4",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "JetFormBuilder <= 3.6.8.3 - Unauthenticated Stored Cross-Site Scripting via 'required_mark' Block Attribute",
+      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'f_body (name of the WYSIWYG field in the public submission form)' parameter in all versions up to, and including, 3.6.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the targeted site to have a publicly accessible form configured with an Insert/Update Post action that maps a WYSIWYG field to post_content, enabling an unauthenticated attacker to plant a block delimiter that WordPress renders on the post's subsequent page loads.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2026-112313",
       "type": "plugin",
       "slug": "acf-extended",
@@ -23271,24 +23307,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-136051",
-      "type": "plugin",
-      "slug": "w3-total-cache",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.11.1",
-      "affected_op": "lt",
-      "fixed_version": "2.11.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress W3 Total Cache plugin < 2.11.1 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Bold Grid W3 Total Cache w3-total-cache allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects W3 Total Cache: from n/a before 2.11.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-136063",
       "type": "plugin",
       "slug": "bdthemes-element-pack-lite",
@@ -30335,6 +30353,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "When AI Engine is set to store uploads in the Media Library, files that anonymous visitors send to a chatbot are added to the public Media Library, where WordPress lists them to anyone. The upload request that does this is exactly the request a normal visitor sends when attaching a picture or document to a chatbot conversation, so a firewall cannot block it without also breaking that feature. Update AI Engine to 3.9.6 or later, which keeps visitor files in AI Engine's own private storage.",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-136051",
+      "type": "plugin",
+      "slug": "w3-total-cache",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.11.1",
+      "affected_op": "lt",
+      "fixed_version": "2.11.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress W3 Total Cache plugin < 2.11.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Bold Grid W3 Total Cache w3-total-cache allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects W3 Total Cache: from n/a before 2.11.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This flaw is a missing capability check inside W3 Total Cache's CDN admin actions (functions such as flushing, exporting or renaming the CDN library). In the released 2.11.0 the only way to reach those actions is through the plugin's own admin dispatcher, which already requires an administrator-level account (manage_options) and a valid per-action security nonce; logged-out requests are redirected to the login page and admin requests without the nonce are rejected with 403. Because the exploit cannot be triggered here without an administrator session plus a matching nonce, th",
       "tested": "2026-12-11"
     },
     {
