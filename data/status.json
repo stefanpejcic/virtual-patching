@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T08:17:57Z",
-  "last_checked": "2026-12-11T08:17:57Z",
+  "generated": "2026-12-11T08:45:28Z",
+  "last_checked": "2026-12-11T08:45:28Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -244,6 +244,24 @@
       "published": "2026-11-19",
       "title": "WP STAGING <= 4.17.0 and WP STAGING Pro <= 6.17.0 - Authenticated (Subscriber+) PHP Object Injection to Remote Code Execution via Database Restore and Staging Reset",
       "description": "The WP STAGING and WP STAGING Pro plugins for WordPress are vulnerable to PHP Object Injection in all versions up to, and including, 4.17.0 and 6.17.0, respectively, via deserialization of untrusted input during database restore and staging reset. This is due to the database importer treating attacker-controlled text beginning with {WPSTG_BINARY} as trusted internal binary data and decoding its hexadecimal suffix into serialized bytes. This makes it possible for authenticated attackers, with Subscriber-level access and above, to plant a malicious serialized object in their own profile. When an Administrator later performs an ordinary database-including restore or staging reset containing that value, and the restored profile metadata is loaded, either during the restore or in a later request, a built-in POP chain can be used to execute arbitrary code on the server. Additional built-in gadget chains allow arbitrary local file read in both WP STAGING and WP STAGING Pro and arbitrary file deletion in WP STAGING Pro. The attacker does not require Administrator credentials or a copy of a backup, but exploitation does require the later privileged restore or reset.",
+      "state": "awaiting"
+    },
+    {
+      "cve": "CVE-2026-149121",
+      "type": "plugin",
+      "slug": "gamipress",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.2.3",
+      "affected_op": "le",
+      "fixed_version": null,
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "GamiPress <= 8.2.3 - Unauthenticated SQL Injection via 'filter[date_query]' Parameter",
+      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]' parameter in all versions up to, and including, 8.2.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The REST endpoint GET /wp/v2/gamipress-posts is accessible without authentication because its permission callback returns true for any non-edit context, and the X-WP-Total response header provides a reliable boolean oracle for blind extraction.",
       "state": "awaiting"
     },
     {
