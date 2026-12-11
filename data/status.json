@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T12:32:53Z",
-  "last_checked": "2026-12-11T12:32:53Z",
+  "generated": "2026-12-11T12:51:44Z",
+  "last_checked": "2026-12-11T12:51:44Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -3234,24 +3234,6 @@
       "published": "2026-06-24",
       "title": "AdRotate Banner Manager <= 5.17.7 - Authenticated (Contributor+) PHP Code Injection via 'banner' Shortcode Attribute",
       "description": "The AdRotate Banner Manager plugin for WordPress is vulnerable to PHP Code Injection in all versions up to, and including, 5.17.7 via the 'banner' attribute of the adrotate shortcode. This is due to insufficient input validation and sanitization of the banner shortcode attribute before concatenation into a PHP code string wrapped in W3 Total Cache mfunc or Borlabs Cache fragment markers. This makes it possible for authenticated attackers, with Contributor-level access and above, to execute arbitrary PHP code on the server. This vulnerability requires W3 Total Cache or Borlabs Cache support to be enabled in AdRotate settings.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-135997",
-      "type": "plugin",
-      "slug": "enable-media-replace",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "5.0.0",
-      "affected_op": "lt",
-      "fixed_version": "5.0.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Enable Media Replace plugin < 5.0.0 - PHP Object Injection vulnerability",
-      "description": "Deserialization of Untrusted Data vulnerability in ShortPixel Enable Media Replace enable-media-replace allows Object Injection.This issue affects Enable Media Replace: from n/a before 5.0.0.",
       "state": "testing"
     },
     {
@@ -30150,6 +30132,27 @@
       "result": "Not fixable by a WAF",
       "reason": "CVE-2026-141060 (WooCommerce Multilingual & Multicurrency < 5.9.2, \"Arbitrary Code Execution\" / Code Injection).",
       "tested": "2026-12-09"
+    },
+    {
+      "cve": "CVE-2026-135997",
+      "type": "plugin",
+      "slug": "enable-media-replace",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "5.0.0",
+      "affected_op": "lt",
+      "fixed_version": "5.0.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Enable Media Replace plugin < 5.0.0 - PHP Object Injection vulnerability",
+      "description": "Deserialization of Untrusted Data vulnerability in ShortPixel Enable Media Replace enable-media-replace allows Object Injection.This issue affects Enable Media Replace: from n/a before 5.0.0.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This report describes a PHP Object Injection (untrusted deserialization) flaw in Enable Media Replace. In the version distributed on wordpress.org as the \"vulnerable\" 4.2.3, the only place the plugin deserializes data is already hardened: it calls unserialize() with the allowed_classes=false option, so no PHP objects can be instantiated from the data and the object-injection effect cannot occur. No attacker-supplied request parameter reaches any unprotected unserialize() call, so the exploit cannot be demonstrated in this environment and no request signature exists for a WAF",
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-136104",
