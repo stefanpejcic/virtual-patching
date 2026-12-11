@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T17:56:35Z",
-  "last_checked": "2026-12-11T17:56:35Z",
+  "generated": "2026-12-11T18:05:43Z",
+  "last_checked": "2026-12-11T18:05:43Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -12810,24 +12810,6 @@
       "published": "2026-10-03",
       "title": "Ultimate Member <= 2.13.1 - Unauthenticated Stored Cross-Site Scripting via 'form_id' Parameter",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'form_id' parameter in all versions up to, and including, 2.13.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload is stored in the registering user's 'submitted' usermeta via update_user_meta() and is only triggered when an administrator opens the affected user record in the wp-admin Users modal, which inserts the unescaped output via jQuery .html().",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-144400",
-      "type": "plugin",
-      "slug": "jetformbuilder",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.8.3",
-      "affected_op": "le",
-      "fixed_version": "3.6.8.4",
-      "first_seen": "2026-12-11",
-      "published": "2026-12-11",
-      "title": "JetFormBuilder <= 3.6.8.3 - Unauthenticated Stored Cross-Site Scripting via 'required_mark' Block Attribute",
-      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'f_body (name of the WYSIWYG field in the public submission form)' parameter in all versions up to, and including, 3.6.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the targeted site to have a publicly accessible form configured with an Insert/Update Post action that maps a WYSIWYG field to post_content, enabling an unauthenticated attacker to plant a block delimiter that WordPress renders on the post's subsequent page loads.",
       "state": "testing"
     },
     {
@@ -30263,6 +30245,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The reported unauthenticated stored XSS via the 'wppa-shortcode' parameter could not be demonstrated as actual script execution in this environment. Every unauthenticated request that reaches the vulnerable shortcode-render endpoint has its shortcode value passed through WordPress's sanitize_text_field(), which removes all angle brackets, and the plugin then runs the value through its own wppa_alphadec() filter when writing to the error log, which replaces every character outside [A-Za-z0-9 _#$,.-] (including = \" < >) with a '*'. As a result no working <script> tag or event-h",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-144400",
+      "type": "plugin",
+      "slug": "jetformbuilder",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.8.3",
+      "affected_op": "le",
+      "fixed_version": "3.6.8.4",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "JetFormBuilder <= 3.6.8.3 - Unauthenticated Stored Cross-Site Scripting via 'required_mark' Block Attribute",
+      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'f_body (name of the WYSIWYG field in the public submission form)' parameter in all versions up to, and including, 3.6.8.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the targeted site to have a publicly accessible form configured with an Insert/Update Post action that maps a WYSIWYG field to post_content, enabling an unauthenticated attacker to plant a block delimiter that WordPress renders on the post's subsequent page loads.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-11"
     },
     {
