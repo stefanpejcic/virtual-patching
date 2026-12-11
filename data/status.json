@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T22:49:15Z",
-  "last_checked": "2026-12-11T22:49:15Z",
+  "generated": "2026-12-11T23:32:59Z",
+  "last_checked": "2026-12-11T23:32:59Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -9501,24 +9501,6 @@
       "published": "2026-04-17",
       "title": "WP Statistics <= 14.16.4 - Unauthenticated Stored Cross-Site Scripting via 'utm_source' Parameter",
       "description": "The WP Statistics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'utm_source' parameter in all versions up to, and including, 14.16.4. This is due to insufficient input sanitization and output escaping. The plugin's referral parser copies the raw utm_source value into the source_name field when a wildcard channel domain matches, and the chart renderer later inserts this value into legend markup via innerHTML without escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in admin pages that will execute whenever an administrator accesses the Referrals Overview or Social Media analytics pages.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-129138",
-      "type": "plugin",
-      "slug": "fluentform",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.2.17",
-      "affected_op": "le",
-      "fixed_version": "6.2.18",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "Fluent Forms <= 6.2.17 - Unauthenticated Stored Cross-Site Scripting via SmartCode Substitution in Payment Confirmation Messages",
-      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via context-insensitive SmartCode substitution in same-page payment confirmation messages in all versions up to, and including, 6.2.17 due to insufficient sanitization of the composed confirmation message. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses the reusable Stripe hosted-checkout success URL that re-renders the stored submission. This requires the Pro Payments module with Stripe Hosted Checkout enabled (Embedded Checkout disabled) and a same-page confirmation message that places an {inputs.*} SmartCode inside an HTML attribute.",
       "state": "testing"
     },
     {
@@ -30176,6 +30158,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "This stored XSS cannot be virtually patched by a WAF because neither of the HTTP requests involved carries a distinguishable attack payload. The malicious payload is a printf format-specifier string stored as a comment author name via WordPress core's pingback auto-approval, where that name is taken from the title of a remote web page the attacker controls and fetched by the server itself, so it never appears in the request the WAF can see. The XSS is then triggered by a link of the form ?replytocom=<number>, which is byte-for-byte identical to a perfectly normal \"reply to comment\" li",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-129138",
+      "type": "plugin",
+      "slug": "fluentform",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.2.17",
+      "affected_op": "le",
+      "fixed_version": "6.2.18",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "Fluent Forms <= 6.2.17 - Unauthenticated Stored Cross-Site Scripting via SmartCode Substitution in Payment Confirmation Messages",
+      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via context-insensitive SmartCode substitution in same-page payment confirmation messages in all versions up to, and including, 6.2.17 due to insufficient sanitization of the composed confirmation message. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses the reusable Stripe hosted-checkout success URL that re-renders the stored submission. This requires the Pro Payments module with Stripe Hosted Checkout enabled (Embedded Checkout disabled) and a same-page confirmation message that places an {inputs.*} SmartCode inside an HTML attribute.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-11"
     },
     {
