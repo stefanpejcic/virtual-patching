@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T17:09:25Z",
-  "last_checked": "2026-12-11T17:09:25Z",
+  "generated": "2026-12-11T17:56:35Z",
+  "last_checked": "2026-12-11T17:56:35Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -12810,24 +12810,6 @@
       "published": "2026-10-03",
       "title": "Ultimate Member <= 2.13.1 - Unauthenticated Stored Cross-Site Scripting via 'form_id' Parameter",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'form_id' parameter in all versions up to, and including, 2.13.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload is stored in the registering user's 'submitted' usermeta via update_user_meta() and is only triggered when an administrator opens the affected user record in the wp-admin Users modal, which inserts the unescaped output via jQuery .html().",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136997",
-      "type": "plugin",
-      "slug": "wp-photo-album-plus",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "9.3.08.001",
-      "affected_op": "le",
-      "fixed_version": "9.3.08.002",
-      "first_seen": "2026-12-11",
-      "published": "2026-12-11",
-      "title": "WP Photo Album Plus <= 9.3.08.001 - Unauthenticated Stored Cross-Site Scripting via 'wppa-shortcode' Parameter",
-      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-shortcode' parameter in all versions up to, and including, 9.3.08.001 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires first obtaining the wppa-check nonce, which is trivially available to unauthenticated users as it is emitted on every public frontend page.",
       "state": "testing"
     },
     {
@@ -30260,6 +30242,27 @@
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-136997",
+      "type": "plugin",
+      "slug": "wp-photo-album-plus",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "9.3.08.001",
+      "affected_op": "le",
+      "fixed_version": "9.3.08.002",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "WP Photo Album Plus <= 9.3.08.001 - Unauthenticated Stored Cross-Site Scripting via 'wppa-shortcode' Parameter",
+      "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wppa-shortcode' parameter in all versions up to, and including, 9.3.08.001 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires first obtaining the wppa-check nonce, which is trivially available to unauthenticated users as it is emitted on every public frontend page.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The reported unauthenticated stored XSS via the 'wppa-shortcode' parameter could not be demonstrated as actual script execution in this environment. Every unauthenticated request that reaches the vulnerable shortcode-render endpoint has its shortcode value passed through WordPress's sanitize_text_field(), which removes all angle brackets, and the plugin then runs the value through its own wppa_alphadec() filter when writing to the error log, which replaces every character outside [A-Za-z0-9 _#$,.-] (including = \" < >) with a '*'. As a result no working <script> tag or event-h",
       "tested": "2026-12-11"
     },
     {
