@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T10:16:29Z",
-  "last_checked": "2026-12-11T10:16:29Z",
+  "generated": "2026-12-11T10:33:00Z",
+  "last_checked": "2026-12-11T10:33:00Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -20049,24 +20049,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-141007",
-      "type": "plugin",
-      "slug": "addon-elements-for-elementor-page-builder",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.15.2",
-      "affected_op": "lt",
-      "fixed_version": "1.15.2",
-      "first_seen": "2026-12-11",
-      "published": "2026-12-11",
-      "title": "WordPress Elementor Addon Elements plugin < 1.15.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WPVibes Elementor Addon Elements addon-elements-for-elementor-page-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Elementor Addon Elements: from n/a before 1.15.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-0746",
       "type": "plugin",
       "slug": "ai-engine",
@@ -30312,6 +30294,27 @@
       "result": "Inconclusive",
       "reason": "/home/wafbot/vp/testenv/testenv.sh wp eval \"$d=WPMU_PLUGIN_DIR; if(!is_dir($d)) mkdir($d,0755,true); file_put_contents($d.'/zz-login-url.php', '<?php add_filter(\\\"login_url\\\", function($u){return home_url(\\\"/member-login/\\\");},999);');\"",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-141007",
+      "type": "plugin",
+      "slug": "addon-elements-for-elementor-page-builder",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.15.2",
+      "affected_op": "lt",
+      "fixed_version": "1.15.2",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "WordPress Elementor Addon Elements plugin < 1.15.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WPVibes Elementor Addon Elements addon-elements-for-elementor-page-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Elementor Addon Elements: from n/a before 1.15.2.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-135007",
