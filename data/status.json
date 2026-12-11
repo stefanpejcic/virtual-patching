@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T04:48:12Z",
-  "last_checked": "2026-12-11T04:48:12Z",
+  "generated": "2026-12-11T05:01:29Z",
+  "last_checked": "2026-12-11T05:01:29Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -352,6 +352,24 @@
       "published": "2026-08-06",
       "title": "WordPress wpDataTables plugin <= 7.5.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in wpDataTables <= 7.5.1 versions.",
+      "state": "awaiting"
+    },
+    {
+      "cve": "CVE-2019-25746",
+      "type": "plugin",
+      "slug": "sliced-invoices",
+      "class": "sqli",
+      "score": 7.1,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": null,
+      "affected_op": null,
+      "fixed_version": null,
+      "first_seen": "2026-12-11",
+      "published": "2026-06-15",
+      "title": "WordPress Sliced Invoices 3.8.2 SQL Injection via post Parameter",
+      "description": "WordPress Sliced Invoices 3.8.2 contains an authenticated SQL injection vulnerability that allows authenticated attackers to manipulate database queries by injecting SQL code through the 'post' parameter. Attackers can send requests to the admin.php endpoint with action=duplicate_quote_invoice and malicious 'post' values to extract sensitive database information or modify data.",
       "state": "awaiting"
     },
     {
@@ -28902,6 +28920,24 @@
       "published": "2025-02-21",
       "title": "Ultimate Member <= 2.9.2 - Authenticated SQL Injection",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to second-order SQL Injection via filenames in all versions up to, and including, 2.9.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with  access to upload files and manage filenames through a third-party plugin like a File Manager, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The risk of this vulnerability is very minimal as it requires a user to be able to manipulate filenames in order to successfully exploit.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2025-31628",
+      "type": "plugin",
+      "slug": "sliced-invoices",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.10.0",
+      "affected_op": "le",
+      "fixed_version": "3.10.1",
+      "first_seen": "2026-12-11",
+      "published": "2025-04-01",
+      "title": "WordPress Sliced Invoices plugin <= 3.10.0 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Missing Authorization vulnerability in SlicedInvoices Sliced Invoices sliced-invoices allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Sliced Invoices: from n/a through <= 3.10.0.",
       "state": "testing"
     },
     {
