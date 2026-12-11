@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T09:18:59Z",
-  "last_checked": "2026-12-11T09:18:59Z",
+  "generated": "2026-12-11T10:05:54Z",
+  "last_checked": "2026-12-11T10:05:54Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -23343,24 +23343,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138137",
-      "type": "plugin",
-      "slug": "metform",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.3.6",
-      "affected_op": "lt",
-      "fixed_version": "4.3.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Metform plugin < 4.3.6 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Wpmet Metform metform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Metform: from n/a before 4.3.6.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-138140",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -30419,6 +30401,27 @@
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-138137",
+      "type": "plugin",
+      "slug": "metform",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.3.6",
+      "affected_op": "lt",
+      "fixed_version": "4.3.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Metform plugin < 4.3.6 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Wpmet Metform metform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Metform: from n/a before 4.3.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw lets an attacker submit MetForm form entries without passing the plugin's security-token (nonce) check, which the vulnerable version silently skips on sites that also run WooCommerce. The form-submission endpoint is a public endpoint that ordinary logged-out visitors are meant to use, and a legitimate submission and an abusive one look identical on the wire, so a firewall cannot tell them apart or verify the WordPress nonce itself. The only real fix is to update the plugin, which restores the server-side token check on every submission.",
       "tested": "2026-12-11"
     },
     {
