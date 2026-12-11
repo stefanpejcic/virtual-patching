@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T09:08:19Z",
-  "last_checked": "2026-12-11T09:08:19Z",
+  "generated": "2026-12-11T09:18:59Z",
+  "last_checked": "2026-12-11T09:18:59Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -244,24 +244,6 @@
       "published": "2026-11-19",
       "title": "WP STAGING <= 4.17.0 and WP STAGING Pro <= 6.17.0 - Authenticated (Subscriber+) PHP Object Injection to Remote Code Execution via Database Restore and Staging Reset",
       "description": "The WP STAGING and WP STAGING Pro plugins for WordPress are vulnerable to PHP Object Injection in all versions up to, and including, 4.17.0 and 6.17.0, respectively, via deserialization of untrusted input during database restore and staging reset. This is due to the database importer treating attacker-controlled text beginning with {WPSTG_BINARY} as trusted internal binary data and decoding its hexadecimal suffix into serialized bytes. This makes it possible for authenticated attackers, with Subscriber-level access and above, to plant a malicious serialized object in their own profile. When an Administrator later performs an ordinary database-including restore or staging reset containing that value, and the restored profile metadata is loaded, either during the restore or in a later request, a built-in POP chain can be used to execute arbitrary code on the server. Additional built-in gadget chains allow arbitrary local file read in both WP STAGING and WP STAGING Pro and arbitrary file deletion in WP STAGING Pro. The attacker does not require Administrator credentials or a copy of a backup, but exploitation does require the later privileged restore or reset.",
-      "state": "awaiting"
-    },
-    {
-      "cve": "CVE-2026-149121",
-      "type": "plugin",
-      "slug": "gamipress",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.2.3",
-      "affected_op": "le",
-      "fixed_version": null,
-      "first_seen": "2026-12-11",
-      "published": "2026-12-11",
-      "title": "GamiPress <= 8.2.3 - Unauthenticated SQL Injection via 'filter[date_query]' Parameter",
-      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]' parameter in all versions up to, and including, 8.2.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The REST endpoint GET /wp/v2/gamipress-posts is accessible without authentication because its permission callback returns true for any non-edit context, and the X-WP-Total response header provides a reliable boolean oracle for blind extraction.",
       "state": "awaiting"
     },
     {
@@ -9246,6 +9228,24 @@
       "published": "2026-10-03",
       "title": "Ultimate Member <= 2.13.1 - Missing Authorization to Unauthenticated Sensitive Profile Field Disclosure via Member Directory Field Privacy Bypass",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.13.1 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to view privacy-restricted member profile field values \u2014 including fields explicitly configured as owner-only, members-only, or role-restricted \u2014 by querying the publicly accessible wp_ajax_nopriv_um_get_members endpoint. The nonce required by the endpoint ('um-frontend-nonce') is emitted to all unauthenticated visitors via wp_localize_script, meaning it provides no meaningful access control and any anonymous visitor can satisfy the endpoint's authentication requirements.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-149121",
+      "type": "plugin",
+      "slug": "gamipress",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.2.3",
+      "affected_op": "le",
+      "fixed_version": "8.2.4",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "GamiPress <= 8.2.3 - Unauthenticated SQL Injection via 'filter[date_query]' Parameter",
+      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'filter[date_query][before][relation]' parameter in all versions up to, and including, 8.2.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The REST endpoint GET /wp/v2/gamipress-posts is accessible without authentication because its permission callback returns true for any non-edit context, and the X-WP-Total response header provides a reliable boolean oracle for blind extraction.",
       "state": "testing"
     },
     {
@@ -23379,24 +23379,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138466",
-      "type": "plugin",
-      "slug": "profile-builder",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.8",
-      "affected_op": "lt",
-      "fixed_version": "4.0.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Profile Builder plugin < 4.0.8 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Cozmoslabs Profile Builder profile-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Profile Builder: from n/a before 4.0.8.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-138467",
       "type": "plugin",
       "slug": "profile-builder",
@@ -30479,6 +30461,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "Spectra before 2.20.7 hides blocks using \"Display Conditions\" (for example, content shown only to logged-in users) only when the page itself is rendered. The same hidden text still shows up in post excerpts (the REST API and RSS feeds), in Post Grid, Carousel and Timeline excerpts, and in the Table of Contents, and the Table of Contents can also reveal headings from password-protected posts. A visitor gets this content with ordinary, harmless-looking requests for a post, a feed or the public REST API, exactly like any normal reader or app, so a firewall has nothing malicious to match",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-138466",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.8",
+      "affected_op": "lt",
+      "fixed_version": "4.0.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Profile Builder plugin < 4.0.8 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Cozmoslabs Profile Builder profile-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Profile Builder: from n/a before 4.0.8.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Profile Builder before 4.0.8 can show visitors content that the site owner restricted to logged-in users or certain roles. This happens through post previews, comment searches and counts, and WooCommerce price filters. The attacker only views a normal page or makes a standard API request, exactly as a regular visitor would, so a firewall cannot tell the attack apart from normal browsing. Updating the plugin is the only fix.",
       "tested": "2026-12-11"
     },
     {
