@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T05:46:52Z",
-  "last_checked": "2026-12-11T05:46:52Z",
+  "generated": "2026-12-11T06:01:19Z",
+  "last_checked": "2026-12-11T06:01:19Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -23469,24 +23469,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-141037",
-      "type": "plugin",
-      "slug": "essential-addons-for-elementor-lite",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.8.11",
-      "affected_op": "lt",
-      "fixed_version": "6.8.11",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Essential Addons for Elementor plugin < 6.8.11 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WPDeveloper Essential Addons for Elementor essential-addons-for-elementor-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Essential Addons for Elementor: from n/a before 6.8.11.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-141038",
       "type": "plugin",
       "slug": "essential-addons-for-elementor-lite",
@@ -30476,6 +30458,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "This flaw let a shopper's chosen display currency carry over into the WooCommerce block cart/checkout (Store API) and onto the created order when the store runs in single-pay (non-multiple) mode, so an order could be recorded in a currency other than the shop's base currency while the amounts stayed in the base value. The exploiting request is identical, byte for byte, to the ordinary currency switch that every visitor makes together with a perfectly normal, public checkout request, so a WAF has no payload or marker to match and cannot tell abuse from legitimate shopping. The fix is s",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-141037",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.8.11",
+      "affected_op": "lt",
+      "fixed_version": "6.8.11",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Essential Addons for Elementor plugin < 6.8.11 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WPDeveloper Essential Addons for Elementor essential-addons-for-elementor-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Essential Addons for Elementor: from n/a before 6.8.11.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-11"
     },
     {
