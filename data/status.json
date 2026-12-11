@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T07:47:24Z",
-  "last_checked": "2026-12-11T07:47:24Z",
+  "generated": "2026-12-11T08:17:57Z",
+  "last_checked": "2026-12-11T08:17:57Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -23271,24 +23271,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-136030",
-      "type": "plugin",
-      "slug": "event-tickets",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.31.2",
-      "affected_op": "lt",
-      "fixed_version": "5.31.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Event Tickets plugin < 5.31.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Liquid Web / StellarWP Event Tickets event-tickets allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Event Tickets: from n/a before 5.31.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-136033",
       "type": "plugin",
       "slug": "event-tickets",
@@ -28905,6 +28887,24 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-148784",
+      "type": "plugin",
+      "slug": "rometheme-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.0.2",
+      "affected_op": "lt",
+      "fixed_version": "3.0.2",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "WordPress RTMKit plugin < 3.0.2 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Rometheme RTMKit rometheme-for-elementor allows Code Injection.This issue affects RTMKit: from n/a before 3.0.2.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -30353,6 +30353,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "When AI Engine is set to store uploads in the Media Library, files that anonymous visitors send to a chatbot are added to the public Media Library, where WordPress lists them to anyone. The upload request that does this is exactly the request a normal visitor sends when attaching a picture or document to a chatbot conversation, so a firewall cannot block it without also breaking that feature. Update AI Engine to 3.9.6 or later, which keeps visitor files in AI Engine's own private storage.",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-136030",
+      "type": "plugin",
+      "slug": "event-tickets",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.31.2",
+      "affected_op": "lt",
+      "fixed_version": "5.31.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Event Tickets plugin < 5.31.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Liquid Web / StellarWP Event Tickets event-tickets allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Event Tickets: from n/a before 5.31.2.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-11"
     },
     {
