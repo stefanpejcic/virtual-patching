@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T01:21:17Z",
-  "last_checked": "2026-12-11T01:21:17Z",
+  "generated": "2026-12-11T01:39:31Z",
+  "last_checked": "2026-12-11T01:39:31Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -23253,24 +23253,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138490",
-      "type": "plugin",
-      "slug": "woocommerce-currency-switcher",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.8",
-      "affected_op": "lt",
-      "fixed_version": "1.5.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress FOX plugin < 1.5.8 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in PluginUs.Net FOX woocommerce-currency-switcher allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FOX: from n/a before 1.5.8.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-138505",
       "type": "plugin",
       "slug": "woo-product-filter",
@@ -30186,6 +30168,27 @@
       "result": "Inconclusive",
       "reason": "/home/wafbot/vp/testenv/testenv.sh wp eval \"$d=WPMU_PLUGIN_DIR; if(!is_dir($d)) mkdir($d,0755,true); file_put_contents($d.'/zz-login-url.php', '<?php add_filter(\\\"login_url\\\", function($u){return home_url(\\\"/member-login/\\\");},999);');\"",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-138490",
+      "type": "plugin",
+      "slug": "woocommerce-currency-switcher",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.8",
+      "affected_op": "lt",
+      "fixed_version": "1.5.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress FOX plugin < 1.5.8 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in PluginUs.Net FOX woocommerce-currency-switcher allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FOX: from n/a before 1.5.8.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This flaw lets a storefront visitor tamper with the price of an item during WooCommerce order creation. The FOX currency-switcher hooks WooCommerce's \"new order item\" event and, before the fix, ran its admin-only fixed-price override whenever the request simply carried the field action=woocommerce_add_order_item, without checking that the request was really the admin order editor (no capability check, no nonce). Triggering it, however, requires a fully built WooCommerce cart and a completed checkout order, which could not be driven to completion with the single-request, state",
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-136090",
