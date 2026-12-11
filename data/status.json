@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T13:52:01Z",
-  "last_checked": "2026-12-11T13:52:01Z",
+  "generated": "2026-12-11T14:34:39Z",
+  "last_checked": "2026-12-11T14:34:39Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -28833,24 +28833,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138138",
-      "type": "plugin",
-      "slug": "metform",
-      "class": "ssrf",
-      "score": 5.0,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.3.6",
-      "affected_op": "lt",
-      "fixed_version": "4.3.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Metform plugin < 4.3.6 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in Wpmet Metform metform allows Server Side Request Forgery.This issue affects Metform: from n/a before 4.3.6.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-11536",
       "type": "plugin",
       "slug": "bdthemes-element-pack-lite",
@@ -30851,6 +30833,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "This is a broken-access-control / missing-authorization flaw inside RTMKit's Elementor widgets and theme builder: when rendering a page they output saved-template content and password-protected post content without checking the template's post type, publish status, password protection or the viewer's read capability. The attacker simply loads a normal page (or a password-protected post) and the server reveals content it should have gated, so the malicious request is byte-for-byte identical to an ordinary page view and carries no attacker-chosen payload a WAF could match without blocki",
+      "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-138138",
+      "type": "plugin",
+      "slug": "metform",
+      "class": "ssrf",
+      "score": 5.0,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.3.6",
+      "affected_op": "lt",
+      "fixed_version": "4.3.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Metform plugin < 4.3.6 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in Wpmet Metform metform allows Server Side Request Forgery.This issue affects Metform: from n/a before 4.3.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This Server-Side Request Forgery lives in MetForm's \"Select\" field when its options are loaded from a CSV URL. The URL is a saved form setting that a form editor configures in the Elementor builder, and the site fetches it server-side every time the form is displayed. The dangerous request is an ordinary page view that carries no attacker payload, and the configured URL is indistinguishable from a legitimate external CSV source, so a WAF has nothing reliable to match on; the proper fix (added in 4.3.6) is a capability check plus server-side DNS/IP validation that only the plugin can p",
       "tested": "2026-12-11"
     }
   ]
