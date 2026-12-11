@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T08:45:28Z",
-  "last_checked": "2026-12-11T08:45:28Z",
+  "generated": "2026-12-11T09:08:19Z",
+  "last_checked": "2026-12-11T09:08:19Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -23217,24 +23217,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-135007",
-      "type": "plugin",
-      "slug": "lastudio-element-kit",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.6.4",
-      "affected_op": "lt",
-      "fixed_version": "1.6.4",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress LA-Studio Element Kit for Elementor plugin < 1.6.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in LA-Studio LA-Studio Element Kit for Elementor lastudio-element-kit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects LA-Studio Element Kit for Elementor: from n/a before 1.6.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-135014",
       "type": "plugin",
       "slug": "lastudio-element-kit",
@@ -30330,6 +30312,27 @@
       "result": "Inconclusive",
       "reason": "/home/wafbot/vp/testenv/testenv.sh wp eval \"$d=WPMU_PLUGIN_DIR; if(!is_dir($d)) mkdir($d,0755,true); file_put_contents($d.'/zz-login-url.php', '<?php add_filter(\\\"login_url\\\", function($u){return home_url(\\\"/member-login/\\\");},999);');\"",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-135007",
+      "type": "plugin",
+      "slug": "lastudio-element-kit",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.6.4",
+      "affected_op": "lt",
+      "fixed_version": "1.6.4",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress LA-Studio Element Kit for Elementor plugin < 1.6.4 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in LA-Studio LA-Studio Element Kit for Elementor lastudio-element-kit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects LA-Studio Element Kit for Elementor: from n/a before 1.6.4.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This is a missing-authorization flaw in LA-Studio Element Kit's public (logged-out) AJAX template-rendering endpoints. These same endpoints are called by the plugin's own front-end on normal public pages with exactly the same parameters, so an attacker's request is byte-for-byte identical to a legitimate visitor's request. The fix adds server-side checks (a nonce requirement plus per-post publish/capability checks) that depend on the visitor's permissions and the target post's status \u2014 things a WAF cannot see or verify \u2014 and the anonymous nonce involved is a public value printed on ev",
+      "tested": "2026-12-11"
     },
     {
       "cve": "CVE-2026-135856",
