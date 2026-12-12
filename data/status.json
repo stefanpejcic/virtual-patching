@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-12T20:15:30Z",
-  "last_checked": "2026-12-12T20:15:30Z",
+  "generated": "2026-12-12T23:15:29Z",
+  "last_checked": "2026-12-12T23:15:29Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -5091,6 +5091,24 @@
       "published": "2024-03-28",
       "title": "Meta Tag Manager <= 3.0.2 - Authenticated (Subscriber+) PHP Object Injection",
       "description": "The Meta Tag Manager plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 3.0.2 via deserialization of untrusted input in the get_post_data function. This makes it possible for authenticated attackers, with contributor access or higher, to inject a PHP Object. No POP chain is present in the vulnerable plugin. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-1750",
+      "type": "plugin",
+      "slug": "ecwid-shopping-cart",
+      "class": "privesc",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "7.0.7",
+      "affected_op": "le",
+      "fixed_version": "7.0.8",
+      "first_seen": "2026-12-12",
+      "published": "2026-02-15",
+      "title": "Ecwid by Lightspeed Ecommerce Shopping Cart <= 7.0.7 - Authenticated (Subscriber+) Privilege Escalation via ec_store_admin_access",
+      "description": "The Ecwid by Lightspeed Ecommerce Shopping Cart plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 7.0.7. This is due to a missing capability check in the 'save_custom_user_profile_fields' function. This makes it possible for authenticated attackers, with minimal permissions such as a subscriber, to supply the 'ec_store_admin_access' parameter during a profile update and gain store manager access to the site.",
       "state": "testing"
     },
     {
@@ -28743,6 +28761,24 @@
       "published": "2025-01-08",
       "title": "InfiniteWP Client <= 1.13.0 - Unauthenticated Limited Directory Traversal to Arbitrary .txt File Reading",
       "description": "The InfiniteWP Client plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 1.13.0 via the 'historyID' parameter of the ~/debug-chart/index.php file. This makes it possible for unauthenticated attackers to read .txt files outside of the intended directory.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-24613",
+      "type": "plugin",
+      "slug": "ecwid-shopping-cart",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.0.6",
+      "affected_op": "le",
+      "fixed_version": "7.0.7",
+      "first_seen": "2026-12-12",
+      "published": "2026-01-23",
+      "title": "WordPress Ecwid Shopping Cart plugin <= 7.0.6 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Ecwid by Lightspeed Ecommerce Shopping Cart Ecwid Shopping Cart ecwid-shopping-cart allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Ecwid Shopping Cart: from n/a through <= 7.0.6.",
       "state": "testing"
     },
     {
