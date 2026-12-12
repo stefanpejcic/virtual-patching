@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-12T11:46:29Z",
-  "last_checked": "2026-12-12T11:46:29Z",
+  "generated": "2026-12-12T20:15:30Z",
+  "last_checked": "2026-12-12T20:15:30Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -6696,6 +6696,24 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2024-10516",
+      "type": "plugin",
+      "slug": "swift-performance-lite",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.3.7.1",
+      "affected_op": "le",
+      "fixed_version": "2.3.7.7",
+      "first_seen": "2026-12-12",
+      "published": "2024-12-06",
+      "title": "Swift Performance Lite <= 2.3.7.1 - Unauthenticated Local PHP File Inclusion via 'ajaxify'",
+      "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 2.3.7.1 via the 'ajaxify' function. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2025-13035",
       "type": "plugin",
       "slug": "code-snippets",
@@ -12759,6 +12777,42 @@
       "published": "2026-10-03",
       "title": "Ultimate Member <= 2.13.1 - Unauthenticated Stored Cross-Site Scripting via 'form_id' Parameter",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'form_id' parameter in all versions up to, and including, 2.13.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload is stored in the registering user's 'submitted' usermeta via update_user_meta() and is only triggered when an administrator opens the affected user record in the wp-admin Users modal, which inserts the unescaped output via jQuery .html().",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-119153",
+      "type": "plugin",
+      "slug": "swift-performance-lite",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.3.7.5",
+      "affected_op": "le",
+      "fixed_version": "2.3.7.7",
+      "first_seen": "2026-12-12",
+      "published": "2026-11-26",
+      "title": "Swift Performance Lite <= 2.3.7.5 - Unauthenticated Stored Cross-Site Scripting via URL Path via 'force-cache' Parameter",
+      "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'REQUEST_URI (gated by $_GET['force-cache'])' parameter in all versions up to, and including, 2.3.7.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is planted via a single unauthenticated GET request to any URL with ?force-cache=1 and a URL-encoded HTML payload in the path, which the plugin decodes and creates as a literal filesystem directory name; the script fires the next time an administrator opens the Swift Performance dashboard.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-124976",
+      "type": "plugin",
+      "slug": "swift-performance-lite",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.3.7.5",
+      "affected_op": "le",
+      "fixed_version": "2.3.7.7",
+      "first_seen": "2026-12-12",
+      "published": "2026-11-21",
+      "title": "Swift Performance Lite <= 2.3.7.5 - Unauthenticated Stored Cross-Site Scripting via Parameter Name in Cacheable AJAX Action Request",
+      "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '<attacker-chosen parameter name>' parameter in all versions up to, and including, 2.3.7.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires that an administrator has configured at least one Cacheable AJAX Action via the plugin's AJAX Cache feature, a condition attackers can confirm by probing for a swift-performance: HIT response header.",
       "state": "testing"
     },
     {
@@ -19815,6 +19869,24 @@
       "published": "2025-07-02",
       "title": "WordPress Mollie Payments for WooCommerce plugin <= 8.0.2 - Insecure Direct Object References (IDOR) vulnerability",
       "description": "Missing Authorization vulnerability in Mollie Mollie Payments for WooCommerce mollie-payments-for-woocommerce.This issue affects Mollie Payments for WooCommerce: from n/a through <= 8.0.2.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-17576",
+      "type": "plugin",
+      "slug": "iwp-client",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.13.9",
+      "affected_op": "le",
+      "fixed_version": "1.13.10",
+      "first_seen": "2026-12-12",
+      "published": "2026-09-18",
+      "title": "InfiniteWP Client <= 1.13.9 - Authenticated (Admin+) SQL Injection via 'iwp_get_comments_*' Array Key",
+      "description": "The InfiniteWP Client plugin for WordPress is vulnerable to SQL Injection via the get_comments action in versions up to, and including, 1.13.9. This is due to insufficient escaping on the array-key names supplied in the JSON request body before use in a SQL statement: IWP_MMB_Comment::get_comments() calls extract() on $args (which silently skips keys that are not valid PHP variable names) but a second foreach($args as $checkbox => $checkbox_val) processes every key, strips the 'iwp_get_comments_' prefix with str_replace(), wraps the remainder in single quotes, and imploded it into an IN(...) clause that is executed via $wpdb->get_results() with no prepare(). Because the request body is read from php://input and JSON-decoded, wp_magic_quotes() never touches the data, so quote characters in keys pass through unaltered. This makes it possible for authenticated attackers, with administrator-level access and above (an administrator can register their own public key via add_site using the plugin's WP-admin-generated activation_key and then issue signed get_comments requests), to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
       "state": "testing"
     },
     {
@@ -28653,6 +28725,24 @@
       "published": "2026-12-12",
       "title": "GamiPress <= 8.2.4 - Authenticated (Author+) SQL Injection via 'parent_post_type' Parameter",
       "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'query_args[parent_post_type][]' parameter in all versions up to, and including, 8.2.4 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with author-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. On a default installation, the endpoint is restricted to Administrators, who already possess direct database access; exploitation by Author- or Editor-level users is only possible when an administrator has explicitly lowered the GamiPress \u2192 Settings \u2192 General \u2192 Minimum Access Role setting from its default of Administrator.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2024-10585",
+      "type": "plugin",
+      "slug": "iwp-client",
+      "class": "lfi",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.13.0",
+      "affected_op": "le",
+      "fixed_version": "1.13.1",
+      "first_seen": "2026-12-12",
+      "published": "2025-01-08",
+      "title": "InfiniteWP Client <= 1.13.0 - Unauthenticated Limited Directory Traversal to Arbitrary .txt File Reading",
+      "description": "The InfiniteWP Client plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 1.13.0 via the 'historyID' parameter of the ~/debug-chart/index.php file. This makes it possible for unauthenticated attackers to read .txt files outside of the intended directory.",
       "state": "testing"
     },
     {
