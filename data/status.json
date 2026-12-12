@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-11T23:32:59Z",
-  "last_checked": "2026-12-11T23:32:59Z",
+  "generated": "2026-12-12T03:45:28Z",
+  "last_checked": "2026-12-12T03:45:28Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -28599,6 +28599,24 @@
       "published": "2026-12-11",
       "title": "WordPress RTMKit plugin < 3.0.2 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Rometheme RTMKit rometheme-for-elementor allows Code Injection.This issue affects RTMKit: from n/a before 3.0.2.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-149596",
+      "type": "plugin",
+      "slug": "gamipress",
+      "class": "sqli",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "8.2.4",
+      "affected_op": "le",
+      "fixed_version": "8.2.5",
+      "first_seen": "2026-12-12",
+      "published": "2026-12-12",
+      "title": "GamiPress <= 8.2.4 - Authenticated (Author+) SQL Injection via 'parent_post_type' Parameter",
+      "description": "The GamiPress \u2013 Gamification plugin to reward points, badges & ranks in WordPress, now with AI plugin for WordPress is vulnerable to generic SQL Injection via the 'query_args[parent_post_type][]' parameter in all versions up to, and including, 8.2.4 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with author-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. On a default installation, the endpoint is restricted to Administrators, who already possess direct database access; exploitation by Author- or Editor-level users is only possible when an administrator has explicitly lowered the GamiPress \u2192 Settings \u2192 General \u2192 Minimum Access Role setting from its default of Administrator.",
       "state": "testing"
     },
     {
