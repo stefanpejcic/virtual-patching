@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-12T03:45:28Z",
-  "last_checked": "2026-12-12T03:45:28Z",
+  "generated": "2026-12-12T11:46:29Z",
+  "last_checked": "2026-12-12T11:46:29Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -6678,6 +6678,24 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-121654",
+      "type": "plugin",
+      "slug": "complianz-gdpr",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.5.8",
+      "affected_op": "le",
+      "fixed_version": "7.5.9",
+      "first_seen": "2026-12-12",
+      "published": "2026-12-12",
+      "title": "Complianz | GDPR/CCPA Cookie Consent <= 7.5.8 - Unauthenticated Arbitrary File Read via Google Maps Placeholder Downloader and ImageMagick SVG text: Coder",
+      "description": "The Complianz | GDPR/CCPA Cookie Consent plugin for WordPress is vulnerable to unauthenticated Arbitrary File Read in versions up to, and including, 7.5.8 The cookie-blocker output filter scans rendered HTML for images with a regex but allows '|' as a quote delimiter. An unauthenticated user can submit a comment whose author name carries a pipe-quoted carrier URL. When the captured URL contains a google-maps service marker and the unanchored substring maps.googleapis.com/maps/api/staticmap, cmplz_download_to_site() fetches the attacker's server bytes server-side (no MIME check) and cmplz_create_webp() hands them to wp_get_image_editor()->save(image/webp). On an ImageMagick-6 stack with the SVG coder enabled, Imagick decodes the attacker SVG by magic bytes and its <image xlink:href=\"text:/path\"> renders the named local file's text into a web-served .webp, which the unauthenticated attacker then fetches and reads/OCRs. This allows an attacker to read arbitrary files on the server.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2025-13035",
       "type": "plugin",
       "slug": "code-snippets",
@@ -9177,6 +9195,24 @@
       "published": "2026-10-03",
       "title": "Ultimate Member <= 2.13.1 - Missing Authorization to Unauthenticated Sensitive Profile Field Disclosure via Member Directory Field Privacy Bypass",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.13.1 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to view privacy-restricted member profile field values \u2014 including fields explicitly configured as owner-only, members-only, or role-restricted \u2014 by querying the publicly accessible wp_ajax_nopriv_um_get_members endpoint. The nonce required by the endpoint ('um-frontend-nonce') is emitted to all unauthenticated visitors via wp_localize_script, meaning it provides no meaningful access control and any anonymous visitor can satisfy the endpoint's authentication requirements.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-132253",
+      "type": "plugin",
+      "slug": "wpdatatables",
+      "class": "upload",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "6.6.1.2",
+      "affected_op": "le",
+      "fixed_version": "7.0",
+      "first_seen": "2026-12-12",
+      "published": "2026-12-12",
+      "title": "wpDataTables <= 6.6.1.2 - Authenticated (Subscriber+) Arbitrary File Upload via 'wpdatatables_save_table_config' AJAX Action",
+      "description": "The wpDataTables \u2013 WordPress Data Table, Dynamic Tables & Table Charts Plugin plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 6.6.1.2 via the excelBasedConstruct function. This is due to missing file extension and content-type validation on the attacker-supplied source URL, combined with an unconditional file_put_contents write before the reader validates the response body. This makes it possible for authenticated attackers, with subscriber-level access and above, to upload files that may be executable, which makes remote code execution possible. Exploitation requires that an administrator has used the plugin's built-in Permissions screen to delegate the edit_tables or create_tables capability to a lower-privileged role such as Subscriber.",
       "state": "testing"
     },
     {
