@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-13T12:15:29Z",
-  "last_checked": "2026-12-13T12:15:29Z",
+  "generated": "2026-12-13T16:16:29Z",
+  "last_checked": "2026-12-13T16:16:29Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -20427,6 +20427,24 @@
       "published": "2026-06-25",
       "title": "WordPress PPOM for WooCommerce plugin <= 33.0.18 - Broken Access Control vulnerability",
       "description": "Improper Access Control vulnerability in Themeisle PPOM for WooCommerce allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects PPOM for WooCommerce: from n/a through 33.0.18.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-148782",
+      "type": "plugin",
+      "slug": "dokan-lite",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.9",
+      "affected_op": "lt",
+      "fixed_version": "5.3.9",
+      "first_seen": "2026-12-13",
+      "published": "2026-12-13",
+      "title": "WordPress Dokan plugin < 5.3.9 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in weDevs Dokan dokan-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Dokan: from n/a before 5.3.9.",
       "state": "testing"
     },
     {
