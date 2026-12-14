@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14T12:00:32Z",
-  "last_checked": "2026-12-14T12:00:32Z",
+  "generated": "2026-12-14T17:30:30Z",
+  "last_checked": "2026-12-14T17:30:30Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -409,6 +409,24 @@
       "published": "2026-06-15",
       "title": "WordPress Sliced Invoices 3.8.2 SQL Injection via post Parameter",
       "description": "WordPress Sliced Invoices 3.8.2 contains an authenticated SQL injection vulnerability that allows authenticated attackers to manipulate database queries by injecting SQL code through the 'post' parameter. Attackers can send requests to the admin.php endpoint with action=duplicate_quote_invoice and malicious 'post' values to extract sensitive database information or modify data.",
+      "state": "awaiting"
+    },
+    {
+      "cve": "CVE-2025-52760",
+      "type": "plugin",
+      "slug": "multisite-clone-duplicator",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.5.3",
+      "affected_op": "le",
+      "fixed_version": null,
+      "first_seen": "2026-12-14",
+      "published": "2025-10-22",
+      "title": "WordPress MultiSite Clone Duplicator plugin <= 1.5.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Globalis MultiSite Clone Duplicator multisite-clone-duplicator allows Reflected XSS.This issue affects MultiSite Clone Duplicator: from n/a through <= 1.5.3.",
       "state": "awaiting"
     },
     {
