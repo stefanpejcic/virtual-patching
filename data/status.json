@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-14T19:01:30Z",
-  "last_checked": "2026-12-14T19:01:30Z",
+  "generated": "2026-12-14T20:00:29Z",
+  "last_checked": "2026-12-14T20:00:29Z",
   "openpanel_version": "2.0.34",
   "rules": [
     {
@@ -9537,6 +9537,24 @@
       "published": "2026-10-03",
       "title": "Ultimate Member <= 2.13.1 - Missing Authorization to Unauthenticated Sensitive Profile Field Disclosure via Member Directory Field Privacy Bypass",
       "description": "The Ultimate Member \u2013 User Profile, Registration, Login, Member Directory, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.13.1 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to view privacy-restricted member profile field values \u2014 including fields explicitly configured as owner-only, members-only, or role-restricted \u2014 by querying the publicly accessible wp_ajax_nopriv_um_get_members endpoint. The nonce required by the endpoint ('um-frontend-nonce') is emitted to all unauthenticated visitors via wp_localize_script, meaning it provides no meaningful access control and any anonymous visitor can satisfy the endpoint's authentication requirements.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-92614",
+      "type": "plugin",
+      "slug": "events-manager",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "7.4.3",
+      "affected_op": "le",
+      "fixed_version": "7.4.4",
+      "first_seen": "2026-12-12",
+      "published": "2026-12-12",
+      "title": "Events Manager <= 7.4.3 - Missing Authorization to Account Takeover via OAuth Consent Screen Redirect URI Concealment (client_name Parameter)",
+      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to Missing Authorization leading to Account Takeover in all versions up to, and including, 7.4.3 The vulnerability exists because the bundled OAuth 2.0 authorization server allows unauthenticated dynamic client registration with no host allow-list on redirect URIs, and the consent screen's `collect_params` function passes the attacker-supplied `client_name` parameter through `Support::guess_app_name()` without any sanitization or validation, rendering it verbatim as the trusted-looking application name in the \"Connect \\<client_name\\>\" heading while the actual redirect destination is never displayed to the victim. This makes it possible for unauthenticated attackers to register a malicious OAuth client pointing to an attacker-controlled host, then lure an already-logged-in user into approving a spoofed consent screen on the site's own legitimate domain \u2014 causing WordPress to issue a full, persistent Application Password that is silently delivered to the attacker and authenticates against every REST API endpoint the victim's role permits, resulting in complete account takeover when the victim holds administrator privileges. The issued Application Password is not scope-limited despite the advisory \"events-manager:mcp\" label shown on the consent screen, and it survives a victim-side password reset.",
       "state": "testing"
     },
     {
