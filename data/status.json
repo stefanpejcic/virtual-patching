@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15T16:15:30Z",
-  "last_checked": "2026-12-15T16:15:30Z",
+  "generated": "2026-12-15T17:30:31Z",
+  "last_checked": "2026-12-15T17:30:31Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -31443,6 +31443,24 @@
       "published": "2024-12-09",
       "title": "WordPress Clone plugin <= 2.3.7 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Migrate Clone allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Clone: from n/a through 2.3.7.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2024-47318",
+      "type": "plugin",
+      "slug": "pwa-for-wp",
+      "class": "authz",
+      "score": 4.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.7.72",
+      "affected_op": "le",
+      "fixed_version": "1.7.73",
+      "first_seen": "2026-12-15",
+      "published": "2024-11-01",
+      "title": "WordPress PWA for WP & AMP plugin <= 1.7.72 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Magazine3 PWA for WP & AMP pwa-for-wp.This issue affects PWA for WP & AMP: from n/a through <= 1.7.72.",
       "state": "testing"
     },
     {
