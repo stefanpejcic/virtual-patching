@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15T21:01:28Z",
-  "last_checked": "2026-12-15T21:01:28Z",
+  "generated": "2026-12-15T23:45:29Z",
+  "last_checked": "2026-12-15T23:45:29Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -30489,6 +30489,24 @@
       "published": "2026-12-15",
       "title": "WordPress Templately plugin < 3.9.4 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPDeveloper Templately templately allows Code Injection.This issue affects Templately: from n/a before 3.9.4.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-32565",
+      "type": "plugin",
+      "slug": "contextual-related-posts",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.2.2",
+      "affected_op": "le",
+      "fixed_version": "4.2.3",
+      "first_seen": "2026-12-15",
+      "published": "2026-03-18",
+      "title": "WordPress Contextual Related Posts plugin < 4.2.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Ajay Contextual Related Posts contextual-related-posts allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Contextual Related Posts: from n/a through < 4.2.2.",
       "state": "testing"
     },
     {
