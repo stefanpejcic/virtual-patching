@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-15T23:45:29Z",
-  "last_checked": "2026-12-15T23:45:29Z",
+  "generated": "2026-12-16T02:45:30Z",
+  "last_checked": "2026-12-16T02:45:30Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -5289,6 +5289,24 @@
       "published": "2026-12-15",
       "title": "Master Addons for Elementor <= 3.2.8 - Authenticated (Author+) Arbitrary File Upload via 'async-upload' Parameter",
       "description": "The Master Addons for Elementor \u2013 Elementor Addons, Widgets, Mega Menu Builder, Popup Builder, Widget Builder & Template Kits plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 3.2.8 via the real_mimes function. This is due to insufficient file type validation due to the real_mimes() filter callback unconditionally overriding extension and MIME type checks for any filename containing the substring 'main', registered globally rather than scoped to the plugin's own import action, without ever setting proper_filename to enforce a safe stored extension. This makes it possible for authenticated attackers, with author-level access and above, to upload files that may be executable, which makes remote code execution possible. An Author-level user can exploit this trivially by uploading any file whose name contains the substring 'main' (e.g., main.php) via the standard WordPress media uploader, with no additional configuration or user interaction required.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-133408",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "privesc",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.0.1",
+      "affected_op": "le",
+      "fixed_version": "2.1.0",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 2.0.1 - Authenticated (Custom+) Privilege Escalation to Administrator Account Takeover via Account Takeover",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 2.0.1 The `create_contact` handler registered on the `POST /erp/v1/crm/contacts` REST endpoint performs no ownership or role check on the attacker-supplied `id` parameter \u2014 only a bare `erp_crm_add_contact` capability check \u2014 and, unlike its `update_contact` counterpart, does not strip `email` from the data passed to `erp_insert_people()`, which performs an upsert that silently loads any existing people record whose `id` matches and resolves that record's linked WordPress user via `wp_parse_args`. This makes it possible for authenticated attackers with CRM Agent-level access (or any role carrying the `erp_crm_add_contact` capability) to overwrite the account email address of any WordPress user tied to an ERP people record \u2014 including the site Administrator \u2014 via `wp_update_user()`, and then complete WordPress's standard password-reset flow to that attacker-controlled address to fully take over the Administrator account. Note that although the schema marks `id` as readonly, `WP_REST_Request` still surfaces raw JSON body parameters, so the readonly designation provides no actual enforcement barrier. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
       "state": "testing"
     },
     {
@@ -13479,6 +13497,42 @@
       "published": "2026-10-10",
       "title": "Presto Player <= 4.5.1 - Unauthenticated Stored Cross-Site Scripting via Comment Content via <presto-player> Tag",
       "description": "The Presto Player plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content via <presto-player> Tag in all versions up to, and including, 4.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an initial comment approval, though WordPress default settings will auto-approve all subsequent comments from the same author, allowing a patient unauthenticated attacker to land the payload without further admin intervention.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-136595",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.0.1",
+      "affected_op": "le",
+      "fixed_version": "2.1.0",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 2.0.1 - Unauthenticated Stored Cross-Site Scripting via Contact Form 7 Integration Email Field",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'mapped email field (e.g. your-email)' parameter in all versions up to, and including, 2.0.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site to have a Contact Form 7 form configured with the ERP CRM integration mapping the email field to contact records, which is a documented, UI-driven setup supported by the plugin.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-146672",
+      "type": "plugin",
+      "slug": "decorator-woocommerce-email-customizer",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.8",
+      "affected_op": "le",
+      "fixed_version": "2.1.9",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "WebToffee eCommerce Marketing Automation <= 2.1.8 - Unauthenticated Stored Cross-Site Scripting via 'billing_address.first_name' Parameter",
+      "description": "The WebToffee eCommerce Marketing Automation \u2013 Email marketing, Popups, Email customizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'billing_address.first_name' parameter in all versions up to, and including, 2.1.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the WooCommerce New Order email type to be configured as Plain text (a non-default setting), as the HTML email type renders the stored entity-encoded payload as inert text rather than live markup.",
       "state": "testing"
     },
     {
