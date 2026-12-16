@@ -296,7 +296,7 @@ open(os.path.join(OUT, 'index.html'), 'w').write(page)
 DOMAIN_URL = 'https://' + DOMAIN
 os.makedirs(os.path.join(OUT, 'cve'), exist_ok=True)
 ev_dir = os.path.join(ROOT, 'evidence')
-all_entries = {e['cve']: e for e in (rules + crs_covered + awaiting + testing + reviewed) if isinstance(e.get('cve'), str)}
+all_entries = {e['cve']: e for e in (status.get('rules', []) + crs_covered + awaiting + testing + reviewed) if isinstance(e.get('cve'), str)}
 
 STATE_LABEL = {
     'published': ('Patched', '#459605', 'A dedicated virtual-patch rule is published and active.'),
@@ -334,7 +334,8 @@ def cve_page(e):
 
     what_we_did = []
     if e.get('state') == 'published':
-        what_we_did.append('We wrote a dedicated WAF rule (id %s, %s mode) and verified it in a disposable WordPress install.' % (esc(e.get('id')), esc(e.get('mode'))))
+        ids = [str(r['id']) for r in rules if cve in r['cves']] or [esc(e.get('id'))]
+        what_we_did.append('We wrote a dedicated WAF rule (id %s, %s mode) and verified it in a disposable WordPress install.' % (', '.join(ids), esc(e.get('mode'))))
     elif e.get('state') == 'crs-covered':
         rids = ', '.join(e.get('crs_rules', [])) or 'the OWASP CRS'
         what_we_did.append('We reproduced the attack in a test install and confirmed the OWASP Core Rule Set already blocks it (rule %s), so no dedicated rule is shipped.' % rids)
