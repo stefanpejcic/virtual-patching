@@ -34,7 +34,7 @@ Every CVE the pipeline looks at is tracked on the site in one of four lists — 
 
 ### OpenPanel
 
-Enable **Virtual patching** in OpenAdmin > Security > WAF. Servers check for a new release several times a day, verify its signature, validate the web server config and roll back automatically if anything fails.
+From OpenPanel 2.0.36 the rules are built in as the **OpenPanel Rule Set** and are on by default for domains with the WordPress app profile in the Web Firewall. Manage them in OpenAdmin > Security > Web firewall or with `opencli waf ruleset`. Servers check for a new release once a day, verify its SHA-256 checksum, validate the web server config and keep the previous rules if anything fails.
 
 ### Caddy + Coraza
 
