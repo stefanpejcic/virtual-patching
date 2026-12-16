@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T23:15:20Z",
-  "last_checked": "2026-12-16T23:15:20Z",
+  "generated": "2026-12-16T23:40:36Z",
+  "last_checked": "2026-12-16T23:40:36Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13584,24 +13584,6 @@
       "published": "2026-11-26",
       "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.4.1 - Unauthenticated Stored Cross-Site Scripting via File Upload with <title>-Prefixed HTML Payload",
       "description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'upload-file' parameter in all versions up to, and including, 1.4.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires that the targeted contact form be configured to accept a non-script extension such as .gpx (or any extension outside the HTML/XML/PHP blocklist), and the uploaded file is served without a Content-Type header, causing browsers to MIME-sniff and execute it as text/html.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136532",
-      "type": "plugin",
-      "slug": "woocommerce-checkout-manager",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.9.10",
-      "affected_op": "le",
-      "fixed_version": "7.9.11",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "Checkout Field Manager (Checkout Manager) for WooCommerce <= 7.9.10 - Unauthenticated Stored Cross-Site Scripting via Custom Shipping Checkout Field",
-      "description": "The Checkout Field Manager (Checkout Manager) for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'shipping_<custom_field_key>' parameter in all versions up to, and including, 7.9.10 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability only affects custom shipping fields; custom billing fields are not exploitable because WooCommerce's billing output branch uses esc_html() rather than wp_kses_post().",
       "state": "testing"
     },
     {
@@ -32436,6 +32418,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-136532",
+      "type": "plugin",
+      "slug": "woocommerce-checkout-manager",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.9.10",
+      "affected_op": "le",
+      "fixed_version": "7.9.11",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "Checkout Field Manager (Checkout Manager) for WooCommerce <= 7.9.10 - Unauthenticated Stored Cross-Site Scripting via Custom Shipping Checkout Field",
+      "description": "The Checkout Field Manager (Checkout Manager) for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'shipping_<custom_field_key>' parameter in all versions up to, and including, 7.9.10 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability only affects custom shipping fields; custom billing fields are not exploitable because WooCommerce's billing output branch uses esc_html() rather than wp_kses_post().",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-16"
     },
     {
       "cve": "CVE-2026-136595",
