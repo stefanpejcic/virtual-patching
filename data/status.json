@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T12:21:44Z",
-  "last_checked": "2026-12-16T12:21:44Z",
+  "generated": "2026-12-16T12:53:42Z",
+  "last_checked": "2026-12-16T12:53:42Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -30138,24 +30138,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138525",
-      "type": "plugin",
-      "slug": "woolentor-addons",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.2",
-      "affected_op": "lt",
-      "fixed_version": "3.6.2",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress ShopLentor plugin < 3.6.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in DevItems ShopLentor woolentor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ShopLentor: from n/a before 3.6.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-141008",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -33120,6 +33102,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This is a broken-access-control / missing-authorization flaw inside RTMKit's Elementor widgets and theme builder: when rendering a page they output saved-template content and password-protected post content without checking the template's post type, publish status, password protection or the viewer's read capability. The attacker simply loads a normal page (or a password-protected post) and the server reveals content it should have gated, so the malicious request is byte-for-byte identical to an ordinary page view and carries no attacker-chosen payload a WAF could match without blocki",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-138525",
+      "type": "plugin",
+      "slug": "woolentor-addons",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.2",
+      "affected_op": "lt",
+      "fixed_version": "3.6.2",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress ShopLentor plugin < 3.6.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in DevItems ShopLentor woolentor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ShopLentor: from n/a before 3.6.2.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This flaw lets an unauthenticated visitor smuggle a WordPress shortcode into a ShopLentor product-filter form by using an array-style URL parameter whose key looks like a shortcode (for example ?x[some_shortcode]=1); the plugin's older bracket guard only inspected parameter values, not keys, so the brackets were reprinted unescaped in the form's hidden fields and could be run as a shortcode when WordPress renders the page. In this disposable test site the plugin's defect is clearly present - the brackets do reach the page markup unescaped on the vulnerable version - but the a",
+      "tested": "2026-12-16"
     },
     {
       "cve": "CVE-2026-150875",
