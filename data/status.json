@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T22:02:07Z",
-  "last_checked": "2026-12-16T22:02:07Z",
+  "generated": "2026-12-16T22:34:54Z",
+  "last_checked": "2026-12-16T22:34:54Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -298,6 +298,33 @@
         "941390"
       ],
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-146672",
+      "type": "plugin",
+      "slug": "decorator-woocommerce-email-customizer",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.8",
+      "affected_op": "le",
+      "fixed_version": "2.1.9",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "WebToffee eCommerce Marketing Automation <= 2.1.8 - Unauthenticated Stored Cross-Site Scripting via 'billing_address.first_name' Parameter",
+      "description": "The WebToffee eCommerce Marketing Automation \u2013 Email marketing, Popups, Email customizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'billing_address.first_name' parameter in all versions up to, and including, 2.1.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the WooCommerce New Order email type to be configured as Plain text (a non-default setting), as the HTML email type renders the stored entity-encoded payload as inert text rather than live markup.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "932235",
+        "941100",
+        "941110",
+        "941160",
+        "941180",
+        "941390"
+      ],
+      "tested": "2026-12-16"
     }
   ],
   "awaiting_fix": [
@@ -13585,24 +13612,6 @@
       "published": "2026-10-10",
       "title": "Presto Player <= 4.5.1 - Unauthenticated Stored Cross-Site Scripting via Comment Content via <presto-player> Tag",
       "description": "The Presto Player plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content via <presto-player> Tag in all versions up to, and including, 4.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an initial comment approval, though WordPress default settings will auto-approve all subsequent comments from the same author, allowing a patient unauthenticated attacker to land the payload without further admin intervention.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-146672",
-      "type": "plugin",
-      "slug": "decorator-woocommerce-email-customizer",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.1.8",
-      "affected_op": "le",
-      "fixed_version": "2.1.9",
-      "first_seen": "2026-12-16",
-      "published": "2026-12-16",
-      "title": "WebToffee eCommerce Marketing Automation <= 2.1.8 - Unauthenticated Stored Cross-Site Scripting via 'billing_address.first_name' Parameter",
-      "description": "The WebToffee eCommerce Marketing Automation \u2013 Email marketing, Popups, Email customizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'billing_address.first_name' parameter in all versions up to, and including, 2.1.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the WooCommerce New Order email type to be configured as Plain text (a non-default setting), as the HTML email type renders the stored entity-encoded payload as inert text rather than live markup.",
       "state": "testing"
     },
     {
