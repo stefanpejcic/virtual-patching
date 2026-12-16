@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T13:33:01Z",
-  "last_checked": "2026-12-16T13:33:01Z",
+  "generated": "2026-12-16T13:50:40Z",
+  "last_checked": "2026-12-16T13:50:40Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -30156,24 +30156,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-144102",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.3.4",
-      "affected_op": "lt",
-      "fixed_version": "5.3.4",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress User Registration plugin < 5.3.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-144104",
       "type": "plugin",
       "slug": "user-registration",
@@ -33104,6 +33086,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This flaw lets an unauthenticated visitor smuggle a WordPress shortcode into a ShopLentor product-filter form by using an array-style URL parameter whose key looks like a shortcode (for example ?x[some_shortcode]=1); the plugin's older bracket guard only inspected parameter values, not keys, so the brackets were reprinted unescaped in the form's hidden fields and could be run as a shortcode when WordPress renders the page. In this disposable test site the plugin's defect is clearly present - the brackets do reach the page markup unescaped on the vulnerable version - but the a",
+      "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-144102",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.4",
+      "affected_op": "lt",
+      "fixed_version": "5.3.4",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress User Registration plugin < 5.3.4 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in ThemeGrill User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a before 5.3.4.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw lets any logged-in user (even a low-privilege subscriber) open the plugin's form-preview screen, which is meant only for users who can manage User Registration forms. Because the harmful request is an ordinary logged-in request that looks exactly like one a legitimate form manager sends to the very same address, a web application firewall cannot tell the two apart and so cannot safely block it; the plugin must be updated to enforce the permission and nonce check. The firewall cannot read the account role behind a login cookie, so there is nothing in the request bytes for a r",
       "tested": "2026-12-16"
     },
     {
