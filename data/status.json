@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T15:49:53Z",
-  "last_checked": "2026-12-16T15:49:53Z",
+  "generated": "2026-12-16T16:40:56Z",
+  "last_checked": "2026-12-16T16:40:56Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -65,6 +65,27 @@
       "id": "4100010",
       "mode": "deny",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-150825",
+      "type": "plugin",
+      "slug": "woocommerce-store-toolkit",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.4.7",
+      "affected_op": "lt",
+      "fixed_version": "2.4.7",
+      "first_seen": "2026-12-14",
+      "published": "2026-12-14",
+      "title": "WordPress WooCommerce Store Toolkit plugin < 2.4.7 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Rymera Web Co WooCommerce Store Toolkit woocommerce-store-toolkit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WooCommerce Store Toolkit: from n/a before 2.4.7.",
+      "state": "published",
+      "id": "4100050",
+      "mode": "deny",
+      "tested": "2026-12-16"
     },
     {
       "cve": "CVE-2026-135991",
@@ -30030,24 +30051,6 @@
       "published": "2026-01-23",
       "title": "WordPress File Uploads Addon for WooCommerce plugin <= 1.7.3 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Imaginate Solutions File Uploads Addon for WooCommerce woo-addon-uploads allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects File Uploads Addon for WooCommerce: from n/a through <= 1.7.3.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-150825",
-      "type": "plugin",
-      "slug": "woocommerce-store-toolkit",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.4.7",
-      "affected_op": "lt",
-      "fixed_version": "2.4.7",
-      "first_seen": "2026-12-14",
-      "published": "2026-12-14",
-      "title": "WordPress WooCommerce Store Toolkit plugin < 2.4.7 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Rymera Web Co WooCommerce Store Toolkit woocommerce-store-toolkit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WooCommerce Store Toolkit: from n/a before 2.4.7.",
       "state": "testing"
     },
     {
