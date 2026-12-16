@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T21:17:46Z",
-  "last_checked": "2026-12-16T21:17:46Z",
+  "generated": "2026-12-16T22:02:07Z",
+  "last_checked": "2026-12-16T22:02:07Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -13585,24 +13585,6 @@
       "published": "2026-10-10",
       "title": "Presto Player <= 4.5.1 - Unauthenticated Stored Cross-Site Scripting via Comment Content via <presto-player> Tag",
       "description": "The Presto Player plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content via <presto-player> Tag in all versions up to, and including, 4.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an initial comment approval, though WordPress default settings will auto-approve all subsequent comments from the same author, allowing a patient unauthenticated attacker to land the payload without further admin intervention.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136595",
-      "type": "plugin",
-      "slug": "erp",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.0.1",
-      "affected_op": "le",
-      "fixed_version": "2.1.0",
-      "first_seen": "2026-12-16",
-      "published": "2026-12-16",
-      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 2.0.1 - Unauthenticated Stored Cross-Site Scripting via Contact Form 7 Integration Email Field",
-      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'mapped email field (e.g. your-email)' parameter in all versions up to, and including, 2.0.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site to have a Contact Form 7 form configured with the ERP CRM integration mapping the email field to contact records, which is a documented, UI-driven setup supported by the plugin.",
       "state": "testing"
     },
     {
@@ -32437,6 +32419,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-136595",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.0.1",
+      "affected_op": "le",
+      "fixed_version": "2.1.0",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 2.0.1 - Unauthenticated Stored Cross-Site Scripting via Contact Form 7 Integration Email Field",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'mapped email field (e.g. your-email)' parameter in all versions up to, and including, 2.0.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the site to have a Contact Form 7 form configured with the ERP CRM integration mapping the email field to contact records, which is a documented, UI-driven setup supported by the plugin.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-16"
     },
     {
       "cve": "CVE-2026-127338",
