@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T10:34:48Z",
-  "last_checked": "2026-12-16T10:34:48Z",
+  "generated": "2026-12-16T11:01:30Z",
+  "last_checked": "2026-12-16T11:01:30Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -808,6 +808,24 @@
       "published": "2026-12-12",
       "title": "WordPress Utimate Kit ( Styler ) for WPForms plugin <= 3.8 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in wpmonks Utimate Kit ( Styler ) for WPForms styler-for-wpforms allows Code Injection.This issue affects Utimate Kit ( Styler ) for WPForms: from n/a through 3.8.",
+      "state": "awaiting"
+    },
+    {
+      "cve": "CVE-2026-152384",
+      "type": "plugin",
+      "slug": "wp-event-manager",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.4.2",
+      "affected_op": "le",
+      "fixed_version": null,
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "WordPress WP Event Manager plugin <= 3.4.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Ashok Dudhat WP Event Manager wp-event-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Event Manager: from n/a through 3.4.2.",
       "state": "awaiting"
     },
     {
