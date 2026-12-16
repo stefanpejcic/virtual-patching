@@ -57,7 +57,7 @@ The rules use ModSecurity v2 syntax and RE2-compatible regular expressions, so t
 
 ## Rules
 
-- IDs `4100000-4199999`
+- IDs `41000000-41099999`
 - every rule is tagged `virtual-patching` and with its CVE, e.g. `CVE-2026-12345`, so a single patch can be turned off with `SecRuleRemoveByTag CVE-2026-12345`
 - blocking rules use an explicit `deny,status:403` and do not depend on the CRS anomaly score
 - a rule whose effect could not be proven on the vulnerable version is shipped in detection mode (`pass,log`) until it is

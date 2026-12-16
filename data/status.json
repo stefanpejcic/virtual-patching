@@ -20,7 +20,7 @@
       "title": "WordPress Fluent CRM plugin <= 3.2.5 - Privilege Escalation vulnerability",
       "description": "Incorrect Privilege Assignment vulnerability in WP ManageNinja LLC Fluent CRM fluent-crm allows Privilege Escalation.This issue affects Fluent CRM: from n/a through 3.2.5.",
       "state": "published",
-      "id": "4100000",
+      "id": "41000000",
       "mode": "deny",
       "tested": "2026-12-10"
     },
@@ -41,7 +41,7 @@
       "title": "Events Manager <= 7.4.3 - Missing Authorization to Account Takeover via OAuth Consent Screen Redirect URI Concealment (client_name Parameter)",
       "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to Missing Authorization leading to Account Takeover in all versions up to, and including, 7.4.3 The vulnerability exists because the bundled OAuth 2.0 authorization server allows unauthenticated dynamic client registration with no host allow-list on redirect URIs, and the consent screen's `collect_params` function passes the attacker-supplied `client_name` parameter through `Support::guess_app_name()` without any sanitization or validation, rendering it verbatim as the trusted-looking application name in the \"Connect \\<client_name\\>\" heading while the actual redirect destination is never displayed to the victim. This makes it possible for unauthenticated attackers to register a malicious OAuth client pointing to an attacker-controlled host, then lure an already-logged-in user into approving a spoofed consent screen on the site's own legitimate domain \u2014 causing WordPress to issue a full, persistent Application Password that is silently delivered to the attacker and authenticates against every REST API endpoint the victim's role permits, resulting in complete account takeover when the victim holds administrator privileges. The issued Application Password is not scope-limited despite the advisory \"events-manager:mcp\" label shown on the consent screen, and it survives a victim-side password reset.",
       "state": "published",
-      "id": "4100020",
+      "id": "41000020",
       "mode": "deny",
       "tested": "2026-12-16"
     },
@@ -62,7 +62,7 @@
       "title": "Members WordPress Plugin 0.2 before 3.3.5 Private Site Authentication Bypass via BuddyPress Registration",
       "description": "Members plugin for WordPress 0.2 before 3.3.5 contains an authentication bypass vulnerability that allows unauthenticated visitors to bypass Private Site mode via BuddyPress registration exemptions. Attackers can request the BuddyPress register or activate screens with content-selecting query variables to read titles and excerpts of hidden posts and pages.",
       "state": "published",
-      "id": "4100010",
+      "id": "41000010",
       "mode": "deny",
       "tested": "2026-12-10"
     },
@@ -83,7 +83,7 @@
       "title": "WordPress WooCommerce Store Toolkit plugin < 2.4.7 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Rymera Web Co WooCommerce Store Toolkit woocommerce-store-toolkit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WooCommerce Store Toolkit: from n/a before 2.4.7.",
       "state": "published",
-      "id": "4100050",
+      "id": "41000050",
       "mode": "deny",
       "tested": "2026-12-16"
     },
@@ -104,7 +104,7 @@
       "title": "WordPress Hustle plugin < 7.8.14.7 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in WPMU DEV Hustle wordpress-popup allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Hustle: from n/a before 7.8.14.7.",
       "state": "published",
-      "id": "4100040",
+      "id": "41000040",
       "mode": "deny",
       "tested": "2026-12-16"
     },
@@ -125,7 +125,7 @@
       "title": "WordPress GiveWP plugin < 4.20.0.2 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Liquid Web / StellarWP GiveWP give allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects GiveWP: from n/a before 4.20.0.2.",
       "state": "published",
-      "id": "4100030",
+      "id": "41000030",
       "mode": "deny",
       "tested": "2026-12-16"
     }
