@@ -10,7 +10,7 @@ Free, open source WAF rules that block attacks on known vulnerabilities in WordP
 | **Works with** | Coraza (tested), ModSecurity v2 and v3 (same syntax, not tested) |
 | **Used together with** | OWASP Core Rule Set (CRS), it covers only what CRS misses |
 | **Built into** | [OpenPanel](https://openpanel.com/) 2.0.36 and newer |
-| **Rule IDs** | `41000000-41099999` |
+| **Rule IDs** | `41000000-41099999` ([reservation requested](https://github.com/owasp-modsecurity/ModSecurity/issues/3847)) |
 | **License** | Apache 2.0 |
 
 ## What is a virtual patch?
@@ -61,6 +61,10 @@ coraza_waf {
 ### ModSecurity (Apache, Nginx)
 
 Include `wordpress.conf` in the same place, after `crs-setup.conf` and before the CRS rules. The rules use ModSecurity v2 syntax and RE2-compatible regular expressions, so they should load in ModSecurity v2 and v3, but we only test them on Coraza.
+
+### Rule IDs
+
+All rules use IDs from `41000000` to `41099999`, so they don't clash with OWASP CRS (`900000-999999`) or your own rules. The range is listed as unused in the ModSecurity Reference Manual, and we asked the ModSecurity project to reserve it for OpenPanel: [owasp-modsecurity/ModSecurity#3847](https://github.com/owasp-modsecurity/ModSecurity/issues/3847).
 
 ### Turn off one rule
 
