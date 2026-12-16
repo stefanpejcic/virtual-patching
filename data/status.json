@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T12:53:42Z",
-  "last_checked": "2026-12-16T12:53:42Z",
+  "generated": "2026-12-16T13:33:01Z",
+  "last_checked": "2026-12-16T13:33:01Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -30480,24 +30480,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150887",
-      "type": "plugin",
-      "slug": "acf-extended",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "0.9.3",
-      "affected_op": "lt",
-      "fixed_version": "0.9.3",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress ACF Extended plugin < 0.9.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in ACF Extended ACF Extended acf-extended allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ACF Extended: from n/a before 0.9.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150888",
       "type": "plugin",
       "slug": "acf-extended",
@@ -33143,6 +33125,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets a visitor submitting a JetFormBuilder form tamper with the value of a field (such as the post status, the post author, or a user-meta key) so the submission does something the form author did not intend \u2014 for example publishing a post that should stay a draft, assigning authorship, or setting a restricted user-meta key via a case/accent variant of its name. There is no malicious payload a firewall could recognise: the request is an ordinary form submission to the plugin's generic submit endpoint, and the only thing wrong is that a field carries a value the form's own co",
+      "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-150887",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.9.3",
+      "affected_op": "lt",
+      "fixed_version": "0.9.3",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress ACF Extended plugin < 0.9.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in ACF Extended ACF Extended acf-extended allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ACF Extended: from n/a before 0.9.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This is a broken-access-control flaw in ACF Extended's public front-end Forms. When an anonymous visitor submits one of these forms, older versions did not restrict the submission to the fields the form actually displayed and did not fully bind/expire the encrypted form token, so a crafted submission could get extra fields processed. The exploit request is an ordinary form submission that carries no distinguishing or injectable payload \u2014 it differs from a genuine visitor submission only in which field keys it contains, a purely semantic difference the plugin must resolve server-side \u2014",
       "tested": "2026-12-16"
     },
     {
