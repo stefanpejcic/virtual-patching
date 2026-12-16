@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-16T22:34:54Z",
-  "last_checked": "2026-12-16T22:34:54Z",
-  "openpanel_version": "2.0.35",
+  "generated": "2026-12-16T23:15:20Z",
+  "last_checked": "2026-12-16T23:15:20Z",
+  "openpanel_version": "2.0.36",
   "rules": [
     {
       "cve": "CVE-2026-109694",
@@ -298,6 +298,32 @@
         "941390"
       ],
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-125002",
+      "type": "plugin",
+      "slug": "simply-static",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.9.5",
+      "affected_op": "le",
+      "fixed_version": "3.9.6",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "Simply Static <= 3.9.5 - Unauthenticated Stored Cross-Site Scripting via Comment Content via HTML-Comment Entity Smuggling",
+      "description": "The Simply Static \u2013 The Static Site Generator plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.9.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to approve the attacker's initial comment (the payload reads as benign text in the WordPress moderation UI because the markup is hidden inside an HTML comment) and subsequently trigger a Simply Static export, which is the plugin's routine workflow.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "932235",
+        "941100",
+        "941110",
+        "941160",
+        "941180"
+      ],
+      "tested": "2026-12-16"
     },
     {
       "cve": "CVE-2026-146672",
@@ -13558,24 +13584,6 @@
       "published": "2026-11-26",
       "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.4.1 - Unauthenticated Stored Cross-Site Scripting via File Upload with <title>-Prefixed HTML Payload",
       "description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'upload-file' parameter in all versions up to, and including, 1.4.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires that the targeted contact form be configured to accept a non-script extension such as .gpx (or any extension outside the HTML/XML/PHP blocklist), and the uploaded file is served without a Content-Type header, causing browsers to MIME-sniff and execute it as text/html.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-125002",
-      "type": "plugin",
-      "slug": "simply-static",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.9.5",
-      "affected_op": "le",
-      "fixed_version": "3.9.6",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "Simply Static <= 3.9.5 - Unauthenticated Stored Cross-Site Scripting via Comment Content via HTML-Comment Entity Smuggling",
-      "description": "The Simply Static \u2013 The Static Site Generator plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.9.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to approve the attacker's initial comment (the payload reads as benign text in the WordPress moderation UI because the markup is hidden inside an HTML comment) and subsequently trigger a Simply Static export, which is the plugin's routine workflow.",
       "state": "testing"
     },
     {
