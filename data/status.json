@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T16:40:56Z",
-  "last_checked": "2026-12-16T16:40:56Z",
+  "generated": "2026-12-16T16:52:13Z",
+  "last_checked": "2026-12-16T16:52:13Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -131,6 +131,28 @@
     }
   ],
   "crs_covered": [
+    {
+      "cve": "CVE-2026-150559",
+      "type": "plugin",
+      "slug": "master-addons",
+      "class": "upload",
+      "score": 9.9,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.2.9",
+      "affected_op": "lt",
+      "fixed_version": "3.2.9",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "WordPress Master Addons for Elementor plugin < 3.2.9 - Arbitrary File Upload vulnerability",
+      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in Pixar Labs Master Addons for Elementor master-addons allows Upload a Web Shell to a Web Server.This issue affects Master Addons for Elementor: from n/a before 3.2.9.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933110"
+      ],
+      "tested": "2026-12-16"
+    },
     {
       "cve": "CVE-2022-0513",
       "type": "plugin",
@@ -1341,24 +1363,6 @@
       "published": "2025-08-20",
       "title": "WordPress ReachShip WooCommerce Multi-Carrier & Conditional Shipping <= 4.3.1 - Arbitrary File Upload Vulnerability",
       "description": "Unrestricted Upload of File with Dangerous Type vulnerability in ELEXtensions ReachShip WooCommerce Multi-Carrier & Conditional Shipping elex-reachship-multi-carrier-conditional-shipping allows Using Malicious Files.This issue affects ReachShip WooCommerce Multi-Carrier & Conditional Shipping: from n/a through <= 4.3.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-150559",
-      "type": "plugin",
-      "slug": "master-addons",
-      "class": "upload",
-      "score": 9.9,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.2.9",
-      "affected_op": "lt",
-      "fixed_version": "3.2.9",
-      "first_seen": "2026-12-16",
-      "published": "2026-12-16",
-      "title": "WordPress Master Addons for Elementor plugin < 3.2.9 - Arbitrary File Upload vulnerability",
-      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in Pixar Labs Master Addons for Elementor master-addons allows Upload a Web Shell to a Web Server.This issue affects Master Addons for Elementor: from n/a before 3.2.9.",
       "state": "testing"
     },
     {
