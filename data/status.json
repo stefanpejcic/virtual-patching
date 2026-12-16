@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T20:34:26Z",
-  "last_checked": "2026-12-16T20:34:26Z",
+  "generated": "2026-12-16T21:17:46Z",
+  "last_checked": "2026-12-16T21:17:46Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -7051,24 +7051,6 @@
       "published": "2026-12-09",
       "title": "WP STAGING < 4.22.0 - Unauthenticated RCE via Reopened Installer on Deleted Staging Site",
       "description": "The WP STAGING  WordPress plugin before 4.22.0 does not make a staging copy non-bootable when it deletes the copy's database tables, so WordPress core's installer becomes reachable again on the still web-served copy, allowing unauthenticated visitors to reinstall the copy with credentials of their choosing and, since the copy shares the live site's database credentials and sits inside the live web root, execute arbitrary PHP on the server hosting the live site. The exposed state persists when an administrator deletes a staging site while keeping its folder, and exists transiently during a full delete between the table removal and the file removal.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-121654",
-      "type": "plugin",
-      "slug": "complianz-gdpr",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.5.8",
-      "affected_op": "le",
-      "fixed_version": "7.5.9",
-      "first_seen": "2026-12-12",
-      "published": "2026-12-12",
-      "title": "Complianz | GDPR/CCPA Cookie Consent <= 7.5.8 - Unauthenticated Arbitrary File Read via Google Maps Placeholder Downloader and ImageMagick SVG text: Coder",
-      "description": "The Complianz | GDPR/CCPA Cookie Consent plugin for WordPress is vulnerable to unauthenticated Arbitrary File Read in versions up to, and including, 7.5.8 The cookie-blocker output filter scans rendered HTML for images with a regex but allows '|' as a quote delimiter. An unauthenticated user can submit a comment whose author name carries a pipe-quoted carrier URL. When the captured URL contains a google-maps service marker and the unanchored substring maps.googleapis.com/maps/api/staticmap, cmplz_download_to_site() fetches the attacker's server bytes server-side (no MIME check) and cmplz_create_webp() hands them to wp_get_image_editor()->save(image/webp). On an ImageMagick-6 stack with the SVG coder enabled, Imagick decodes the attacker SVG by magic bytes and its <image xlink:href=\"text:/path\"> renders the named local file's text into a web-served .webp, which the unauthenticated attacker then fetches and reads/OCRs. This allows an attacker to read arbitrary files on the server.",
       "state": "testing"
     },
     {
@@ -32098,6 +32080,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-121654",
+      "type": "plugin",
+      "slug": "complianz-gdpr",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.5.8",
+      "affected_op": "le",
+      "fixed_version": "7.5.9",
+      "first_seen": "2026-12-12",
+      "published": "2026-12-12",
+      "title": "Complianz | GDPR/CCPA Cookie Consent <= 7.5.8 - Unauthenticated Arbitrary File Read via Google Maps Placeholder Downloader and ImageMagick SVG text: Coder",
+      "description": "The Complianz | GDPR/CCPA Cookie Consent plugin for WordPress is vulnerable to unauthenticated Arbitrary File Read in versions up to, and including, 7.5.8 The cookie-blocker output filter scans rendered HTML for images with a regex but allows '|' as a quote delimiter. An unauthenticated user can submit a comment whose author name carries a pipe-quoted carrier URL. When the captured URL contains a google-maps service marker and the unanchored substring maps.googleapis.com/maps/api/staticmap, cmplz_download_to_site() fetches the attacker's server bytes server-side (no MIME check) and cmplz_create_webp() hands them to wp_get_image_editor()->save(image/webp). On an ImageMagick-6 stack with the SVG coder enabled, Imagick decodes the attacker SVG by magic bytes and its <image xlink:href=\"text:/path\"> renders the named local file's text into a web-served .webp, which the unauthenticated attacker then fetches and reads/OCRs. This allows an attacker to read arbitrary files on the server.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-16"
     },
     {
       "cve": "CVE-2026-132624",
