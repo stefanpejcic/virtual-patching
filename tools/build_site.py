@@ -12,8 +12,9 @@ data = open(RULES, 'rb').read()
 text = data.decode('utf-8')
 
 # one entry per rule group: first line of a chain carries id, msg, tags
+# (join backslash-continued lines first, the id is often not on the SecRule line itself)
 rules = []
-for line in text.splitlines():
+for line in re.sub(r'\\\r?\n[ \t]*', '', text).splitlines():
     if not line.startswith('SecRule') and not line.startswith('SecAction'):
         continue
     m = re.search(r'\bid:(\d+)', line)
