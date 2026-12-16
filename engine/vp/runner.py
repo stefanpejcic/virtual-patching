@@ -199,7 +199,7 @@ def shape_variants(case):
 
 
 def crs_rule_ids():
-    """CRS rule ids from the last audit log transaction (excluding our 41xxxxx)."""
+    """CRS rule ids from the last audit log transaction (excluding our 410xxxxx)."""
     if not os.path.exists(AUDIT):
         return []
     last = [l for l in open(AUDIT).read().splitlines() if l.strip()][-1:]

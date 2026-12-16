@@ -2,7 +2,7 @@
 # Run the AI rule-writer for one CVE: prepare context, run claude -p, adjudicate with runner.py.
 # usage: ai_rule.sh <CVE> <slug> <vulnerable> <fixed> [rule-id-base]
 set -uo pipefail   # not -e: the context build is best-effort (svn diff errors on added/removed files)
-CVE="${1:?CVE}"; SLUG="${2:?slug}"; VULN="${3:?vuln}"; FIXED="${4:?fixed}"; IDBASE="${5:-4100000}"
+CVE="${1:?CVE}"; SLUG="${2:?slug}"; VULN="${3:?vuln}"; FIXED="${4:?fixed}"; IDBASE="${5:-41000000}"
 HERE=$HOME/vp
 WORK=$HERE/ai/$CVE
 mkdir -p "$WORK"

@@ -21,6 +21,10 @@ VERDICTS = os.path.join(VP, 'out', 'verdicts.json')
 RULES_OUT = os.path.join(VP, 'out', 'rules')
 REPO_RULES = os.path.join(HOME, 'virtual-patching', 'rules', 'wordpress.conf')
 LIMIT_RE = re.compile(r"hit your .{0,20}limit|usage limit|rate limit|limit · resets|credit balance", re.I)
+# our rule ids: 41,000,000-41,099,999. The first rules used 4,100,000-4,199,999, which is reserved for Fastly.
+ID_BASE = 41000000
+ID_RE = re.compile(r'\bid:(410\d{5})\b')
+OLD_ID_RE = re.compile(r'\b(id:)(41\d{5})\b')
 RUNNER_VERDICTS = {'rule-verified', 'crs-covered', 'cannot-reproduce', 'rule-failed', 'needs-rule', 'fix-mismatch'}
 
 
@@ -90,7 +94,30 @@ def set_status(c, cve, status, reason):
     c.commit()
 
 
+def new_id(old):
+    return str(ID_BASE + int(old) - 4100000)
+
+
+def renumber(text):
+    return OLD_ID_RE.sub(lambda m: m[1] + new_id(m[2]), text)
+
+
+def migrate_ids():
+    """Move rules and verdicts still on the old id range to the new one (no-op once done). Without this
+    assemble.py would put the old ids back into the repo."""
+    for f in glob.glob(os.path.join(RULES_OUT, '*.conf')) + glob.glob(os.path.join(VP, 'cases', '*.conf')):
+        old = open(f).read()
+        new = renumber(old)
+        if new != old:
+            open(f, 'w').write(new)
+            print('renumbered', f)
+    for v in load_verdicts():
+        if re.fullmatch(r'41\d{5}', str(v.get('rule_id') or '')):
+            save_verdict({'cve': v['cve'], 'rule_id': new_id(v['rule_id'])})
+
+
 def sync():
+    migrate_ids()
     c = db()
     for v in load_verdicts():
         r = c.execute('SELECT status FROM cves WHERE cve=?', (v['cve'],)).fetchone()
@@ -104,8 +131,8 @@ def next_id_base():
     ids = []
     for f in [REPO_RULES] + glob.glob(os.path.join(RULES_OUT, '*.conf')):
         if os.path.exists(f):
-            ids += [int(x) for x in re.findall(r'\bid:(41\d{5})\b', open(f).read())]
-    base = max(ids) + 1 if ids else 4100000
+            ids += [int(x) for x in ID_RE.findall(renumber(open(f).read()))]
+    base = max(ids) + 1 if ids else ID_BASE
     return (base + 9) // 10 * 10
 
 
@@ -188,7 +215,7 @@ def finish(cve):
         rule = os.path.join(VP, 'cases', cve + '.conf')
         os.makedirs(RULES_OUT, exist_ok=True)
         open(os.path.join(RULES_OUT, cve + '.conf'), 'w').write(open(rule).read())
-        ids = re.findall(r'\bid:(41\d{5})\b', open(rule).read())
+        ids = ID_RE.findall(open(rule).read())
         mode = 'deny' if re.search(r'\bdeny\b', open(rule).read()) else 'pass'
         save_verdict({'cve': cve, 'rule_id': ids[0] if ids else None, 'mode': mode})
     set_status(c, cve, verdict, reason)
