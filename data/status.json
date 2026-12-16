@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T02:45:30Z",
-  "last_checked": "2026-12-16T02:45:30Z",
+  "generated": "2026-12-16T08:31:29Z",
+  "last_checked": "2026-12-16T08:31:29Z",
   "openpanel_version": "2.0.35",
   "rules": [
     {
@@ -30561,6 +30561,24 @@
       "published": "2026-03-18",
       "title": "WordPress Contextual Related Posts plugin < 4.2.2 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Ajay Contextual Related Posts contextual-related-posts allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Contextual Related Posts: from n/a through < 4.2.2.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-150996",
+      "type": "plugin",
+      "slug": "rometheme-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.0.3",
+      "affected_op": "lt",
+      "fixed_version": "3.0.3",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "WordPress RTMKit plugin < 3.0.3 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Rometheme RTMKit rometheme-for-elementor allows Code Injection.This issue affects RTMKit: from n/a before 3.0.3.",
       "state": "testing"
     },
     {
