@@ -1,71 +1,132 @@
-# AI Virtual Patching for WordPress
+# OpenPanel Rule Set: WAF rules for WordPress vulnerabilities
 
-AI-generated WAF rules that block exploitation of known vulnerabilities in WordPress core, plugins and themes, until the site is updated.
+Free, open source WAF rules that block attacks on known vulnerabilities in WordPress plugins, themes and core until the site is updated. Each rule is a **virtual patch** for one CVE, written by AI and published only after it stopped the real exploit in a test. The rules work with [Coraza](https://coraza.io/) and use ModSecurity syntax, next to the [OWASP Core Rule Set](https://coreruleset.org/).
 
-Live site and vulnerability database: **https://virtual-patching.openpanel.com**
+**[All rules and tested CVEs](https://openpanel.com/security/ruleset/)** · [CVE lookup](https://openpanel.com/security/ruleset/cve/) · [Documentation](https://openpanel.com/docs/admin/security/waf/#openpanel-rule-set) · [Download wordpress.conf](https://virtual-patching.openpanel.com/wordpress.conf)
 
-The ruleset is built by an automated pipeline, **hourly**, from public data only. For each CVE, AI writes the rule and a separate AI step verifies it before and after — confirming the rule actually stops the exploit and does not break normal use:
-
-1. new CVEs from the [CVE List](https://github.com/CVEProject/cvelistV5) for WordPress core, plugins and themes — the **daily feed is the priority**, followed by a backlog of the plugins and themes actually in use on OpenPanel sites,
-2. the code change that fixed the vulnerability (wordpress.org SVN / Trac changesets),
-3. a check that the generic [OWASP Core Rule Set](https://github.com/coreruleset/coreruleset) does **not** already block the attack — if it does, no rule is written, so the ruleset only covers what CRS misses,
-4. AI writes a rule for that specific change,
-5. the rule is tested against the **vulnerable** and the **fixed** version of the plugin in a disposable WordPress install (with the real OWASP CRS loaded), and AI verifies the result:
-   - the attack must reach the vulnerable code **before** the rule (proven, e.g. a time-based payload that measurably runs, or a marker in the response),
-   - the attack must be blocked **after** the rule is loaded,
-   - normal use of the plugin must still pass.
-
-Logic or state flaws where the malicious request is indistinguishable from a legitimate one cannot be virtually patched at the HTTP layer; these are marked *not applicable* rather than given a rule.
-
-Only free plugins and themes from wordpress.org are covered, because the fix has to be verifiable.
-
-Every CVE the pipeline looks at is tracked on the site in one of four lists — **published** (a rule shipped), **in testing** (queued), **awaiting a fix** (no upstream fix yet), or **already blocked by OWASP CRS** — each with its own detail page.
-
-## Files
-
-| Path | What |
+| | |
 |---|---|
-| `rules/wordpress.conf` | the ruleset |
-| `data/status.json` | machine-readable state of every tracked CVE (what feeds the site) |
-| `evidence/<CVE>.json` | per-CVE record of what was done and how it was verified (env versions, request shape, history) — updated when a false-positive report leads to a change |
-| `docs/manifest.md` | format of the release manifest that servers use to check for updates |
+| **Protects** | WordPress core, and plugins and themes that are free on wordpress.org |
+| **Works with** | Coraza (tested), ModSecurity v2 and v3 (same syntax, not tested) |
+| **Used together with** | OWASP Core Rule Set (CRS), it covers only what CRS misses |
+| **Built into** | [OpenPanel](https://openpanel.com/) 2.0.36 and newer |
+| **Rule IDs** | `41000000-41099999` |
+| **License** | Apache 2.0 |
 
-## Usage
+## What is a virtual patch?
+
+A virtual patch is a firewall rule that blocks the request used to exploit a known vulnerability. The plugin's code doesn't change, so the site is protected while the update isn't installed yet. It doesn't replace the update.
+
+## Why not only the OWASP Core Rule Set?
+
+Use both. CRS recognizes attacks by how they look, like SQL in a parameter. Many WordPress vulnerabilities have nothing to recognize: a missing permission check is exploited with a request that looks ordinary. These rules know which request of which plugin that is.
+
+When CRS already blocks an attack on its own, we don't write a rule and only [list the CVE as covered](https://openpanel.com/security/ruleset/#cves-crs).
+
+## How to use the rules
 
 ### OpenPanel
 
-From OpenPanel 2.0.36 the rules are built in as the **OpenPanel Rule Set** and are on by default for domains with the WordPress app profile in the Web Firewall. Manage them in OpenAdmin > Security > Web firewall or with `opencli waf ruleset`. Servers check for a new release once a day, verify its SHA-256 checksum, validate the web server config and keep the previous rules if anything fails.
+There is nothing to install. From version 2.0.36, every domain with the WordPress profile in the [Web Firewall](https://openpanel.com/docs/panel/security/waf/#app-profiles) uses the rules, and the server checks for new ones once a day. A download has to match its SHA-256 checksum and pass the web server's config check, otherwise the previous rules stay.
 
-### Caddy + Coraza
+Administrators manage them in OpenAdmin > Security > [Web firewall](https://openpanel.com/docs/admin/security/waf/#openpanel-rule-set) or from the terminal with [`opencli waf ruleset`](https://openpanel.com/docs/opencli/waf/#openpanel-rule-set):
 
-Include the ruleset after `crs-setup.conf` and **before** the CRS rules, so a matching request is blocked by the specific rule (with the CVE in the log) instead of the generic anomaly score:
+```bash
+opencli waf ruleset          # version, number of rules, domains that use them
+opencli waf ruleset update   # check for new rules now
+opencli waf ruleset disable  # stop using them on the server
+```
+
+### Caddy with Coraza
+
+Download the rules:
+
+```bash
+curl -fsSLO https://virtual-patching.openpanel.com/wordpress.conf
+```
+
+Load them after `crs-setup.conf` and **before** the CRS rules, so the log shows the CVE instead of a generic anomaly score:
 
 ```
 coraza_waf {
     directives `
         Include /path/to/coreruleset/crs-setup.conf
-        Include /path/to/virtual-patching/rules/wordpress.conf
+        Include /path/to/openpanel-ruleset/wordpress.conf
         Include /path/to/coreruleset/rules/*.conf
         SecRuleEngine On
     `
 }
 ```
 
-### ModSecurity
+### ModSecurity (Apache, Nginx)
 
-The rules use ModSecurity v2 syntax and RE2-compatible regular expressions, so they generally work with ModSecurity v2 and v3 too. They are only tested on Coraza.
+Include `wordpress.conf` in the same place, after `crs-setup.conf` and before the CRS rules. The rules use ModSecurity v2 syntax and RE2-compatible regular expressions, so they should load in ModSecurity v2 and v3, but we only test them on Coraza.
 
-## Rules
+### Turn off one rule
 
-- IDs `41000000-41099999`
-- every rule is tagged `virtual-patching` and with its CVE, e.g. `CVE-2026-12345`, so a single patch can be turned off with `SecRuleRemoveByTag CVE-2026-12345`
-- blocking rules use an explicit `deny,status:403` and do not depend on the CRS anomaly score
-- a rule whose effect could not be proven on the vulnerable version is shipped in detection mode (`pass,log`) until it is
+Every rule is tagged with its CVE:
 
-## False positives
+```
+SecRuleRemoveByTag CVE-2026-12345
+```
 
-Open an issue with the rule ID, the request (method, path, parameter names) and the plugin version. Please do not include cookies or personal data.
+`SecRuleRemoveById` with the rule ID works too. In OpenPanel, click **Disable rule** next to the blocked request.
+
+## How a rule is made
+
+The pipeline runs around the clock and uses only public data:
+
+1. **A CVE is published.** New CVEs come from the [CVE List](https://github.com/CVEProject/cvelistV5) and go first, followed by older ones in plugins and themes used on OpenPanel servers.
+2. **The fix is compared.** AI reads the code change that fixed the vulnerability, from wordpress.org SVN or Trac.
+3. **The attack is reproduced** on the vulnerable version, in a disposable WordPress install.
+4. **OWASP CRS goes first.** If it already blocks the attack, no rule is written.
+5. **AI writes a narrow rule** for that plugin's own endpoint and parameters.
+6. **The rule is tested** on the vulnerable and the fixed version. The attack has to work without the rule and fail with it, and normal use of the plugin has to keep working.
+
+A rule whose effect could not be proven on the vulnerable version only logs (`pass,log`) and doesn't block.
+
+Every CVE we look at is public, including the ones without a rule and why: [published](https://openpanel.com/security/ruleset/#cves-published), [blocked by OWASP CRS](https://openpanel.com/security/ruleset/#cves-crs), [in testing](https://openpanel.com/security/ruleset/#cves-testing), [awaiting a fix](https://openpanel.com/security/ruleset/#cves-awaiting) and [no rule](https://openpanel.com/security/ruleset/#cves-reviewed).
+
+## FAQ
+
+### Is it free?
+
+Yes. The rules, the test results and the pipeline are open source under the Apache 2.0 license, and you can use them on any server, with or without OpenPanel.
+
+### Do I still have to update the plugin?
+
+Yes. A rule blocks the known way to exploit the vulnerability, the update removes the vulnerability.
+
+### Can a rule block normal visitors?
+
+Each rule matches one plugin's own endpoint and parameters, and normal use of the plugin is tested before it's published. If one still blocks something it shouldn't, turn it off and [open an issue](https://github.com/stefanpejcic/virtual-patching/issues).
+
+### Why do some CVEs get no rule?
+
+Sometimes the attack is the same request a normal visitor or editor sends, and a firewall can't tell them apart. The only fix is the update.
+
+### Are paid plugins covered?
+
+No. A rule is tested on the vulnerable and the fixed version, so both have to be available on wordpress.org.
+
+### How do I check if a CVE is covered?
+
+Enter it in the [CVE lookup](https://openpanel.com/security/ruleset/cve/), or search [`data/status.json`](data/status.json).
+
+## Files and data
+
+| Path | What it is |
+|---|---|
+| [`rules/wordpress.conf`](rules/wordpress.conf) | the rules |
+| [`data/status.json`](data/status.json) | every tracked CVE and its state, as JSON |
+| [`evidence/`](evidence) | a test record for each verified CVE: versions, the request and the result |
+| [`docs/manifest.md`](docs/manifest.md) | the release manifest servers read to check for updates |
+| [`engine/`](engine) | the pipeline that writes and tests the rules |
+
+## Report a false positive
+
+[Open an issue](https://github.com/stefanpejcic/virtual-patching/issues) with the rule ID, the request (method, path, parameter names) and the plugin version. Please don't include cookies or personal data.
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE). Made by [OpenPanel](https://openpanel.com/), the hosting panel that gives every user their own containers. See [its other security features](https://openpanel.com/features/security/).
