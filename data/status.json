@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T11:47:44Z",
-  "last_checked": "2026-12-17T11:47:44Z",
+  "generated": "2026-12-17T12:31:50Z",
+  "last_checked": "2026-12-17T12:31:50Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -32631,6 +32631,27 @@
       "result": "Could not reproduce",
       "reason": "This flaw is in Tutor LMS Pro, the paid add-on, not the free \"tutor\" plugin published on WordPress.org. The vulnerable feature \u2014 a student submitting assignment answers that are later deserialized when an administrator runs an export with \"Keep user data\" \u2014 only exists in the Pro version, so the attack cannot be performed or observed on the free plugin available for testing. It also only has any effect if a separate vulnerable plugin or theme supplies a usable object-injection chain, and it still requires an administrator to launch the export, neither of which can be exercise",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-150851",
+      "type": "plugin",
+      "slug": "simply-static",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.9.6",
+      "affected_op": "lt",
+      "fixed_version": "3.9.6",
+      "first_seen": "2026-12-17",
+      "published": "2026-12-17",
+      "title": "WordPress Simply Static plugin < 3.9.6 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Patrick Posner Simply Static simply-static allows Stored XSS.This issue affects Simply Static: from n/a before 3.9.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This stored XSS lives entirely inside Simply Static's static-site generator, not in any web request. The plugin decoded HTML entities too aggressively while building the static copy of the site, so ordinary entity-encoded text that was already saved in your content (for example \"&lt;script&gt;\") could be turned into a live script tag in the exported pages. The attacker's input is identical to perfectly legitimate content \u2014 encoded text is the normal, safe way to store such characters \u2014 and the problem only occurs later on the server when the static export runs, so there is no distingu",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-134748",
