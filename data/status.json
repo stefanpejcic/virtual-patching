@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T20:38:52Z",
-  "last_checked": "2026-12-17T20:38:52Z",
+  "generated": "2026-12-17T21:59:14Z",
+  "last_checked": "2026-12-17T21:59:14Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -147,6 +147,27 @@
       "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.0.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload reaches storage without authentication by submitting a comment whose body contains HTML written as character entities, which WordPress core's wp_notify_moderator() decodes into real HTML tags before Check & Log Email intercepts and stores the email body via wp_kses_post(). Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "published",
       "id": "41000100",
+      "mode": "deny",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-141032",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "sqli",
+      "score": 5.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.2",
+      "affected_op": "lt",
+      "fixed_version": "4.0.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Product Filter by WBW plugin < 4.0.2 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Blind SQL Injection.This issue affects Product Filter by WBW: from n/a before 4.0.2.",
+      "state": "published",
+      "id": "41000120",
       "mode": "deny",
       "tested": "2026-12-17"
     },
@@ -22718,24 +22739,6 @@
       "published": "2026-11-18",
       "title": "Kirki <= 6.4.1 - Missing Authorization to Unauthenticated Sensitive User Data Exposure via Editor-Preview-Token on AJAX 'get-dynamic-content-batch' / 'get-collection-batch'",
       "description": "The Kirki - Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Unauthorized Data Access in versions up to, and including, 6.4.1 via the `kirki_post_apis` AJAX action's `get-dynamic-content-batch` and `get-collection-batch` endpoints. This is due to the plugin opening these resolvers behind a site-wide, resource-unbound preview token (`EditorPreview::has_valid_token()`) that is NOT bound to the specific page the administrator intended to share, combined with the absence of any `list_users` or `can_user_read_post()` capability check inside `HelperFunctions::get_user_dynamic_content()` and `Collection::get_collection_batch()` \u2014 the equivalent checks ARE present on the plugin's own REST route (`FrontendRESTController::get_item_permissions_check()`). This makes it possible for unauthenticated attackers holding any valid read-only share link to extract from the entire user table every user's `user_email`, `first_name`, `last_name`, `nickname`, `registered_date`, arbitrary string-valued `user_meta` (including custom keys such as `billing_phone`), and the e-mail address of every approved commenter \u2014 information that WordPress itself withholds from anonymous readers (served only in the `edit` context behind `list_users`).",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-141032",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "sqli",
-      "score": 5.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.2",
-      "affected_op": "lt",
-      "fixed_version": "4.0.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Product Filter by WBW plugin < 4.0.2 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Blind SQL Injection.This issue affects Product Filter by WBW: from n/a before 4.0.2.",
       "state": "testing"
     },
     {
