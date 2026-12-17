@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-17T15:25:16Z",
-  "last_checked": "2026-12-17T15:25:16Z",
-  "openpanel_version": "2.0.36",
+  "generated": "2026-12-17T16:12:33Z",
+  "last_checked": "2026-12-17T16:12:33Z",
+  "openpanel_version": "2.0.37",
   "rules": [
     {
       "cve": "CVE-2026-109694",
@@ -483,6 +483,30 @@
         "941110",
         "941160",
         "941390"
+      ],
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-138488",
+      "type": "plugin",
+      "slug": "unlimited-elements-for-elementor",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.0.30",
+      "affected_op": "lt",
+      "fixed_version": "2.0.30",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Unlimited Elements For Elementor (Free Widgets, Addons, Templates) plugin < 2.0.30 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Unlimited Elements Unlimited Elements For Elementor (Free Widgets, Addons, Templates) unlimited-elements-for-elementor allows Stored XSS.This issue affects Unlimited Elements For Elementor (Free Widgets, Addons, Templates): from n/a before 2.0.30.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941110",
+        "941160"
       ],
       "tested": "2026-12-17"
     }
@@ -13844,24 +13868,6 @@
       "published": "2026-12-05",
       "title": "WordPress Bosa theme < 1.7.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bosa Themes Bosa bosa allows Stored XSS.This issue affects Bosa: from n/a before 1.7.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-138488",
-      "type": "plugin",
-      "slug": "unlimited-elements-for-elementor",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.0.30",
-      "affected_op": "lt",
-      "fixed_version": "2.0.30",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Unlimited Elements For Elementor (Free Widgets, Addons, Templates) plugin < 2.0.30 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Unlimited Elements Unlimited Elements For Elementor (Free Widgets, Addons, Templates) unlimited-elements-for-elementor allows Stored XSS.This issue affects Unlimited Elements For Elementor (Free Widgets, Addons, Templates): from n/a before 2.0.30.",
       "state": "testing"
     },
     {
