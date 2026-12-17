@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T13:53:02Z",
-  "last_checked": "2026-12-17T13:53:02Z",
+  "generated": "2026-12-17T14:15:10Z",
+  "last_checked": "2026-12-17T14:15:10Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -414,6 +414,31 @@
         "941390"
       ],
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-136026",
+      "type": "plugin",
+      "slug": "give",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.20.0",
+      "affected_op": "lt",
+      "fixed_version": "4.20.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress GiveWP plugin < 4.20.0 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP GiveWP give allows Stored XSS.This issue affects GiveWP: from n/a before 4.20.0.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941110",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-17"
     }
   ],
   "awaiting_fix": [
@@ -13737,24 +13762,6 @@
       "published": "2026-12-05",
       "title": "WordPress Envira Photo Gallery plugin < 1.17.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive Envira Photo Gallery envira-gallery-lite allows Stored XSS.This issue affects Envira Photo Gallery: from n/a before 1.17.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136026",
-      "type": "plugin",
-      "slug": "give",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.20.0",
-      "affected_op": "lt",
-      "fixed_version": "4.20.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress GiveWP plugin < 4.20.0 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP GiveWP give allows Stored XSS.This issue affects GiveWP: from n/a before 4.20.0.",
       "state": "testing"
     },
     {
