@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T00:06:33Z",
-  "last_checked": "2026-12-17T00:06:33Z",
+  "generated": "2026-12-17T01:27:04Z",
+  "last_checked": "2026-12-17T01:27:04Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -10146,24 +10146,6 @@
       "published": "2026-03-25",
       "title": "WordPress Automated FedEx live/manual rates with shipping labels plugin <= 5.1.9 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Aarsiv Groups Automated FedEx live/manual rates with shipping labels a2z-fedex-shipping allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Automated FedEx live/manual rates with shipping labels: from n/a through <= 5.1.9.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-137141",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.6",
-      "affected_op": "le",
-      "fixed_version": "1.5.7",
-      "first_seen": "2026-12-04",
-      "published": "2026-12-02",
-      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.6 - Unauthenticated Stored Cross-Site Scripting via Form Field Values",
-      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'your-name (any CF7 text field)' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful execution requires ThickBox to be enqueued on admin pages, as occurs when Elementor or Image Optimization by Elementor is active, since the reconstructed viewport-covering anchor element relies on ThickBox's delegated click handler to inject the payload from the decoded title attribute as raw HTML into the administrator's DOM.",
       "state": "testing"
     },
     {
@@ -32232,6 +32214,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-137141",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.6",
+      "affected_op": "le",
+      "fixed_version": "1.5.7",
+      "first_seen": "2026-12-04",
+      "published": "2026-12-02",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.6 - Unauthenticated Stored Cross-Site Scripting via Form Field Values",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'your-name (any CF7 text field)' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful execution requires ThickBox to be enqueued on admin pages, as occurs when Elementor or Image Optimization by Elementor is active, since the reconstructed viewport-covering anchor element relies on ThickBox's delegated click handler to inject the payload from the decoded title attribute as raw HTML into the administrator's DOM.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This is a stored cross-site scripting flaw in the \"Contact Form Entries\" plugin. A visitor can put a crafted value into a normal contact-form field (for example \"Your Name\"); when a site administrator later opens that saved entry, the plugin fails to escape the value correctly and, with ThickBox present on the admin screen, the value can run as script in the administrator's browser. The flaw is real, but it can only be demonstrated inside a real JavaScript-capable browser as an administrator viewing the entry (the malicious value is only decoded and executed by ThickBox's cli",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-116760",
