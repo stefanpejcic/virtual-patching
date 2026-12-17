@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T01:27:04Z",
-  "last_checked": "2026-12-17T01:27:04Z",
+  "generated": "2026-12-17T01:39:57Z",
+  "last_checked": "2026-12-17T01:39:57Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -44,6 +44,27 @@
       "id": "41000020",
       "mode": "deny",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-138541",
+      "type": "plugin",
+      "slug": "qi-blocks",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.5.7",
+      "affected_op": "lt",
+      "fixed_version": "1.5.7",
+      "first_seen": "2026-12-11",
+      "published": "2026-12-11",
+      "title": "WordPress Qi Blocks plugin < 1.5.7 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Qode Interactive Qi Blocks qi-blocks allows Stored XSS.This issue affects Qi Blocks: from n/a before 1.5.7.",
+      "state": "published",
+      "id": "41000060",
+      "mode": "deny",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-145178",
@@ -18228,24 +18249,6 @@
       "published": "2026-11-26",
       "title": "WordPress Ultimate Member plugin <= 2.14.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Ultimate Member Ultimate Member ultimate-member allows Reflected XSS.This issue affects Ultimate Member: from n/a through 2.14.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-138541",
-      "type": "plugin",
-      "slug": "qi-blocks",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.5.7",
-      "affected_op": "lt",
-      "fixed_version": "1.5.7",
-      "first_seen": "2026-12-11",
-      "published": "2026-12-11",
-      "title": "WordPress Qi Blocks plugin < 1.5.7 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Qode Interactive Qi Blocks qi-blocks allows Stored XSS.This issue affects Qi Blocks: from n/a before 1.5.7.",
       "state": "testing"
     },
     {
