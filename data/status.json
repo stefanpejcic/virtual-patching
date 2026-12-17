@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T17:13:48Z",
-  "last_checked": "2026-12-17T17:13:48Z",
+  "generated": "2026-12-17T17:52:08Z",
+  "last_checked": "2026-12-17T17:52:08Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -13820,24 +13820,6 @@
       "published": "2026-10-04",
       "title": "WordPress WP Statistics plugin <= 14.16.14 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VeronaLabs WP Statistics wp-statistics allows Reflected XSS.This issue affects WP Statistics: from n/a through 14.16.14.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-135987",
-      "type": "plugin",
-      "slug": "nextgen-gallery",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.6.0",
-      "affected_op": "lt",
-      "fixed_version": "4.6.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress NextGEN Gallery plugin < 4.6.0 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive NextGEN Gallery nextgen-gallery allows Stored XSS.This issue affects NextGEN Gallery: from n/a before 4.6.0.",
       "state": "testing"
     },
     {
@@ -32290,6 +32272,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "This is a stored cross-site scripting flaw in WP ULike's \"Top Content\" block and most-liked widgets. Visitor-supplied text such as a comment author name, post title, or display name could contain shortcode brackets that the plugin later re-processed as a shortcode when the list was displayed, leading to script execution. The dangerous content enters through a perfectly ordinary, public action (posting a comment) whose brackets and text are indistinguishable from legitimate comments, and the harm only appears later when the plugin renders its own listing, so a firewall has no attacker",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-135987",
+      "type": "plugin",
+      "slug": "nextgen-gallery",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.6.0",
+      "affected_op": "lt",
+      "fixed_version": "4.6.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress NextGEN Gallery plugin < 4.6.0 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive NextGEN Gallery nextgen-gallery allows Stored XSS.This issue affects NextGEN Gallery: from n/a before 4.6.0.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This is a stored cross-site scripting flaw in NextGEN Gallery's admin management screens. Gallery, album and image fields (such as titles and descriptions) are saved as entered and then displayed unsafely by the plugin's admin interface in the browser, so a crafted value runs script when a logged-in administrator later opens that screen. The flaw and its fix are entirely inside the plugin's browser-side (React) admin code; the server never sends the payload back in a page it renders, so it cannot be demonstrated or detected over plain HTTP in this test harness, and a WAF cann",
       "tested": "2026-12-17"
     },
     {
