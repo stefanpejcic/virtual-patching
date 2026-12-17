@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T12:31:50Z",
-  "last_checked": "2026-12-17T12:31:50Z",
+  "generated": "2026-12-17T12:49:17Z",
+  "last_checked": "2026-12-17T12:49:17Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13809,24 +13809,6 @@
       "published": "2026-12-05",
       "title": "WordPress WP Responsive Tabs horizontal vertical and accordion Tabs plugin < 1.6.32 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nks WP Responsive Tabs horizontal vertical and accordion Tabs responsive-horizontal-vertical-and-accordion-tabs allows Stored XSS.This issue affects WP Responsive Tabs horizontal vertical and accordion Tabs: from n/a before 1.6.32.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-138057",
-      "type": "plugin",
-      "slug": "jeg-elementor-kit",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.3.2",
-      "affected_op": "lt",
-      "fixed_version": "3.3.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Jeg Kit for Elementor plugin < 3.3.2 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jegtheme Jeg Kit for Elementor jeg-elementor-kit allows Stored XSS.This issue affects Jeg Kit for Elementor: from n/a before 3.3.2.",
       "state": "testing"
     },
     {
@@ -32336,6 +32318,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This flaw is in W3 Total Cache's Google Drive CDN authorization return flow. An attacker-crafted set of OAuth \"oa_*\" values can only be turned into page output or saved into the plugin's settings after the plugin has first made a successful live call to Google's Drive API (listing/reading the Drive folders) using those values. That external Google service is not reachable from this isolated test environment, so the vulnerable code path never executes here and the exploit cannot be demonstrated. On top of that, the one place the plugin echoes any of these values back into the",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-138057",
+      "type": "plugin",
+      "slug": "jeg-elementor-kit",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.3.2",
+      "affected_op": "lt",
+      "fixed_version": "3.3.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Jeg Kit for Elementor plugin < 3.3.2 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jegtheme Jeg Kit for Elementor jeg-elementor-kit allows Stored XSS.This issue affects Jeg Kit for Elementor: from n/a before 3.3.2.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-17"
     },
     {
