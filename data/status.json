@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-16T23:40:36Z",
-  "last_checked": "2026-12-16T23:40:36Z",
+  "generated": "2026-12-17T00:06:33Z",
+  "last_checked": "2026-12-17T00:06:33Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -10218,24 +10218,6 @@
       "published": "2026-04-17",
       "title": "WP Statistics <= 14.16.4 - Unauthenticated Stored Cross-Site Scripting via 'utm_source' Parameter",
       "description": "The WP Statistics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'utm_source' parameter in all versions up to, and including, 14.16.4. This is due to insufficient input sanitization and output escaping. The plugin's referral parser copies the raw utm_source value into the source_name field when a wildcard channel domain matches, and the chart renderer later inserts this value into legend markup via innerHTML without escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in admin pages that will execute whenever an administrator accesses the Referrals Overview or Social Media analytics pages.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-130325",
-      "type": "plugin",
-      "slug": "woocommerce-multilingual",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.6.3",
-      "affected_op": "le",
-      "fixed_version": "5.9.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-02",
-      "title": "WPML Multilingual & Multicurrency for WooCommerce <= 5.6.3 - Unauthenticated Stored Cross-Site Scripting via 'wcml_stripe_currency' Parameter",
-      "description": "The WPML Multilingual & Multicurrency for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wcml_stripe_currency' parameter in all versions up to, and including, 5.6.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that WCML multicurrency is enabled and the WooCommerce Stripe Gateway plugin is active, as these conditions expose the vulnerable handleReturn() callback; additionally, because the authorization and nonce checks occur after the write path, a single unauthenticated GET request to admin-post.php is sufficient to plant the persistent notice.",
       "state": "testing"
     },
     {
@@ -32292,6 +32274,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-130325",
+      "type": "plugin",
+      "slug": "woocommerce-multilingual",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.6.3",
+      "affected_op": "le",
+      "fixed_version": "5.9.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-02",
+      "title": "WPML Multilingual & Multicurrency for WooCommerce <= 5.6.3 - Unauthenticated Stored Cross-Site Scripting via 'wcml_stripe_currency' Parameter",
+      "description": "The WPML Multilingual & Multicurrency for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wcml_stripe_currency' parameter in all versions up to, and including, 5.6.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that WCML multicurrency is enabled and the WooCommerce Stripe Gateway plugin is active, as these conditions expose the vulnerable handleReturn() callback; additionally, because the authorization and nonce checks occur after the write path, a single unauthenticated GET request to admin-post.php is sufficient to plant the persistent notice.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-107628",
