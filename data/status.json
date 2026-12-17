@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T15:08:24Z",
-  "last_checked": "2026-12-17T15:08:24Z",
+  "generated": "2026-12-17T15:25:16Z",
+  "last_checked": "2026-12-17T15:25:16Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -435,6 +435,31 @@
         "941390"
       ],
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-135990",
+      "type": "plugin",
+      "slug": "envira-gallery-lite",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.17.1",
+      "affected_op": "lt",
+      "fixed_version": "1.17.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Envira Photo Gallery plugin < 1.17.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive Envira Photo Gallery envira-gallery-lite allows Stored XSS.This issue affects Envira Photo Gallery: from n/a before 1.17.1.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-136026",
@@ -13765,24 +13790,6 @@
       "published": "2026-12-05",
       "title": "WordPress NextGEN Gallery plugin < 4.6.0 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive NextGEN Gallery nextgen-gallery allows Stored XSS.This issue affects NextGEN Gallery: from n/a before 4.6.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-135990",
-      "type": "plugin",
-      "slug": "envira-gallery-lite",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.17.1",
-      "affected_op": "lt",
-      "fixed_version": "1.17.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Envira Photo Gallery plugin < 1.17.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive Envira Photo Gallery envira-gallery-lite allows Stored XSS.This issue affects Envira Photo Gallery: from n/a before 1.17.1.",
       "state": "testing"
     },
     {
