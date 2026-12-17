@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T02:22:19Z",
-  "last_checked": "2026-12-17T02:22:19Z",
+  "generated": "2026-12-17T02:36:02Z",
+  "last_checked": "2026-12-17T02:36:02Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -149,6 +149,27 @@
       "id": "41000030",
       "mode": "deny",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-132228",
+      "type": "plugin",
+      "slug": "wordpress-popup",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.8.14.6",
+      "affected_op": "le",
+      "fixed_version": "7.8.14.7",
+      "first_seen": "2026-12-17",
+      "published": "2026-12-17",
+      "title": "Hustle <= 7.8.14.6 - Missing Authorization to Unauthenticated Arbitrary Post Meta Modification via 'hustle_update_network_shares' AJAX Action",
+      "description": "The Hustle \u2013 Email Marketing, Lead Generation, Optins, Popups plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 7.8.14.6 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to arbitrarily overwrite the hustle_shares and hustle_timestamp post meta keys on any post, or overwrite the plugin's global sshare_counters option, allowing tampering with displayed social share counts across the site.",
+      "state": "published",
+      "id": "41000070",
+      "mode": "deny",
+      "tested": "2026-12-17"
     }
   ],
   "crs_covered": [
@@ -23955,6 +23976,24 @@
       "published": "2026-12-15",
       "title": "WP Fastest Cache <= 1.5.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content via CDN Rewrite",
       "description": "The WP Fastest Cache \u2013 WordPress Cache Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that an administrator has configured a CDN integration URL beginning with 'https://' in the plugin settings, as this is the condition under which set_cdn() preserves the scheme verbatim and cdn_replace_urls() can promote an otherwise-inert bogus HTML comment token submitted in a comment into a live HTML element carrying attacker-controlled attributes.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-135632",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.58.6",
+      "affected_op": "le",
+      "fixed_version": "1.59.0",
+      "first_seen": "2026-12-17",
+      "published": "2026-12-17",
+      "title": "Forminator Forms <= 1.58.6 - Unauthenticated Stored Cross-Site Scripting via Post Data Field",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'postdata-<id>-post-content' parameter in all versions up to, and including, 1.58.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
       "state": "testing"
     },
     {
