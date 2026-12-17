@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T04:34:32Z",
-  "last_checked": "2026-12-17T04:34:32Z",
+  "generated": "2026-12-17T04:54:01Z",
+  "last_checked": "2026-12-17T04:54:01Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -18111,24 +18111,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-136097",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.3.3",
-      "affected_op": "lt",
-      "fixed_version": "5.3.3",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress User Registration plugin < 5.3.3 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThemeGrill User Registration user-registration allows Reflected XSS.This issue affects User Registration: from n/a before 5.3.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-137986",
       "type": "theme",
       "slug": "colibri-wp",
@@ -32495,6 +32477,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The fix adds output escaping to the slide-type names shown in MetaSlider's admin slideshow list, but in the vulnerable version the only way to set those names is through admin-only, nonce-protected actions for users who can edit other people's posts. No path for a logged-out visitor could be found, so the unauthenticated attack described in the advisory could not be demonstrated and there is no request a WAF rule could be tested against.",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-136097",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.3.3",
+      "affected_op": "lt",
+      "fixed_version": "5.3.3",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress User Registration plugin < 5.3.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThemeGrill User Registration user-registration allows Reflected XSS.This issue affects User Registration: from n/a before 5.3.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This CVE reports a reflected Cross-Site Scripting flaw fixed in User Registration 5.3.3, but the official 5.3.3 release contains no code that neutralizes any attacker-controlled parameter. Comparing the full 5.3.2 and 5.3.3 plugin trees, the only source changes are inside the bundled ThemeGrill SDK and they fix an admin-notice image URL on Windows (\"Images in admin notices now show correctly\"); every place in the free plugin that reflects a request value back into a page already escapes it in 5.3.2, so no reflected script injection can be demonstrated in a default install.",
       "tested": "2026-12-17"
     },
     {
