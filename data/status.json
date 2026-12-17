@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T05:42:09Z",
-  "last_checked": "2026-12-17T05:42:09Z",
+  "generated": "2026-12-17T07:00:58Z",
+  "last_checked": "2026-12-17T07:00:58Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -18111,24 +18111,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-144053",
-      "type": "plugin",
-      "slug": "events-manager",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "7.9",
-      "affected_op": "lt",
-      "fixed_version": "7.9",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress Events Manager plugin < 7.9 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Pixelite Events Manager events-manager allows Reflected XSS.This issue affects Events Manager: from n/a before 7.9.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134479",
       "type": "plugin",
       "slug": "ultimate-member",
@@ -32462,6 +32444,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This CVE reports a reflected Cross-Site Scripting flaw fixed in User Registration 5.3.3, but the official 5.3.3 release contains no code that neutralizes any attacker-controlled parameter. Comparing the full 5.3.2 and 5.3.3 plugin trees, the only source changes are inside the bundled ThemeGrill SDK and they fix an admin-notice image URL on Windows (\"Images in admin notices now show correctly\"); every place in the free plugin that reflects a request value back into a page already escapes it in 5.3.2, so no reflected script injection can be demonstrated in a default install.",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-144053",
+      "type": "plugin",
+      "slug": "events-manager",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "7.9",
+      "affected_op": "lt",
+      "fixed_version": "7.9",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress Events Manager plugin < 7.9 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Pixelite Events Manager events-manager allows Reflected XSS.This issue affects Events Manager: from n/a before 7.9.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This is a reflected XSS in the Events Manager booking form, where the Name, Phone, E-mail and Comment fields echo back whatever a visitor puts in the URL. In a standard install those values are already HTML-escaped before they are printed, so a normal script payload is neutralised; the flaw only becomes exploitable in setups where the booking form is placed inside page content that WordPress re-scans for shortcodes afterwards, which could not be produced in this disposable test site. Updating the plugin to 7.9 is still the correct fix.",
       "tested": "2026-12-17"
     },
     {
