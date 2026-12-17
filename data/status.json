@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T19:26:27Z",
-  "last_checked": "2026-12-17T19:26:27Z",
+  "generated": "2026-12-17T20:03:25Z",
+  "last_checked": "2026-12-17T20:03:25Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -22520,24 +22520,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-141543",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.4.1",
-      "affected_op": "le",
-      "fixed_version": "3.4.2",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-09",
-      "title": "TranslatePress <= 3.4.1 - Unauthenticated Stored Cross-Site Scripting via 'trp_get_translations_domchanges' AJAX Action",
-      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'originals' parameter in all versions up to, and including, 3.4.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The required nonce is publicly emitted on every translated front-end page via wp_localize_script as trp_data.gettranslationsnonceregular, meaning any unauthenticated visitor can obtain it and invoke the handler; XSS payloads can be planted into the TranslatePress dictionary via a WordPress comment's title attribute, which TranslatePress extracts into its translation dictionary without stripping tags. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-8788",
       "type": "plugin",
       "slug": "eu-vat-for-woocommerce",
@@ -32786,6 +32768,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-141543",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.4.1",
+      "affected_op": "le",
+      "fixed_version": "3.4.2",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-09",
+      "title": "TranslatePress <= 3.4.1 - Unauthenticated Stored Cross-Site Scripting via 'trp_get_translations_domchanges' AJAX Action",
+      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'originals' parameter in all versions up to, and including, 3.4.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The required nonce is publicly emitted on every translated front-end page via wp_localize_script as trp_data.gettranslationsnonceregular, meaning any unauthenticated visitor can obtain it and invoke the handler; XSS payloads can be planted into the TranslatePress dictionary via a WordPress comment's title attribute, which TranslatePress extracts into its translation dictionary without stripping tags. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-132598",
