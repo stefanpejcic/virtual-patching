@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T09:16:21Z",
-  "last_checked": "2026-12-17T09:16:21Z",
+  "generated": "2026-12-17T10:27:43Z",
+  "last_checked": "2026-12-17T10:27:43Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13896,24 +13896,6 @@
       "published": "2026-12-05",
       "title": "WordPress Product Filter by WBW plugin < 4.0.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Stored XSS.This issue affects Product Filter by WBW: from n/a before 4.0.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-138504",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.0.1",
-      "affected_op": "lt",
-      "fixed_version": "4.0.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Product Filter by WBW plugin < 4.0.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Reflected XSS.This issue affects Product Filter by WBW: from n/a before 4.0.1.",
       "state": "testing"
     },
     {
@@ -32348,6 +32330,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This flaw is in W3 Total Cache's Google Drive CDN authorization return flow. An attacker-crafted set of OAuth \"oa_*\" values can only be turned into page output or saved into the plugin's settings after the plugin has first made a successful live call to Google's Drive API (listing/reading the Drive folders) using those values. That external Google service is not reachable from this isolated test environment, so the vulnerable code path never executes here and the exploit cannot be demonstrated. On top of that, the one place the plugin echoes any of these values back into the",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-138504",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.0.1",
+      "affected_op": "lt",
+      "fixed_version": "4.0.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Product Filter by WBW plugin < 4.0.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Reflected XSS.This issue affects Product Filter by WBW: from n/a before 4.0.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This is a reflected cross-site-scripting flaw in the Product Filter by WBW plugin: text that a visitor puts in the URL of a filtered shop page (the search term and the page address) was echoed back into the filter's own markup without being fully neutralised, so a crafted link could run script in the browser of someone who clicks it. In this disposable test site the vulnerable output only appears once a shop owner has built and placed a product filter that uses the new \"4.0 engine\"; with no filter configured the plugin prints nothing to attack, and the filter's saved-settings",
       "tested": "2026-12-17"
     },
     {
