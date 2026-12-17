@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T14:15:10Z",
-  "last_checked": "2026-12-17T14:15:10Z",
+  "generated": "2026-12-17T15:08:24Z",
+  "last_checked": "2026-12-17T15:08:24Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -44,6 +44,27 @@
       "id": "41000020",
       "mode": "deny",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-136046",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.18.5",
+      "affected_op": "lt",
+      "fixed_version": "6.18.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress The Events Calendar plugin < 6.18.5 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP The Events Calendar the-events-calendar allows Stored XSS.This issue affects The Events Calendar: from n/a before 6.18.5.",
+      "state": "published",
+      "id": "41000090",
+      "mode": "deny",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-138541",
@@ -13762,24 +13783,6 @@
       "published": "2026-12-05",
       "title": "WordPress Envira Photo Gallery plugin < 1.17.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Awesomemotive Envira Photo Gallery envira-gallery-lite allows Stored XSS.This issue affects Envira Photo Gallery: from n/a before 1.17.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136046",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "6.18.5",
-      "affected_op": "lt",
-      "fixed_version": "6.18.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress The Events Calendar plugin < 6.18.5 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP The Events Calendar the-events-calendar allows Stored XSS.This issue affects The Events Calendar: from n/a before 6.18.5.",
       "state": "testing"
     },
     {
