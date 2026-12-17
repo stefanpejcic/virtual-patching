@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T01:39:57Z",
-  "last_checked": "2026-12-17T01:39:57Z",
+  "generated": "2026-12-17T02:22:19Z",
+  "last_checked": "2026-12-17T02:22:19Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -18216,24 +18216,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-144081",
-      "type": "plugin",
-      "slug": "pojo-accessibility",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.1.5",
-      "affected_op": "lt",
-      "fixed_version": "4.1.5",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress Ally plugin < 4.1.5 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Elementor Ally pojo-accessibility allows Stored XSS.This issue affects Ally: from n/a before 4.1.5.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134479",
       "type": "plugin",
       "slug": "ultimate-member",
@@ -32469,6 +32451,27 @@
       "result": "Inconclusive",
       "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-144081",
+      "type": "plugin",
+      "slug": "pojo-accessibility",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.1.5",
+      "affected_op": "lt",
+      "fixed_version": "4.1.5",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress Ally plugin < 4.1.5 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Elementor Ally pojo-accessibility allows Stored XSS.This issue affects Ally: from n/a before 4.1.5.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-127338",
