@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T03:47:59Z",
-  "last_checked": "2026-12-17T03:47:59Z",
+  "generated": "2026-12-17T04:34:32Z",
+  "last_checked": "2026-12-17T04:34:32Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -18111,24 +18111,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-136000",
-      "type": "plugin",
-      "slug": "ml-slider",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.115.0",
-      "affected_op": "lt",
-      "fixed_version": "3.115.0",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress Responsive Slider by MetaSlider plugin < 3.115.0 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in MetaSlider Responsive Slider by MetaSlider ml-slider allows Stored XSS.This issue affects Responsive Slider by MetaSlider: from n/a before 3.115.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-136097",
       "type": "plugin",
       "slug": "user-registration",
@@ -32492,6 +32474,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "This is a stored cross-site scripting flaw in the Addon Elements for Elementor widgets. Several widget fields (such as an advanced button's title, comparison-table titles and ribbon text, dual-button text) were printed to the page without escaping, so HTML or JavaScript entered when building a page would run when visitors later view it. The malicious content is saved through Elementor's normal page-editor save, which legitimately carries arbitrary HTML and JavaScript (Elementor's own HTML and Text Editor widgets are built to store raw markup), so a WAF cannot tell a harmful save from",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-136000",
+      "type": "plugin",
+      "slug": "ml-slider",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.115.0",
+      "affected_op": "lt",
+      "fixed_version": "3.115.0",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress Responsive Slider by MetaSlider plugin < 3.115.0 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in MetaSlider Responsive Slider by MetaSlider ml-slider allows Stored XSS.This issue affects Responsive Slider by MetaSlider: from n/a before 3.115.0.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix adds output escaping to the slide-type names shown in MetaSlider's admin slideshow list, but in the vulnerable version the only way to set those names is through admin-only, nonce-protected actions for users who can edit other people's posts. No path for a logged-out visitor could be found, so the unauthenticated attack described in the advisory could not be demonstrated and there is no request a WAF rule could be tested against.",
       "tested": "2026-12-17"
     },
     {
