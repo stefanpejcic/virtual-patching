@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T05:15:29Z",
-  "last_checked": "2026-12-17T05:15:29Z",
+  "generated": "2026-12-17T05:42:09Z",
+  "last_checked": "2026-12-17T05:42:09Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -18129,24 +18129,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-144077",
-      "type": "plugin",
-      "slug": "customer-reviews-woocommerce",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.131.0",
-      "affected_op": "lt",
-      "fixed_version": "5.131.0",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress Customer Reviews for WooCommerce plugin < 5.131.0 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CusRev Customer Reviews for WooCommerce customer-reviews-woocommerce allows Reflected XSS.This issue affects Customer Reviews for WooCommerce: from n/a before 5.131.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134479",
       "type": "plugin",
       "slug": "ultimate-member",
@@ -32501,6 +32483,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This is a stored cross-site scripting / shortcode-injection flaw in The Plus Addons for Elementor Page Builder Lite, where visitor-supplied text (blog comments, author names, and search queries) rendered by the plugin's widgets was re-processed as page content and could execute injected shortcodes/markup. The vulnerable plugin has been removed (\"closed\") from the WordPress.org directory, so neither the vulnerable 6.6.2 nor the fixed 6.6.3 can be installed in this offline test environment and no cached copy exists, so the exploit cannot be demonstrated here.",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-144077",
+      "type": "plugin",
+      "slug": "customer-reviews-woocommerce",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.131.0",
+      "affected_op": "lt",
+      "fixed_version": "5.131.0",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress Customer Reviews for WooCommerce plugin < 5.131.0 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CusRev Customer Reviews for WooCommerce customer-reviews-woocommerce allows Reflected XSS.This issue affects Customer Reviews for WooCommerce: from n/a before 5.131.0.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This issue is reported as a reflected XSS in the plugin's admin \"Reviews\" page, where the \"comment_type\" and \"review_rating\" request parameters are placed into a link without escaping. In practice the attacker payload cannot escape the HTML attribute, because WordPress's own add_query_arg() URL-encodes those values before they are written into the link, so characters like quotes and angle brackets are turned into harmless %27/%3C sequences and no script ever runs. We could not demonstrate any working exploitation in the test environment, so no virtual-patch rule is warranted;",
       "tested": "2026-12-17"
     },
     {
