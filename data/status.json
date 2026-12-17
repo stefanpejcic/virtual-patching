@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T07:00:58Z",
-  "last_checked": "2026-12-17T07:00:58Z",
+  "generated": "2026-12-17T07:04:50Z",
+  "last_checked": "2026-12-17T07:04:50Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -18021,24 +18021,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-144135",
-      "type": "plugin",
-      "slug": "profile-builder",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.0.9",
-      "affected_op": "lt",
-      "fixed_version": "4.0.9",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-09",
-      "title": "WordPress Profile Builder plugin < 4.0.9 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Cozmoslabs Profile Builder profile-builder allows Stored XSS.This issue affects Profile Builder: from n/a before 4.0.9.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-44061",
       "type": "plugin",
       "slug": "eu-vat-for-woocommerce",
@@ -32382,6 +32364,27 @@
       "result": "Inconclusive",
       "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-144135",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.0.9",
+      "affected_op": "lt",
+      "fixed_version": "4.0.9",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-09",
+      "title": "WordPress Profile Builder plugin < 4.0.9 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Cozmoslabs Profile Builder profile-builder allows Stored XSS.This issue affects Profile Builder: from n/a before 4.0.9.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This is a stored cross-site scripting flaw in Profile Builder's content-restriction feature. When a site editor wraps a block (or Divi/Gutenberg module) in a content restriction, the plugin mistakenly re-ran WordPress shortcode processing over the already-rendered output, which can include text that ordinary visitors supplied (for example comment text). An attacker-supplied shortcode embedded in that visitor text would therefore be executed when the page is viewed. A web application firewall cannot defend against this: the attacker's request is just normal visitor content containing s",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-133856",
