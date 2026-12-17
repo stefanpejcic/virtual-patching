@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T03:35:47Z",
-  "last_checked": "2026-12-17T03:35:47Z",
+  "generated": "2026-12-17T03:47:59Z",
+  "last_checked": "2026-12-17T03:47:59Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -18183,24 +18183,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-144070",
-      "type": "plugin",
-      "slug": "the-plus-addons-for-elementor-page-builder",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "6.6.3",
-      "affected_op": "lt",
-      "fixed_version": "6.6.3",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress The Plus Addons for Elementor Page Builder Lite plugin < 6.6.3 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in POSIMYTH Innovations The Plus Addons for Elementor Page Builder Lite the-plus-addons-for-elementor-page-builder allows Stored XSS.This issue affects The Plus Addons for Elementor Page Builder Lite: from n/a before 6.6.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-144077",
       "type": "plugin",
       "slug": "customer-reviews-woocommerce",
@@ -32510,6 +32492,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "This is a stored cross-site scripting flaw in the Addon Elements for Elementor widgets. Several widget fields (such as an advanced button's title, comparison-table titles and ribbon text, dual-button text) were printed to the page without escaping, so HTML or JavaScript entered when building a page would run when visitors later view it. The malicious content is saved through Elementor's normal page-editor save, which legitimately carries arbitrary HTML and JavaScript (Elementor's own HTML and Text Editor widgets are built to store raw markup), so a WAF cannot tell a harmful save from",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-144070",
+      "type": "plugin",
+      "slug": "the-plus-addons-for-elementor-page-builder",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.6.3",
+      "affected_op": "lt",
+      "fixed_version": "6.6.3",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress The Plus Addons for Elementor Page Builder Lite plugin < 6.6.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in POSIMYTH Innovations The Plus Addons for Elementor Page Builder Lite the-plus-addons-for-elementor-page-builder allows Stored XSS.This issue affects The Plus Addons for Elementor Page Builder Lite: from n/a before 6.6.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This is a stored cross-site scripting / shortcode-injection flaw in The Plus Addons for Elementor Page Builder Lite, where visitor-supplied text (blog comments, author names, and search queries) rendered by the plugin's widgets was re-processed as page content and could execute injected shortcodes/markup. The vulnerable plugin has been removed (\"closed\") from the WordPress.org directory, so neither the vulnerable 6.6.2 nor the fixed 6.6.3 can be installed in this offline test environment and no cached copy exists, so the exploit cannot be demonstrated here.",
       "tested": "2026-12-17"
     },
     {
