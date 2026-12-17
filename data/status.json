@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T17:52:08Z",
-  "last_checked": "2026-12-17T17:52:08Z",
+  "generated": "2026-12-17T18:16:26Z",
+  "last_checked": "2026-12-17T18:16:26Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -13820,24 +13820,6 @@
       "published": "2026-10-04",
       "title": "WordPress WP Statistics plugin <= 14.16.14 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VeronaLabs WP Statistics wp-statistics allows Reflected XSS.This issue affects WP Statistics: from n/a through 14.16.14.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136062",
-      "type": "plugin",
-      "slug": "wp-booking-system",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.1.0.10",
-      "affected_op": "lt",
-      "fixed_version": "2.1.0.10",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress WP Booking System plugin < 2.1.0.10 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Roland Murg WP Booking System wp-booking-system allows Reflected XSS.This issue affects WP Booking System: from n/a before 2.1.0.10.",
       "state": "testing"
     },
     {
@@ -32314,6 +32296,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This flaw is in W3 Total Cache's Google Drive CDN authorization return flow. An attacker-crafted set of OAuth \"oa_*\" values can only be turned into page output or saved into the plugin's settings after the plugin has first made a successful live call to Google's Drive API (listing/reading the Drive folders) using those values. That external Google service is not reachable from this isolated test environment, so the vulnerable code path never executes here and the exploit cannot be demonstrated. On top of that, the one place the plugin echoes any of these values back into the",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-136062",
+      "type": "plugin",
+      "slug": "wp-booking-system",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.1.0.10",
+      "affected_op": "lt",
+      "fixed_version": "2.1.0.10",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress WP Booking System plugin < 2.1.0.10 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Roland Murg WP Booking System wp-booking-system allows Reflected XSS.This issue affects WP Booking System: from n/a before 2.1.0.10.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-17"
     },
     {
