@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T08:45:29Z",
-  "last_checked": "2026-12-17T08:45:29Z",
+  "generated": "2026-12-17T09:07:15Z",
+  "last_checked": "2026-12-17T09:07:15Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13770,24 +13770,6 @@
       "published": "2026-12-05",
       "title": "WordPress The Events Calendar plugin < 6.18.5 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Liquid Web / StellarWP The Events Calendar the-events-calendar allows Stored XSS.This issue affects The Events Calendar: from n/a before 6.18.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136050",
-      "type": "plugin",
-      "slug": "w3-total-cache",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.11.1",
-      "affected_op": "lt",
-      "fixed_version": "2.11.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress W3 Total Cache plugin < 2.11.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bold Grid W3 Total Cache w3-total-cache allows Stored XSS.This issue affects W3 Total Cache: from n/a before 2.11.1.",
       "state": "testing"
     },
     {
@@ -32364,6 +32346,27 @@
       "result": "Inconclusive",
       "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-136050",
+      "type": "plugin",
+      "slug": "w3-total-cache",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.11.1",
+      "affected_op": "lt",
+      "fixed_version": "2.11.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress W3 Total Cache plugin < 2.11.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bold Grid W3 Total Cache w3-total-cache allows Stored XSS.This issue affects W3 Total Cache: from n/a before 2.11.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This flaw is in W3 Total Cache's Google Drive CDN authorization return flow. An attacker-crafted set of OAuth \"oa_*\" values can only be turned into page output or saved into the plugin's settings after the plugin has first made a successful live call to Google's Drive API (listing/reading the Drive folders) using those values. That external Google service is not reachable from this isolated test environment, so the vulnerable code path never executes here and the exploit cannot be demonstrated. On top of that, the one place the plugin echoes any of these values back into the",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-144002",
