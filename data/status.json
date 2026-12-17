@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T16:57:05Z",
-  "last_checked": "2026-12-17T16:57:05Z",
+  "generated": "2026-12-17T17:13:48Z",
+  "last_checked": "2026-12-17T17:13:48Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -13892,24 +13892,6 @@
       "published": "2026-12-05",
       "title": "WordPress Bosa theme < 1.7.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bosa Themes Bosa bosa allows Stored XSS.This issue affects Bosa: from n/a before 1.7.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-140998",
-      "type": "plugin",
-      "slug": "essential-blocks",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "6.5.5",
-      "affected_op": "lt",
-      "fixed_version": "6.5.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Essential Blocks for Gutenberg plugin < 6.5.5 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPDeveloper Essential Blocks for Gutenberg essential-blocks allows Stored XSS.This issue affects Essential Blocks for Gutenberg: from n/a before 6.5.5.",
       "state": "testing"
     },
     {
@@ -32392,6 +32374,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This is a reflected cross-site-scripting flaw in the Product Filter by WBW plugin: text that a visitor puts in the URL of a filtered shop page (the search term and the page address) was echoed back into the filter's own markup without being fully neutralised, so a crafted link could run script in the browser of someone who clicks it. In this disposable test site the vulnerable output only appears once a shop owner has built and placed a product filter that uses the new \"4.0 engine\"; with no filter configured the plugin prints nothing to attack, and the filter's saved-settings",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-140998",
+      "type": "plugin",
+      "slug": "essential-blocks",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.5.5",
+      "affected_op": "lt",
+      "fixed_version": "6.5.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Essential Blocks for Gutenberg plugin < 6.5.5 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPDeveloper Essential Blocks for Gutenberg essential-blocks allows Stored XSS.This issue affects Essential Blocks for Gutenberg: from n/a before 6.5.5.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This issue is a stored Cross-Site Scripting flaw in Essential Blocks' per-block \"Custom CSS\" feature, where a crafted style value could break out of the page's style block (for example with a </style><script> sequence) and run script when the page is viewed. In this test environment the exploit could not be demonstrated: the only account level available to an attacker here has its post content automatically cleaned by WordPress (the injected script tags are stripped before saving), and when custom CSS is saved it is written to a separate stylesheet file rather than printed in",
       "tested": "2026-12-17"
     },
     {
