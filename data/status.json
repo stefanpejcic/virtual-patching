@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T09:07:15Z",
-  "last_checked": "2026-12-17T09:07:15Z",
+  "generated": "2026-12-17T09:16:21Z",
+  "last_checked": "2026-12-17T09:16:21Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13932,24 +13932,6 @@
       "published": "2026-12-05",
       "title": "WordPress Essential Blocks for Gutenberg plugin < 6.5.5 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPDeveloper Essential Blocks for Gutenberg essential-blocks allows Stored XSS.This issue affects Essential Blocks for Gutenberg: from n/a before 6.5.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-141014",
-      "type": "plugin",
-      "slug": "ewww-image-optimizer",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "8.9.3",
-      "affected_op": "lt",
-      "fixed_version": "8.9.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress EWWW Image Optimizer plugin < 8.9.3 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Exactly WWW LLC EWWW Image Optimizer ewww-image-optimizer allows Stored XSS.This issue affects EWWW Image Optimizer: from n/a before 8.9.3.",
       "state": "testing"
     },
     {
@@ -32366,6 +32348,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This flaw is in W3 Total Cache's Google Drive CDN authorization return flow. An attacker-crafted set of OAuth \"oa_*\" values can only be turned into page output or saved into the plugin's settings after the plugin has first made a successful live call to Google's Drive API (listing/reading the Drive folders) using those values. That external Google service is not reachable from this isolated test environment, so the vulnerable code path never executes here and the exploit cannot be demonstrated. On top of that, the one place the plugin echoes any of these values back into the",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-141014",
+      "type": "plugin",
+      "slug": "ewww-image-optimizer",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "8.9.3",
+      "affected_op": "lt",
+      "fixed_version": "8.9.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress EWWW Image Optimizer plugin < 8.9.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Exactly WWW LLC EWWW Image Optimizer ewww-image-optimizer allows Stored XSS.This issue affects EWWW Image Optimizer: from n/a before 8.9.3.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-17"
     },
     {
