@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T11:33:27Z",
-  "last_checked": "2026-12-17T11:33:27Z",
+  "generated": "2026-12-17T11:47:44Z",
+  "last_checked": "2026-12-17T11:47:44Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13917,24 +13917,6 @@
       "published": "2026-12-05",
       "title": "WordPress Essential Blocks for Gutenberg plugin < 6.5.5 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPDeveloper Essential Blocks for Gutenberg essential-blocks allows Stored XSS.This issue affects Essential Blocks for Gutenberg: from n/a before 6.5.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-141019",
-      "type": "plugin",
-      "slug": "ad-inserter",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.8.21",
-      "affected_op": "lt",
-      "fixed_version": "2.8.21",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Ad Inserter plugin < 2.8.21 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Igor Funa Ad Inserter ad-inserter allows Reflected XSS.This issue affects Ad Inserter: from n/a before 2.8.21.",
       "state": "testing"
     },
     {
@@ -32393,6 +32375,27 @@
       "published": "2026-12-05",
       "title": "WordPress EWWW Image Optimizer plugin < 8.9.3 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Exactly WWW LLC EWWW Image Optimizer ewww-image-optimizer allows Stored XSS.This issue affects EWWW Image Optimizer: from n/a before 8.9.3.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-141019",
+      "type": "plugin",
+      "slug": "ad-inserter",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.8.21",
+      "affected_op": "lt",
+      "fixed_version": "2.8.21",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Ad Inserter plugin < 2.8.21 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Igor Funa Ad Inserter ad-inserter allows Reflected XSS.This issue affects Ad Inserter: from n/a before 2.8.21.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
