@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T22:51:00Z",
-  "last_checked": "2026-12-17T22:51:00Z",
+  "generated": "2026-12-17T23:17:02Z",
+  "last_checked": "2026-12-17T23:17:02Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -23645,24 +23645,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-145346",
-      "type": "plugin",
-      "slug": "events-manager",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.9",
-      "affected_op": "le",
-      "fixed_version": "7.10",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "Events Manager <= 7.9 - Unauthenticated Stored Cross-Site Scripting via 'content' Parameter",
-      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'content' parameter in all versions up to, and including, 7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is only exploitable when the Guest Event Submissions setting is enabled, as it allows unauthenticated visitors to submit events using a publicly readable nonce issued by the submission form.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-111803",
       "type": "plugin",
       "slug": "email-encoder-bundle",
@@ -32801,6 +32783,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-145346",
+      "type": "plugin",
+      "slug": "events-manager",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.9",
+      "affected_op": "le",
+      "fixed_version": "7.10",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "Events Manager <= 7.9 - Unauthenticated Stored Cross-Site Scripting via 'content' Parameter",
+      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'content' parameter in all versions up to, and including, 7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is only exploitable when the Guest Event Submissions setting is enabled, as it allows unauthenticated visitors to submit events using a publicly readable nonce issued by the submission form.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-131689",
