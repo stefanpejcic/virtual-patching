@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T10:50:47Z",
-  "last_checked": "2026-12-17T10:50:47Z",
+  "generated": "2026-12-17T11:33:27Z",
+  "last_checked": "2026-12-17T11:33:27Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13701,24 +13701,6 @@
       "published": "2026-10-04",
       "title": "WordPress WP Statistics plugin <= 14.16.14 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in VeronaLabs WP Statistics wp-statistics allows Reflected XSS.This issue affects WP Statistics: from n/a through 14.16.14.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-135940",
-      "type": "plugin",
-      "slug": "wp-ulike",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.2.6.1",
-      "affected_op": "le",
-      "fixed_version": "5.2.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress WP ULike plugin <= 5.2.6.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Alimir WP ULike wp-ulike allows Stored XSS.This issue affects WP ULike: from n/a through 5.2.6.1.",
       "state": "testing"
     },
     {
@@ -32331,6 +32313,27 @@
       "result": "Inconclusive",
       "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-135940",
+      "type": "plugin",
+      "slug": "wp-ulike",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.2.6.1",
+      "affected_op": "le",
+      "fixed_version": "5.2.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress WP ULike plugin <= 5.2.6.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Alimir WP ULike wp-ulike allows Stored XSS.This issue affects WP ULike: from n/a through 5.2.6.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This is a stored cross-site scripting flaw in WP ULike's \"Top Content\" block and most-liked widgets. Visitor-supplied text such as a comment author name, post title, or display name could contain shortcode brackets that the plugin later re-processed as a shortcode when the list was displayed, leading to script execution. The dangerous content enters through a perfectly ordinary, public action (posting a comment) whose brackets and text are indistinguishable from legitimate comments, and the harm only appears later when the plugin renders its own listing, so a firewall has no attacker",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-136050",
