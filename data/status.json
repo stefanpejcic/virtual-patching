@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T10:27:43Z",
-  "last_checked": "2026-12-17T10:27:43Z",
+  "generated": "2026-12-17T10:50:47Z",
+  "last_checked": "2026-12-17T10:50:47Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -168,6 +168,27 @@
       "description": "The Hustle \u2013 Email Marketing, Lead Generation, Optins, Popups plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 7.8.14.6 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to arbitrarily overwrite the hustle_shares and hustle_timestamp post meta keys on any post, or overwrite the plugin's global sshare_counters option, allowing tampering with displayed social share counts across the site.",
       "state": "published",
       "id": "41000070",
+      "mode": "deny",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-152394",
+      "type": "plugin",
+      "slug": "wedevs-project-manager",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.2.0",
+      "affected_op": "lt",
+      "fixed_version": "4.2.0",
+      "first_seen": "2026-12-17",
+      "published": "2026-12-17",
+      "title": "WordPress WP Project Manager plugin < 4.2.0 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in weDevs WP Project Manager wedevs-project-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Project Manager: from n/a before 4.2.0.",
+      "state": "published",
+      "id": "41000080",
       "mode": "deny",
       "tested": "2026-12-17"
     }
