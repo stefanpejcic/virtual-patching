@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T04:54:01Z",
-  "last_checked": "2026-12-17T04:54:01Z",
+  "generated": "2026-12-17T05:15:29Z",
+  "last_checked": "2026-12-17T05:15:29Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -952,24 +952,6 @@
       "published": "2025-11-03",
       "title": "WordPress WP Snow Effect plugin <= 1.1.19 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in d3wp WP Snow Effect wp-snow-effect allows Accessing Functionality Not Properly Constrained by ACLs.This issue affects WP Snow Effect: from n/a through <= 1.1.19.",
-      "state": "awaiting"
-    },
-    {
-      "cve": "CVE-2025-31786",
-      "type": "plugin",
-      "slug": "simple-icons",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.8.4",
-      "affected_op": "le",
-      "fixed_version": null,
-      "first_seen": "2026-12-08",
-      "published": "2025-04-01",
-      "title": "WordPress Simple Icons plugin <= 2.8.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Travis Simple Icons simple-icons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Icons: from n/a through <= 2.8.4.",
       "state": "awaiting"
     },
     {
