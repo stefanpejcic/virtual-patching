@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T07:49:54Z",
-  "last_checked": "2026-12-17T07:49:54Z",
+  "generated": "2026-12-17T08:05:28Z",
+  "last_checked": "2026-12-17T08:05:28Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -988,6 +988,24 @@
       "published": "2026-12-16",
       "title": "WordPress WP Event Manager plugin <= 3.4.2 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Ashok Dudhat WP Event Manager wp-event-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Event Manager: from n/a through 3.4.2.",
+      "state": "awaiting"
+    },
+    {
+      "cve": "CVE-2026-152366",
+      "type": "plugin",
+      "slug": "wp-job-openings",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.3.3",
+      "affected_op": "lt",
+      "fixed_version": null,
+      "first_seen": "2026-12-17",
+      "published": "2026-12-17",
+      "title": "WordPress WP Job Openings plugin < 4.3.3 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Awsm Innovations WP Job Openings wp-job-openings allows Code Injection.This issue affects WP Job Openings: from n/a before 4.3.3.",
       "state": "awaiting"
     },
     {
@@ -13968,24 +13986,6 @@
       "published": "2026-12-05",
       "title": "WordPress Ad Inserter plugin < 2.8.21 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Igor Funa Ad Inserter ad-inserter allows Reflected XSS.This issue affects Ad Inserter: from n/a before 2.8.21.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-144002",
-      "type": "plugin",
-      "slug": "fluent-cart",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.3.4",
-      "affected_op": "lt",
-      "fixed_version": "2.3.4",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-06",
-      "title": "WordPress FluentCart plugin < 2.3.4 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPManageNinja FluentCart fluent-cart allows DOM-Based XSS.This issue affects FluentCart: from n/a before 2.3.4.",
       "state": "testing"
     },
     {
@@ -32346,6 +32346,27 @@
       "result": "Inconclusive",
       "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-144002",
+      "type": "plugin",
+      "slug": "fluent-cart",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.3.4",
+      "affected_op": "lt",
+      "fixed_version": "2.3.4",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-06",
+      "title": "WordPress FluentCart plugin < 2.3.4 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPManageNinja FluentCart fluent-cart allows DOM-Based XSS.This issue affects FluentCart: from n/a before 2.3.4.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-144080",
