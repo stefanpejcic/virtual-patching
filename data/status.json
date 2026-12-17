@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T20:03:25Z",
-  "last_checked": "2026-12-17T20:03:25Z",
+  "generated": "2026-12-17T20:38:52Z",
+  "last_checked": "2026-12-17T20:38:52Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -107,6 +107,27 @@
       "id": "41000010",
       "mode": "deny",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-136481",
+      "type": "plugin",
+      "slug": "supportcandy",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.5.6",
+      "affected_op": "le",
+      "fixed_version": "3.5.7",
+      "first_seen": "2026-12-04",
+      "published": "2026-12-03",
+      "title": "SupportCandy <= 3.5.6 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'description' Parameter",
+      "description": "The SupportCandy \u2013 Helpdesk, Support Ticket System & AI Chatbot plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'description' parameter in all versions up to, and including, 3.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload does not execute on page load; it requires a SupportCandy agent to click the attacker-planted .wpsc-qf-btn element while viewing the stored ticket in wp-admin, and guest ticket submission is enabled by default, making the initial vector trivially reachable by unauthenticated visitors. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41000110",
+      "mode": "deny",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-136600",
@@ -20879,24 +20900,6 @@
       "published": "2024-11-16",
       "title": "Drop Shadow Boxes <= 1.7.14 - Authenticated (Subscriber+) Arbitrary Shortcode Execution",
       "description": "The The Drop Shadow Boxes plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 1.7.14. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for authenticated attackers, with Subscriber-level access and above, to execute arbitrary shortcodes.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136481",
-      "type": "plugin",
-      "slug": "supportcandy",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.5.6",
-      "affected_op": "le",
-      "fixed_version": "3.5.7",
-      "first_seen": "2026-12-04",
-      "published": "2026-12-03",
-      "title": "SupportCandy <= 3.5.6 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'description' Parameter",
-      "description": "The SupportCandy \u2013 Helpdesk, Support Ticket System & AI Chatbot plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'description' parameter in all versions up to, and including, 3.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload does not execute on page load; it requires a SupportCandy agent to click the attacker-planted .wpsc-qf-btn element while viewing the stored ticket in wp-admin, and guest ticket submission is enabled by default, making the initial vector trivially reachable by unauthenticated visitors. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
