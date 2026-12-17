@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T12:49:17Z",
-  "last_checked": "2026-12-17T12:49:17Z",
+  "generated": "2026-12-17T13:53:02Z",
+  "last_checked": "2026-12-17T13:53:02Z",
   "openpanel_version": "2.0.36",
   "rules": [
     {
@@ -13827,24 +13827,6 @@
       "published": "2026-12-05",
       "title": "WordPress Bosa theme < 1.7.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bosa Themes Bosa bosa allows Stored XSS.This issue affects Bosa: from n/a before 1.7.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-138320",
-      "type": "plugin",
-      "slug": "customer-reviews-woocommerce",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.130.0",
-      "affected_op": "lt",
-      "fixed_version": "5.130.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Customer Reviews for WooCommerce plugin < 5.130.0 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CusRev Customer Reviews for WooCommerce customer-reviews-woocommerce allows Stored XSS.This issue affects Customer Reviews for WooCommerce: from n/a before 5.130.0.",
       "state": "testing"
     },
     {
@@ -32339,6 +32321,27 @@
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
+      "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-138320",
+      "type": "plugin",
+      "slug": "customer-reviews-woocommerce",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.130.0",
+      "affected_op": "lt",
+      "fixed_version": "5.130.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Customer Reviews for WooCommerce plugin < 5.130.0 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CusRev Customer Reviews for WooCommerce customer-reviews-woocommerce allows Stored XSS.This issue affects Customer Reviews for WooCommerce: from n/a before 5.130.0.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This is a stored cross-site scripting flaw caused by WordPress shortcode injection. When a visitor submits a product review or a Q&A question/answer, the plugin strips HTML tags (so no <script> tag is ever stored), but it does not neutralise WordPress shortcode syntax \u2014 the square brackets \"[\" and \"]\". When that saved text is later displayed through the plugin's review block, WordPress re-processes it and runs any shortcode it finds, which can emit attacker-controlled markup. Because the only thing that distinguishes a malicious submission from an ordinary review or question is a pair",
       "tested": "2026-12-17"
     },
     {
