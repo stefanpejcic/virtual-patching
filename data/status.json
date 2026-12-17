@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T18:48:21Z",
-  "last_checked": "2026-12-17T18:48:21Z",
+  "generated": "2026-12-17T19:26:27Z",
+  "last_checked": "2026-12-17T19:26:27Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -107,6 +107,27 @@
       "id": "41000010",
       "mode": "deny",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-136600",
+      "type": "plugin",
+      "slug": "check-email",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.0.19",
+      "affected_op": "le",
+      "fixed_version": "2.0.20",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "Check & Log Email <= 2.0.19 - Unauthenticated Stored Cross-Site Scripting via Comment Moderation Email Log",
+      "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.0.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload reaches storage without authentication by submitting a comment whose body contains HTML written as character entities, which WordPress core's wp_notify_moderator() decodes into real HTML tags before Check & Log Email intercepts and stores the email body via wp_kses_post(). Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41000100",
+      "mode": "deny",
+      "tested": "2026-12-17"
     },
     {
       "cve": "CVE-2026-150825",
@@ -22496,24 +22517,6 @@
       "published": "2024-09-14",
       "title": "WP Booking System \u2013 Booking Calendar <= 2.0.19.8 - Reflected Cross-Site Scripting",
       "description": "The WP Booking System \u2013 Booking Calendar plugin for WordPress is vulnerable to Reflected Cross-Site Scripting due to the use of add_query_arg & remove_query_arg without appropriate escaping on the URL in all versions up to, and including, 2.0.19.8. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136600",
-      "type": "plugin",
-      "slug": "check-email",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.0.19",
-      "affected_op": "le",
-      "fixed_version": "2.0.20",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "Check & Log Email <= 2.0.19 - Unauthenticated Stored Cross-Site Scripting via Comment Moderation Email Log",
-      "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.0.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload reaches storage without authentication by submitting a comment whose body contains HTML written as character entities, which WordPress core's wp_notify_moderator() decodes into real HTML tags before Check & Log Email intercepts and stores the email body via wp_kses_post(). Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
