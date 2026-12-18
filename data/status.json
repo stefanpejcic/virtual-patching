@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T06:36:06Z",
-  "last_checked": "2026-12-18T06:36:06Z",
+  "generated": "2026-12-18T07:04:40Z",
+  "last_checked": "2026-12-18T07:04:40Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -29895,24 +29895,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150829",
-      "type": "plugin",
-      "slug": "shopengine",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.9.12",
-      "affected_op": "lt",
-      "fixed_version": "4.9.12",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress ShopEngine plugin < 4.9.12 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Wpmet ShopEngine shopengine allows Code Injection.This issue affects ShopEngine: from n/a before 4.9.12.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150830",
       "type": "plugin",
       "slug": "elementskit-lite",
@@ -33354,6 +33336,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets any logged-in user (even a low-privilege subscriber) open the plugin's form-preview screen, which is meant only for users who can manage User Registration forms. Because the harmful request is an ordinary logged-in request that looks exactly like one a legitimate form manager sends to the very same address, a web application firewall cannot tell the two apart and so cannot safely block it; the plugin must be updated to enforce the permission and nonce check. The firewall cannot read the account role behind a login cookie, so there is nothing in the request bytes for a r",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-150829",
+      "type": "plugin",
+      "slug": "shopengine",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.9.12",
+      "affected_op": "lt",
+      "fixed_version": "4.9.12",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress ShopEngine plugin < 4.9.12 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Wpmet ShopEngine shopengine allows Code Injection.This issue affects ShopEngine: from n/a before 4.9.12.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-150839",
