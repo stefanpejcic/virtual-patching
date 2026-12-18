@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T07:04:40Z",
-  "last_checked": "2026-12-18T07:04:40Z",
+  "generated": "2026-12-18T08:21:43Z",
+  "last_checked": "2026-12-18T08:21:43Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -31782,6 +31782,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-150885",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "privesc",
+      "score": 7.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.9.2.8",
+      "affected_op": "le",
+      "fixed_version": "0.9.3",
+      "first_seen": "2026-12-18",
+      "published": "2026-12-18",
+      "title": "WordPress ACF Extended plugin <= 0.9.2.8 - Privilege Escalation vulnerability",
+      "description": "Incorrect Privilege Assignment vulnerability in ACF Extended ACF Extended acf-extended allows Privilege Escalation.This issue affects ACF Extended: from n/a through 0.9.2.8.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw lets an attacker escalate privileges through ACF Extended's Dynamic Forms by sending a form submission that either replays the form's security token or carries extra ACF field values (for example one mapped to the user role) that the form never actually displayed. The malicious request is byte-for-byte an ordinary ACF form submission: the token is an opaque encrypted blob, and whether any submitted field is \"extra\" depends on the exact set of fields the server signed for that particular form render. A WAF has no way to reconstruct that per-form, server-signed field list or t",
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-137141",
