@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T00:02:05Z",
-  "last_checked": "2026-12-18T00:02:05Z",
+  "generated": "2026-12-18T00:17:24Z",
+  "last_checked": "2026-12-18T00:17:24Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -23519,24 +23519,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-110708",
-      "type": "plugin",
-      "slug": "wp-reviews-plugin-for-google",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "15.0",
-      "affected_op": "le",
-      "fixed_version": "15.1",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "Widgets for Google Reviews <= 15.0 - Unauthenticated Stored Cross-Site Scripting via Google Review Body",
-      "description": "The Widgets for Google Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'review text body' parameter in all versions up to, and including, 15.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The malicious payload requires no WordPress authentication to plant \u2014 an attacker need only post a double-encoded review on the connected Google Business profile and wait for the site owner to import reviews, after which every page rendering the plugin's review widget fires the payload for all visitors.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-122040",
       "type": "plugin",
       "slug": "hummingbird-performance",
@@ -32765,6 +32747,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-110708",
+      "type": "plugin",
+      "slug": "wp-reviews-plugin-for-google",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "15.0",
+      "affected_op": "le",
+      "fixed_version": "15.1",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "Widgets for Google Reviews <= 15.0 - Unauthenticated Stored Cross-Site Scripting via Google Review Body",
+      "description": "The Widgets for Google Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'review text body' parameter in all versions up to, and including, 15.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The malicious payload requires no WordPress authentication to plant \u2014 an attacker need only post a double-encoded review on the connected Google Business profile and wait for the site owner to import reviews, after which every page rendering the plugin's review widget fires the payload for all visitors.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The malicious script is written as a review on the business's Google profile, not sent to the WordPress site, and it only reaches the site when the site owner imports reviews through the Trustindex service while logged in. The attacker never makes a request to the site that a firewall could inspect, so the fix is to update the plugin to 15.1, which decodes review text completely before cleaning it.",
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-116510",
