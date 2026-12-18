@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T08:21:43Z",
-  "last_checked": "2026-12-18T08:21:43Z",
+  "generated": "2026-12-18T08:55:55Z",
+  "last_checked": "2026-12-18T08:55:55Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -33503,6 +33503,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "This flaw is an unauthenticated content-injection (shortcode/XSS) in the RTMKit \"Single Post\" comment element, where square-bracket shortcodes contained in untrusted comment content (including the comment author name shown in the \"Reply for %s\" label) were executed when the comment list was rendered. We could not demonstrate it in this test environment because the RTMKit Addons for Elementor plugin has been closed on wordpress.org: version 3.0.2 (and any version) is no longer distributed and cannot be downloaded or installed here, so the vulnerable code never runs and the exp",
+      "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-152422",
+      "type": "plugin",
+      "slug": "fluid-checkout",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.1.1",
+      "affected_op": "lt",
+      "fixed_version": "5.1.1",
+      "first_seen": "2026-12-18",
+      "published": "2026-12-18",
+      "title": "WordPress Fluid Checkout for WooCommerce \u2013 Lite plugin < 5.1.1 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Diego Versiani Fluid Checkout for WooCommerce \u2013 Lite fluid-checkout allows Code Injection.This issue affects Fluid Checkout for WooCommerce \u2013 Lite: from n/a before 5.1.1.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-18"
     },
     {
