@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T04:22:55Z",
-  "last_checked": "2026-12-18T04:22:55Z",
+  "generated": "2026-12-18T04:49:44Z",
+  "last_checked": "2026-12-18T04:49:44Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -30075,24 +30075,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150996",
-      "type": "plugin",
-      "slug": "rometheme-for-elementor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.0.3",
-      "affected_op": "lt",
-      "fixed_version": "3.0.3",
-      "first_seen": "2026-12-16",
-      "published": "2026-12-16",
-      "title": "WordPress RTMKit plugin < 3.0.3 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Rometheme RTMKit rometheme-for-elementor allows Code Injection.This issue affects RTMKit: from n/a before 3.0.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-50422",
       "type": "plugin",
       "slug": "breeze",
@@ -33468,6 +33450,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This is a broken-access-control flaw in ACF Extended's public front-end Forms. When an anonymous visitor submits one of these forms, older versions did not restrict the submission to the fields the form actually displayed and did not fully bind/expire the encrypted form token, so a crafted submission could get extra fields processed. The exploit request is an ordinary form submission that carries no distinguishing or injectable payload \u2014 it differs from a genuine visitor submission only in which field keys it contains, a purely semantic difference the plugin must resolve server-side \u2014",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-150996",
+      "type": "plugin",
+      "slug": "rometheme-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.0.3",
+      "affected_op": "lt",
+      "fixed_version": "3.0.3",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "WordPress RTMKit plugin < 3.0.3 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Rometheme RTMKit rometheme-for-elementor allows Code Injection.This issue affects RTMKit: from n/a before 3.0.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This flaw is an unauthenticated content-injection (shortcode/XSS) in the RTMKit \"Single Post\" comment element, where square-bracket shortcodes contained in untrusted comment content (including the comment author name shown in the \"Reply for %s\" label) were executed when the comment list was rendered. We could not demonstrate it in this test environment because the RTMKit Addons for Elementor plugin has been closed on wordpress.org: version 3.0.2 (and any version) is no longer distributed and cannot be downloaded or installed here, so the vulnerable code never runs and the exp",
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-138138",
