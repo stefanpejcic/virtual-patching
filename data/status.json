@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T12:30:30Z",
-  "last_checked": "2026-12-18T12:30:30Z",
+  "generated": "2026-12-18T16:00:30Z",
+  "last_checked": "2026-12-18T16:00:30Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -982,6 +982,24 @@
       "published": "2026-12-18",
       "title": "WordPress WP Event Manager plugin <= 3.4.2 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Ashok Dudhat WP Event Manager wp-event-manager allows Stored XSS.This issue affects WP Event Manager: from n/a through 3.4.2.",
+      "state": "awaiting"
+    },
+    {
+      "cve": "CVE-2026-150243",
+      "type": "plugin",
+      "slug": "melhor-envio-cotacao",
+      "class": "authz",
+      "score": 6.9,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.0",
+      "affected_op": "le",
+      "fixed_version": null,
+      "first_seen": "2026-12-18",
+      "published": "2026-12-18",
+      "title": "Melhor Envio through 3.2.0 Unauthenticated Missing Authorization in get_payload AJAX Action",
+      "description": "Melhor Envio (Cota\u00e7\u00e3o de Fretes) plugin for WordPress versions 3.2.0 and prior contains a missing authorization vulnerability in the get_payload AJAX action, which is registered through wp_ajax_nopriv_get_payload in legacy/Services/RouterService.php and performs neither a capability check nor a nonce check. Unauthenticated attackers can request admin-ajax.php?action=get_payload with an arbitrary post_id to retrieve the stored shipping-quotation payload of any WooCommerce order, disclosing its product line items, declared order value, shipping options, and the buyer's postal code.",
       "state": "awaiting"
     },
     {
