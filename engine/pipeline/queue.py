@@ -55,6 +55,21 @@ def limit_reset(text, t=None):
     return int(max(ts, t)) + 120
 
 
+MAX_LIMIT_RETRIES = 1
+ATTEMPTS = os.path.join(HOME, 'pipeline', '.ai_limit_hits.json')
+
+
+def limit_hits(cve):
+    """Count one more usage-limit interruption for cve; return the new total."""
+    try:
+        d = json.load(open(ATTEMPTS))
+    except (OSError, ValueError):
+        d = {}
+    d[cve] = d.get(cve, 0) + 1
+    json.dump(d, open(ATTEMPTS, 'w'))
+    return d[cve]
+
+
 def conclusion_summary(concl):
     """First paragraph of CONCLUSION.txt (the AI writes it as the public one-paragraph summary)."""
     para = concl.strip().split('\n\n', 1)[0]
@@ -186,11 +201,17 @@ def finish(cve):
     tested = time.strftime('%Y-%m-%d', time.gmtime())
 
     if not concl and LIMIT_RE.search(log[-2000:] + run[-2000:]):
-        set_status(c, cve, 'ready', 'AI usage limit reached, will retry')
         cool = os.path.join(HOME, 'pipeline', '.ai_cooldown_until')
         until = limit_reset(log[-2000:] + run[-2000:])
         open(cool, 'w').write(str(until))
-        print(cve, '-> ready (AI usage limit; cooldown until', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(until)) + ')')
+        when = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(until))
+        # one retry only: a CVE whose runs keep getting cut off by the limit is the expensive kind
+        if limit_hits(cve) >= MAX_LIMIT_RETRIES + 1:
+            set_status(c, cve, 'ai-error', 'AI usage limit cut off every attempt; set it back to ready by hand')
+            print(cve, '-> ai-error (AI usage limit again; cooldown until', when + ')')
+        else:
+            set_status(c, cve, 'ready', 'AI usage limit reached, will retry')
+            print(cve, '-> ready (AI usage limit; cooldown until', when + ')')
         return
 
     v = next((x for x in load_verdicts() if x['cve'] == cve and x.get('tested') == tested), None)
