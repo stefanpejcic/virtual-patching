@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T09:22:30Z",
-  "last_checked": "2026-12-18T09:22:30Z",
+  "generated": "2026-12-18T09:58:22Z",
+  "last_checked": "2026-12-18T09:58:22Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -29787,24 +29787,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-148806",
-      "type": "plugin",
-      "slug": "woocommerce-products-filter",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.2",
-      "affected_op": "lt",
-      "fixed_version": "1.5.2",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress HUSKY plugin < 1.5.2 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in PluginUs.Net HUSKY woocommerce-products-filter allows Code Injection.This issue affects HUSKY: from n/a before 1.5.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150567",
       "type": "plugin",
       "slug": "kirki",
@@ -33378,6 +33360,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets any logged-in user (even a low-privilege subscriber) open the plugin's form-preview screen, which is meant only for users who can manage User Registration forms. Because the harmful request is an ordinary logged-in request that looks exactly like one a legitimate form manager sends to the very same address, a web application firewall cannot tell the two apart and so cannot safely block it; the plugin must be updated to enforce the permission and nonce check. The firewall cannot read the account role behind a login cookie, so there is nothing in the request bytes for a r",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-148806",
+      "type": "plugin",
+      "slug": "woocommerce-products-filter",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.2",
+      "affected_op": "lt",
+      "fixed_version": "1.5.2",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress HUSKY plugin < 1.5.2 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in PluginUs.Net HUSKY woocommerce-products-filter allows Code Injection.This issue affects HUSKY: from n/a before 1.5.2.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "This HUSKY / WooCommerce Products Filter issue is a \"content injection\" hardening fix. In the free plugin's default, publicly reachable product filter, every value a visitor can put in the address (the text search, the min/max price) is reflected either inside an HTML attribute with its quotes already turned into entities, or inside a script variable that is safely JSON-encoded. Because the values are quote-escaped and WordPress does not run shortcodes that sit inside an HTML attribute, we could not make any injected script or shortcode actually execute on a normal, logged-ou",
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-150829",
