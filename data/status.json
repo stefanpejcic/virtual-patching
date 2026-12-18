@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-17T23:17:02Z",
-  "last_checked": "2026-12-17T23:17:02Z",
+  "generated": "2026-12-18T00:02:05Z",
+  "last_checked": "2026-12-18T00:02:05Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -23591,24 +23591,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-116510",
-      "type": "plugin",
-      "slug": "sucuri-scanner",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.8.1",
-      "affected_op": "le",
-      "fixed_version": "2.8.2",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "Sucuri Security <= 2.8.1 - Unauthenticated Stored Cross-Site Scripting via WAF Audit Log Rendering via HTTP Referer/User-Agent",
-      "description": "The Sucuri Security \u2013 Auditing, Malware Scanner and Security Hardening plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'http_referer / http_user_agent fields of the WAF audit-trail entry' parameter in all versions up to, and including, 2.8.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This exploit requires the target site to be configured with a valid Sucuri CloudProxy WAF subscription and that the WAF audit-trail API returns the attacker's crafted request header bytes verbatim.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-14945",
       "type": "plugin",
       "slug": "events-manager",
@@ -32783,6 +32765,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-116510",
+      "type": "plugin",
+      "slug": "sucuri-scanner",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.8.1",
+      "affected_op": "le",
+      "fixed_version": "2.8.2",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "Sucuri Security <= 2.8.1 - Unauthenticated Stored Cross-Site Scripting via WAF Audit Log Rendering via HTTP Referer/User-Agent",
+      "description": "The Sucuri Security \u2013 Auditing, Malware Scanner and Security Hardening plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'http_referer / http_user_agent fields of the WAF audit-trail entry' parameter in all versions up to, and including, 2.8.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This exploit requires the target site to be configured with a valid Sucuri CloudProxy WAF subscription and that the WAF audit-trail API returns the attacker's crafted request header bytes verbatim.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The malicious script lives in the Referer or User-Agent of a request that Sucuri's paid cloud firewall (CloudProxy) records. The plugin later downloads that log from Sucuri's servers and shows it in the admin without escaping it. The data never comes from a request to the WordPress site, so a test site without a Sucuri cloud firewall subscription cannot reproduce the flaw, and a local WAF in front of WordPress never sees the stored payload. Update the plugin to 2.8.2.",
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-145346",
