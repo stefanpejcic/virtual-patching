@@ -35,6 +35,14 @@ if [ "$ai_ready" = 1 ] && [ "$recent" -ge "$max" ]; then
     ai_ready=0
     echo "$(ts) already $recent AI runs in the last hour (max $max); skipping the AI step this cycle"
 fi
+# daily cap: at most VP_AI_PER_DAY AI runs in any rolling 24 h, default 20, so the account keeps
+# quota for interactive work (24/7 at 2/hour used up the 5h and weekly limits).
+dmax=${VP_AI_PER_DAY:-20}
+day=$(awk -v t=$(( $(date +%s) - 86400 )) '$1 > t' "$runs" 2>/dev/null | wc -l)
+if [ "$ai_ready" = 1 ] && [ "$day" -ge "$dmax" ]; then
+    ai_ready=0
+    echo "$(ts) already $day AI runs in the last 24h (max $dmax); skipping the AI step this cycle"
+fi
 
 if [ "$ai_ready" = 1 ] && next=$(python3 -I "$P/queue.py" next 9>&-); then
     read -r CVE SLUG VULN FIXED IDBASE <<<"$next"

@@ -34,9 +34,11 @@ sed -e "s|{{CVE}}|$CVE|g" -e "s|{{SLUG}}|$SLUG|g" -e "s|{{VULN}}|$VULN|g" -e "s|
 : > "$HERE/testenv/rules/candidate.conf"
 "$HERE/testenv/testenv.sh" reset >/dev/null 2>&1 || "$HERE/testenv/testenv.sh" up >/dev/null 2>&1 || true
 
-# 4. run the AI (restricted tools; deny-list in ~/.claude/settings.json blocks ssh/git/curl/wget/net)
+# 4. run the AI (restricted tools; deny-list in ~/.claude/settings.json blocks ssh/git/curl/wget/net).
+# Model: VP_AI_MODEL from config.env, default sonnet (Opus used up the 5h/weekly quota running 24/7).
 cd "$WORK"
 timeout 30m ~/.local/bin/claude -p "$(cat "$WORK/prompt.txt")" \
+  --model "${VP_AI_MODEL:-sonnet}" \
   --allowedTools "Read" "Write" "Edit" "Bash" \
   --permission-mode acceptEdits \
   --output-format text | tee "$WORK/claude.log"
