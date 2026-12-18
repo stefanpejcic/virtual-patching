@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T03:19:33Z",
-  "last_checked": "2026-12-18T03:19:33Z",
+  "generated": "2026-12-18T03:52:22Z",
+  "last_checked": "2026-12-18T03:52:22Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -617,6 +617,30 @@
         "941160"
       ],
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-132612",
+      "type": "plugin",
+      "slug": "jeg-elementor-kit",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.1",
+      "affected_op": "le",
+      "fixed_version": "3.3.2",
+      "first_seen": "2026-12-04",
+      "published": "2026-12-02",
+      "title": "Jeg Kit for Elementor <= 3.3.1 - Unauthenticated Stored Cross-Site Scripting via Comment via jkit_post_block / jkit_post_list Shortcode Attributes",
+      "description": "The Jeg Kit for Elementor \u2013 Powerful Addons for Elementor, Widgets & Templates for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.3.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the targeted post uses the plugin's Post Comment widget in an Elementor layout and that the attacker has at least one previously approved comment, after which WordPress's default comment_previously_approved behavior auto-approves subsequent comments without moderation.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160"
+      ],
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-122040",
@@ -22989,24 +23013,6 @@
       "published": "2026-10-09",
       "title": "WordPress Ultimate Member plugin <= 2.13.1 - Privilege Escalation vulnerability",
       "description": "Incorrect Privilege Assignment vulnerability in Ultimate Member Ultimate Member ultimate-member allows Privilege Escalation.This issue affects Ultimate Member: from n/a through 2.13.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-132612",
-      "type": "plugin",
-      "slug": "jeg-elementor-kit",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.1",
-      "affected_op": "le",
-      "fixed_version": "3.3.2",
-      "first_seen": "2026-12-04",
-      "published": "2026-12-02",
-      "title": "Jeg Kit for Elementor <= 3.3.1 - Unauthenticated Stored Cross-Site Scripting via Comment via jkit_post_block / jkit_post_list Shortcode Attributes",
-      "description": "The Jeg Kit for Elementor \u2013 Powerful Addons for Elementor, Widgets & Templates for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.3.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the targeted post uses the plugin's Post Comment widget in an Elementor layout and that the attacker has at least one previously approved comment, after which WordPress's default comment_previously_approved behavior auto-approves subsequent comments without moderation.",
       "state": "testing"
     },
     {
