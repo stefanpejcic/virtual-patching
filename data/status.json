@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T04:49:44Z",
-  "last_checked": "2026-12-18T04:49:44Z",
+  "generated": "2026-12-18T05:18:46Z",
+  "last_checked": "2026-12-18T05:18:46Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -30039,24 +30039,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150837",
-      "type": "plugin",
-      "slug": "templately",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.9.4",
-      "affected_op": "lt",
-      "fixed_version": "3.9.4",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress Templately plugin < 3.9.4 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPDeveloper Templately templately allows Code Injection.This issue affects Templately: from n/a before 3.9.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-32565",
       "type": "plugin",
       "slug": "contextual-related-posts",
@@ -33450,6 +33432,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This is a broken-access-control flaw in ACF Extended's public front-end Forms. When an anonymous visitor submits one of these forms, older versions did not restrict the submission to the fields the form actually displayed and did not fully bind/expire the encrypted form token, so a crafted submission could get extra fields processed. The exploit request is an ordinary form submission that carries no distinguishing or injectable payload \u2014 it differs from a genuine visitor submission only in which field keys it contains, a purely semantic difference the plugin must resolve server-side \u2014",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-150837",
+      "type": "plugin",
+      "slug": "templately",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.9.4",
+      "affected_op": "lt",
+      "fixed_version": "3.9.4",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress Templately plugin < 3.9.4 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPDeveloper Templately templately allows Code Injection.This issue affects Templately: from n/a before 3.9.4.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw lets a visitor leave a blog comment whose name, email or text contains WordPress/Elementor \"shortcode\" brackets (text wrapped in [ ... ]). When a page built with Templately's Elementor comment widget later displays that comment, those brackets are processed and can inject unwanted content or script. The attacker's request is an ordinary comment submission that is byte-for-byte indistinguishable from a legitimate one \u2014 square brackets are normal characters that appear in countless real comments \u2014 and the harmful part only happens later, when the widget renders the stored comm",
+      "tested": "2026-12-18"
     },
     {
       "cve": "CVE-2026-150996",
