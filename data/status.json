@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T01:10:36Z",
-  "last_checked": "2026-12-18T01:10:36Z",
+  "generated": "2026-12-18T01:22:17Z",
+  "last_checked": "2026-12-18T01:22:17Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -23560,24 +23560,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-130024",
-      "type": "plugin",
-      "slug": "wp-optimize",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.7.1",
-      "affected_op": "le",
-      "fixed_version": "4.7.2",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WP-Optimize <= 4.7.1 - Unauthenticated Stored Cross-Site Scripting via HTTP User-Agent Header",
-      "description": "The WP-Optimize \u2013 Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_USER_AGENT' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the plugin's Font Awesome handling to be set to \"Exclude\" (fawesome_method='exclude') with a matching Font Awesome stylesheet enqueued \u2014 a non-default but explicitly documented single-click configuration common on icon-themed sites.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-14945",
       "type": "plugin",
       "slug": "events-manager",
@@ -32772,6 +32754,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The malicious script is written as a review on the business's Google profile, not sent to the WordPress site, and it only reaches the site when the site owner imports reviews through the Trustindex service while logged in. The attacker never makes a request to the site that a firewall could inspect, so the fix is to update the plugin to 15.1, which decodes review text completely before cleaning it.",
+      "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-130024",
+      "type": "plugin",
+      "slug": "wp-optimize",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.7.1",
+      "affected_op": "le",
+      "fixed_version": "4.7.2",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WP-Optimize <= 4.7.1 - Unauthenticated Stored Cross-Site Scripting via HTTP User-Agent Header",
+      "description": "The WP-Optimize \u2013 Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'HTTP_USER_AGENT' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the plugin's Font Awesome handling to be set to \"Exclude\" (fawesome_method='exclude') with a matching Font Awesome stylesheet enqueued \u2014 a non-default but explicitly documented single-click configuration common on icon-themed sites.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-18"
     },
     {
