@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T00:17:24Z",
-  "last_checked": "2026-12-18T00:17:24Z",
+  "generated": "2026-12-18T01:10:36Z",
+  "last_checked": "2026-12-18T01:10:36Z",
   "openpanel_version": "2.0.37",
   "rules": [
     {
@@ -617,6 +617,29 @@
         "941160"
       ],
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-126782",
+      "type": "plugin",
+      "slug": "wp-optimize",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.7.1",
+      "affected_op": "le",
+      "fixed_version": "4.7.2",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WP-Optimize <= 4.7.1 - Unauthenticated Stored Cross-Site Scripting via 'REQUEST_URI' Header",
+      "description": "The WP-Optimize \u2013 Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'REQUEST_URI' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site administrator to have enabled the opt-in 404 Detector feature, and the attacker's crafted 404 URL must accumulate at least 50 requests within a one-hour window across more than one distinct referrer before the grouped Thickbox row renders on the WP-Optimize Performance report.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-18"
     }
   ],
   "awaiting_fix": [
@@ -23534,24 +23557,6 @@
       "published": "2026-12-10",
       "title": "Hummingbird Performance <= 4.0.3 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
       "description": "The Hummingbird Performance \u2013 Cache & Page Speed Optimization for Core Web Vitals | Critical CSS | Minify CSS | Defer CSS Javascript | CDN plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 4.0.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires both the 'Lazy load comments' and 'Preload comments' options to be enabled (both disabled by default) on a classic theme, and the attacker must have had one prior comment approved so that subsequent payload comments post without moderation review.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-126782",
-      "type": "plugin",
-      "slug": "wp-optimize",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.7.1",
-      "affected_op": "le",
-      "fixed_version": "4.7.2",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WP-Optimize <= 4.7.1 - Unauthenticated Stored Cross-Site Scripting via 'REQUEST_URI' Header",
-      "description": "The WP-Optimize \u2013 Cache, Compress images, Minify & Clean database to boost page speed & performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'REQUEST_URI' parameter in all versions up to, and including, 4.7.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the site administrator to have enabled the opt-in 404 Detector feature, and the attacker's crafted 404 URL must accumulate at least 50 requests within a one-hour window across more than one distinct referrer before the grouped Thickbox row renders on the WP-Optimize Performance report.",
       "state": "testing"
     },
     {
