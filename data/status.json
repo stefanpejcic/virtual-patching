@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T04:12:40Z",
-  "last_checked": "2026-12-19T04:12:40Z",
+  "generated": "2026-12-19T04:41:36Z",
+  "last_checked": "2026-12-19T04:41:36Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -30045,24 +30045,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150873",
-      "type": "plugin",
-      "slug": "premium-addons-for-elementor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.11.127",
-      "affected_op": "lt",
-      "fixed_version": "4.11.127",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress Premium Addons for Elementor plugin < 4.11.127 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in LeapWorx Premium Addons for Elementor premium-addons-for-elementor allows Code Injection.This issue affects Premium Addons for Elementor: from n/a before 4.11.127.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150876",
       "type": "plugin",
       "slug": "jetformbuilder",
@@ -33639,6 +33621,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-150873",
+      "type": "plugin",
+      "slug": "premium-addons-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.11.127",
+      "affected_op": "lt",
+      "fixed_version": "4.11.127",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress Premium Addons for Elementor plugin < 4.11.127 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in LeapWorx Premium Addons for Elementor premium-addons-for-elementor allows Code Injection.This issue affects Premium Addons for Elementor: from n/a before 4.11.127.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The CVE describes a \"Content Injection\" (basic XSS) flaw with no login required, but the supplied patch does not contain a matching fix, and manual testing of the plugin's unauthenticated-reachable code found no place where attacker-controlled input reaches page HTML without proper escaping. A WAF rule cannot be written for a flaw that could not be demonstrated.",
+      "tested": "2026-12-19"
     },
     {
       "cve": "CVE-2026-150875",
