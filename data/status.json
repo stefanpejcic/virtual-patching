@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T00:02:48Z",
-  "last_checked": "2026-12-19T00:02:48Z",
+  "generated": "2026-12-19T00:45:41Z",
+  "last_checked": "2026-12-19T00:45:41Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -18360,24 +18360,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150890",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.6.1",
-      "affected_op": "lt",
-      "fixed_version": "1.6.1",
-      "first_seen": "2026-12-18",
-      "published": "2026-12-18",
-      "title": "WordPress Contact Form Entries plugin < 1.6.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CRM Perks Contact Form Entries contact-form-entries allows Stored XSS.This issue affects Contact Form Entries: from n/a before 1.6.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134750",
       "type": "plugin",
       "slug": "members",
@@ -32727,6 +32709,27 @@
       "result": "Could not reproduce",
       "reason": "This reflected XSS lives in ACF Extended's \"Forms\" feature, which only runs when the paid ACF Pro plugin is also installed. ACF Pro is a commercial add-on that is not available on wordpress.org, so the vulnerable form-submission code never loads in a free-only install and the flaw cannot be demonstrated or virtually patched in this environment.",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-150890",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.6.1",
+      "affected_op": "lt",
+      "fixed_version": "1.6.1",
+      "first_seen": "2026-12-18",
+      "published": "2026-12-18",
+      "title": "WordPress Contact Form Entries plugin < 1.6.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CRM Perks Contact Form Entries contact-form-entries allows Stored XSS.This issue affects Contact Form Entries: from n/a before 1.6.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is a missing HTML-escape when the plugin redisplays a saved form-entry value to an administrator. In practice this code path is only reached for values the plugin has already stripped of HTML tags before saving, so a realistic attacker cannot get executable markup stored in the first place, and the display-side fix could not be shown to matter in this environment.",
+      "tested": "2026-12-19"
     },
     {
       "cve": "CVE-2026-134748",
