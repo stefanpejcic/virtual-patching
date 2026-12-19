@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T03:02:56Z",
-  "last_checked": "2026-12-19T03:02:56Z",
+  "generated": "2026-12-19T03:17:55Z",
+  "last_checked": "2026-12-19T03:17:55Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -29991,24 +29991,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150572",
-      "type": "plugin",
-      "slug": "powerpack-lite-for-elementor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.1",
-      "affected_op": "lt",
-      "fixed_version": "3.3.1",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress PowerPack Addons for Elementor plugin < 3.3.1 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in IdeaBox Creations PowerPack Addons for Elementor powerpack-lite-for-elementor allows Code Injection.This issue affects PowerPack Addons for Elementor: from n/a before 3.3.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150574",
       "type": "plugin",
       "slug": "powerpack-lite-for-elementor",
@@ -33591,6 +33573,27 @@
       "result": "Could not reproduce",
       "reason": "This HUSKY / WooCommerce Products Filter issue is a \"content injection\" hardening fix. In the free plugin's default, publicly reachable product filter, every value a visitor can put in the address (the text search, the min/max price) is reflected either inside an HTML attribute with its quotes already turned into entities, or inside a script variable that is safely JSON-encoded. Because the values are quote-escaped and WordPress does not run shortcodes that sit inside an HTML attribute, we could not make any injected script or shortcode actually execute on a normal, logged-ou",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-150572",
+      "type": "plugin",
+      "slug": "powerpack-lite-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.1",
+      "affected_op": "lt",
+      "fixed_version": "3.3.1",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress PowerPack Addons for Elementor plugin < 3.3.1 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in IdeaBox Creations PowerPack Addons for Elementor powerpack-lite-for-elementor allows Code Injection.This issue affects PowerPack Addons for Elementor: from n/a before 3.3.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw lets text from a visitor's search query (and some post titles or author names) be treated as a shortcode when a PowerPack widget prints it. Showing it needs a theme-builder search or archive template, which isn't available in the free test setup, so no rule could be verified.",
+      "tested": "2026-12-19"
     },
     {
       "cve": "CVE-2026-150829",
