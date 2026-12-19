@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-18T23:19:51Z",
-  "last_checked": "2026-12-18T23:19:51Z",
+  "generated": "2026-12-19T00:02:48Z",
+  "last_checked": "2026-12-19T00:02:48Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -86,6 +86,27 @@
       "id": "41000060",
       "mode": "deny",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-150999",
+      "type": "plugin",
+      "slug": "universally-language-translation-multilingual-tool",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.0.12",
+      "affected_op": "lt",
+      "fixed_version": "1.0.12",
+      "first_seen": "2026-12-18",
+      "published": "2026-12-18",
+      "title": "WordPress Universally \u2013 AI Translation & Multilingual SEO: Translate Your Site into 110+ Languages plugin < 1.0.12 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Syed Balkhi Universally \u2013 AI Translation &amp; Multilingual SEO: Translate Your Site into 110+ Languages universally-language-translation-multilingual-tool allows Reflected XSS.This issue affects Universally \u2013 AI Translation &amp; Multilingual SEO: Translate Your Site into 110+ Languages: from n/a before 1.0.12.",
+      "state": "published",
+      "id": "41000150",
+      "mode": "deny",
+      "tested": "2026-12-19"
     },
     {
       "cve": "CVE-2026-145178",
@@ -18354,24 +18375,6 @@
       "published": "2026-12-18",
       "title": "WordPress Contact Form Entries plugin < 1.6.1 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in CRM Perks Contact Form Entries contact-form-entries allows Stored XSS.This issue affects Contact Form Entries: from n/a before 1.6.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-150999",
-      "type": "plugin",
-      "slug": "universally-language-translation-multilingual-tool",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.0.12",
-      "affected_op": "lt",
-      "fixed_version": "1.0.12",
-      "first_seen": "2026-12-18",
-      "published": "2026-12-18",
-      "title": "WordPress Universally \u2013 AI Translation & Multilingual SEO: Translate Your Site into 110+ Languages plugin < 1.0.12 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Syed Balkhi Universally \u2013 AI Translation &amp; Multilingual SEO: Translate Your Site into 110+ Languages universally-language-translation-multilingual-tool allows Reflected XSS.This issue affects Universally \u2013 AI Translation &amp; Multilingual SEO: Translate Your Site into 110+ Languages: from n/a before 1.0.12.",
       "state": "testing"
     },
     {
