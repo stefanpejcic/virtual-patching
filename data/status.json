@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T04:41:36Z",
-  "last_checked": "2026-12-19T04:41:36Z",
+  "generated": "2026-12-19T07:46:29Z",
+  "last_checked": "2026-12-19T07:46:29Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -30150,6 +30150,24 @@
       "published": "2026-01-06",
       "title": "WordPress Breeze plugin <= 2.2.21 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Cloudways Breeze breeze allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Breeze: from n/a through <= 2.2.21.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-152478",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.1",
+      "affected_op": "lt",
+      "fixed_version": "2.1.1",
+      "first_seen": "2026-12-19",
+      "published": "2026-12-19",
+      "title": "WordPress WP ERP plugin < 2.1.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in weDevs WP ERP erp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP ERP: from n/a before 2.1.1.",
       "state": "testing"
     },
     {
