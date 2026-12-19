@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T03:17:55Z",
-  "last_checked": "2026-12-19T03:17:55Z",
+  "generated": "2026-12-19T04:12:40Z",
+  "last_checked": "2026-12-19T04:12:40Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -29991,24 +29991,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150574",
-      "type": "plugin",
-      "slug": "powerpack-lite-for-elementor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.1",
-      "affected_op": "lt",
-      "fixed_version": "3.3.1",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress PowerPack Addons for Elementor plugin < 3.3.1 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in IdeaBox Creations PowerPack Addons for Elementor powerpack-lite-for-elementor allows Code Injection.This issue affects PowerPack Addons for Elementor: from n/a before 3.3.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150820",
       "type": "plugin",
       "slug": "events-manager",
@@ -33593,6 +33575,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The flaw lets text from a visitor's search query (and some post titles or author names) be treated as a shortcode when a PowerPack widget prints it. Showing it needs a theme-builder search or archive template, which isn't available in the free test setup, so no rule could be verified.",
+      "tested": "2026-12-19"
+    },
+    {
+      "cve": "CVE-2026-150574",
+      "type": "plugin",
+      "slug": "powerpack-lite-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.1",
+      "affected_op": "lt",
+      "fixed_version": "3.3.1",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress PowerPack Addons for Elementor plugin < 3.3.1 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in IdeaBox Creations PowerPack Addons for Elementor powerpack-lite-for-elementor allows Code Injection.This issue affects PowerPack Addons for Elementor: from n/a before 3.3.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "PowerPack re-runs WordPress's shortcode processor over text (post titles, author names, search terms, excerpts) that was already made safe for display, so a stray \"[\" and \"]\" typed into an ordinary field can be re-interpreted as a shortcode and run when the page is later viewed. A firewall cannot tell this apart from normal text, because the dangerous part is not the page view request (which carries no attacker data at all) but an earlier, completely ordinary edit (saving a post title, a display name, a product name) that any legitimate user performs all the time, often with brackets",
       "tested": "2026-12-19"
     },
     {
