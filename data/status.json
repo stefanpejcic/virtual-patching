@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-20T08:15:27Z",
-  "last_checked": "2026-12-20T08:15:27Z",
+  "generated": "2026-12-20T10:15:28Z",
+  "last_checked": "2026-12-20T10:15:28Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -18432,6 +18432,24 @@
       "published": "2026-07-27",
       "title": "WordPress GetGenie plugin <= 4.4.3 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in GetGenie <= 4.4.3 versions.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-152460",
+      "type": "plugin",
+      "slug": "user-submitted-posts",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "20261217",
+      "affected_op": "lt",
+      "fixed_version": "20261217",
+      "first_seen": "2026-12-20",
+      "published": "2026-12-20",
+      "title": "WordPress User Submitted Posts plugin < 20261217 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeff Starr User Submitted Posts user-submitted-posts allows Stored XSS.This issue affects User Submitted Posts: from n/a before 20261217.",
       "state": "testing"
     },
     {
