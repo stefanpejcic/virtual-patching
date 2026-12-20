@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-19T13:45:30Z",
-  "last_checked": "2026-12-19T13:45:30Z",
+  "generated": "2026-12-20T07:45:28Z",
+  "last_checked": "2026-12-20T07:45:28Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -30258,6 +30258,24 @@
       "published": "2026-12-19",
       "title": "WordPress WP ERP plugin < 2.1.1 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in weDevs WP ERP erp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP ERP: from n/a before 2.1.1.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-152339",
+      "type": "plugin",
+      "slug": "better-post-filter-widgets-for-elementor",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.9.5",
+      "affected_op": "lt",
+      "fixed_version": "1.9.5",
+      "first_seen": "2026-12-20",
+      "published": "2026-12-20",
+      "title": "WordPress Better Post & Filter Widgets for Elementor plugin < 1.9.5 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WP Smart Widgets Better Post & Filter Widgets for Elementor better-post-filter-widgets-for-elementor allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Better Post & Filter Widgets for Elementor: from n/a before 1.9.5.",
       "state": "testing"
     },
     {
