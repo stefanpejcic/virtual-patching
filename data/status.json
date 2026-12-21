@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-21T08:00:30Z",
-  "last_checked": "2026-12-21T08:00:30Z",
+  "generated": "2026-12-21T08:16:28Z",
+  "last_checked": "2026-12-21T08:16:28Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -30618,6 +30618,24 @@
       "published": "2026-11-07",
       "title": "Jupiter X Core <= 4.62.0 - Missing Authorization to Unauthenticated Limited File Download via 'file' Parameter",
       "description": "The Jupiter X Core plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 4.62.0 via the 'file' parameter parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information. The path confinement check introduced in the CVE-2023-3813 fix (strpos + realpath) is present and working, so reads are confined to wp-content/uploads/ and cannot reach wp-config.php or other files outside that directory.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-152401",
+      "type": "plugin",
+      "slug": "content-control",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.7.5",
+      "affected_op": "lt",
+      "fixed_version": "2.7.5",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Content Control plugin < 2.7.5 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Code Atlantic LLC Content Control content-control allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Content Control: from n/a before 2.7.5.",
       "state": "testing"
     },
     {
