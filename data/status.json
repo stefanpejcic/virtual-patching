@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-21T08:16:28Z",
-  "last_checked": "2026-12-21T08:16:28Z",
+  "generated": "2026-12-21T08:46:36Z",
+  "last_checked": "2026-12-21T08:46:36Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -30622,6 +30622,24 @@
     },
     {
       "cve": "CVE-2026-152401",
+      "type": "plugin",
+      "slug": "content-control",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.7.5",
+      "affected_op": "lt",
+      "fixed_version": "2.7.5",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Content Control plugin < 2.7.5 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Code Atlantic LLC Content Control content-control allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Content Control: from n/a before 2.7.5.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-152402",
       "type": "plugin",
       "slug": "content-control",
       "class": "authz",
