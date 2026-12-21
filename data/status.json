@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-21T12:30:34Z",
-  "last_checked": "2026-12-21T12:30:34Z",
+  "generated": "2026-12-21T20:01:36Z",
+  "last_checked": "2026-12-21T20:01:36Z",
   "openpanel_version": "2.0.38",
   "rules": [
     {
@@ -29790,24 +29790,6 @@
       "published": "2026-09-19",
       "title": "TikTok <= 1.4.1 - Missing Authorization to Unauthenticated TikTok Integration Takeover via 'auth_code' Parameter",
       "description": "The TikTok plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 1.4.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to overwrite the merchant's stored TikTok integration access token in wp_options, hijacking the site's TikTok Business and product catalog integration. Successful exploitation requires the attacker to supply a valid TikTok OAuth auth_code issued for the merchant's registered TikTok app, as the plugin's token exchange must receive a message='OK' response from TikTok's API before the stored access token is overwritten.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-39501",
-      "type": "plugin",
-      "slug": "woocommerce-currency-switcher",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.4.5",
-      "affected_op": "le",
-      "fixed_version": "1.4.8",
-      "first_seen": "2026-12-08",
-      "published": "2026-04-08",
-      "title": "WordPress FOX plugin <= 1.4.5 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in RealMag777 FOX woocommerce-currency-switcher allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FOX: from n/a through <= 1.4.5.",
       "state": "testing"
     },
     {
