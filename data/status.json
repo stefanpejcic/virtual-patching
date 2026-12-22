@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T11:46:56Z",
-  "last_checked": "2026-12-22T11:46:56Z",
+  "generated": "2026-12-22T12:00:56Z",
+  "last_checked": "2026-12-22T12:00:56Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30858,24 +30858,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-152372",
-      "type": "plugin",
-      "slug": "simple-cloudflare-turnstile",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.45.2",
-      "affected_op": "lt",
-      "fixed_version": "1.45.2",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress Simple Cloudflare Turnstile plugin < 1.45.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Cloudflare Turnstile: from n/a before 1.45.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-152450",
       "type": "theme",
       "slug": "blocksy",
@@ -34565,6 +34547,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The only access-related change in this release is that the Quick View add-to-cart action stopped copying the whole submitted form into the cart item data. That action is meant for all visitors, so a request abusing it looks the same as a normal add-to-cart request, and a WAF has no way to tell them apart.",
+      "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-152372",
+      "type": "plugin",
+      "slug": "simple-cloudflare-turnstile",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.45.2",
+      "affected_op": "lt",
+      "fixed_version": "1.45.2",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Simple Cloudflare Turnstile plugin < 1.45.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Cloudflare Turnstile: from n/a before 1.45.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is in the plugin's own anti-bot check (Cloudflare Turnstile), which could be skipped or reused in some integrations. A WAF cannot tell this apart from normal use, so it cannot block it. Updating the plugin is the fix.",
       "tested": "2026-12-22"
     },
     {
