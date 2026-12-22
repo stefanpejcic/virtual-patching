@@ -11,6 +11,7 @@ Every tool result stays in context and is paid for again on every later step.
 - Read a function once, in one call that prints all the functions on the request's path; do not grep line by line.
 - Test by hand only until the exploit works ONCE. Do not rehearse the setup, the reset or the legitimate request:
   write the case file and let the runner say what is wrong.
+- The run is cut off at about 60 steps: write CONCLUSION.txt with the best supported result before that.
 - If about 10 different attempts did not reproduce it, stop and conclude `cannot-reproduce`.
 - Finish with one short sentence; CONCLUSION.txt is the report.
 
@@ -28,6 +29,9 @@ Vulnerable version: {{VULN}}   Fixed version: {{FIXED}}
 
 # Test environment (already running, disposable)
 The vulnerable version (and the free plugins it requires) is ALREADY installed and active on a clean, current WordPress.
+WooCommerce (current version) is always active too, set up as an open shop: guest checkout, cash on delivery, pages /shop/, /cart/,
+/checkout/, /my-account/, and one product (slug `vp-product`, SKU `VP-SIMPLE`; get its id with `wc_get_product_id_by_sku('VP-SIMPLE')`).
+It is part of the clean site, so do not put it in "setup" (only if the exploit needs an older WooCommerce version).
 - `~/vp/testenv/testenv.sh` controls it:
   - `testenv.sh wp <args>`        run wp-cli (installs/activates plugins, creates users, sets options, wp eval)
   - `testenv.sh php <<'EOF' ... EOF`  run a PHP script (starting with <?php) inside WordPress; use it instead of `wp eval` when quoting gets hard
@@ -98,6 +102,12 @@ Write exactly two files, then run the runner and iterate until it is happy:
   parameters moved between query string and body (and as GET) and fails the rule if any shape gets through.
 
 # Procedure
+0. Decide from the record and the diff first whether a WAF can help at all. Usually not-waf, without touching the site:
+   the request is the same one normal logged-out visitors send (public forms, uploads, comments, page views); the content is
+   entered by an editor/admin or fetched from a third-party service; the flaw is in an anti-abuse check itself (reusable CAPTCHA,
+   trusted proxy header); restricted content leaks into normal pages or feeds. If you can name something in the attacker's
+   request that normal use never contains, or the action is meant for logged-in users only, it IS worth testing. If the
+   diff proves the case, write the conclusion and stop; if in doubt, test.
 1. From the CVE record and the diff below, identify the exact sink, the request that reaches it, and the parameter the attacker controls.
 2. Reproduce the exploit via port 18090 (no WAF), as the LOWEST role the
    vulnerability needs (cve.json "pr": N = none/logged out, L = usually subscriber, check the description for

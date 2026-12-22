@@ -38,7 +38,7 @@ REVIEWED = {
     'not-applicable': 'Not fixable by a WAF',
     'cannot-reproduce': 'Could not reproduce',
     'no-version': 'Vulnerable version unavailable',
-    'ai-error': 'Inconclusive', 'timeout': 'Inconclusive', 'rule-failed': 'Inconclusive',
+    'ai-error': 'Inconclusive', 'timeout': 'Inconclusive', 'over-budget': 'Inconclusive', 'rule-failed': 'Inconclusive',
     'needs-rule': 'Inconclusive', 'fix-mismatch': 'Inconclusive', 'runner-error': 'Inconclusive',
 }
 DEFAULT_REASON = {

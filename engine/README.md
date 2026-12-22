@@ -22,8 +22,9 @@ One cycle (`pipeline/cycle.sh`):
 `ai_rule.sh` prepares everything that needs no judgement before the AI starts: the site goes back to a clean
 snapshot (`testenv.sh fresh`, about 2 s; rebuilt from the images every 7 days), the vulnerable version is installed,
 both sources are unpacked in `src/`, and the record and diff are put in the prompt. The runner starts from the same
-clean snapshot, so a case file must contain its whole setup. Tokens and time per CVE are logged in
-`~/pipeline/ai_usage.log`.
+clean snapshot, so a case file must contain its whole setup. Tokens and time per run are logged in
+`~/pipeline/ai_usage.log`. `run_ai.py` stops a run above its step/token budget (status `over-budget`). Up to 3 CVEs of
+the same plugin with the same vulnerable and fixed version share one run. WooCommerce is part of the clean site.
 
 If the AI hits a usage limit, the CVE goes back to the queue and the AI step pauses until the reset time
 claude reports.
