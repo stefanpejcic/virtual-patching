@@ -485,5 +485,17 @@
    ]
   },
   "rule": null
+ },
+ "CVE-2026-89079": {
+  "status": "not-applicable",
+  "reason": "not-waf: This flaw only affects Multisite networks with the optional \"let users choose their own password\" setting turned on. The bug is that WordPress's own user-creation/update code could not tell a brand-new signup apart from an update to an already-existing account, so the attacker's chosen password could end up applied to the wrong account. The request that triggers this looks exactly like the normal \"activate my new account\" link every visitor uses, so a firewall has no way to separate the malicious case from the legitimate one.",
+  "verdict": {
+   "cve": "CVE-2026-89079",
+   "verdict": "not-applicable",
+   "tested": "2026-12-22",
+   "reason": "not-waf: This flaw only affects Multisite networks with the optional \"let users choose their own password\" setting turned on. The bug is that WordPress's own user-creation/update code could not tell a brand-new signup apart from an update to an already-existing account, so the attacker's chosen password could end up applied to the wrong account. The request that triggers this looks exactly like the normal \"activate my new account\" link every visitor uses, so a firewall has no way to separate the malicious case from the legitimate one."
+  },
+  "evidence": null,
+  "rule": null
  }
 }
