@@ -316,11 +316,14 @@ def main():
     c.commit()
     log(f'backlog: {n} WordPress CVEs')
 
-    # unpatched ones get re-checked every run
-    re_ = c.execute("SELECT cve FROM cves WHERE status='unpatched'").fetchall()
+    # unpatched ones get re-checked once a week
+    due = time.time() - float(meta_get(c, 'unpatched_checked', 0)) > 7 * 86400
+    re_ = c.execute("SELECT cve FROM cves WHERE status='unpatched'").fetchall() if due else []
     for p in fetch_many([r['cve'] for r in re_]):
         if p:
             store(c, p, *classify(c, p, in_use), 'recheck')
+    if due:
+        meta_set(c, 'unpatched_checked', str(int(time.time())))
     c.commit()
 
     summary = {r['status']: r['n'] for r in c.execute('SELECT status, COUNT(*) n FROM cves GROUP BY status')}
