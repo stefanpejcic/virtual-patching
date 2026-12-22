@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T11:16:37Z",
-  "last_checked": "2026-12-22T11:16:37Z",
+  "generated": "2026-12-22T11:46:56Z",
+  "last_checked": "2026-12-22T11:46:56Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30750,24 +30750,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150841",
-      "type": "plugin",
-      "slug": "woolentor-addons",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.4",
-      "affected_op": "lt",
-      "fixed_version": "3.6.4",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress ShopLentor plugin < 3.6.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in DevItems ShopLentor woolentor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ShopLentor: from n/a before 3.6.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150842",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -34563,6 +34545,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-150841",
+      "type": "plugin",
+      "slug": "woolentor-addons",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.4",
+      "affected_op": "lt",
+      "fixed_version": "3.6.4",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress ShopLentor plugin < 3.6.4 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in DevItems ShopLentor woolentor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ShopLentor: from n/a before 3.6.4.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The only access-related change in this release is that the Quick View add-to-cart action stopped copying the whole submitted form into the cart item data. That action is meant for all visitors, so a request abusing it looks the same as a normal add-to-cart request, and a WAF has no way to tell them apart.",
+      "tested": "2026-12-22"
     },
     {
       "cve": "CVE-2026-157105",
