@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T16:34:49Z",
-  "last_checked": "2026-12-22T16:34:49Z",
+  "generated": "2026-12-22T16:50:52Z",
+  "last_checked": "2026-12-22T16:50:52Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -18659,24 +18659,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-152460",
-      "type": "plugin",
-      "slug": "user-submitted-posts",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "20261217",
-      "affected_op": "lt",
-      "fixed_version": "20261217",
-      "first_seen": "2026-12-20",
-      "published": "2026-12-20",
-      "title": "WordPress User Submitted Posts plugin < 20261217 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeff Starr User Submitted Posts user-submitted-posts allows Stored XSS.This issue affects User Submitted Posts: from n/a before 20261217.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134750",
       "type": "plugin",
       "slug": "members",
@@ -33338,6 +33320,27 @@
       "result": "Could not reproduce",
       "reason": "The flaw is a missing HTML-escape when the plugin redisplays a saved form-entry value to an administrator. In practice this code path is only reached for values the plugin has already stripped of HTML tags before saving, so a realistic attacker cannot get executable markup stored in the first place, and the display-side fix could not be shown to matter in this environment.",
       "tested": "2026-12-19"
+    },
+    {
+      "cve": "CVE-2026-152460",
+      "type": "plugin",
+      "slug": "user-submitted-posts",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "20261217",
+      "affected_op": "lt",
+      "fixed_version": "20261217",
+      "first_seen": "2026-12-20",
+      "published": "2026-12-20",
+      "title": "WordPress User Submitted Posts plugin < 20261217 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Jeff Starr User Submitted Posts user-submitted-posts allows Stored XSS.This issue affects User Submitted Posts: from n/a before 20261217.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "Submitting posts through the public form with script payloads in every field that ends up stored or displayed (author name, author URL, post content, post title, tags) never resulted in executable markup; WordPress's own input sanitizers (sanitize_text_field, esc_url, and wp_kses's built-in stripping of <script>/<style>) removed the angle brackets and event-handler attributes needed, in both the vulnerable and fixed plugin versions, so there is no observable stored-XSS effect to pin a WAF rule to.",
+      "tested": "2026-12-22"
     },
     {
       "cve": "CVE-2026-134748",
