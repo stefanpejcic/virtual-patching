@@ -19,6 +19,12 @@ One cycle (`pipeline/cycle.sh`):
    `rules/` and `evidence/` on top of `main` and pushes straight to `main` (the server's deploy key bypasses
    the pull-request rule); `pages.yml` then rebuilds the site.
 
+`ai_rule.sh` prepares everything that needs no judgement before the AI starts: the site goes back to a clean
+snapshot (`testenv.sh fresh`, about 2 s; rebuilt from the images every 7 days), the vulnerable version is installed,
+both sources are unpacked in `src/`, and the record and diff are put in the prompt. The runner starts from the same
+clean snapshot, so a case file must contain its whole setup. Tokens and time per CVE are logged in
+`~/pipeline/ai_usage.log`.
+
 If the AI hits a usage limit, the CVE goes back to the queue and the AI step pauses until the reset time
 claude reports.
 
