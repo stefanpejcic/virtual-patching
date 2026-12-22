@@ -8,7 +8,7 @@ every extra CVE has a CONCLUSION.txt, the same session is continued for the miss
 that a safety stop interrupted is not continued. In the same way it is asked once to test what it concluded from reading
 only: cannot-reproduce, or not-waf for an injection class. Exit code: claude's, 124 on timeout, 125 when over budget.
 """
-import json, os, re, signal, subprocess, sys, threading, time
+import json, os, re, shlex, signal, subprocess, sys, threading, time
 
 work, usage_log, label = sys.argv[1:4]
 max_steps, max_tokens, max_secs = int(sys.argv[4]), float(sys.argv[5]) * 1e6, int(sys.argv[6])
@@ -26,7 +26,14 @@ def total(k):
     return sum(u.get(k) or 0 for u in steps.values())
 
 
+REMOTE = shlex.split(os.environ.get('VP_REMOTE', ''))   # ssh command, when the AI works on another machine (engine/worker)
+
+
 def conclusion(c):
+    if REMOTE:
+        r = subprocess.run(REMOTE + [f'cat vp/ai/{c}/CONCLUSION.txt 2>/dev/null'], capture_output=True, text=True,
+                           errors='replace', stdin=subprocess.DEVNULL)
+        return r.stdout.strip()
     try:
         return open(f'{work}/../{c}/CONCLUSION.txt', errors='replace').read().strip()
     except OSError:
