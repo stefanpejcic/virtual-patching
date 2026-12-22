@@ -328,5 +328,17 @@
    ]
   },
   "rule": "SecRule REQUEST_FILENAME|ARGS:rest_route \"@rx (?i)(?:^|/wp-json)/fluentform/v1/global-settings/?$\" \"id:41050140,phase:2,deny,status:403,log,msg:'CVE-2024-2782: fluentform global-settings endpoint requires login',tag:'virtual-patching',tag:'CVE-2024-2782',tag:'wp-fluentform',tag:'access-control',chain\"\n    SecRule &REQUEST_COOKIES_NAMES:/^wordpress_logged_in_[0-9a-f]{32}$/ \"@eq 0\" \"t:none\"\n"
+ },
+ "CVE-2026-28005": {
+  "status": "over-budget",
+  "reason": "no conclusion written",
+  "verdict": {
+   "cve": "CVE-2026-28005",
+   "verdict": "over-budget",
+   "tested": "2026-12-22",
+   "reason": "no conclusion written"
+  },
+  "evidence": null,
+  "rule": null
  }
 }
