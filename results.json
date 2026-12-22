@@ -601,5 +601,17 @@
   },
   "evidence": null,
   "rule": null
+ },
+ "CVE-2026-12793": {
+  "status": "not-applicable",
+  "reason": "not-waf: JetFormBuilder fails to check that the form ID a visitor submits actually belongs to a real, published JetFormBuilder form before running that post's stored field/validation configuration. A WAF cannot fix this because the malicious request looks exactly like a normal form submission (same endpoint, same \"_jet_engine_booking_form_id\" field, just a different numeric ID); the dangerous part is a site-specific, already-stored form configuration, not anything an attacker can put in the request itself.",
+  "verdict": {
+   "cve": "CVE-2026-12793",
+   "verdict": "not-applicable",
+   "tested": "2026-12-22",
+   "reason": "not-waf: JetFormBuilder fails to check that the form ID a visitor submits actually belongs to a real, published JetFormBuilder form before running that post's stored field/validation configuration. A WAF cannot fix this because the malicious request looks exactly like a normal form submission (same endpoint, same \"_jet_engine_booking_form_id\" field, just a different numeric ID); the dangerous part is a site-specific, already-stored form configuration, not anything an attacker can put in the request itself."
+  },
+  "evidence": null,
+  "rule": null
  }
 }
