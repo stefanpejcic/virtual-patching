@@ -110,6 +110,10 @@ Write exactly two files, then run the runner and iterate until it is happy:
    trusted proxy header); restricted content leaks into normal pages or feeds. If you can name something in the attacker's
    request that normal use never contains, or the action is meant for logged-in users only, it IS worth testing. If the
    diff proves the case, write the conclusion and stop; if in doubt, test.
+   This shortcut is for access-control and logic flaws. Injection classes (sqli, xss, rce, lfi, upload, deserialization, ssrf)
+   carry a payload: always test them. That the plugin first needs content or configuration (a form, a custom field, a
+   shortcode on a page) is not a reason to skip: create a typical one in "setup". A stored value or template may
+   still take in request data (magic tags, shortcode attributes, query variables): check that before calling it admin-only.
 1. From the CVE record and the diff below, identify the exact sink, the request that reaches it, and the parameter the attacker controls.
    CVE records are often vague and a release fixes several things. List the security changes in the whole diff and take the
    ones that fit the CVE's class (authz: who may call it or which fields are accepted; xss: output; ...) and its "pr", first the
