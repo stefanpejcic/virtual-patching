@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T12:00:56Z",
-  "last_checked": "2026-12-22T12:00:56Z",
+  "generated": "2026-12-22T12:16:07Z",
+  "last_checked": "2026-12-22T12:16:07Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30732,24 +30732,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138457",
-      "type": "plugin",
-      "slug": "pods",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.9.3",
-      "affected_op": "lt",
-      "fixed_version": "3.3.9.3",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress Pods plugin < 3.3.9.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Pods Framework Pods pods allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Pods: from n/a before 3.3.9.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150842",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -34527,6 +34509,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-138457",
+      "type": "plugin",
+      "slug": "pods",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.9.3",
+      "affected_op": "lt",
+      "fixed_version": "3.3.9.3",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Pods plugin < 3.3.9.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Pods Framework Pods pods allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Pods: from n/a before 3.3.9.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Pods before 3.3.9.3 did not fully check access when exposing custom fields through the WordPress REST API. For example, fields of password-protected or private items, or fields that were not meant to be public, could be returned to anyone. The attacker's request is an ordinary public REST GET, the same one normal visitors and apps send, so a WAF has nothing in the request to tell it apart. Update the plugin.",
+      "tested": "2026-12-22"
     },
     {
       "cve": "CVE-2026-150841",
