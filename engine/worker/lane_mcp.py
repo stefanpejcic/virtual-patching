@@ -12,7 +12,7 @@ CAP = 24000
 DENY = re.compile(r'(?:^|[;&|(`\n])\s*(?:sudo\s+)?(curl|wget|ssh|scp|git|svn|nc|sudo)\s')
 TOOL = {'name': 'bash',
         'description': 'Run a bash script on the test machine. The working directory is always the work directory of this '
-                       'CVE (src/, fix.diff). Write files with a quoted heredoc. curl, wget, ssh, scp, git, svn are not available.',
+                       'CVE (src/, fix.diff); paths of the machine you were started on do not exist there. Write files with a quoted heredoc. curl, wget, ssh, scp, git, svn are not available.',
         'inputSchema': {'type': 'object', 'required': ['command'], 'properties': {
             'command': {'type': 'string'}, 'timeout': {'type': 'integer', 'description': 'seconds, default 300, at most 900'}}}}
 
