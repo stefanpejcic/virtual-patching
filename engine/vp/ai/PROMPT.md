@@ -8,11 +8,16 @@ Every tool result stays in context and is paid for again on every later step.
 - Combine related commands in one Bash call. Print only what you need (grep -n, sed -n 'a,bp', head), never whole files or pages.
 - As soon as you know the request and its effect, write the case file and let the runner check it, instead of
   repeating by hand what the runner does (CRS gate, rule on/off, other request shapes, fixed version).
+- Read a function once, in one call that prints all the functions on the request's path; do not grep line by line.
+- Test by hand only until the exploit works ONCE. Do not rehearse the setup, the reset or the legitimate request:
+  write the case file and let the runner say what is wrong.
 - If about 10 different attempts did not reproduce it, stop and conclude `cannot-reproduce`.
 - Finish with one short sentence; CONCLUSION.txt is the report.
 
 # Source code (in this directory)
 - `src/vuln/` and `src/fixed/` - the plugin source of both versions. Search it here with grep, not through podman.
+- `~/vp/site/` - the files of the running site, readable directly: other plugins you install are in
+  `~/vp/site/wp-content/plugins/<slug>/`, WordPress core in `~/vp/site/wp-includes/`. Read only; never edit there.
 - `fix.diff` - PHP changes, smallest files first, size-capped. Files left out are listed at its end; see them with
   `diff -uw src/vuln/<file> src/fixed/<file>`.
 
@@ -70,6 +75,8 @@ Write exactly two files, then run the runner and iterate until it is happy:
         {"type":"time","seconds":2,"payload":"...{SLEEP}...","fast_payload":"..."}
         {"type":"status","payload":"...","expect":403}
         {"type":"effect","payload":"...","reset":"<wp-cli args, optional>","check":"<wp-cli args>","marker":"<in check output only when exploited>"}
+            order of the runner for every attack it sends: "reset" (if any), the attack, "check". Clear rate limits,
+            created users and the like in "reset".
             for stored XSS / privilege escalation / option update / file upload: e.g. check "option get my_opt",
             "user list --role=administrator --field=user_login", "eval 'echo file_exists(ABSPATH.\"wp-content/uploads/x.php\")?\"YES\":\"no\";'"
    }
@@ -82,6 +89,8 @@ Write exactly two files, then run the runner and iterate until it is happy:
 - Blocking action explicit: `deny,status:403` (CRS default action is pass).
 - Tag every rule `virtual-patching` and with the CVE id, e.g. tag:'{{CVE}}', plus tag:'wp-{{SLUG}}'.
 - Coraza uses Go RE2: NO lookahead/lookbehind, NO backreferences, NO possessive quantifiers. Keep regex simple and anchored to the vulnerable parameter/path. Prefer matching a specific ARGS/ARGS_POST field over broad matches.
+- Array parameters arrive as `name[key]` in ARGS_NAMES. A rule that allows only a list of parameter names must accept
+  them (`^(a|b|variations)(\[.*\])?$`), and the "legit" request must then contain every field the plugin's own form sends.
 - Match as narrowly as possible (specific path + parameter) to avoid false positives on normal plugin use.
 - Match parameters the way the plugin reads them. WordPress admin-ajax reads `action` from $_REQUEST and most
   plugins read fields from $_REQUEST (query string AND body), so use `ARGS:name`, not `ARGS_POST:name` /
