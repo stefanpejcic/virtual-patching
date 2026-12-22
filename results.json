@@ -10,5 +10,17 @@
   },
   "evidence": null,
   "rule": null
+ },
+ "CVE-2024-28000": {
+  "status": "ai-error",
+  "reason": "stopped by Claude cyber safeguards",
+  "verdict": {
+   "cve": "CVE-2024-28000",
+   "verdict": "ai-error",
+   "tested": "2026-12-22",
+   "reason": "stopped by Claude cyber safeguards"
+  },
+  "evidence": null,
+  "rule": null
  }
 }
