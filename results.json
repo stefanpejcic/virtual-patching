@@ -22,5 +22,144 @@
   },
   "evidence": null,
   "rule": null
+ },
+ "CVE-2026-8206": {
+  "status": "needs-rule",
+  "reason": "runner: needs-rule",
+  "verdict": {
+   "cve": "CVE-2026-8206",
+   "type": "plugin",
+   "slug": "kirki",
+   "class": "privesc",
+   "tested": "2026-12-22",
+   "reproduce": "marker found",
+   "verdict": "needs-rule"
+  },
+  "evidence": {
+   "cve": "CVE-2026-8206",
+   "slug": "kirki",
+   "type": "plugin",
+   "class": "privesc",
+   "vulnerable": "6.0.6",
+   "fixed": "6.0.7",
+   "verdict": "needs-rule",
+   "env": {
+    "crs": "21a3cd813 2026-12-04",
+    "coraza_image": "7c7c2e3ea897232ea22",
+    "openpanel": "2.0.39",
+    "tested_at": "2026-12-22T20:50:03Z"
+   },
+   "reproduce": "marker found",
+   "crs_gate": {
+    "covered": false,
+    "crs_rules": []
+   },
+   "rule": {
+    "attack_blocked": null,
+    "legit_ok": null,
+    "other_request_shapes": null,
+    "fixed_safe": null
+   },
+   "request": {
+    "method": "POST",
+    "path": "/wp-json/KirkiComponentLibrary/v1/kirki-forgot-password",
+    "auth": "anonymous",
+    "param": [
+     "email",
+     "username"
+    ],
+    "sink": [
+     "email"
+    ],
+    "success": {
+     "type": "contains",
+     "payload": "attacker@evil.com",
+     "marker": "Email sent"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-22",
+     "note": "initial automated verification",
+     "verdict": "needs-rule"
+    }
+   ]
+  },
+  "rule": null
+ },
+ "CVE-2026-8073": {
+  "status": "rule-verified",
+  "reason": "runner: rule-verified",
+  "verdict": {
+   "cve": "CVE-2026-8073",
+   "type": "plugin",
+   "slug": "kirki",
+   "class": "lfi",
+   "tested": "2026-12-22",
+   "reproduce": "marker found",
+   "attack_blocked": true,
+   "legit_ok": true,
+   "shapes": {
+    "POST with params in body": "not exploitable"
+   },
+   "fixed_safe": true,
+   "fixed_detail": "marker absent",
+   "verdict": "rule-verified",
+   "rule_id": "41050230",
+   "mode": "deny"
+  },
+  "evidence": {
+   "cve": "CVE-2026-8073",
+   "slug": "kirki",
+   "type": "plugin",
+   "class": "lfi",
+   "vulnerable": "6.0.6",
+   "fixed": "6.0.7",
+   "verdict": "rule-verified",
+   "env": {
+    "crs": "21a3cd813 2026-12-04",
+    "coraza_image": "7c7c2e3ea897232ea22",
+    "openpanel": "2.0.39",
+    "tested_at": "2026-12-22T20:50:33Z"
+   },
+   "reproduce": "marker found",
+   "crs_gate": {
+    "covered": false,
+    "crs_rules": []
+   },
+   "rule": {
+    "attack_blocked": true,
+    "legit_ok": true,
+    "other_request_shapes": {
+     "POST with params in body": "not exploitable"
+    },
+    "fixed_safe": true
+   },
+   "request": {
+    "method": "GET",
+    "path": "/",
+    "auth": "anonymous",
+    "param": [
+     "file-name",
+     "page-export"
+    ],
+    "sink": [
+     "file-name"
+    ],
+    "success": {
+     "type": "contains",
+     "payload": "secret-test.txt",
+     "marker": "TOP-SECRET-MARKER-12345"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-22",
+     "note": "initial automated verification",
+     "verdict": "rule-verified"
+    }
+   ]
+  },
+  "rule": "SecRule REQUEST_FILENAME \"@rx ^/$\" \"id:41050230,phase:2,deny,status:403,log,msg:'CVE-2026-8073: kirki downloadZIP non-zip file-name',tag:'virtual-patching',tag:'CVE-2026-8073',tag:'wp-kirki',chain\"\n    SecRule ARGS:page-export \"@streq true\" \"t:none,chain\"\n        SecRule ARGS:file-name \"!@rx (?i)\\.zip$\" \"t:none,t:urlDecodeUni\"\n"
  }
 }
