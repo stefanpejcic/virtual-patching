@@ -12,13 +12,17 @@
 #   --header 'K: V'        extra request header (Host is fixed)
 #   --cookie 'k=v'         extra cookie
 #   --grep '<regex>'       print only the matching body lines (case-insensitive, with line numbers)
-#   --max <bytes>          how much of the body to print (default 1500); the full response is in /tmp/vp-last.txt
+#   --max <bytes>          how much of the body to print (default 1500); the full response is in ~/vp/last.txt
 # Placeholders in <path> and in every value: {NONCE} = wp_rest nonce, {NONCE:<action>} = nonce for <action>,
 # both for the --as role (or for logged-out user 0).
 set -euo pipefail
 port="${1:?port}"; shift
 case "$port" in 18080|18090) ;; *) echo "port must be 18080 (WAF) or 18090 (direct)"; exit 2;; esac
 path="${1:?path}"; shift
+# the environment may listen on other ports (ports.env); 18080 / 18090 keep their meaning
+VP_WAF_PORT=18080; VP_DIRECT_PORT=18090
+[ ! -f "$HOME/vp/testenv/ports.env" ] || . "$HOME/vp/testenv/ports.env"
+[ "$port" = 18080 ] && port=$VP_WAF_PORT || port=$VP_DIRECT_PORT
 [[ "$path" == /* ]] || { echo "path must start with /"; exit 2; }
 pat=""; max=1500; role=anon; method=""; body=(); query=(); headers=(); cookies=(); bodykind=""
 while [ $# -gt 0 ]; do
@@ -68,7 +72,7 @@ fi
 if [ "$method" = GET ] && [ "$bodykind" = data ]; then args+=(-G); fi
 [ -n "$method" ] && [ "$method" != GET ] && args+=(-X "$method")
 [ ${#cookies[@]} -gt 0 ] && args+=(-H "Cookie: $(IFS=';'; echo "${cookies[*]}" | sed 's/;/; /g')")
-out=/tmp/vp-last.txt
+out=$HOME/vp/last.txt
 curl "${args[@]}" "${headers[@]}" "${body[@]}" "http://127.0.0.1:$port$path" > "$out" || true
 python3 -I - "$out" "$max" "$pat" <<'PY'
 import re, sys
@@ -85,6 +89,6 @@ if pat:
 else:
     print(body[:limit])
     if len(body) > limit:
-        print(f'[... {len(body) - limit} more characters in /tmp/vp-last.txt; use --grep]')
+        print(f'[... {len(body) - limit} more characters in ~/vp/last.txt; use --grep]')
 print('[probe] ' + timing.strip())
 PY

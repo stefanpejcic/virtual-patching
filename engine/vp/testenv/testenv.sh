@@ -11,6 +11,9 @@ set -euo pipefail
 VP=$HOME/vp
 POD=vp
 HOSTNAME_WP=wp.test
+# other local ports for a second environment on the same machine (another user): VP_WAF_PORT / VP_DIRECT_PORT in ports.env
+VP_WAF_PORT=18080; VP_DIRECT_PORT=18090
+[ ! -f "$VP/testenv/ports.env" ] || . "$VP/testenv/ports.env"
 # local-only credentials of the disposable env: random, generated on first use, kept on the server (never in git)
 SECRETS=$VP/testenv/.secrets
 if [ ! -s "$SECRETS" ]; then
@@ -59,7 +62,7 @@ restore() {
     podman exec vp-db sh -c ': > /var/lib/mysql/general.log' || true
     rm -rf $VP/testenv/auth   # cached login sessions belong to the old database
     podman exec vp-wp apache2ctl -k graceful >/dev/null 2>&1 || true   # drops opcache
-    wait_http 18090 || return 1
+    wait_http $VP_DIRECT_PORT || return 1
     echo restored
 }
 
@@ -102,7 +105,7 @@ warm() {
     local cookie
     cookie=$($VP/bin/auth administrator | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["cookie"])') || return 0
     for _ in 1 2 3; do
-        [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -H "Host: $HOSTNAME_WP" -H "Cookie: $cookie" http://127.0.0.1:18090/wp-admin/)" = 200 ] && break
+        [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -H "Host: $HOSTNAME_WP" -H "Cookie: $cookie" http://127.0.0.1:$VP_DIRECT_PORT/wp-admin/)" = 200 ] && break
     done
     return 0
 }
@@ -123,7 +126,7 @@ case "${1:-}" in
 up)
     mkdir -p $VP/testenv/rules $VP/testenv/log
     [ -f $VP/testenv/rules/candidate.conf ] || echo "# no candidate rules" > $VP/testenv/rules/candidate.conf
-    podman pod exists $POD || podman pod create --name $POD -p 127.0.0.1:18080:8080 -p 127.0.0.1:18090:80 >/dev/null
+    podman pod exists $POD || podman pod create --name $POD -p 127.0.0.1:$VP_WAF_PORT:8080 -p 127.0.0.1:$VP_DIRECT_PORT:80 >/dev/null
     podman run -d --name vp-db --pod $POD -e MARIADB_ROOT_PASSWORD=$DB_PASS -e MARIADB_DATABASE=wp \
         -e MARIADB_USER=wp -e MARIADB_PASSWORD=$DB_PASS docker.io/library/mariadb:11 \
         --general-log=1 --general-log-file=/var/lib/mysql/general.log >/dev/null
@@ -131,7 +134,7 @@ up)
         -e WORDPRESS_DB_HOST=127.0.0.1 -e WORDPRESS_DB_USER=wp -e WORDPRESS_DB_PASSWORD=$DB_PASS -e WORDPRESS_DB_NAME=wp \
         -e WORDPRESS_DEBUG=1 docker.io/library/wordpress:php8.1-apache >/dev/null
     caddy_up
-    wait_http 18090 || { echo "wordpress did not start"; exit 1; }
+    wait_http $VP_DIRECT_PORT || { echo "wordpress did not start"; exit 1; }
     for _ in $(seq 1 30); do wp db check >/dev/null 2>&1 && break; sleep 2; done
     wp core is-installed 2>/dev/null || wp core install --url="http://$HOSTNAME_WP" --title=vp --admin_user=admin \
         --admin_password="$ADMIN_PASS" --admin_email=admin@wp.test --skip-email >/dev/null
@@ -153,12 +156,12 @@ HT
     wp option update permalink_structure '/%postname%/' >/dev/null && wp rewrite flush >/dev/null
     # the image ships an old core; current plugin versions refuse to install on it
     wp core update >/dev/null 2>&1 && wp core update-db >/dev/null 2>&1 || echo "core update failed, staying on $(wp core version)"
-    wait_http 18090 || { echo "wordpress did not come back after enabling rewrites"; exit 1; }
-    wait_http 18080 || { echo "caddy did not start"; exit 1; }
+    wait_http $VP_DIRECT_PORT || { echo "wordpress did not come back after enabling rewrites"; exit 1; }
+    wait_http $VP_WAF_PORT || { echo "caddy did not start"; exit 1; }
     woocommerce
     warm
     snapshot
-    echo "up: waf http://127.0.0.1:18080  direct http://127.0.0.1:18090  (Host: $HOSTNAME_WP)"
+    echo "up: waf http://127.0.0.1:$VP_WAF_PORT  direct http://127.0.0.1:$VP_DIRECT_PORT  (Host: $HOSTNAME_WP)"
     ;;
 down)
     podman pod rm -f $POD >/dev/null 2>&1 || true
@@ -199,7 +202,7 @@ validate)
     ;;
 reload)
     podman rm -f -t 0 vp-caddy >/dev/null 2>&1 || true
-    caddy_up; wait_http 18080 || { echo "caddy did not start"; podman logs --tail 5 vp-caddy; exit 1; }
+    caddy_up; wait_http $VP_WAF_PORT || { echo "caddy did not start"; podman logs --tail 5 vp-caddy; exit 1; }
     echo reloaded
     ;;
 *)

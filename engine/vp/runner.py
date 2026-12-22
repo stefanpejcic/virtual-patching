@@ -17,8 +17,11 @@ import json, os, re, shlex, subprocess, sys, time, urllib.parse
 HOME = os.path.expanduser('~')
 T = os.path.join(HOME, 'vp', 'testenv', 'testenv.sh')
 AUDIT = os.path.join(HOME, 'vp', 'testenv', 'log', 'audit.log')
-DIRECT = 'http://127.0.0.1:18090'
-WAF = 'http://127.0.0.1:18080'
+PORTS = {'VP_WAF_PORT': '18080', 'VP_DIRECT_PORT': '18090'}
+if os.path.exists(os.path.join(HOME, 'vp', 'testenv', 'ports.env')):   # see testenv.sh
+    PORTS.update(re.findall(r'^(VP_\w+_PORT)=(\d+)', open(os.path.join(HOME, 'vp', 'testenv', 'ports.env')).read(), re.M))
+DIRECT = 'http://127.0.0.1:' + PORTS['VP_DIRECT_PORT']
+WAF = 'http://127.0.0.1:' + PORTS['VP_WAF_PORT']
 HOST = 'wp.test'
 
 

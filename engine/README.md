@@ -32,6 +32,14 @@ until a given date, to work off a backlog.
 If the AI hits a usage limit, the CVE goes back to the queue and the AI step pauses until the reset time
 claude reports.
 
+## Second worker for a backlog
+
+`worker/worker.py vpl1@host vpl2@host ...` works on the same queue from another machine: each argument is a plain user on a
+test box with its own environment (`worker/lane-setup.sh`), and the AI runs next to `worker.py` with the lane's bash as its
+only tool (`worker/lane_mcp.py`). Results are pushed to the `worker-results` branch; the pipeline server imports them
+(`queue.py import`, at the start of a cycle and before publishing) and publishes them. The plugins are split 1:3 between the
+server and the worker (`worker_share`), each starts with its own part. Worker rules use ids from 41050000.
+
 ## Install / update on the server
 
 ```

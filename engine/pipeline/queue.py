@@ -4,6 +4,7 @@
   queue.py sync              apply engine verdicts to cves.status; reset a 'running' left by a crash
   queue.py next              print "CVE SLUG VULN FIXED IDBASE" of the next CVE to test (exit 1 if none)
   queue.py mark CVE STATUS
+  queue.py import            take over results of the worker (engine/worker) from the worker-results branch
   queue.py finish CVE        read the AI/runner result for CVE and record the final status
 
 Priority: CVEs from the daily feed (source 'delta') first, then the backlog. Within each, the attack
@@ -12,7 +13,7 @@ then highest CVSS.
 Final statuses (never overwritten by collect.py): rule-verified, crs-covered, cannot-reproduce,
 not-applicable, rule-failed, needs-rule, fix-mismatch, timeout, over-budget, no-version, ai-error.
 """
-import calendar, glob, json, os, re, sqlite3, sys, time
+import calendar, glob, json, os, re, sqlite3, subprocess, sys, time, zlib
 
 HOME = os.path.expanduser('~')
 DB = os.path.join(HOME, 'pipeline', 'state.db')
@@ -23,6 +24,7 @@ REPO_RULES = os.path.join(HOME, 'virtual-patching', 'rules', 'wordpress.conf')
 LIMIT_RE = re.compile(r"hit your .{0,20}limit|usage limit|rate limit|limit · resets|credit balance", re.I)
 # our rule ids: 41,000,000-41,099,999. The first rules used 4,100,000-4,199,999, which is reserved for Fastly.
 ID_BASE = 41000000
+WORKER_ID_BASE = 41050000   # from here on: ids given out by the worker
 ID_RE = re.compile(r'\bid:(410\d{5})\b')
 OLD_ID_RE = re.compile(r'\b(id:)(41\d{5})\b')
 RUNNER_VERDICTS = {'rule-verified', 'crs-covered', 'cannot-reproduce', 'rule-failed', 'needs-rule', 'fix-mismatch'}
@@ -152,11 +154,49 @@ def sync():
     c.commit()
 
 
+def worker_share(slug):
+    """3 of 4 plugins are the worker's to start with; both sides turn to the other's when their own are done."""
+    return zlib.crc32(slug.encode()) % 4 != 0
+
+
+def import_worker():
+    """Record results from results.json on the worker-results branch for CVEs still waiting here."""
+    repo = os.path.join(HOME, 'virtual-patching')
+    git = ['git', '-C', repo]
+    if subprocess.run(git + ['fetch', '-q', 'origin', 'worker-results'], capture_output=True).returncode:
+        return   # no such branch
+    r = subprocess.run(git + ['show', 'FETCH_HEAD:results.json'], capture_output=True, text=True)
+    if r.returncode:
+        return
+    c = db()
+    for cve, x in json.loads(r.stdout).items():
+        row = c.execute('SELECT status FROM cves WHERE cve=?', (cve,)).fetchone()
+        v, rule = x.get('verdict') or {}, x.get('rule')
+        if not row or row['status'] != 'ready' or not re.fullmatch(r'CVE-\d{4}-\d+', cve) or v.get('cve') != cve:
+            continue
+        if v.get('verdict') == 'rule-verified':
+            ids = re.findall(r'\bid:(\d+)', rule or '')
+            if not ids or any(not WORKER_ID_BASE <= int(i) < ID_BASE + 100000 for i in ids):
+                print(cve, 'worker rule ignored: ids', ids)
+                continue
+            os.makedirs(RULES_OUT, exist_ok=True)
+            open(os.path.join(RULES_OUT, cve + '.conf'), 'w').write(rule)
+        if x.get('evidence'):
+            ev = os.path.join(VP, 'out', 'evidence')
+            os.makedirs(ev, exist_ok=True)
+            json.dump(x['evidence'], open(os.path.join(ev, cve + '.json'), 'w'), indent=2)
+        drop_verdict(cve)
+        save_verdict(v)
+        set_status(c, cve, x['status'], x['reason'])
+        print(cve, '->', x['status'], '(worker)')
+
+
 def next_id_base():
     ids = []
     for f in [REPO_RULES] + glob.glob(os.path.join(RULES_OUT, '*.conf')):
         if os.path.exists(f):
             ids += [int(x) for x in ID_RE.findall(renumber(open(f).read()))]
+    ids = [i for i in ids if i < WORKER_ID_BASE]
     base = max(ids) + 1 if ids else ID_BASE
     return (base + 9) // 10 * 10
 
@@ -190,6 +230,7 @@ def next_():
     rows = c.execute(f"""SELECT * FROM cves WHERE status='ready' AND type='plugin' AND slug IS NOT NULL
                         AND fixed_version IS NOT NULL
                         ORDER BY (source='delta') DESC, {TIER_SQL}, score DESC, published DESC""").fetchall()
+    rows.sort(key=lambda r: r['source'] != 'delta' and worker_share(r['slug']))   # stable: the order above within each half
     for r in rows:
         vuln = vulnerable_version(c, r)
         if not vuln:
@@ -280,6 +321,8 @@ if __name__ == '__main__':
         sync()
     elif cmd == 'next':
         sys.exit(next_())
+    elif cmd == 'import':
+        import_worker()
     elif cmd == 'mark':
         set_status(db(), sys.argv[2], sys.argv[3], 'cycle ' + now())
     elif cmd == 'finish':

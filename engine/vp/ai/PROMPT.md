@@ -43,7 +43,7 @@ It is part of the clean site, so do not put it in "setup" (only if the exploit n
   - `testenv.sh reload`           reload the WAF
   - `testenv.sh sql "<query>"`    query the DB
 - `~/vp/bin/probe <18080|18090> <path> [options]` sends an HTTP request (Host: wp.test) and prints status, main
-  headers, the first 1500 characters of the body and timing (full response: /tmp/vp-last.txt). Port 18080 = WAF (OWASP CRS + your candidate rule, loaded BEFORE CRS). Port 18090 = WordPress
+  headers, the first 1500 characters of the body and timing (full response: ~/vp/last.txt). Port 18080 = WAF (OWASP CRS + your candidate rule, loaded BEFORE CRS). Port 18090 = WordPress
   directly, no WAF. You may ONLY reach these two local ports. Do not use curl/wget/ssh/git or the internet.
   Options:
     --grep '<regex>'            print only matching body lines (best way to look for a marker); --max <n> prints more

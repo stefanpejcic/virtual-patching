@@ -19,6 +19,7 @@ echo "$(ts) collect"
 python3 -I "$P/collect.py" 9>&- || echo "$(ts) collect failed, continuing with the existing queue"
 
 python3 -I "$P/queue.py" sync 9>&-
+python3 -I "$P/queue.py" import 9>&-
 
 cool="$P/.ai_cooldown_until"
 # Every AI start is logged in .ai_runs (epoch per line); manual starts count too.
@@ -68,6 +69,7 @@ while ai_allowed; do
     done
 done
 
+python3 -I "$P/queue.py" import 9>&-
 echo "$(ts) publish"
 "$P/publish.sh" 9>&- || echo "$(ts) publish failed"
 echo "$(ts) cycle end"
