@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T21:07:53Z",
-  "last_checked": "2026-12-22T21:07:53Z",
+  "generated": "2026-12-22T21:15:31Z",
+  "last_checked": "2026-12-22T21:15:31Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -3058,24 +3058,6 @@
       "published": "2026-10-07",
       "title": "WordPress The Events Calendar plugin <= 6.17.4 - PHP Object Injection vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in Liquid Web / StellarWP The Events Calendar allows Object Injection.\n\nThis issue affects The Events Calendar: from n/a through 6.17.4.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-1492",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "privesc",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.1.2",
-      "affected_op": "le",
-      "fixed_version": "5.1.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-03-03",
-      "title": "User Registration & Membership <= 5.1.2 - Unauthenticated Privilege Escalation via Membership Registration",
-      "description": "The User Registration & Membership \u2013 Custom Registration Form Builder, Custom Login Form, User Profile, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to improper privilege management in all versions up to, and including, 5.1.2. This is due to the plugin accepting a user-supplied role during membership registration without properly enforcing a server-side allowlist. This makes it possible for unauthenticated attackers to create administrator accounts by supplying a role value during membership registration.",
       "state": "testing"
     },
     {
@@ -32004,6 +31986,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "JetFormBuilder fails to check that the form ID a visitor submits actually belongs to a real, published JetFormBuilder form before running that post's stored field/validation configuration. A WAF cannot fix this because the malicious request looks exactly like a normal form submission (same endpoint, same \"_jet_engine_booking_form_id\" field, just a different numeric ID); the dangerous part is a site-specific, already-stored form configuration, not anything an attacker can put in the request itself.",
+      "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-1492",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "privesc",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.1.2",
+      "affected_op": "le",
+      "fixed_version": "5.1.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-03-03",
+      "title": "User Registration & Membership <= 5.1.2 - Unauthenticated Privilege Escalation via Membership Registration",
+      "description": "The User Registration & Membership \u2013 Custom Registration Form Builder, Custom Login Form, User Profile, Content Restriction & Membership Plugin plugin for WordPress is vulnerable to improper privilege management in all versions up to, and including, 5.1.2. This is due to the plugin accepting a user-supplied role during membership registration without properly enforcing a server-side allowlist. This makes it possible for unauthenticated attackers to create administrator accounts by supplying a role value during membership registration.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2026-12-22"
     },
     {
