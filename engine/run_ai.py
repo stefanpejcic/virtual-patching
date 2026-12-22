@@ -141,7 +141,7 @@ if stopped and final is None:
 line = (f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {label} steps={len(steps)} secs={int(time.time() - start)} "
         f"out={u.get('output_tokens')} cache_write={u.get('cache_creation_input_tokens')} "
         f"cache_read={u.get('cache_read_input_tokens')} rc={rc}"
-        + f" sent={sent}" + (f" rounds={len(finals)}" if len(finals) > 1 else ''))
+        + f" sent={sent}" + (' safety_stop' if any((f or {}).get('safety_stops') for f in finals) else '') + (f" rounds={len(finals)}" if len(finals) > 1 else ''))
 open(usage_log, 'a').write(line + '\n')
 text += '\n' + open(work + '/claude.err', errors='replace').read()
 open(work + '/claude.log', 'w').write(text)

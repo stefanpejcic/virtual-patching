@@ -52,7 +52,8 @@ def jsave(p, x):
 
 SKIP = os.path.join(STATE, 'skip.json')       # CVE -> why this worker does not take it (again)
 VERSIONS = os.path.join(STATE, 'versions.json')
-skip, versions = jload(SKIP, {}), jload(VERSIONS, {})
+TRIES = os.path.join(STATE, 'tries.json')     # CVE -> runs without a result
+skip, versions, tries = jload(SKIP, {}), jload(VERSIONS, {}), jload(TRIES, {})
 
 
 def run(args, **k):
@@ -192,6 +193,12 @@ P""").stdout
             log('AI usage limit, all lanes wait until', time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(cool)))
         if res['status'] in ('ready', 'running') or not res['verdict']:
             again.append(c)
+            with lock:
+                tries[c] = tries.get(c, 0) + (not cool)     # a usage limit is not the CVE's fault
+                jsave(TRIES, tries)
+                if tries[c] >= 2:
+                    skip[c] = 'no result in 2 runs'          # left to the pipeline server
+                    jsave(SKIP, skip)
         else:
             res['reason'] = res['reason'] or res['status']
             new[c] = res
