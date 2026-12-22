@@ -12,7 +12,9 @@ Every tool result stays in context and is paid for again on every later step.
 - Test by hand only until the exploit works ONCE. Do not rehearse the setup, the reset or the legitimate request:
   write the case file and let the runner say what is wrong.
 - The run is cut off at about 60 steps: write CONCLUSION.txt with the best supported result before that.
-- If about 10 different attempts did not reproduce it, stop and conclude `cannot-reproduce`.
+- If about 10 different attempts, over all fitting changes in the diff, did not reproduce it, stop and conclude
+  `cannot-reproduce`. Never conclude it without having sent requests: a vague CVE record, a companion plugin to install or an
+  external service the code would call (it often fails open, or its answer can be avoided) is not a reason.
 - Finish with one short sentence; CONCLUSION.txt is the report.
 
 # Source code (in this directory)
@@ -109,6 +111,9 @@ Write exactly two files, then run the runner and iterate until it is happy:
    request that normal use never contains, or the action is meant for logged-in users only, it IS worth testing. If the
    diff proves the case, write the conclusion and stop; if in doubt, test.
 1. From the CVE record and the diff below, identify the exact sink, the request that reaches it, and the parameter the attacker controls.
+   CVE records are often vague and a release fixes several things. List the security changes in the whole diff and take the
+   ones that fit the CVE's class (authz: who may call it or which fields are accepted; xss: output; ...) and its "pr", first the
+   one reached by the simplest direct request. If one does not work out, try the next before concluding anything.
 2. Reproduce the exploit via port 18090 (no WAF), as the LOWEST role the
    vulnerability needs (cve.json "pr": N = none/logged out, L = usually subscriber, check the description for
    contributor/author/shop_manager etc., H = administrator). A login, a nonce, a POST/JSON/multipart request or a

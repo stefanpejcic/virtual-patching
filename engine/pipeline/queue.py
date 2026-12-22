@@ -244,6 +244,12 @@ def finish(cve, extra=False):
         prefix = concl.split(':', 1)[0].strip().lower() if concl else ''
         if prefix == 'cannot-reproduce':
             verdict = 'cannot-reproduce'
+            m = re.search(r'\bsteps=(\d+) ', run)
+            if m and int(m[1]) < 8 and limit_hits(cve + ' gave up early') == 1:
+                # concluded without really trying: one more run
+                set_status(c, cve, 'ready', 'gave up without testing, one retry')
+                print(cve, '-> ready (cannot-reproduce after', m[1], 'steps, one retry)')
+                return
         elif prefix == 'not-waf':
             verdict = 'not-applicable'
         elif not concl and 'AI_EXIT=124' in run:
