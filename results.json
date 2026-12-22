@@ -340,5 +340,150 @@
   },
   "evidence": null,
   "rule": null
+ },
+ "CVE-2023-6875": {
+  "status": "rule-verified",
+  "reason": "runner: rule-verified",
+  "verdict": {
+   "cve": "CVE-2023-6875",
+   "type": "plugin",
+   "slug": "post-smtp",
+   "class": "authz",
+   "tested": "2026-12-22",
+   "reproduce": "effect found",
+   "verdict": "rule-verified",
+   "attack_blocked": true,
+   "legit_ok": true,
+   "shapes": {
+    "REST route in rest_route": "blocked",
+    "REST route in upper case": "blocked"
+   },
+   "fixed_safe": true,
+   "fixed_detail": "effect absent",
+   "rule_id": "41050200",
+   "mode": "deny"
+  },
+  "evidence": {
+   "cve": "CVE-2023-6875",
+   "slug": "post-smtp",
+   "type": "plugin",
+   "class": "authz",
+   "vulnerable": "2.8.7",
+   "fixed": "2.8.8",
+   "verdict": "rule-verified",
+   "env": {
+    "crs": "21a3cd813 2026-12-04",
+    "coraza_image": "7c7c2e3ea897232ea22",
+    "openpanel": "2.0.39",
+    "tested_at": "2026-12-22T20:53:11Z"
+   },
+   "reproduce": "effect found",
+   "crs_gate": {
+    "covered": false,
+    "crs_rules": []
+   },
+   "rule": {
+    "attack_blocked": true,
+    "legit_ok": true,
+    "other_request_shapes": {
+     "REST route in rest_route": "blocked",
+     "REST route in upper case": "blocked"
+    },
+    "fixed_safe": true
+   },
+   "request": {
+    "method": "POST",
+    "path": "/wp-json/post-smtp/v1/connect-app",
+    "auth": "anonymous",
+    "param": [],
+    "sink": [],
+    "success": {
+     "type": "effect",
+     "payload": "0",
+     "reset": "option delete post_smtp_mobile_app_connection",
+     "check": "option get post_smtp_mobile_app_connection --format=json",
+     "marker": "attackertoken123"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-22",
+     "note": "initial automated verification",
+     "verdict": "rule-verified"
+    }
+   ]
+  },
+  "rule": "SecRule REQUEST_FILENAME|ARGS:rest_route \"@rx (?i)(?:^|/wp-json)/post-smtp/v1/connect-app/?$\" \\\n    \"id:41050200,phase:1,deny,status:403,log,msg:'CVE-2023-6875: post-smtp connect-app auth_key type-juggling bypass',tag:'virtual-patching',tag:'CVE-2023-6875',tag:'wp-post-smtp',chain\"\n    SecRule REQUEST_HEADERS:auth-key \"@rx ^(?:0|0\\.0|false|no|off|)$\" \"t:none\"\n"
+ },
+ "CVE-2023-7027": {
+  "status": "crs-covered",
+  "reason": "runner: crs-covered",
+  "verdict": {
+   "cve": "CVE-2023-7027",
+   "type": "plugin",
+   "slug": "post-smtp",
+   "class": "xss",
+   "tested": "2026-12-22",
+   "reproduce": "effect found",
+   "verdict": "crs-covered",
+   "crs_rules": [
+    "920180",
+    "941110"
+   ]
+  },
+  "evidence": {
+   "cve": "CVE-2023-7027",
+   "slug": "post-smtp",
+   "type": "plugin",
+   "class": "xss",
+   "vulnerable": "2.8.7",
+   "fixed": "2.8.8",
+   "verdict": "crs-covered",
+   "env": {
+    "crs": "21a3cd813 2026-12-04",
+    "coraza_image": "7c7c2e3ea897232ea22",
+    "openpanel": "2.0.39",
+    "tested_at": "2026-12-22T20:53:32Z"
+   },
+   "reproduce": "effect found",
+   "crs_gate": {
+    "covered": true,
+    "crs_rules": [
+     "920180",
+     "941110"
+    ]
+   },
+   "rule": {
+    "attack_blocked": null,
+    "legit_ok": null,
+    "other_request_shapes": null,
+    "fixed_safe": null
+   },
+   "request": {
+    "method": "POST",
+    "path": "/wp-json/post-smtp/v1/connect-app",
+    "auth": "anonymous",
+    "param": [],
+    "sink": [],
+    "success": {
+     "type": "effect",
+     "payload": "<script>alert(document.domain)</script>",
+     "reset": "option delete post_smtp_mobile_app_connection",
+     "check": [
+      "eval",
+      "$m = Post_SMTP_Mobile::get_instance(); $r = new ReflectionClass($m); $p = $r->getProperty('app_connected'); $p->setAccessible(true); $p->setValue($m, get_option('post_smtp_mobile_app_connection')); ob_start(); $m->section(); $out = ob_get_clean(); echo $out;"
+     ],
+     "marker": "<script>alert(document.domain)</script>"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-22",
+     "note": "initial automated verification",
+     "verdict": "crs-covered"
+    }
+   ]
+  },
+  "rule": null
  }
 }
