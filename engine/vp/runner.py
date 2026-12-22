@@ -181,8 +181,18 @@ def attack_payload(case):
 def shape_variants(case):
     """The same attack in the other request shapes PHP accepts. $_REQUEST (what WordPress admin-ajax and most
     plugins read) merges the query string and the body, so a rule that only looks at one of them is bypassable.
-    Yields (name, case copy). JSON / raw / multipart bodies have no equivalent shape and are not varied."""
+    Yields (name, case copy). JSON / raw / multipart bodies have no equivalent shape and are not varied.
+    REST routes are also reachable as /?rest_route=<route>, and WordPress matches them case-insensitively."""
     a = case['attack']
+    m = re.match(r'(?:/index\.php)?/wp-json(/[^?]+)(?:\?(.*))?$', a['path'])
+    if m:
+        def rest(path, query):
+            c = json.loads(json.dumps(case))
+            c['attack'].update(path=path, query={**query, **a.get('query', {})})
+            return c
+        inline = dict(urllib.parse.parse_qsl(m[2] or '', keep_blank_values=True))
+        yield 'REST route in rest_route', rest('/', {**inline, 'rest_route': urllib.parse.unquote(m[1])})
+        yield 'REST route in upper case', rest('/wp-json' + re.sub(r'%[0-9a-fA-F]{2}|[a-z]', lambda x: x[0].upper(), m[1]), inline)
     if any(k in a for k in ('json', 'raw', 'files')):
         return
     method = a.get('method', 'GET').upper()

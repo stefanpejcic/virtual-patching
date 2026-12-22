@@ -102,6 +102,9 @@ Write exactly two files, then run the runner and iterate until it is happy:
   plugins read fields from $_REQUEST (query string AND body), so use `ARGS:name`, not `ARGS_POST:name` /
   `ARGS_GET:name`, unless the code really reads only $_POST or only $_GET. The runner replays your attack with the
   parameters moved between query string and body (and as GET) and fails the rule if any shape gets through.
+- REST routes: WordPress also accepts them as `/?rest_route=/ns/v1/route` and ignores their case. Every rule on a REST route must
+  start like this (the runner tries both ways around it):
+  `SecRule REQUEST_FILENAME|ARGS:rest_route "@rx (?i)(?:^|/wp-json)/ns/v1/route/?$" "id:...,phase:2,...,t:none,t:urlDecodeUni,..."`
 
 # Procedure
 0. Decide from the record and the diff first whether a WAF can help at all. Usually not-waf, without touching the site:
@@ -141,7 +144,7 @@ Write exactly two files, then run the runner and iterate until it is happy:
        SecRule REQUEST_FILENAME "@endsWith /wp-admin/admin-ajax.php" "id:{{IDBASE}},phase:2,deny,status:403,log,msg:'{{CVE}}: <action> requires login',tag:'virtual-patching',tag:'{{CVE}}',tag:'wp-{{SLUG}}',tag:'access-control',chain"
            SecRule ARGS:action "@streq <the_vulnerable_action>" "t:none,chain"
                SecRule &REQUEST_COOKIES_NAMES:/^wordpress_logged_in_[0-9a-f]{32}$/ "@eq 0" "t:none"
-     (REST: match REQUEST_FILENAME/ARGS:rest_route for the route + method instead of admin-ajax + action.)
+     (REST: match the route, and the method if other methods are public, instead of admin-ajax + action; see "REST routes" above.)
      The case: "attack" without "auth" (logged out) with an observable effect ("effect" success type is usually
      right: option changed, user created, data returned); "legit" = the same request with "auth" set to the
      role that legitimately uses it (it must still pass). Only do this when legitimate logged-out visitors never
