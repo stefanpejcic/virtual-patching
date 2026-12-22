@@ -15,6 +15,9 @@ rm -rf "$WORK/CONCLUSION.txt" "$WORK/claude.log" "$WORK/claude.json" "$WORK/src"
 : > "$HERE/testenv/rules/candidate.conf"
 { "$T" fresh && "$T" reload && "$T" plugin "$SLUG" "$VULN"; } > "$WORK/env.log" 2>&1 || echo "env setup incomplete, see $WORK/env.log"
 
+# the site's files, readable without podman (companion plugins, WordPress core)
+ln -sfn "$(podman volume inspect vp_wp --format '{{.Mountpoint}}')" "$HERE/site"
+
 # 2. context: CVE record, both sources, diff of the PHP files (smallest first, size-capped)
 sqlite3 -json "$HOME/pipeline/state.db" \
   "select cve,type,slug,class,score,cvss,pr,ui,affected_max,fixed_version,published,title,description,refs from cves where cve='$CVE';" \
