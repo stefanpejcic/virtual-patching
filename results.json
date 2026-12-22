@@ -161,5 +161,172 @@
    ]
   },
   "rule": "SecRule REQUEST_FILENAME \"@rx ^/$\" \"id:41050230,phase:2,deny,status:403,log,msg:'CVE-2026-8073: kirki downloadZIP non-zip file-name',tag:'virtual-patching',tag:'CVE-2026-8073',tag:'wp-kirki',chain\"\n    SecRule ARGS:page-export \"@streq true\" \"t:none,chain\"\n        SecRule ARGS:file-name \"!@rx (?i)\\.zip$\" \"t:none,t:urlDecodeUni\"\n"
+ },
+ "CVE-2024-2771": {
+  "status": "rule-verified",
+  "reason": "runner: rule-verified",
+  "verdict": {
+   "cve": "CVE-2024-2771",
+   "type": "plugin",
+   "slug": "fluentform",
+   "class": "authz",
+   "tested": "2026-12-22",
+   "reproduce": "effect found",
+   "attack_blocked": true,
+   "legit_ok": true,
+   "verdict": "rule-verified",
+   "shapes": {
+    "REST route in rest_route": "blocked",
+    "REST route in upper case": "blocked",
+    "params in query string, same method": "blocked",
+    "GET with params in query string": "not exploitable"
+   },
+   "fixed_safe": true,
+   "fixed_detail": "effect absent",
+   "rule_id": "41050130",
+   "mode": "deny",
+   "reason": "rule bypassed: REST route in rest_route, REST route in upper case"
+  },
+  "evidence": {
+   "cve": "CVE-2024-2771",
+   "slug": "fluentform",
+   "type": "plugin",
+   "class": "authz",
+   "vulnerable": "5.1.16",
+   "fixed": "5.1.17",
+   "verdict": "rule-verified",
+   "env": {
+    "crs": "21a3cd813 2026-12-04",
+    "coraza_image": "7c7c2e3ea897232ea22",
+    "openpanel": "2.0.39",
+    "tested_at": "2026-12-22T20:49:58Z"
+   },
+   "reproduce": "effect found",
+   "crs_gate": {
+    "covered": false,
+    "crs_rules": []
+   },
+   "rule": {
+    "attack_blocked": true,
+    "legit_ok": true,
+    "other_request_shapes": {
+     "REST route in rest_route": "blocked",
+     "REST route in upper case": "blocked",
+     "params in query string, same method": "blocked",
+     "GET with params in query string": "not exploitable"
+    },
+    "fixed_safe": true
+   },
+   "request": {
+    "method": "POST",
+    "path": "/wp-json/fluentform/v1/managers",
+    "auth": "anonymous",
+    "param": [
+     "manager[email]",
+     "manager[permissions][]"
+    ],
+    "sink": [
+     "manager[permissions][]"
+    ],
+    "success": {
+     "type": "effect",
+     "payload": "fluentform_full_access",
+     "reset": "eval \"$u = get_user_by('login','vp_sub2'); $u->remove_cap('fluentform_full_access'); $u->set_role('subscriber');\"",
+     "check": "db query \"SELECT meta_value FROM wp_usermeta um JOIN wp_users u ON u.ID=um.user_id WHERE u.user_login='vp_sub2' AND um.meta_key='wp_capabilities'\"",
+     "marker": "fluentform_full_access"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-22",
+     "note": "initial automated verification",
+     "verdict": "rule-verified"
+    }
+   ]
+  },
+  "rule": "SecRule REQUEST_FILENAME|ARGS:rest_route \"@rx (?i)(?:^|/wp-json)/fluentform/v1/managers/?$\" \"id:41050130,phase:2,deny,status:403,log,msg:'CVE-2024-2771: fluentform managers endpoint requires login',tag:'virtual-patching',tag:'CVE-2024-2771',tag:'wp-fluentform',tag:'access-control',chain\"\n    SecRule &REQUEST_COOKIES_NAMES:/^wordpress_logged_in_[0-9a-f]{32}$/ \"@eq 0\" \"t:none\"\n"
+ },
+ "CVE-2024-2782": {
+  "status": "rule-verified",
+  "reason": "runner: rule-verified",
+  "verdict": {
+   "cve": "CVE-2024-2782",
+   "type": "plugin",
+   "slug": "fluentform",
+   "class": "authz",
+   "tested": "2026-12-22",
+   "reproduce": "effect found",
+   "attack_blocked": true,
+   "legit_ok": true,
+   "shapes": {
+    "REST route in rest_route": "blocked",
+    "REST route in upper case": "blocked",
+    "params in query string, same method": "blocked",
+    "GET with params in query string": "not exploitable"
+   },
+   "fixed_safe": true,
+   "fixed_detail": "effect absent",
+   "verdict": "rule-verified",
+   "rule_id": "41050140",
+   "mode": "deny"
+  },
+  "evidence": {
+   "cve": "CVE-2024-2782",
+   "slug": "fluentform",
+   "type": "plugin",
+   "class": "authz",
+   "vulnerable": "5.1.16",
+   "fixed": "5.1.17",
+   "verdict": "rule-verified",
+   "env": {
+    "crs": "21a3cd813 2026-12-04",
+    "coraza_image": "7c7c2e3ea897232ea22",
+    "openpanel": "2.0.39",
+    "tested_at": "2026-12-22T20:50:50Z"
+   },
+   "reproduce": "effect found",
+   "crs_gate": {
+    "covered": false,
+    "crs_rules": []
+   },
+   "rule": {
+    "attack_blocked": true,
+    "legit_ok": true,
+    "other_request_shapes": {
+     "REST route in rest_route": "blocked",
+     "REST route in upper case": "blocked",
+     "params in query string, same method": "blocked",
+     "GET with params in query string": "not exploitable"
+    },
+    "fixed_safe": true
+   },
+   "request": {
+    "method": "POST",
+    "path": "/wp-json/fluentform/v1/global-settings",
+    "auth": "anonymous",
+    "param": [
+     "form_settings",
+     "key"
+    ],
+    "sink": [
+     "form_settings"
+    ],
+    "success": {
+     "type": "effect",
+     "payload": "VP_MARKER_2782",
+     "reset": "option delete _fluentform_global_form_settings",
+     "check": "option get _fluentform_global_form_settings --format=json",
+     "marker": "VP_MARKER_2782"
+    }
+   },
+   "history": [
+    {
+     "date": "2026-12-22",
+     "note": "initial automated verification",
+     "verdict": "rule-verified"
+    }
+   ]
+  },
+  "rule": "SecRule REQUEST_FILENAME|ARGS:rest_route \"@rx (?i)(?:^|/wp-json)/fluentform/v1/global-settings/?$\" \"id:41050140,phase:2,deny,status:403,log,msg:'CVE-2024-2782: fluentform global-settings endpoint requires login',tag:'virtual-patching',tag:'CVE-2024-2782',tag:'wp-fluentform',tag:'access-control',chain\"\n    SecRule &REQUEST_COOKIES_NAMES:/^wordpress_logged_in_[0-9a-f]{32}$/ \"@eq 0\" \"t:none\"\n"
  }
 }
