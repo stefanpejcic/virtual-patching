@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-22T08:30:30Z",
-  "last_checked": "2026-12-22T08:30:30Z",
-  "openpanel_version": "2.0.38",
+  "generated": "2026-12-22T10:15:14Z",
+  "last_checked": "2026-12-22T10:15:14Z",
+  "openpanel_version": "2.0.39",
   "rules": [
     {
       "cve": "CVE-2026-109694",
@@ -30945,24 +30945,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-157105",
-      "type": "plugin",
-      "slug": "ultimate-member",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "*",
-      "affected_op": "le",
-      "fixed_version": "trunk",
-      "first_seen": "2026-12-22",
-      "published": "2026-12-22",
-      "title": "Ultimate Member Unauthenticated Information Exposure of Members-Only Content via REST API",
-      "description": "The Ultimate Member WordPress plugin provides a \"Global Site Access\" setting that restricts the site to logged-in users. This restriction is enforced only when front-end pages are loaded, through the template_redirect hook. REST API requests never reach that hook, so the restriction is not applied to them. An unauthenticated visitor can therefore retrieve all published posts and pages, including their full content and excerpts, through the WordPress REST API, while the same request on the front end redirects to the login page.\n\nNo fix is currently available.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -34578,6 +34560,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-157105",
+      "type": "plugin",
+      "slug": "ultimate-member",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "*",
+      "affected_op": "le",
+      "fixed_version": "trunk",
+      "first_seen": "2026-12-22",
+      "published": "2026-12-22",
+      "title": "Ultimate Member Unauthenticated Information Exposure of Members-Only Content via REST API",
+      "description": "The Ultimate Member WordPress plugin provides a \"Global Site Access\" setting that restricts the site to logged-in users. This restriction is enforced only when front-end pages are loaded, through the template_redirect hook. REST API requests never reach that hook, so the restriction is not applied to them. An unauthenticated visitor can therefore retrieve all published posts and pages, including their full content and excerpts, through the WordPress REST API, while the same request on the front end redirects to the login page.\n\nNo fix is currently available.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-22"
     },
     {
       "cve": "CVE-2026-138138",
