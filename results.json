@@ -1,1 +1,14 @@
-{}
+{
+ "CVE-2024-9501": {
+  "status": "not-applicable",
+  "reason": "not-waf: This flaw lets an attacker log in as another person by linking a social account that shares that person's email address without the social provider actually verifying it. A firewall cannot help because the dangerous decision happens inside WordPress after it has already fetched the profile from the real social provider \u2014 the attacker's browser request to the site is the exact same OAuth callback a legitimate login sends, with no extra or different field a rule could key on.",
+  "verdict": {
+   "cve": "CVE-2024-9501",
+   "verdict": "not-applicable",
+   "tested": "2026-12-22",
+   "reason": "not-waf: This flaw lets an attacker log in as another person by linking a social account that shares that person's email address without the social provider actually verifying it. A firewall cannot help because the dangerous decision happens inside WordPress after it has already fetched the profile from the real social provider \u2014 the attacker's browser request to the site is the exact same OAuth callback a legitimate login sends, with no extra or different field a rule could key on."
+  },
+  "evidence": null,
+  "rule": null
+ }
+}
