@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T12:16:07Z",
-  "last_checked": "2026-12-22T12:16:07Z",
+  "generated": "2026-12-22T12:32:28Z",
+  "last_checked": "2026-12-22T12:32:28Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -6663,24 +6663,6 @@
       "published": "2024-07-09",
       "title": "WordPress Ultimate Bootstrap Elements for Elementor plugin <= 1.4.2 - Local File Inclusion vulnerability",
       "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in G5Theme Ultimate Bootstrap Elements for Elementor allows Path Traversal.This issue affects Ultimate Bootstrap Elements for Elementor: from n/a through 1.4.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-138454",
-      "type": "plugin",
-      "slug": "pods",
-      "class": "sqli",
-      "score": 8.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.3.9.3",
-      "affected_op": "lt",
-      "fixed_version": "3.3.9.3",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress Pods plugin < 3.3.9.3 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Pods Framework Pods pods allows SQL Injection.This issue affects Pods: from n/a before 3.3.9.3.",
       "state": "testing"
     },
     {
@@ -30696,24 +30678,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138145",
-      "type": "plugin",
-      "slug": "pods",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.9.3",
-      "affected_op": "lt",
-      "fixed_version": "3.3.9.3",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress Pods plugin < 3.3.9.3 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Pods Framework Pods pods allows Code Injection.This issue affects Pods: from n/a before 3.3.9.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-138453",
       "type": "plugin",
       "slug": "forminator",
@@ -30855,24 +30819,6 @@
       "published": "2026-12-21",
       "title": "WordPress Blocksy theme < 2.1.66 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Creative Themes Blocksy blocksy allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Blocksy: from n/a before 2.1.66.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-94452",
-      "type": "plugin",
-      "slug": "pods",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.9.3",
-      "affected_op": "lt",
-      "fixed_version": "3.3.9.3",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress Pods plugin < 3.3.9.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Pods Framework Pods pods allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Pods: from n/a before 3.3.9.3.",
       "state": "testing"
     },
     {
@@ -32409,6 +32355,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-138454",
+      "type": "plugin",
+      "slug": "pods",
+      "class": "sqli",
+      "score": 8.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.3.9.3",
+      "affected_op": "lt",
+      "fixed_version": "3.3.9.3",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Pods plugin < 3.3.9.3 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Pods Framework Pods pods allows SQL Injection.This issue affects Pods: from n/a before 3.3.9.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The SQL fragments Pods hardens (relationship-field WHERE/HAVING clauses with magic tags) come from the site's own pod configuration, not from a request parameter an attacker controls. A WAF has no attacker payload in the request to match, so it cannot block this.",
+      "tested": "2026-12-22"
     },
     {
       "cve": "CVE-2026-136028",
@@ -34511,6 +34478,27 @@
       "tested": "2026-12-18"
     },
     {
+      "cve": "CVE-2026-138145",
+      "type": "plugin",
+      "slug": "pods",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.9.3",
+      "affected_op": "lt",
+      "fixed_version": "3.3.9.3",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Pods plugin < 3.3.9.3 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Pods Framework Pods pods allows Code Injection.This issue affects Pods: from n/a before 3.3.9.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Pods output some stored or configured field content without fully escaping it, so script markup could be injected only through content already saved in a pod field or its settings. There is no single request pattern that separates this from normal use of those fields, so a WAF rule would either miss it or break legitimate content.",
+      "tested": "2026-12-22"
+    },
+    {
       "cve": "CVE-2026-138457",
       "type": "plugin",
       "slug": "pods",
@@ -34571,6 +34559,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is in the plugin's own anti-bot check (Cloudflare Turnstile), which could be skipped or reused in some integrations. A WAF cannot tell this apart from normal use, so it cannot block it. Updating the plugin is the fix.",
+      "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-94452",
+      "type": "plugin",
+      "slug": "pods",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.9.3",
+      "affected_op": "lt",
+      "fixed_version": "3.3.9.3",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Pods plugin < 3.3.9.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Pods Framework Pods pods allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Pods: from n/a before 3.3.9.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Pods did not check whether the visitor was allowed to use a form's file-upload field (and some related object-access checks), so anyone holding the form's upload token could use it. The attacking request is identical to the one a normal form user sends, so a WAF has nothing to match on.",
       "tested": "2026-12-22"
     },
     {
