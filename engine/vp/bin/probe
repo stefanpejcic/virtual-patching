@@ -11,6 +11,8 @@
 #   --raw '<body>'         raw body (set Content-Type yourself with --header)
 #   --header 'K: V'        extra request header (Host is fixed)
 #   --cookie 'k=v'         extra cookie
+#   --grep '<regex>'       print only the matching body lines (case-insensitive, with line numbers)
+#   --max <bytes>          how much of the body to print (default 1500); the full response is in /tmp/vp-last.txt
 # Placeholders in <path> and in every value: {NONCE} = wp_rest nonce, {NONCE:<action>} = nonce for <action>,
 # both for the --as role (or for logged-out user 0).
 set -euo pipefail
@@ -18,7 +20,7 @@ port="${1:?port}"; shift
 case "$port" in 18080|18090) ;; *) echo "port must be 18080 (WAF) or 18090 (direct)"; exit 2;; esac
 path="${1:?path}"; shift
 [[ "$path" == /* ]] || { echo "path must start with /"; exit 2; }
-role=anon; method=""; body=(); query=(); headers=(); cookies=(); bodykind=""
+pat=""; max=1500; role=anon; method=""; body=(); query=(); headers=(); cookies=(); bodykind=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --as) shift; role="$1";;
@@ -34,6 +36,8 @@ while [ $# -gt 0 ]; do
     --json) shift; body+=(--data-raw "$1"); headers+=(-H "Content-Type: application/json"); bodykind=raw;;
     --raw) shift; body+=(--data-raw "$1"); bodykind=raw;;
     --header) shift; [[ "${1,,}" == host:* ]] && { echo "Host is fixed"; exit 2; }; headers+=(-H "$1");;
+    --grep) shift; pat="$1";;
+    --max) shift; max="$1"; [[ "$max" =~ ^[0-9]+$ ]] || { echo "--max needs a number"; exit 2; };;
     --cookie) shift; cookies+=("$1");;
     *) echo "unknown arg $1"; exit 2;;
   esac; shift
@@ -64,4 +68,23 @@ fi
 if [ "$method" = GET ] && [ "$bodykind" = data ]; then args+=(-G); fi
 [ -n "$method" ] && [ "$method" != GET ] && args+=(-X "$method")
 [ ${#cookies[@]} -gt 0 ] && args+=(-H "Cookie: $(IFS=';'; echo "${cookies[*]}" | sed 's/;/; /g')")
-exec curl "${args[@]}" "${headers[@]}" "${body[@]}" "http://127.0.0.1:$port$path"
+out=/tmp/vp-last.txt
+curl "${args[@]}" "${headers[@]}" "${body[@]}" "http://127.0.0.1:$port$path" > "$out" || true
+python3 -I - "$out" "$max" "$pat" <<'PY'
+import re, sys
+raw = open(sys.argv[1], 'rb').read().decode('utf-8', 'replace').replace('\r\n', '\n')
+limit, pat = int(sys.argv[2]), sys.argv[3]
+raw, _, timing = raw.rpartition('\n[probe] ')
+head, _, body = raw.partition('\n\n')
+keep = ('http/', 'location:', 'content-type:', 'set-cookie:', 'x-wp-', 'x-redirect-by:')
+print('\n'.join(l[:300] for l in head.split('\n') if l.lower().startswith(keep)))
+print()
+if pat:
+    hits = [f'{i}: {l.strip()[:400]}' for i, l in enumerate(body.split('\n'), 1) if re.search(pat, l, re.I)]
+    print('\n'.join(hits[:30]) or '(no line matches)')
+else:
+    print(body[:limit])
+    if len(body) > limit:
+        print(f'[... {len(body) - limit} more characters in /tmp/vp-last.txt; use --grep]')
+print('[probe] ' + timing.strip())
+PY

@@ -237,7 +237,9 @@ def classify(c, p, in_use_set):
         return 'premium', 'not on wordpress.org', klass, in_use, fixed
     if not p['affected_max']:
         return 'unpatched', 'no affected version range in CVE', klass, in_use, fixed
-    versions = json.loads(w['versions'] or '[]')
+    if p['affected_max'] == '*':
+        return 'unpatched', 'every version is affected', klass, in_use, fixed
+    versions = [v for v in json.loads(w['versions'] or '[]') if v != 'trunk']   # trunk is not a release
     if p['affected_op'] == 'lt':
         cand = [v for v in versions if vkey(v) >= vkey(p['affected_max'])]
     else:

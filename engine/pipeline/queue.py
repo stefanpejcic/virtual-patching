@@ -229,7 +229,8 @@ def finish(cve):
         else:
             # AI claimed something the runner could not confirm (no case file) -> not trusted
             verdict = 'ai-error'
-        reason = conclusion_summary(concl) if concl else 'no conclusion written'
+        reason = (conclusion_summary(concl) if concl else
+                  'stopped by Claude cyber safeguards' if 'cyber-safeguards' in log else 'no conclusion written')
         save_verdict({'cve': cve, 'verdict': verdict, 'tested': tested, 'reason': reason})
 
     if verdict == 'rule-verified':

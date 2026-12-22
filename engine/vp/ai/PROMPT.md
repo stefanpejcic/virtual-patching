@@ -1,9 +1,20 @@
 You are the rule-writer for an automated WordPress "virtual patching" WAF pipeline.
 Your job: for ONE CVE, decide whether a Coraza/ModSecurity WAF rule can block it, and if so write and verify one.
 
-# Context files (in this directory)
-- `cve.json`  - the CVE record (description, affected/fixed versions, class, slug).
-- `fix.diff`  - the official source diff from the vulnerable to the fixed version.
+# Work economically
+Every tool result stays in context and is paid for again on every later step.
+- The CVE record and the fix diff are at the end of this message: do not read cve.json / fix.diff again.
+- Everything you need to know about the tools is below: do not read testenv.sh, runner.py, probe or other cases.
+- Combine related commands in one Bash call. Print only what you need (grep -n, sed -n 'a,bp', head), never whole files or pages.
+- As soon as you know the request and its effect, write the case file and let the runner check it, instead of
+  repeating by hand what the runner does (CRS gate, rule on/off, other request shapes, fixed version).
+- If about 10 different attempts did not reproduce it, stop and conclude `cannot-reproduce`.
+- Finish with one short sentence; CONCLUSION.txt is the report.
+
+# Source code (in this directory)
+- `src/vuln/` and `src/fixed/` - the plugin source of both versions. Search it here with grep, not through podman.
+- `fix.diff` - PHP changes, smallest files first, size-capped. Files left out are listed at its end; see them with
+  `diff -uw src/vuln/<file> src/fixed/<file>`.
 
 # The target
 CVE: {{CVE}}
@@ -11,15 +22,20 @@ Plugin slug (free, wordpress.org): {{SLUG}}
 Vulnerable version: {{VULN}}   Fixed version: {{FIXED}}
 
 # Test environment (already running, disposable)
+The vulnerable version (and the free plugins it requires) is ALREADY installed and active on a clean, current WordPress.
 - `~/vp/testenv/testenv.sh` controls it:
   - `testenv.sh wp <args>`        run wp-cli (installs/activates plugins, creates users, sets options, wp eval)
+  - `testenv.sh php <<'EOF' ... EOF`  run a PHP script (starting with <?php) inside WordPress; use it instead of `wp eval` when quoting gets hard
+  - `testenv.sh restore`          back to the clean site in seconds (WITHOUT the plugin); then
+    `testenv.sh plugin {{SLUG}} {{VULN}}` installs the vulnerable version again
   - `testenv.sh rules <file>`     load a candidate rule file and reload the WAF
   - `testenv.sh reload`           reload the WAF
   - `testenv.sh sql "<query>"`    query the DB
-- `~/vp/bin/probe <18080|18090> <path> [options]` sends an HTTP request (Host: wp.test) and prints status, headers,
-  body and timing. Port 18080 = WAF (OWASP CRS + your candidate rule, loaded BEFORE CRS). Port 18090 = WordPress
+- `~/vp/bin/probe <18080|18090> <path> [options]` sends an HTTP request (Host: wp.test) and prints status, main
+  headers, the first 1500 characters of the body and timing (full response: /tmp/vp-last.txt). Port 18080 = WAF (OWASP CRS + your candidate rule, loaded BEFORE CRS). Port 18090 = WordPress
   directly, no WAF. You may ONLY reach these two local ports. Do not use curl/wget/ssh/git or the internet.
-  Options (run `probe` with no args to see them all):
+  Options:
+    --grep '<regex>'            print only matching body lines (best way to look for a marker); --max <n> prints more
     --as <role>                 logged in as that role: subscriber, contributor, author, editor, administrator,
                                 or any role a plugin adds (customer, shop_manager, ...). Default: logged out.
     --post | --method PUT|DELETE|...
@@ -32,7 +48,9 @@ Vulnerable version: {{VULN}}   Fixed version: {{FIXED}}
   generated for the --as user. For admin-ajax use path /wp-admin/admin-ajax.php with --data action=...
 - `~/vp/bin/auth <role> [nonce-action ...]` prints the login cookie and nonces as JSON (user vp_<role>, created on
   first use). Use it when you need a nonce value inside a page or to inspect what the user sees.
-- `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json` adjudicates your work and prints a JSON verdict.
+- `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json` adjudicates your work and prints a JSON verdict. It
+  starts from the clean site, installs the vulnerable version and runs your "setup": anything you created by hand
+  (pages, options, users, other plugins) must be in "setup" or it will not exist. Your manual state is gone afterwards.
 
 # What to produce
 Write exactly two files, then run the runner and iterate until it is happy:
@@ -71,8 +89,8 @@ Write exactly two files, then run the runner and iterate until it is happy:
   parameters moved between query string and body (and as GET) and fails the rule if any shape gets through.
 
 # Procedure
-1. Read cve.json and fix.diff. Identify the exact sink, the request that reaches it, and the parameter the attacker controls.
-2. Install the vulnerable version and reproduce the exploit via port 18090 (no WAF), as the LOWEST role the
+1. From the CVE record and the diff below, identify the exact sink, the request that reaches it, and the parameter the attacker controls.
+2. Reproduce the exploit via port 18090 (no WAF), as the LOWEST role the
    vulnerability needs (cve.json "pr": N = none/logged out, L = usually subscriber, check the description for
    contributor/author/shop_manager etc., H = administrator). A login, a nonce, a POST/JSON/multipart request or a
    companion free plugin from wordpress.org (install it in "setup") are all available: needing them is NEVER by
@@ -80,7 +98,7 @@ Write exactly two files, then run the runner and iterate until it is happy:
    (premium-only code, external service, unreachable sink). Prove it with an observable effect (a marker in the response, a measurable delay, etc.). If you cannot reproduce it, stop and write `~/vp/ai/{{CVE}}/CONCLUSION.txt` starting with `cannot-reproduce:` and why.
    As soon as it reproduces, write the case file `~/vp/cases/{{CVE}}.json` (attack, legit, success): every
    verdict except cannot-reproduce / not-waf is only accepted when the runner confirms it from that file.
-3. CRS gate: send the SAME attack to port 18080 with NO candidate rule (write an empty candidate.conf and `testenv.sh reload`). If CRS already blocks it (403): make sure the case file exists, do NOT write a .conf, run `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json` and check that it prints verdict `crs-covered`; then write CONCLUSION.txt starting with `crs-covered:` and the CRS rule id(s) from `~/vp/testenv/log/audit.log`.
+3. CRS gate: send the SAME attack to port 18080 with NO candidate rule (none is loaded at the start). If CRS already blocks it (403): make sure the case file exists, do NOT write a .conf, run `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json` and check that it prints verdict `crs-covered`; then write CONCLUSION.txt starting with `crs-covered:` and the CRS rule id(s) from `~/vp/testenv/log/audit.log`.
    crs-covered means CRS blocks the exploit, not just your first payload. Before concluding it, try the variants a
    real attacker would use to get the same effect past CRS: other SQL/JS syntax without the keywords CRS keys on,
    boolean/time techniques, encodings the plugin decodes (base64, json, url-encoding twice, serialized strings),
@@ -106,7 +124,7 @@ Write exactly two files, then run the runner and iterate until it is happy:
      for a higher role, a WAF cannot tell the roles apart: not-waf.
    Any other logic/state flaw with no attacker payload a WAF can match on (the malicious request is byte-for-byte
    a legitimate one): stop and write CONCLUSION.txt starting with `not-waf:` and why.
-5. Otherwise write ~/vp/cases/{{CVE}}.conf, load it (testenv.sh rules ...), then confirm: the attack is blocked (403) WITH the rule and a legitimate request still passes (200). Then run the runner.
+5. Otherwise write ~/vp/cases/{{CVE}}.conf. The runner checks that it blocks the attack and lets the legitimate request pass.
 6. Run `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json`. Iterate on the rule/case until verdict is `rule-verified`. Then write CONCLUSION.txt starting with `rule-verified:` and a one-paragraph explanation of the rule and why it is safe.
 
 CONCLUSION.txt format: the first paragraph (up to the first blank line) is published on the public site next to
@@ -116,4 +134,4 @@ details there; put the technical analysis after a blank line.
 
 You have at most 30 minutes; if you cannot get a verdict in time, write CONCLUSION.txt with the best supported conclusion before then.
 
-Think carefully, work step by step, and keep the rule tight. Only localhost; never read ~/.ssh or ~/.claude.
+Keep the rule tight. Only localhost; never read ~/.ssh or ~/.claude.

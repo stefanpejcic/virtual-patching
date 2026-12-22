@@ -2,7 +2,11 @@
 # disposable WordPress + Coraza test environment (rootless podman, bound to 127.0.0.1 only)
 #   18080 -> Caddy + Coraza (CRS + candidate rules) -> WordPress
 #   18090 -> WordPress directly, no WAF
-# usage: testenv.sh up | down | reset | wp <wp-cli args> | sql "<query>" | rules <file> | reload | validate
+# usage: testenv.sh up | down | reset | snapshot | restore | fresh | plugin <slug> <version>
+#                   | warm | wp <wp-cli args> | php < file.php | sql "<query>" | rules <file> | reload | validate
+#   reset    rebuild everything from the images (slow); ends with a snapshot of the clean site
+#   restore  put the site (files + database) back to that snapshot in seconds; plugins and logins are gone
+#   fresh    restore, or reset when there is no usable snapshot or it is older than 7 days
 set -euo pipefail
 VP=$HOME/vp
 POD=vp
@@ -14,9 +18,74 @@ if [ ! -s "$SECRETS" ]; then
 fi
 . "$SECRETS"
 
-wp() { podman run --rm --pod $POD --user 33:33 -v vp_wp:/var/www/html \
+SNAP=$VP/testenv/snap
+
+# one long-running wp-cli container (starting a container per call was most of the wp-cli time)
+cli_up() {
+    [ "$(podman inspect -f '{{.State.Running}}' vp-cli 2>/dev/null)" = true ] && return 0
+    podman rm -f -t 0 vp-cli >/dev/null 2>&1 || true
+    podman run -d --name vp-cli --pod $POD --user 33:33 -v vp_wp:/var/www/html --entrypoint sleep \
         -e WORDPRESS_DB_HOST=127.0.0.1 -e WORDPRESS_DB_USER=wp -e WORDPRESS_DB_PASSWORD=$DB_PASS -e WORDPRESS_DB_NAME=wp \
-        docker.io/library/wordpress:cli-php8.1 wp --skip-themes "$@"; }
+        -v vp_cache:/tmp/wp-cli:U -e WP_CLI_CACHE_DIR=/tmp/wp-cli docker.io/library/wordpress:cli-php8.1 infinity >/dev/null
+}
+# downloads from wordpress.org fail now and then (502 when many are requested): retry those, nothing else
+wp() {
+    cli_up
+    [[ "${1:-} ${2:-}" =~ ^(plugin|theme|core)\ (install|update)$ ]] || { podman exec vp-cli wp --skip-themes "$@"; return; }
+    local out rc try
+    for try in 1 2 3 4; do
+        rc=0; out=$(podman exec vp-cli wp --skip-themes "$@" 2>&1) || rc=$?
+        grep -qE 'HTTP code (429|5[0-9][0-9])|Download failed|Bad Gateway|cURL error' <<<"$out" || break
+        [ $try = 4 ] || sleep $((try * 4))
+    done
+    printf '%s\n' "$out"; return $rc
+}
+
+snapshot() {
+    mkdir -p "$SNAP"; rm -f "$SNAP/ok"
+    podman exec vp-wp tar -C /var/www/html -cf - . > "$SNAP/files.tar"
+    podman exec vp-db mariadb-dump -uroot -p$DB_PASS --databases wp --add-drop-database > "$SNAP/db.sql"
+    touch "$SNAP/ok"
+}
+
+restore() {
+    [ -f "$SNAP/ok" ] || { echo "no snapshot"; return 1; }
+    for c in vp-db vp-wp vp-caddy; do
+        [ "$(podman inspect -f '{{.State.Running}}' $c 2>/dev/null)" = true ] || { echo "$c is not running"; return 1; }
+    done
+    podman exec -i vp-wp sh -c 'find /var/www/html -mindepth 1 -delete; tar -C /var/www/html -xpf -' < "$SNAP/files.tar" || return 1
+    podman exec -i vp-db mariadb -uroot -p$DB_PASS < "$SNAP/db.sql" || return 1
+    podman exec vp-db sh -c ': > /var/lib/mysql/general.log' || true
+    rm -rf $VP/testenv/auth   # cached login sessions belong to the old database
+    podman exec vp-wp apache2ctl -k graceful >/dev/null 2>&1 || true   # drops opcache
+    wait_http 18090 || return 1
+    echo restored
+}
+
+# install + activate a plugin version, with the free plugins its header requires
+plugin() {
+    local slug=$1 ver=$2 dep deps
+    wp plugin install "$slug" --version="$ver" --force
+    deps=$(podman exec vp-wp sh -c "grep -rhim1 --include='*.php' '^[[:space:]*]*Requires Plugins:' /var/www/html/wp-content/plugins/$slug --exclude-dir=vendor | head -1" \
+           | sed 's/.*: *//' | tr -d '\r ' | tr ',' ' ') || true
+    for dep in $deps; do
+        [[ "$dep" =~ ^[a-z0-9-]+$ ]] || continue
+        wp plugin is-active "$dep" || wp plugin install "$dep" --activate || echo "required plugin $dep not installed"
+    done
+    wp plugin activate "$slug"
+    warm
+}
+
+# many plugins redirect the first admin request after activation to a welcome page (admin-ajax included):
+# take those redirects here, so they do not swallow the request being tested
+warm() {
+    local cookie
+    cookie=$($VP/bin/auth administrator | python3 -I -c 'import json,sys; print(json.load(sys.stdin)["cookie"])') || return 0
+    for _ in 1 2 3; do
+        [ "$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 -H "Host: $HOSTNAME_WP" -H "Cookie: $cookie" http://127.0.0.1:18090/wp-admin/)" = 200 ] && break
+    done
+    return 0
+}
 
 caddy_up() {
     podman run -d --name vp-caddy --pod $POD \
@@ -62,21 +131,38 @@ RewriteRule . /index.php [L]
 # END WordPress
 HT
     wp option update permalink_structure '/%postname%/' >/dev/null && wp rewrite flush >/dev/null
+    # the image ships an old core; current plugin versions refuse to install on it
+    wp core update >/dev/null 2>&1 && wp core update-db >/dev/null 2>&1 || echo "core update failed, staying on $(wp core version)"
     wait_http 18090 || { echo "wordpress did not come back after enabling rewrites"; exit 1; }
     wait_http 18080 || { echo "caddy did not start"; exit 1; }
+    snapshot
     echo "up: waf http://127.0.0.1:18080  direct http://127.0.0.1:18090  (Host: $HOSTNAME_WP)"
     ;;
 down)
     podman pod rm -f $POD >/dev/null 2>&1 || true
     podman volume rm -f vp_wp >/dev/null 2>&1 || true
+    rm -rf "$SNAP"
     rm -rf $VP/testenv/auth   # cached login sessions belong to the old database
     echo down
     ;;
 reset)
     "$0" down; "$0" up
     ;;
+snapshot) snapshot; echo "snapshot saved" ;;
+restore) restore ;;
+fresh)
+    if [ -n "$(find "$SNAP/ok" -mtime -7 2>/dev/null)" ] && restore; then exit 0; fi
+    "$0" reset
+    ;;
+plugin)
+    plugin "${2:?slug}" "${3:?version}"
+    ;;
+warm) warm ;;
 wp)
     shift; wp "$@"
+    ;;
+php)
+    cli_up; podman exec -i vp-cli wp --skip-themes eval-file -
     ;;
 sql)
     podman exec vp-db mariadb -uroot -p$DB_PASS wp -e "$2"
@@ -90,11 +176,11 @@ validate)
         docker.io/openpanel/caddy-coraza:latest caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile 2>&1 | tail -1
     ;;
 reload)
-    podman rm -f vp-caddy >/dev/null 2>&1 || true
+    podman rm -f -t 0 vp-caddy >/dev/null 2>&1 || true
     caddy_up; wait_http 18080 || { echo "caddy did not start"; podman logs --tail 5 vp-caddy; exit 1; }
     echo reloaded
     ;;
 *)
-    sed -n 2,6p "$0"; exit 1
+    sed -n 2,9p "$0"; exit 1
     ;;
 esac

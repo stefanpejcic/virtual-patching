@@ -222,10 +222,14 @@ def run(case_path):
     v = {'cve': case['cve'], 'type': case['type'], 'slug': slug, 'class': case['class'],
          'tested': time.strftime('%Y-%m-%d', time.gmtime())}
 
-    # 1-2. vulnerable install + exploit proof, no WAF
-    wp('plugin', 'install', slug, f'--version={vuln}', '--activate', '--force')
+    # 1-2. clean site, vulnerable install + exploit proof, no WAF
+    # (from the snapshot, so the case cannot depend on state left over from manual testing)
+    tool('fresh')
+    tool('plugin', slug, vuln)
     for cmd in case.get('setup', []):
         wp(*wp_args(cmd))
+    if case.get('setup'):
+        tool('warm')   # setup may have activated more plugins
     set_rules(None)
     ok, detail = attack_succeeds(case, DIRECT)
     v['reproduce'] = detail
