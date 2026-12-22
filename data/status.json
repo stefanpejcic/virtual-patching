@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T16:50:52Z",
-  "last_checked": "2026-12-22T16:50:52Z",
+  "generated": "2026-12-22T19:19:23Z",
+  "last_checked": "2026-12-22T19:19:23Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30737,24 +30737,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-152589",
-      "type": "plugin",
-      "slug": "gutenverse",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.2.7",
-      "affected_op": "lt",
-      "fixed_version": "4.2.7",
-      "first_seen": "2026-12-22",
-      "published": "2026-12-22",
-      "title": "WordPress Gutenverse plugin < 4.2.7 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Jegstudio Gutenverse gutenverse allows Code Injection.This issue affects Gutenverse: from n/a before 4.2.7.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -34600,6 +34582,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "Pods did not check whether the visitor was allowed to use a form's file-upload field (and some related object-access checks), so anyone holding the form's upload token could use it. The attacking request is identical to the one a normal form user sends, so a WAF has nothing to match on.",
+      "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-152589",
+      "type": "plugin",
+      "slug": "gutenverse",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.2.7",
+      "affected_op": "lt",
+      "fixed_version": "4.2.7",
+      "first_seen": "2026-12-22",
+      "published": "2026-12-22",
+      "title": "WordPress Gutenverse plugin < 4.2.7 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Jegstudio Gutenverse gutenverse allows Code Injection.This issue affects Gutenverse: from n/a before 4.2.7.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This flaw lets ordinary blog-comment text containing square brackets be run as a WordPress shortcode when a page shows comments through this plugin's \"Post Comment\" block, which can pull in markup the site owner did not intend. A firewall cannot fix this safely because the attack is a completely normal, unauthenticated comment submission (the same request and fields any real visitor sends); legitimate comments routinely use square brackets (citations like \"[1]\", emoticons, pasted text), so blocking brackets in comment content would break normal commenting without reliably stopping the",
       "tested": "2026-12-22"
     },
     {
