@@ -19,6 +19,7 @@ fi
 . "$SECRETS"
 
 SNAP=$VP/testenv/snap
+SNAP_VERSION=2   # raise when the contents of the clean site change: old snapshots are then rebuilt
 
 # one long-running wp-cli container (starting a container per call was most of the wp-cli time)
 cli_up() {
@@ -45,11 +46,11 @@ snapshot() {
     mkdir -p "$SNAP"; rm -f "$SNAP/ok"
     podman exec vp-wp tar -C /var/www/html -cf - . > "$SNAP/files.tar"
     podman exec vp-db mariadb-dump -uroot -p$DB_PASS --databases wp --add-drop-database > "$SNAP/db.sql"
-    touch "$SNAP/ok"
+    echo $SNAP_VERSION > "$SNAP/ok"
 }
 
 restore() {
-    [ -f "$SNAP/ok" ] || { echo "no snapshot"; return 1; }
+    [ "$(cat "$SNAP/ok" 2>/dev/null)" = "$SNAP_VERSION" ] || { echo "no snapshot"; return 1; }
     for c in vp-db vp-wp vp-caddy; do
         [ "$(podman inspect -f '{{.State.Running}}' $c 2>/dev/null)" = true ] || { echo "$c is not running"; return 1; }
     done
@@ -60,6 +61,25 @@ restore() {
     podman exec vp-wp apache2ctl -k graceful >/dev/null 2>&1 || true   # drops opcache
     wait_http 18090 || return 1
     echo restored
+}
+
+# WooCommerce is part of the clean site, set up as a small open shop: many plugins need it
+woocommerce() {
+    wp plugin install woocommerce --activate >/dev/null || { echo "WooCommerce not installed"; return 0; }
+    podman exec -i vp-cli wp --skip-themes eval-file - <<'PHP' || echo "WooCommerce setup incomplete"
+<?php
+WC_Install::create_pages();
+foreach (['woocommerce_coming_soon' => 'no', 'woocommerce_store_pages_only' => 'no', 'woocommerce_default_country' => 'US:CA',
+          'woocommerce_currency' => 'USD', 'woocommerce_enable_guest_checkout' => 'yes',
+          'woocommerce_onboarding_profile' => ['skipped' => true], 'woocommerce_task_list_hidden' => 'yes'] as $k => $v) update_option($k, $v);
+update_option('woocommerce_cod_settings', ['enabled' => 'yes', 'title' => 'Cash on delivery'] + (array) get_option('woocommerce_cod_settings', []));
+delete_transient('_wc_activation_redirect');
+$p = new WC_Product_Simple();
+$p->set_name('VP Product'); $p->set_slug('vp-product'); $p->set_sku('VP-SIMPLE'); $p->set_regular_price('10');
+$p->set_virtual(true); $p->set_status('publish'); $p->save();
+flush_rewrite_rules();
+echo 'WooCommerce ', WC_VERSION, ', product id ', $p->get_id(), "\n";
+PHP
 }
 
 # install + activate a plugin version, with the free plugins its header requires
@@ -135,6 +155,8 @@ HT
     wp core update >/dev/null 2>&1 && wp core update-db >/dev/null 2>&1 || echo "core update failed, staying on $(wp core version)"
     wait_http 18090 || { echo "wordpress did not come back after enabling rewrites"; exit 1; }
     wait_http 18080 || { echo "caddy did not start"; exit 1; }
+    woocommerce
+    warm
     snapshot
     echo "up: waf http://127.0.0.1:18080  direct http://127.0.0.1:18090  (Host: $HOSTNAME_WP)"
     ;;

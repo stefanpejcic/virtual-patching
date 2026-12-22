@@ -10,7 +10,7 @@ Priority: CVEs from the daily feed (source 'delta') first, then the backlog. Wit
 classes where OWASP CRS is weakest come first (that is where our own rules add protection), see TIER_SQL;
 then highest CVSS.
 Final statuses (never overwritten by collect.py): rule-verified, crs-covered, cannot-reproduce,
-not-applicable, rule-failed, needs-rule, fix-mismatch, timeout, no-version, ai-error.
+not-applicable, rule-failed, needs-rule, fix-mismatch, timeout, over-budget, no-version, ai-error.
 """
 import calendar, glob, json, os, re, sqlite3, sys, time
 
@@ -56,6 +56,7 @@ def limit_reset(text, t=None):
 
 
 MAX_LIMIT_RETRIES = 1
+MAX_EXTRA = 2
 ATTEMPTS = os.path.join(HOME, 'pipeline', '.ai_limit_hits.json')
 
 
@@ -104,6 +105,13 @@ def save_verdict(v):
     json.dump(list(allv.values()), open(VERDICTS, 'w'), indent=2)
 
 
+def drop_verdict(cve):
+    """Forget what the runner said during a run that did not finish; it is not a result."""
+    allv = load_verdicts()
+    if any(x['cve'] == cve for x in allv):
+        json.dump([x for x in allv if x['cve'] != cve], open(VERDICTS, 'w'), indent=2)
+
+
 def set_status(c, cve, status, reason):
     c.execute('UPDATE cves SET status=?, reason=?, checked=? WHERE cve=?', (status, reason, now(), cve))
     c.commit()
@@ -134,6 +142,8 @@ def migrate_ids():
 def sync():
     migrate_ids()
     c = db()
+    for r in c.execute("SELECT cve FROM cves WHERE status='running'").fetchall():
+        drop_verdict(r['cve'])   # interrupted run
     for v in load_verdicts():
         r = c.execute('SELECT status FROM cves WHERE cve=?', (v['cve'],)).fetchone()
         if r and r['status'] in ('ready', 'running') and v.get('verdict'):
@@ -185,12 +195,16 @@ def next_():
         if not vuln:
             set_status(c, r['cve'], 'no-version', 'no vulnerable version on wordpress.org svn')
             continue
-        print(r['cve'], r['slug'], vuln, r['fixed_version'], next_id_base())
+        # up to MAX_EXTRA more CVEs of the same plugin and versions share this run (one site, one diff)
+        extra = [x['cve'] for x in rows if x['cve'] != r['cve'] and x['slug'] == r['slug']
+                 and x['fixed_version'] == r['fixed_version'] and vulnerable_version(c, x) == vuln][:MAX_EXTRA]
+        print(r['cve'], r['slug'], vuln, r['fixed_version'], next_id_base(), *extra)
         return 0
     return 1
 
 
-def finish(cve):
+def finish(cve, extra=False):
+    """Record the result of a run. extra: cve was a further CVE of the run, after the first one."""
     c = db()
     work = os.path.join(VP, 'ai', cve)
     log = open(os.path.join(work, 'claude.log'), errors='replace').read() if os.path.exists(os.path.join(work, 'claude.log')) else ''
@@ -210,12 +224,20 @@ def finish(cve):
             set_status(c, cve, 'ai-error', 'AI usage limit cut off every attempt; set it back to ready by hand')
             print(cve, '-> ai-error (AI usage limit again; cooldown until', when + ')')
         else:
+            drop_verdict(cve)
             set_status(c, cve, 'ready', 'AI usage limit reached, will retry')
             print(cve, '-> ready (AI usage limit; cooldown until', when + ')')
         return
 
     v = next((x for x in load_verdicts() if x['cve'] == cve and x.get('tested') == tested), None)
     case = os.path.join(VP, 'cases', cve + '.json')
+    if extra and not concl and not (v and v.get('verdict') in ('rule-verified', 'crs-covered')):
+        # the run ended before (or while) it got to this one: it gets a run of its own
+        drop_verdict(cve)
+        set_status(c, cve, 'ready', 'not finished in a shared run')
+        print(cve, '-> ready (not finished in a shared run)')
+        return
+
     if v and os.path.exists(case) and v.get('verdict') in RUNNER_VERDICTS:
         verdict, reason = v['verdict'], 'runner: ' + v['verdict']
     else:
@@ -225,7 +247,9 @@ def finish(cve):
         elif prefix == 'not-waf':
             verdict = 'not-applicable'
         elif not concl and 'AI_EXIT=124' in run:
-            verdict = 'timeout'   # hit the 30 min cap
+            verdict = 'timeout'   # hit the time cap
+        elif not concl and 'AI_EXIT=125' in run:
+            verdict = 'over-budget'   # hit the step/token cap of run_ai.py; can be set back to ready by hand
         else:
             # AI claimed something the runner could not confirm (no case file) -> not trusted
             verdict = 'ai-error'
@@ -253,7 +277,7 @@ if __name__ == '__main__':
     elif cmd == 'mark':
         set_status(db(), sys.argv[2], sys.argv[3], 'cycle ' + now())
     elif cmd == 'finish':
-        finish(sys.argv[2])
+        finish(sys.argv[2], 'extra' in sys.argv[3:])
     else:
         print(__doc__)
         sys.exit(2)
