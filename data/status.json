@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T21:15:31Z",
-  "last_checked": "2026-12-22T21:15:31Z",
+  "generated": "2026-12-22T23:30:32Z",
+  "last_checked": "2026-12-22T23:30:32Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30490,6 +30490,24 @@
       "published": "2026-12-21",
       "title": "WordPress Blocksy theme < 2.1.66 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Creative Themes Blocksy blocksy allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Blocksy: from n/a before 2.1.66.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2024-3610",
+      "type": "plugin",
+      "slug": "wp-child-theme-generator",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.1.1",
+      "affected_op": "le",
+      "fixed_version": "1.1.2",
+      "first_seen": "2026-12-22",
+      "published": "2024-06-21",
+      "title": "WP Child Theme Generator <= 1.1.1 - Missing Authorization to Unauthenticated Child Theme Creation/Activation",
+      "description": "The WP Child Theme Generator plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the wctg_easy_child_theme() function in all versions up to, and including, 1.1.1. This makes it possible for unauthenticated attackers to create a blank child theme and activate it cause the site to whitescreen.",
       "state": "testing"
     },
     {
