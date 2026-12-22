@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T19:19:23Z",
-  "last_checked": "2026-12-22T19:19:23Z",
+  "generated": "2026-12-22T19:35:55Z",
+  "last_checked": "2026-12-22T19:35:55Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30629,24 +30629,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150893",
-      "type": "plugin",
-      "slug": "generateblocks",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.5.2",
-      "affected_op": "lt",
-      "fixed_version": "2.5.2",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress GenerateBlocks plugin < 2.5.2 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in GeneratePress GenerateBlocks generateblocks allows Code Injection.This issue affects GenerateBlocks: from n/a before 2.5.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150986",
       "type": "plugin",
       "slug": "ultimate-post",
@@ -34540,6 +34522,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The only access-related change in this release is that the Quick View add-to-cart action stopped copying the whole submitted form into the cart item data. That action is meant for all visitors, so a request abusing it looks the same as a normal add-to-cart request, and a WAF has no way to tell them apart.",
+      "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-150893",
+      "type": "plugin",
+      "slug": "generateblocks",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.5.2",
+      "affected_op": "lt",
+      "fixed_version": "2.5.2",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress GenerateBlocks plugin < 2.5.2 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in GeneratePress GenerateBlocks generateblocks allows Code Injection.This issue affects GenerateBlocks: from n/a before 2.5.2.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "GenerateBlocks had a flaw where visitor-supplied text in the page's own web address could end up inside a \"next/previous page\" link and be run as a mini WordPress command (a shortcode) instead of staying plain text. On this site's current WordPress version, WordPress itself already strips the exact characters ( [ and ] ) this attack needs out of any address it rebuilds for those links, so the vulnerable code path can never actually receive the malicious value here - there is nothing for a WAF rule to add on top of that.",
       "tested": "2026-12-22"
     },
     {
