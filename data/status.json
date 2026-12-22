@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T10:15:14Z",
-  "last_checked": "2026-12-22T10:15:14Z",
+  "generated": "2026-12-22T10:49:01Z",
+  "last_checked": "2026-12-22T10:49:01Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -380,6 +380,27 @@
       "id": "41000080",
       "mode": "deny",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-152414",
+      "type": "plugin",
+      "slug": "simple-cloudflare-turnstile",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.45.3",
+      "affected_op": "lt",
+      "fixed_version": "1.45.3",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress Simple Cloudflare Turnstile plugin < 1.45.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Cloudflare Turnstile: from n/a before 1.45.3.",
+      "state": "published",
+      "id": "41000180",
+      "mode": "deny",
+      "tested": "2026-12-22"
     }
   ],
   "crs_covered": [
@@ -30729,24 +30750,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150841",
-      "type": "plugin",
-      "slug": "woolentor-addons",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.4",
-      "affected_op": "lt",
-      "fixed_version": "3.6.4",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress ShopLentor plugin < 3.6.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in DevItems ShopLentor woolentor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ShopLentor: from n/a before 3.6.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-150842",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -30870,24 +30873,6 @@
       "published": "2026-12-21",
       "title": "WordPress Simple Cloudflare Turnstile plugin < 1.45.2 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Cloudflare Turnstile: from n/a before 1.45.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-152414",
-      "type": "plugin",
-      "slug": "simple-cloudflare-turnstile",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.45.3",
-      "affected_op": "lt",
-      "fixed_version": "1.45.3",
-      "first_seen": "2026-12-21",
-      "published": "2026-12-21",
-      "title": "WordPress Simple Cloudflare Turnstile plugin < 1.45.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Cloudflare Turnstile: from n/a before 1.45.3.",
       "state": "testing"
     },
     {
@@ -34560,6 +34545,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-150841",
+      "type": "plugin",
+      "slug": "woolentor-addons",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.4",
+      "affected_op": "lt",
+      "fixed_version": "3.6.4",
+      "first_seen": "2026-12-21",
+      "published": "2026-12-21",
+      "title": "WordPress ShopLentor plugin < 3.6.4 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in DevItems ShopLentor woolentor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects ShopLentor: from n/a before 3.6.4.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-22"
     },
     {
       "cve": "CVE-2026-157105",
