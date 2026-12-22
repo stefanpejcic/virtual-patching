@@ -1,7 +1,7 @@
 # engine
 
 The code that produces everything else in this repository: it runs on the pipeline server
-(systemd user timer, every 15 minutes; one CVE per cycle), not in GitHub Actions.
+(systemd user timer, every 15 minutes; as many CVEs per cycle as fit in its time limit), not in GitHub Actions.
 
 One cycle (`pipeline/cycle.sh`):
 
@@ -25,6 +25,9 @@ both sources are unpacked in `src/`, and the record and diff are put in the prom
 clean snapshot, so a case file must contain its whole setup. Tokens and time per run are logged in
 `~/pipeline/ai_usage.log`. `run_ai.py` stops a run above its step/token budget (status `over-budget`). Up to 3 CVEs of
 the same plugin with the same vulnerable and fixed version share one run. WooCommerce is part of the clean site.
+
+CVEs without a released fix are checked again once a week. `pipeline/boost.env` raises the AI caps of `config.env`
+until a given date, to work off a backlog.
 
 If the AI hits a usage limit, the CVE goes back to the queue and the AI step pauses until the reset time
 claude reports.
