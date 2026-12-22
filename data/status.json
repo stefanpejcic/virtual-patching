@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-22T14:39:59Z",
-  "last_checked": "2026-12-22T14:39:59Z",
+  "generated": "2026-12-22T15:17:05Z",
+  "last_checked": "2026-12-22T15:17:05Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30570,24 +30570,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-152478",
-      "type": "plugin",
-      "slug": "erp",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.1.1",
-      "affected_op": "lt",
-      "fixed_version": "2.1.1",
-      "first_seen": "2026-12-19",
-      "published": "2026-12-19",
-      "title": "WordPress WP ERP plugin < 2.1.1 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in weDevs WP ERP erp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP ERP: from n/a before 2.1.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-12316",
       "type": "plugin",
       "slug": "jupiterx-core",
@@ -34419,6 +34401,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-152478",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.1",
+      "affected_op": "lt",
+      "fixed_version": "2.1.1",
+      "first_seen": "2026-12-19",
+      "published": "2026-12-19",
+      "title": "WordPress WP ERP plugin < 2.1.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in weDevs WP ERP erp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP ERP: from n/a before 2.1.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "WP ERP before 2.1.1 had missing authorization checks. The only unauthenticated-looking change makes announcements publicly visible in search and navigation, so private content shows up in ordinary pages. The other fixes need a logged-in user whose role is simply too powerful. A WAF cannot tell these requests from normal use, so it cannot block them. Update the plugin.",
+      "tested": "2026-12-22"
     },
     {
       "cve": "CVE-2026-152339",
