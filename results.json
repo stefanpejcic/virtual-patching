@@ -589,5 +589,17 @@
    ]
   },
   "rule": "# CVE-2025-11833 - Post SMTP <= 3.6.0 missing capability check in PostmanEmailLogs::__construct\n# Any request that makes the plugin log/write an email (e.g. a password-reset or any\n# other wp_mail() triggered by an unauthenticated visitor) also instantiates\n# PostmanEmailLogs. Its constructor dumps the body of an arbitrary existing log entry\n# and exits whenever page=postman_email_log&view=log&log_id=<id> are present in the\n# query string, with no capability/login check. Legitimate logged-out visitors never\n# send these plugin-admin query parameters together with wp-login.php (or any other)\n# request; only the admin UI (postman_email_log page) does, and only for logged-in\n# admins. Block this parameter combination whenever there is no WordPress login cookie.\n\nSecRule ARGS_GET:page \"@streq postman_email_log\" \\\n    \"id:41050310,phase:2,deny,status:403,log,t:none,\\\n    msg:'CVE-2025-11833: Post SMTP email log disclosure attempt (unauthenticated)',\\\n    tag:'virtual-patching',tag:'CVE-2025-11833',tag:'wp-post-smtp',tag:'access-control',\\\n    chain\"\n    SecRule ARGS_GET:view \"@streq log\" \"t:none,chain\"\n        SecRule ARGS_GET:log_id \"@rx .\" \"t:none,chain\"\n            SecRule &REQUEST_COOKIES_NAMES:/^wordpress_logged_in_[0-9a-f]{32}$/ \"@eq 0\" \"t:none\"\n"
+ },
+ "CVE-2026-0920": {
+  "status": "cannot-reproduce",
+  "reason": "cannot-reproduce: The reported backdoor parameter that lets an unauthenticated visitor register as an administrator is not present in the plugin version used for testing, so the exploit could not be demonstrated here.",
+  "verdict": {
+   "cve": "CVE-2026-0920",
+   "verdict": "cannot-reproduce",
+   "tested": "2026-12-22",
+   "reason": "cannot-reproduce: The reported backdoor parameter that lets an unauthenticated visitor register as an administrator is not present in the plugin version used for testing, so the exploit could not be demonstrated here."
+  },
+  "evidence": null,
+  "rule": null
  }
 }
