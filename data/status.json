@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T06:49:14Z",
-  "last_checked": "2026-12-23T06:49:14Z",
+  "generated": "2026-12-23T07:00:32Z",
+  "last_checked": "2026-12-23T07:00:32Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -24012,6 +24012,24 @@
       "published": "2026-12-02",
       "title": "Appointment Booking Plugin <= 5.7.10 - Unauthenticated Stored Cross-Site Scripting via Customer First/Last Name",
       "description": "The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'customer[first_name] (and customer[last_name]) inside the url-encoded `params` of route steps__load_step' parameter in all versions up to, and including, 5.7.10 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Execution requires an administrator to open a seeded \"New Booking Notification\" workflow's Send Email action preview on the Scheduled Jobs screen and click within the previewed message body; because this workflow is seeded automatically on plugin activation with no additional administrator configuration required, no prior setup by the site owner is needed to establish the execution path. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-157884",
+      "type": "plugin",
+      "slug": "site-reviews",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "8.3.8",
+      "affected_op": "le",
+      "fixed_version": "8.3.9",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Site Reviews <= 8.3.8 - Unauthenticated Stored Cross-Site Scripting via 'Assigned Post' Filter",
+      "description": "The Site Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'site-reviews[title]' parameter in all versions up to, and including, 8.3.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit relies on the admin JavaScript reading the server-rendered span's decoded text content and interpolating it into an Underscore _.template() using raw <%= name %> inside a double-quoted HTML attribute, which allows a literal double-quote \u2014 produced by the browser's second round of entity decoding \u2014 to break out of the attribute and introduce an executable event handler. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
