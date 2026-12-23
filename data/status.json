@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T05:37:38Z",
-  "last_checked": "2026-12-23T05:37:38Z",
+  "generated": "2026-12-23T05:45:31Z",
+  "last_checked": "2026-12-23T05:45:31Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -24884,6 +24884,24 @@
       "published": "2026-11-07",
       "title": "Appointment Booking Plugin <= 5.7.6 - Unauthenticated Stored Cross-Site Scripting via Customer Email Field",
       "description": "The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'customer[email] (inside params)' parameter in all versions up to, and including, 5.7.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. An unauthenticated visitor can exploit this by registering as a LatePoint customer via the public booking form \u2014 receiving an active customer session with no WordPress account \u2014 and then submitting a quoted local-part email address containing an HTML payload (e.g. a tag with no spaces) that passes FILTER_VALIDATE_EMAIL but is stored and rendered unescaped.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-103483",
+      "type": "plugin",
+      "slug": "page-scroll-to-id",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.7.9",
+      "affected_op": "le",
+      "fixed_version": "1.8.0",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Page scroll to id <= 1.7.9 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'target' Attribute of [ps2id_wrap] Shortcode via Guest Comment",
+      "description": "The Page scroll to id plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an administrator to approve a comment containing the malicious shortcode payload, after which the script executes automatically for any visitor loading the affected page.",
       "state": "testing"
     },
     {
