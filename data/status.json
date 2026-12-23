@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T16:51:11Z",
-  "last_checked": "2026-12-23T16:51:11Z",
+  "generated": "2026-12-23T17:49:06Z",
+  "last_checked": "2026-12-23T17:49:06Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -756,6 +756,27 @@
       "description": "The Forminator Forms plugin for WordPress is vulnerable to Account Approval Bypass in all versions up to, and including, 1.58.3 via the forminator_replace_custom_form_data() function. This is due to the function expanding the {all_fields} merge tag before {account_approval_link}, so a submitter-supplied field value containing the literal string {account_approval_link} is resolved into the real activation URL, including the secret activation key, in the user confirmation email. This makes it possible for unauthenticated attackers to obtain the activation link for their own pending registration and activate the account via the ?page=account_activation&key= endpoint, bypassing the manual approval configured on the registration form. Exploitation requires a user-registration form with manual approval enabled and a user confirmation email that includes the {all_fields} merge tag (the default template). Note: On WordPress Multisite installations with site registration enabled, the self-activated account also becomes the Administrator of the subsite created during registration.",
       "state": "published",
       "id": "41000560",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-3553",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.6.2",
+      "affected_op": "le",
+      "fixed_version": "2.7.0",
+      "first_seen": "2026-12-08",
+      "published": "2024-05-02",
+      "title": "Tutor LMS <= 2.6.2 - Missing Authorization to Unauthenticated Limited Options Update",
+      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the hide_notices function in all versions up to, and including, 2.6.2. This makes it possible for unauthenticated attackers to enable user registration on sites that may have it disabled.",
+      "state": "published",
+      "id": "41000620",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -20972,24 +20993,6 @@
       "published": "2024-05-02",
       "title": "User Registration \u2013 Custom Registration Form, Login Form, and User Profile WordPress Plugin <= 3.1.5 - Missing Authorization to Unauthenticated Media Deletion",
       "description": "The User Registration \u2013 Custom Registration Form, Login Form, and User Profile WordPress Plugin plugin for WordPress is vulnerable to unauthorized loss of data due to a missing capability check on the profile_pic_remove function in versions up to, and including, 3.1.5. This makes it possible for unauthenticated attackers to delete any media file.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-3553",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.6.2",
-      "affected_op": "le",
-      "fixed_version": "2.7.0",
-      "first_seen": "2026-12-08",
-      "published": "2024-05-02",
-      "title": "Tutor LMS <= 2.6.2 - Missing Authorization to Unauthenticated Limited Options Update",
-      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the hide_notices function in all versions up to, and including, 2.6.2. This makes it possible for unauthenticated attackers to enable user registration on sites that may have it disabled.",
       "state": "testing"
     },
     {
