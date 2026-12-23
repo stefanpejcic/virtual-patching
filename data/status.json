@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T20:51:53Z",
-  "last_checked": "2026-12-23T20:51:53Z",
+  "generated": "2026-12-23T21:02:07Z",
+  "last_checked": "2026-12-23T21:02:07Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -29717,24 +29717,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-108174",
-      "type": "plugin",
-      "slug": "woocommerce-currency-switcher",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.4",
-      "affected_op": "le",
-      "fixed_version": "1.5.5",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-13",
-      "title": "WordPress FOX plugin <= 1.5.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in PluginUs.Net FOX woocommerce-currency-switcher allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FOX: from n/a through 1.5.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-18346",
       "type": "plugin",
       "slug": "tiktok-for-business",
@@ -34963,6 +34945,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The fixed release now requires a security token (nonce) on the public template and widget loading actions, which were previously open to anyone. That token is printed on every public page of the site for all visitors, so a WAF cannot tell an attacker who copied it from a real visitor's browser. Other fixes in the same release add permission checks for logged-in users, which a WAF cannot tell apart by role.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-108174",
+      "type": "plugin",
+      "slug": "woocommerce-currency-switcher",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.4",
+      "affected_op": "le",
+      "fixed_version": "1.5.5",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-13",
+      "title": "WordPress FOX plugin <= 1.5.4 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in PluginUs.Net FOX woocommerce-currency-switcher allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FOX: from n/a through 1.5.4.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The fix adds checks that a requested currency code exists in the store's currency list (and is not hidden) before the plugin uses it. A WAF cannot tell an invalid or hidden currency from a valid one, because the request has the same shape as normal currency switching.",
       "tested": "2026-12-23"
     },
     {
