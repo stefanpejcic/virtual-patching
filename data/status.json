@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T16:07:21Z",
-  "last_checked": "2026-12-23T16:07:21Z",
+  "generated": "2026-12-23T16:51:11Z",
+  "last_checked": "2026-12-23T16:51:11Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -718,6 +718,27 @@
       "tested": "2026-12-10"
     },
     {
+      "cve": "CVE-2024-9161",
+      "type": "plugin",
+      "slug": "seo-by-rank-math",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.228",
+      "affected_op": "le",
+      "fixed_version": "1.0.229",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-05",
+      "title": "Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings <= 1.0.228 - Missing Authorization to Unauthenticated User and Term Metadata Insert, Update, and Delete",
+      "description": "The Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings plugin for WordPress is vulnerable to unauthorized modification and loss of data due to a missing capability check on the 'update_metadata' function in all versions up to, and including, 1.0.228. This makes it possible for unauthenticated attackers to insert new and update existing metadata beginning with 'rank_math', and delete arbitrary existing user metadata and term metadata. Deleting existing usermeta can cause a loss of access to the administrator dashboard for any registered users, including Administrators.",
+      "state": "published",
+      "id": "41000610",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-116494",
       "type": "plugin",
       "slug": "forminator",
@@ -756,6 +777,27 @@
       "description": "Unauthenticated Broken Access Control in Tutor LMS <= 3.9.7 versions.",
       "state": "published",
       "id": "41000520",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-56050",
+      "type": "plugin",
+      "slug": "woocommerce-product-addon",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "33.0.18",
+      "affected_op": "le",
+      "fixed_version": "34.0.0",
+      "first_seen": "2026-12-13",
+      "published": "2026-06-25",
+      "title": "WordPress PPOM for WooCommerce plugin <= 33.0.18 - Broken Access Control vulnerability",
+      "description": "Improper Access Control vulnerability in Themeisle PPOM for WooCommerce allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects PPOM for WooCommerce: from n/a through 33.0.18.",
+      "state": "published",
+      "id": "41000600",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -20213,24 +20255,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-9161",
-      "type": "plugin",
-      "slug": "seo-by-rank-math",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.228",
-      "affected_op": "le",
-      "fixed_version": "1.0.229",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-05",
-      "title": "Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings <= 1.0.228 - Missing Authorization to Unauthenticated User and Term Metadata Insert, Update, and Delete",
-      "description": "The Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings plugin for WordPress is vulnerable to unauthorized modification and loss of data due to a missing capability check on the 'update_metadata' function in all versions up to, and including, 1.0.228. This makes it possible for unauthenticated attackers to insert new and update existing metadata beginning with 'rank_math', and delete arbitrary existing user metadata and term metadata. Deleting existing usermeta can cause a loss of access to the administrator dashboard for any registered users, including Administrators.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-13922",
       "type": "plugin",
       "slug": "simple-tags",
@@ -21524,24 +21548,6 @@
       "published": "2026-08-25",
       "title": "Events Manager <= 7.4.0 - Authenticated (Contributor+) SQL Injection via 'meta_key' Parameter in Event/Location Duplicate Action",
       "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to generic SQL Injection via Stored 'meta_key' via Event/Location Duplicate Action in all versions up to, and including, 7.4.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. This is a second-order SQL injection: an attacker first plants SQL metacharacters in a custom meta key via the standard add-meta flow (WordPress stores these verbatim in wp_postmeta), then triggers the injection by invoking the event_duplicate or location_duplicate action, which reads the stored meta keys via get_post_meta() and concatenates them unsafely into the INSERT query.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-56050",
-      "type": "plugin",
-      "slug": "woocommerce-product-addon",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "33.0.18",
-      "affected_op": "le",
-      "fixed_version": "34.0.0",
-      "first_seen": "2026-12-13",
-      "published": "2026-06-25",
-      "title": "WordPress PPOM for WooCommerce plugin <= 33.0.18 - Broken Access Control vulnerability",
-      "description": "Improper Access Control vulnerability in Themeisle PPOM for WooCommerce allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects PPOM for WooCommerce: from n/a through 33.0.18.",
       "state": "testing"
     },
     {
