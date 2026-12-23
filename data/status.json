@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T11:19:22Z",
-  "last_checked": "2026-12-23T11:19:22Z",
+  "generated": "2026-12-23T11:32:43Z",
+  "last_checked": "2026-12-23T11:32:43Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -10403,24 +10403,6 @@
       "published": "2026-07-13",
       "title": "WordPress Forminator plugin <= 1.55.0.2 - Arbitrary File Download vulnerability",
       "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in WPMU DEV - Your All-in-One WordPress Platform Forminator forminator allows Path Traversal.This issue affects Forminator: from n/a through <= 1.55.0.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-65459",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.3",
-      "affected_op": "le",
-      "fixed_version": "1.57.3.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-10",
-      "title": "WordPress Forminator plugin <= 1.57.3 - Arbitrary Content Deletion vulnerability",
-      "description": "Unauthenticated Arbitrary Content Deletion in Forminator <= 1.57.3 versions.",
       "state": "testing"
     },
     {
@@ -32737,6 +32719,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The plugin's user-switching feature wrongly trusts a cached administrator \"switch back\" record, so a logged-in subscriber can take over an administrator account, but only on sites that use a persistent object cache such as Redis or Memcached. A WAF cannot tell the attack from normal use, so no rule was written.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-65459",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.3",
+      "affected_op": "le",
+      "fixed_version": "1.57.3.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-10",
+      "title": "WordPress Forminator plugin <= 1.57.3 - Arbitrary Content Deletion vulnerability",
+      "description": "Unauthenticated Arbitrary Content Deletion in Forminator <= 1.57.3 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "A form submission can name a saved-draft ID belonging to another form, and the plugin then deletes that draft. The malicious request has the same shape as the normal \"resume draft\" submission that real visitors send, so a WAF cannot tell them apart.",
       "tested": "2026-12-23"
     },
     {
