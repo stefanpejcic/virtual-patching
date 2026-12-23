@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T04:46:33Z",
-  "last_checked": "2026-12-23T04:46:33Z",
+  "generated": "2026-12-23T05:22:07Z",
+  "last_checked": "2026-12-23T05:22:07Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -65,6 +65,27 @@
       "id": "41050310",
       "mode": "deny",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-147727",
+      "type": "plugin",
+      "slug": "modula-best-grid-gallery",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.0.22",
+      "affected_op": "le",
+      "fixed_version": "3.0.23",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Modula Image Gallery <= 3.0.22 - Authenticated (Author+) Arbitrary Media File Deletion to Arbitrary Image File Deletion via 'file' Parameter",
+      "description": "The Modula Image Gallery \u2013 Photo Grid & Video Gallery plugin for WordPress is vulnerable to unauthorized file deletion in all versions up to, and including, 3.0.22 The vulnerability exists because the `maybe_delete_folder_import_source()` function's authorization gate \u2014 `Modula_Folder_Import_Path::authorize_import()` \u2014 fails to perform any ownership check on the user-supplied `file` parameter when the path resolves to NULL (an \"orphan\"), returning `true` unconditionally; this occurs because Modula crop derivatives recorded in `image_meta.resized_images` and image-optimizer derivatives such as `.webp` siblings are absent from the attachment catalog built by `resolve_folder_import_attachment()`, causing them to always resolve as orphans. This makes it possible for authenticated attackers with Author-level access and above to delete valid-image files under `wp-content/uploads` that belong to other users \u2014 specifically Modula crop derivatives and optimizer derivative files whose URLs are publicly advertised in srcset output \u2014 causing cross-user integrity and availability loss of site imagery. Exploitation requires the attacker to own or convert a gallery to Beta status to satisfy the `is_beta_gallery` permission callback on the `/modula/v2/gallery/{id}/upload/import-media-file` REST endpoint; files outside `wp-content/uploads`, including `wp-config.php`, and non-image files cannot be deleted due to the realpath confinement and `media_handle_sideload` image-validation check.",
+      "state": "published",
+      "id": "41000280",
+      "mode": "deny",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-109694",
@@ -189,6 +210,27 @@
       "description": "The Pods \u2013 Custom Content Types and Fields plugin for WordPress is vulnerable to time-based SQL Injection via the 'author_id' parameter in all versions up to, and including, 3.3.9.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. This is only exploitable when an administrator has configured a relationship field with a pick_where fragment containing a {@get.author_id} magic tag and that field is rendered on a public Pods form, which causes the required nonce to be emitted to unauthenticated visitors.",
       "state": "published",
       "id": "41000260",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-147384",
+      "type": "plugin",
+      "slug": "elementskit-lite",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.4.0",
+      "affected_op": "le",
+      "fixed_version": "4.5.0",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "ElementsKit Elementor Addons <= 4.4.0 - Unauthenticated Stored Cross-Site Scripting via Contact Form 7 Widget Element Cache",
+      "description": "The ElementsKit Elementor Addons \u2013 Advanced Widgets & Templates Addons for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'your-message (or any CF7 field reflected on validation failure)' parameter in all versions up to, and including, 4.4.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit abuses an mXSS pattern in which shortcodes smuggled through the CF7 textarea field are re-executed by do_shortcode() on cache retrieval; a nested [contact-form-7] shortcode breaks out of the enclosing textarea and a [video] shortcode emits an entity-encoded onerror handler that MediaElement decodes via innerHTML, triggering script execution for every visitor served the poisoned cache entry for up to 24 hours.",
+      "state": "published",
+      "id": "41000290",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -1138,6 +1180,29 @@
         "941390"
       ],
       "tested": "2026-12-19"
+    },
+    {
+      "cve": "CVE-2026-76567",
+      "type": "plugin",
+      "slug": "pods",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.3.9.2",
+      "affected_op": "le",
+      "fixed_version": "3.3.9.3",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Pods <= 3.3.9.2 - Authenticated (Contributor+) SQL Injection via 'where' Shortcode Attribute",
+      "description": "The Pods \u2013 Custom Content Types and Fields plugin for WordPress is vulnerable to blind SQL Injection via 'where' Shortcode Attribute in all versions up to, and including, 3.3.9.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "932235",
+        "942151"
+      ],
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-142459",
@@ -8336,24 +8401,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-147727",
-      "type": "plugin",
-      "slug": "modula-best-grid-gallery",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.0.22",
-      "affected_op": "le",
-      "fixed_version": "3.0.23",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Modula Image Gallery <= 3.0.22 - Authenticated (Author+) Arbitrary Media File Deletion to Arbitrary Image File Deletion via 'file' Parameter",
-      "description": "The Modula Image Gallery \u2013 Photo Grid & Video Gallery plugin for WordPress is vulnerable to unauthorized file deletion in all versions up to, and including, 3.0.22 The vulnerability exists because the `maybe_delete_folder_import_source()` function's authorization gate \u2014 `Modula_Folder_Import_Path::authorize_import()` \u2014 fails to perform any ownership check on the user-supplied `file` parameter when the path resolves to NULL (an \"orphan\"), returning `true` unconditionally; this occurs because Modula crop derivatives recorded in `image_meta.resized_images` and image-optimizer derivatives such as `.webp` siblings are absent from the attachment catalog built by `resolve_folder_import_attachment()`, causing them to always resolve as orphans. This makes it possible for authenticated attackers with Author-level access and above to delete valid-image files under `wp-content/uploads` that belong to other users \u2014 specifically Modula crop derivatives and optimizer derivative files whose URLs are publicly advertised in srcset output \u2014 causing cross-user integrity and availability loss of site imagery. Exploitation requires the attacker to own or convert a gallery to Beta status to satisfy the `is_beta_gallery` permission callback on the `/modula/v2/gallery/{id}/upload/import-media-file` REST endpoint; files outside `wp-content/uploads`, including `wp-config.php`, and non-image files cannot be deleted due to the realpath confinement and `media_handle_sideload` image-validation check.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-13035",
       "type": "plugin",
       "slug": "code-snippets",
@@ -11069,24 +11116,6 @@
       "published": "2026-10-10",
       "title": "Appointment Booking Plugin <= 5.7.2 - Unauthenticated SQL Injection via 'booking[service_id]' Parameter",
       "description": "The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to generic SQL Injection via 'booking[service_id]' Parameter in all versions up to, and including, 5.7.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-151988",
-      "type": "plugin",
-      "slug": "essential-addons-for-elementor-lite",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.8.12",
-      "affected_op": "le",
-      "fixed_version": "6.8.13",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Essential Addons for Elementor <= 6.8.12 - Unauthenticated SQL Injection via 'args' Parameter",
-      "description": "The Essential Addons for Elementor \u2013 Popular Elementor Templates & Widgets plugin for WordPress is vulnerable to time-based SQL Injection via the 'args' parameter in all versions up to, and including, 6.8.12 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The nonce verification gate is rendered ineffective because the plugin publicly dispenses a valid nonce to unauthenticated visitors via its own wp_ajax_nopriv_eael_get_token endpoint and localizes it on every Elementor-built page, meaning no credentials or prior access are required to satisfy the nonce check.",
       "state": "testing"
     },
     {
@@ -14831,24 +14860,6 @@
       "published": "2026-12-23",
       "title": "OceanWP <= 4.2.9 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'data-mfp-src' Attribute / 'mfp-inline' Class on Post-Content Image Links",
       "description": "The OceanWP theme for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'post_content (a.mfp-inline / a[data-mfp-src])' parameter in all versions up to, and including, 4.2.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected script executes only when a visitor clicks the crafted image link to trigger the lightbox; when the clicking user is an authenticated Administrator, the demonstrated exploit chain achieves full Administrator account takeover. Exploitation by unauthenticated attackers requires that wP User Frontend (or an equivalent frontend-submission plugin) installed and configured with Post Permission = Guest Post on a form embedded in a public page. On a default installation, where that is not configured, the vulnerability requires attackers with contributor-level access and above.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-147384",
-      "type": "plugin",
-      "slug": "elementskit-lite",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.4.0",
-      "affected_op": "le",
-      "fixed_version": "4.5.0",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "ElementsKit Elementor Addons <= 4.4.0 - Unauthenticated Stored Cross-Site Scripting via Contact Form 7 Widget Element Cache",
-      "description": "The ElementsKit Elementor Addons \u2013 Advanced Widgets & Templates Addons for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'your-message (or any CF7 field reflected on validation failure)' parameter in all versions up to, and including, 4.4.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit abuses an mXSS pattern in which shortcodes smuggled through the CF7 textarea field are re-executed by do_shortcode() on cache retrieval; a nested [contact-form-7] shortcode breaks out of the enclosing textarea and a [video] shortcode emits an entity-encoded onerror handler that MediaElement decodes via innerHTML, triggering script execution for every visitor served the poisoned cache entry for up to 24 hours.",
       "state": "testing"
     },
     {
@@ -21743,24 +21754,6 @@
       "published": "2025-02-01",
       "title": "Jupiterx Core <= 4.8.7 - Authenticated (Contributor+) Arbitrary File Read",
       "description": "The Jupiter X Core plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 4.8.7 via the inline SVG feature. This makes it possible for authenticated attackers, with Contributor-level access and above, to read the contents of arbitrary files on the server, which can contain sensitive information.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-76567",
-      "type": "plugin",
-      "slug": "pods",
-      "class": "sqli",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.3.9.2",
-      "affected_op": "le",
-      "fixed_version": "3.3.9.3",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Pods <= 3.3.9.2 - Authenticated (Contributor+) SQL Injection via 'where' Shortcode Attribute",
-      "description": "The Pods \u2013 Custom Content Types and Fields plugin for WordPress is vulnerable to blind SQL Injection via 'where' Shortcode Attribute in all versions up to, and including, 3.3.9.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
       "state": "testing"
     },
     {
@@ -32990,6 +32983,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-151988",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.8.12",
+      "affected_op": "le",
+      "fixed_version": "6.8.13",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Essential Addons for Elementor <= 6.8.12 - Unauthenticated SQL Injection via 'args' Parameter",
+      "description": "The Essential Addons for Elementor \u2013 Popular Elementor Templates & Widgets plugin for WordPress is vulnerable to time-based SQL Injection via the 'args' parameter in all versions up to, and including, 6.8.12 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The nonce verification gate is rendered ineffective because the plugin publicly dispenses a valid nonce to unauthenticated visitors via its own wp_ajax_nopriv_eael_get_token endpoint and localizes it on every Elementor-built page, meaning no credentials or prior access are required to satisfy the nonce check.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The reported SQL injection through the 'args' parameter could not be reproduced on a current WordPress. The query arguments reach WordPress's own query builder, which escapes or validates every value I tried.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-150885",
