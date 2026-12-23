@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T00:36:09Z",
-  "last_checked": "2026-12-23T00:36:09Z",
+  "generated": "2026-12-23T00:39:23Z",
+  "last_checked": "2026-12-23T00:39:23Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30232,24 +30232,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-148646",
-      "type": "plugin",
-      "slug": "woolentor-addons",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.3",
-      "affected_op": "lt",
-      "fixed_version": "3.6.3",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress ShopLentor plugin < 3.6.3 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in DevItems ShopLentor woolentor-addons allows Code Injection.This issue affects ShopLentor: from n/a before 3.6.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-148748",
       "type": "plugin",
       "slug": "so-widgets-bundle",
@@ -30265,24 +30247,6 @@
       "published": "2026-12-15",
       "title": "WordPress SiteOrigin Widgets Bundle plugin < 1.77.1 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Greg \u2013 SiteOrigin SiteOrigin Widgets Bundle so-widgets-bundle allows Code Injection.This issue affects SiteOrigin Widgets Bundle: from n/a before 1.77.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-150567",
-      "type": "plugin",
-      "slug": "kirki",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.4.6",
-      "affected_op": "lt",
-      "fixed_version": "6.4.6",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress Kirki plugin < 6.4.6 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Themeum Kirki kirki allows Code Injection.This issue affects Kirki: from n/a before 6.4.6.",
       "state": "testing"
     },
     {
@@ -34080,6 +34044,27 @@
       "tested": "2026-12-16"
     },
     {
+      "cve": "CVE-2026-148646",
+      "type": "plugin",
+      "slug": "woolentor-addons",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.3",
+      "affected_op": "lt",
+      "fixed_version": "3.6.3",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress ShopLentor plugin < 3.6.3 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in DevItems ShopLentor woolentor-addons allows Code Injection.This issue affects ShopLentor: from n/a before 3.6.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix only changes how square brackets in visitor-supplied text (product search term, reviews) are encoded so they cannot run as shortcodes. I could not get a shortcode to execute in the test site, so there was no exploit to block.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-148806",
       "type": "plugin",
       "slug": "woocommerce-products-filter",
@@ -34099,6 +34084,27 @@
       "result": "Could not reproduce",
       "reason": "This HUSKY / WooCommerce Products Filter issue is a \"content injection\" hardening fix. In the free plugin's default, publicly reachable product filter, every value a visitor can put in the address (the text search, the min/max price) is reflected either inside an HTML attribute with its quotes already turned into entities, or inside a script variable that is safely JSON-encoded. Because the values are quote-escaped and WordPress does not run shortcodes that sit inside an HTML attribute, we could not make any injected script or shortcode actually execute on a normal, logged-ou",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-150567",
+      "type": "plugin",
+      "slug": "kirki",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.4.6",
+      "affected_op": "lt",
+      "fixed_version": "6.4.6",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress Kirki plugin < 6.4.6 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Themeum Kirki kirki allows Code Injection.This issue affects Kirki: from n/a before 6.4.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets shortcode or script-like text that a visitor or user wrote (a comment, a profile field) be rendered unescaped by pages built with Kirki's dynamic content. A WAF cannot tell this apart from normal comments and profile edits, so no safe rule exists; updating the plugin is the fix.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-150571",
