@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T17:49:06Z",
-  "last_checked": "2026-12-23T17:49:06Z",
+  "generated": "2026-12-23T19:17:19Z",
+  "last_checked": "2026-12-23T19:17:19Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -20096,24 +20096,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2022-41135",
-      "type": "plugin",
-      "slug": "modula-best-grid-gallery",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.6.9",
-      "affected_op": "le",
-      "fixed_version": "2.12.0",
-      "first_seen": "2026-12-07",
-      "published": "2022-11-18",
-      "title": "WordPress Modula plugin <= 2.6.9 - Unauth. Plugin Settings Change vulnerability",
-      "description": "Unauth. Plugin Settings Change vulnerability in Modula plugin <= 2.6.9 on WordPress.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-1843",
       "type": "plugin",
       "slug": "metform",
@@ -24179,24 +24161,6 @@
       "published": "2026-10-03",
       "title": "Jeg Kit for Elementor <= 3.2.19 - Unauthenticated Stored Cross-Site Scripting via Comment",
       "description": "The Jeg Kit for Elementor \u2013 Powerful Addons for Elementor, Widgets & Templates for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment in all versions up to, and including, 3.2.19 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Immediate persistence without moderator approval is possible when the attacker submits from an email address with at least one previously approved comment, though the widened allowlist bypasses sanitization regardless of approval status.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-106601",
-      "type": "plugin",
-      "slug": "jetpack",
-      "class": "auth-bypass",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "16.2",
-      "affected_op": "le",
-      "fixed_version": "16.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-09",
-      "title": "WordPress Jetpack plugin <= 16.2 - Broken Authentication vulnerability",
-      "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Automattic Jetpack jetpack allows Password Recovery Exploitation.This issue affects Jetpack: from n/a through 16.2.",
       "state": "testing"
     },
     {
@@ -30698,24 +30662,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-106602",
-      "type": "plugin",
-      "slug": "jetpack",
-      "class": "auth-bypass",
-      "score": 4.8,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "16.2",
-      "affected_op": "le",
-      "fixed_version": "16.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-09",
-      "title": "WordPress Jetpack plugin <= 16.2 - Broken Authentication vulnerability",
-      "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Automattic Jetpack jetpack allows Password Recovery Exploitation.This issue affects Jetpack: from n/a through 16.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-43922",
       "type": "plugin",
       "slug": "nitropack",
@@ -33967,6 +33913,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2022-41135",
+      "type": "plugin",
+      "slug": "modula-best-grid-gallery",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.6.9",
+      "affected_op": "le",
+      "fixed_version": "2.12.0",
+      "first_seen": "2026-12-07",
+      "published": "2022-11-18",
+      "title": "WordPress Modula plugin <= 2.6.9 - Unauth. Plugin Settings Change vulnerability",
+      "description": "Unauth. Plugin Settings Change vulnerability in Modula plugin <= 2.6.9 on WordPress.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-131721",
       "type": "plugin",
       "slug": "forminator",
@@ -34175,6 +34142,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This stored XSS cannot be stopped by a WAF because the attacker's only request is an ordinary public blog comment containing a normal hyperlink, which is indistinguishable from legitimate commenting. The malicious script value only comes into existence later, on the server, after an administrator approves the comment, runs Kirki's \"Convert\" migration (which copies the link into page block data), and publishes the page; no single attacker HTTP request ever carries a payload a WAF could recognize. Updating Kirki to 6.4.4 is the only fix.",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-106601",
+      "type": "plugin",
+      "slug": "jetpack",
+      "class": "auth-bypass",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "16.2",
+      "affected_op": "le",
+      "fixed_version": "16.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-09",
+      "title": "WordPress Jetpack plugin <= 16.2 - Broken Authentication vulnerability",
+      "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Automattic Jetpack jetpack allows Password Recovery Exploitation.This issue affects Jetpack: from n/a through 16.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The relevant fix in Jetpack 16.3 adds missing rate limits to the Account Protection password-detection login flow (emailed verification code resend and code guessing). An attack is just repeated normal login-verification requests, so a WAF cannot tell it from legitimate use.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-110708",
@@ -36128,6 +36116,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This Server-Side Request Forgery lives in MetForm's \"Select\" field when its options are loaded from a CSV URL. The URL is a saved form setting that a form editor configures in the Elementor builder, and the site fetches it server-side every time the form is displayed. The dangerous request is an ordinary page view that carries no attacker payload, and the configured URL is indistinguishable from a legitimate external CSV source, so a WAF has nothing reliable to match on; the proper fix (added in 4.3.6) is a capability check plus server-side DNS/IP validation that only the plugin can p",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-106602",
+      "type": "plugin",
+      "slug": "jetpack",
+      "class": "auth-bypass",
+      "score": 4.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "16.2",
+      "affected_op": "le",
+      "fixed_version": "16.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-09",
+      "title": "WordPress Jetpack plugin <= 16.2 - Broken Authentication vulnerability",
+      "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Automattic Jetpack jetpack allows Password Recovery Exploitation.This issue affects Jetpack: from n/a through 16.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "This Jetpack authentication issue (fixed in 16.3) is a missing anti-abuse limit on the Account Protection password-recovery/verification flow. Attack requests are identical to normal login-verification requests, so a WAF cannot distinguish them.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-135677",
