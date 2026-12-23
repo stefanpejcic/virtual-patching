@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T10:04:32Z",
-  "last_checked": "2026-12-23T10:04:32Z",
+  "generated": "2026-12-23T10:31:06Z",
+  "last_checked": "2026-12-23T10:31:06Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -2810,24 +2810,6 @@
       "published": "2025-12-03",
       "title": "Advanced Custom Fields: Extended 0.9.0.5 - 0.9.1.1 - Unauthenticated Remote Code Execution in prepare_form",
       "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Remote Code Execution in versions 0.9.0.5 through 0.9.1.1 via the prepare_form() function. This is due to the function accepting user input and then passing that through call_user_func_array(). This makes it possible for unauthenticated attackers to execute arbitrary code on the server, which can be leveraged to inject backdoors or create new administrative user accounts.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-10542",
-      "type": "plugin",
-      "slug": "cleantalk-spam-protect",
-      "class": "authz",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.43.2",
-      "affected_op": "le",
-      "fixed_version": "6.44",
-      "first_seen": "2026-12-07",
-      "published": "2024-11-26",
-      "title": "Spam protection, Anti-Spam, FireWall by CleanTalk <= 6.43.2 - Authorization Bypass via Reverse DNS Spoofing to Unauthenticated Arbitrary Plugin Installation",
-      "description": "The Spam protection, Anti-Spam, FireWall by CleanTalk plugin for WordPress is vulnerable to unauthorized Arbitrary Plugin Installation due to an authorization bypass via reverse DNS spoofing on the checkWithoutToken function in all versions up to, and including, 6.43.2. This makes it possible for unauthenticated attackers to install and activate arbitrary plugins which can be leveraged to achieve remote code execution if another vulnerable plugin is installed and activated.",
       "state": "testing"
     },
     {
@@ -32209,6 +32191,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The flaw lets a visitor submit the \"administrator\" role through a front-end user-registration form built with this plugin, but only on sites that map the role field. It could not be shown here because the plugin refuses to run without the paid ACF Pro plugin, which is not available in the test environment.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-10542",
+      "type": "plugin",
+      "slug": "cleantalk-spam-protect",
+      "class": "authz",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.43.2",
+      "affected_op": "le",
+      "fixed_version": "6.44",
+      "first_seen": "2026-12-07",
+      "published": "2024-11-26",
+      "title": "Spam protection, Anti-Spam, FireWall by CleanTalk <= 6.43.2 - Authorization Bypass via Reverse DNS Spoofing to Unauthenticated Arbitrary Plugin Installation",
+      "description": "The Spam protection, Anti-Spam, FireWall by CleanTalk plugin for WordPress is vulnerable to unauthorized Arbitrary Plugin Installation due to an authorization bypass via reverse DNS spoofing on the checkWithoutToken function in all versions up to, and including, 6.43.2. This makes it possible for unauthenticated attackers to install and activate arbitrary plugins which can be leveraged to achieve remote code execution if another vulnerable plugin is installed and activated.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin trusts a request as coming from CleanTalk if the sender's reverse DNS name contains \"cleantalk.org\", and an attacker can fake that name for their own IP. A WAF cannot see reverse DNS, and the malicious request looks the same as a genuine CleanTalk remote call, so a rule cannot tell them apart.",
       "tested": "2026-12-23"
     },
     {
