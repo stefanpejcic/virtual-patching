@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-23T08:20:29Z",
-  "last_checked": "2026-12-23T08:20:29Z",
-  "openpanel_version": "2.0.39",
+  "generated": "2026-12-23T08:50:46Z",
+  "last_checked": "2026-12-23T08:50:46Z",
+  "openpanel_version": "2.0.40",
   "rules": [
     {
       "cve": "CVE-2024-2771",
@@ -65,6 +65,48 @@
       "id": "41050310",
       "mode": "deny",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-133408",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "privesc",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.0.1",
+      "affected_op": "le",
+      "fixed_version": "2.1.0",
+      "first_seen": "2026-12-16",
+      "published": "2026-12-16",
+      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 2.0.1 - Authenticated (Custom+) Privilege Escalation to Administrator Account Takeover via Account Takeover",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 2.0.1 The `create_contact` handler registered on the `POST /erp/v1/crm/contacts` REST endpoint performs no ownership or role check on the attacker-supplied `id` parameter \u2014 only a bare `erp_crm_add_contact` capability check \u2014 and, unlike its `update_contact` counterpart, does not strip `email` from the data passed to `erp_insert_people()`, which performs an upsert that silently loads any existing people record whose `id` matches and resolves that record's linked WordPress user via `wp_parse_args`. This makes it possible for authenticated attackers with CRM Agent-level access (or any role carrying the `erp_crm_add_contact` capability) to overwrite the account email address of any WordPress user tied to an ERP people record \u2014 including the site Administrator \u2014 via `wp_update_user()`, and then complete WordPress's standard password-reset flow to that attacker-controlled address to fully take over the Administrator account. Note that although the schema marks `id` as readonly, `WP_REST_Request` still surfaces raw JSON body parameters, so the readonly designation provides no actual enforcement barrier. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+      "state": "published",
+      "id": "41000380",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-147763",
+      "type": "plugin",
+      "slug": "give",
+      "class": "privesc",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.21.1",
+      "affected_op": "le",
+      "fixed_version": "4.21.1.1",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "GiveWP <= 4.21.1 - Authenticated (Custom+) Privilege Escalation via Administrator Account Takeover",
+      "description": "The GiveWP \u2013 Donation Plugin and Fundraising Platform plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 4.21.1 This is due to the `give_action=preview_email` endpoint reading the target `user_id` directly from the GET parameter in `Give_Email_Notification::preview_email_template_tags()` and passing it to `give_get_reset_password_url()` \u2014 which calls WordPress core's `get_password_reset_key()` for any user the requester names and echoes the resulting `wp-login.php?action=rp&key=...&login=<victim>` URL back in the preview HTML response \u2014 without any ownership or authorization check verifying that the requesting user has rights over the targeted account; `absint()` is applied to the parameter but only coerces it to an integer and does not restrict which user ID may be targeted. This makes it possible for authenticated attackers with GiveWP Manager-level access (the `manage_give_settings` capability) and above to supply an arbitrary `user_id` \u2014 such as `1` for an administrator \u2014 receive a cryptographically valid password reset URL in the response, and use it to set a new password and take over that administrator account. The endpoint is gated by the `manage_give_settings` capability and a `give-preview-email` nonce, but both are freely available to the GiveWP Manager custom role via the Give email settings page; that role intentionally lacks the `edit_users` and `promote_users` capabilities WordPress would normally require to act on another user's account. Successful exploitation gives the attacker control of a distinct, already-privileged administrator account; it does not promote the attacker's original account.",
+      "state": "published",
+      "id": "41000370",
+      "mode": "deny",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-147727",
@@ -863,6 +905,27 @@
       "id": "41000180",
       "mode": "deny",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-135674",
+      "type": "plugin",
+      "slug": "debug-log-manager",
+      "class": "xss",
+      "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.5.3",
+      "affected_op": "le",
+      "fixed_version": "2.6.0",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Debug Log Manager <= 2.5.3 - Unauthenticated Stored Cross-Site Scripting via log_js_errors 'message' Parameter via ThickBox Title Reflection",
+      "description": "The Debug Log Manager \u2013 Conveniently Monitor and Inspect Errors plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'message' parameter in all versions up to, and including, 2.5.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the plugin's Error Logging feature to be enabled, which causes the necessary nonce to be publicly exposed on every front-end page and allows unauthenticated attackers to submit log entries to the AJAX endpoint without authentication. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41000360",
+      "mode": "deny",
+      "tested": "2026-12-23"
     }
   ],
   "crs_covered": [
@@ -1572,6 +1635,31 @@
         "941160"
       ],
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-132646",
+      "type": "plugin",
+      "slug": "wp-customer-reviews",
+      "class": "xss",
+      "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.8.1",
+      "affected_op": "le",
+      "fixed_version": "3.8.2",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WP Customer Reviews <= 3.8.1 - Unauthenticated Stored Cross-Site Scripting via 'wpcr3_ftext' Parameter",
+      "description": "The WP Customer Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wpcr3_ftext' parameter in all versions up to, and including, 3.8.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Execution requires an administrator to open the specific pending review in the WordPress classic editor and manually toggle between Visual and Text modes, triggering TinyMCE's decode and re-parse of the preserved payload. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-23"
     }
   ],
   "awaiting_fix": [
@@ -6654,24 +6742,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-133408",
-      "type": "plugin",
-      "slug": "erp",
-      "class": "privesc",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.0.1",
-      "affected_op": "le",
-      "fixed_version": "2.1.0",
-      "first_seen": "2026-12-16",
-      "published": "2026-12-16",
-      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 2.0.1 - Authenticated (Custom+) Privilege Escalation to Administrator Account Takeover via Account Takeover",
-      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 2.0.1 The `create_contact` handler registered on the `POST /erp/v1/crm/contacts` REST endpoint performs no ownership or role check on the attacker-supplied `id` parameter \u2014 only a bare `erp_crm_add_contact` capability check \u2014 and, unlike its `update_contact` counterpart, does not strip `email` from the data passed to `erp_insert_people()`, which performs an upsert that silently loads any existing people record whose `id` matches and resolves that record's linked WordPress user via `wp_parse_args`. This makes it possible for authenticated attackers with CRM Agent-level access (or any role carrying the `erp_crm_add_contact` capability) to overwrite the account email address of any WordPress user tied to an ERP people record \u2014 including the site Administrator \u2014 via `wp_update_user()`, and then complete WordPress's standard password-reset flow to that attacker-controlled address to fully take over the Administrator account. Note that although the schema marks `id` as readonly, `WP_REST_Request` still surfaces raw JSON body parameters, so the readonly designation provides no actual enforcement barrier. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-0366",
       "type": "plugin",
       "slug": "jupiterx-core",
@@ -6777,24 +6847,6 @@
       "published": "2026-04-27",
       "title": "LatePoint <= 5.4.1 - Authenticated (Agent+) Privilege Escalation to Administrator via 'connect-customer-to-wp-user' Ability",
       "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Privilege Escalation in versions up to and including 5.4.1. This is due to a missing authorization check in the execute() method of the connect-customer-to-wp-user ability, which only requires the customer__edit capability granted to the latepoint_agent role by default, without verifying whether the target WordPress user ID belongs to a privileged account. This makes it possible for authenticated attackers with the latepoint_agent role to link any LatePoint customer record to an administrator's WordPress account and subsequently reset the administrator's password via the normal customer password-reset flow, resulting in full site takeover.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-147763",
-      "type": "plugin",
-      "slug": "give",
-      "class": "privesc",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.21.1",
-      "affected_op": "le",
-      "fixed_version": "4.21.1.1",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "GiveWP <= 4.21.1 - Authenticated (Custom+) Privilege Escalation via Administrator Account Takeover",
-      "description": "The GiveWP \u2013 Donation Plugin and Fundraising Platform plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 4.21.1 This is due to the `give_action=preview_email` endpoint reading the target `user_id` directly from the GET parameter in `Give_Email_Notification::preview_email_template_tags()` and passing it to `give_get_reset_password_url()` \u2014 which calls WordPress core's `get_password_reset_key()` for any user the requester names and echoes the resulting `wp-login.php?action=rp&key=...&login=<victim>` URL back in the preview HTML response \u2014 without any ownership or authorization check verifying that the requesting user has rights over the targeted account; `absint()` is applied to the parameter but only coerces it to an integer and does not restrict which user ID may be targeted. This makes it possible for authenticated attackers with GiveWP Manager-level access (the `manage_give_settings` capability) and above to supply an arbitrary `user_id` \u2014 such as `1` for an administrator \u2014 receive a cryptographically valid password reset URL in the response, and use it to set a new password and take over that administrator account. The endpoint is gated by the `manage_give_settings` capability and a `give-preview-email` nonce, but both are freely available to the GiveWP Manager custom role via the Give email settings page; that role intentionally lacks the `edit_users` and `promote_users` capabilities WordPress would normally require to act on another user's account. Successful exploitation gives the attacker control of a distinct, already-privileged administrator account; it does not promote the attacker's original account.",
       "state": "testing"
     },
     {
@@ -8739,24 +8791,6 @@
       "published": "2022-11-28",
       "title": "WordPress SEO Plugin by Squirrly SEO Plugin <= 12.1.10 is vulnerable to Arbitrary File Upload",
       "description": "Auth. (contributor+)\u00a0Arbitrary File Upload in\u00a0SEO Plugin by Squirrly SEO plugin <=\u00a012.1.10 on WordPress.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-125301",
-      "type": "plugin",
-      "slug": "wpfront-user-role-editor",
-      "class": "privesc",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.2.5",
-      "affected_op": "le",
-      "fixed_version": "4.2.6",
-      "first_seen": "2026-12-04",
-      "published": "2026-12-02",
-      "title": "WPFront User Role Editor <= 4.2.5 - Authenticated (Subscriber+) Privilege Escalation via Account Takeover to User Switching Cache Short-Circuit",
-      "description": "The WPFront User Role Editor plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 4.2.5 The vulnerability exists because the User Switching feature writes the switch-back user stack to the object cache under a site-wide, user-agnostic key (`wpfront_ure_user_switching_stack_<COOKIEHASH>`) with no TTL, while `get_switched_users_stack()` short-circuits all validation on a cache hit \u2014 returning the cached administrator stack after only confirming that a cookie with the matching name is present, bypassing `Utils::decrypt()`, the COOKIEHASH comparison, and the 12-hour expiry check \u2014 and `admin_bar_menu_actions()` renders the switch-back UI node with no `current_user_can()` check, and the `current_user_can(self::CAP)` gate in `switch_user()` executes only after `wp_set_current_user($admin_id)` has already replaced the request context, causing it to evaluate against the administrator's capabilities rather than the attacker's. This makes it possible for authenticated attackers with Subscriber-level access and above to obtain a valid switch-back nonce bound to their own ID, trigger `wp_set_auth_cookie()` for an administrator account, and achieve complete site takeover \u2014 including the ability to manage options, install plugins, edit themes, and manipulate user accounts. Exploitation requires that a persistent object cache (e.g., Redis or Memcached) is active on the site and that an administrator has used the Switch To feature at least once while the attacker maintains an active authenticated session. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
       "state": "testing"
     },
     {
@@ -10989,24 +11023,6 @@
       "published": "2026-10-17",
       "title": "WP Booking System <= 2.1.0.3 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via 'wpbs_action=email_logs' Action",
       "description": "The WP Booking System \u2013 Booking Calendar plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.1.0.3 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to read the stored notification email body of any booking by iterating booking_id and email_log_id, exposing customer PII including names, email addresses, phone numbers, messages, and booking dates intended to be visible only to administrators. This is exploitable by any Subscriber-level user because admin_init fires on profile.php, a wp-admin page accessible to all authenticated users.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-138141",
-      "type": "plugin",
-      "slug": "defender-security",
-      "class": "privesc",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "6.5.0",
-      "affected_op": "lt",
-      "fixed_version": "6.5.0",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WordPress Defender Security plugin < 6.5.0 - Privilege Escalation vulnerability",
-      "description": "Incorrect Privilege Assignment vulnerability in WPMU DEV Defender Security defender-security allows Privilege Escalation.This issue affects Defender Security: from n/a before 6.5.0.",
       "state": "testing"
     },
     {
@@ -31512,42 +31528,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-135677",
-      "type": "plugin",
-      "slug": "nextgen-gallery",
-      "class": "xss",
-      "score": 4.7,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.6.1",
-      "affected_op": "le",
-      "fixed_version": "4.6.2",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-09",
-      "title": "Photo Gallery, Sliders, Proofing and Themes <= 4.6.1 - Unauthenticated Stored DOM-Based Cross-Site Scripting via Comment href Attribute",
-      "description": "The Photo Gallery, Sliders, Proofing and Themes \u2013 NextGEN Gallery plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 4.6.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page and perform an action. Exploitation requires the non-default Fancybox lightbox with the 'Try to apply to all images' context enabled, an administrator approving the pending comment, and that administrator clicking the attacker-controlled comment anchor \u2014 the attacker cannot self-trigger the sink.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-132646",
-      "type": "plugin",
-      "slug": "wp-customer-reviews",
-      "class": "xss",
-      "score": 4.7,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.8.1",
-      "affected_op": "le",
-      "fixed_version": "3.8.2",
-      "first_seen": "2026-12-10",
-      "published": "2026-12-10",
-      "title": "WP Customer Reviews <= 3.8.1 - Unauthenticated Stored Cross-Site Scripting via 'wpcr3_ftext' Parameter",
-      "description": "The WP Customer Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'wpcr3_ftext' parameter in all versions up to, and including, 3.8.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Execution requires an administrator to open the specific pending review in the WordPress classic editor and manually toggle between Visual and Text modes, triggering TinyMCE's decode and re-parse of the preserved payload. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-110707",
       "type": "plugin",
       "slug": "feedzy-rss-feeds",
@@ -31563,24 +31543,6 @@
       "published": "2026-10-29",
       "title": "RSS Aggregator by Feedzy <= 5.2.12 - Unauthenticated Stored Cross-Site Scripting via YouTube media:description Feed Element",
       "description": "The RSS Aggregator by Feedzy \u2013 Feed to Post, Autoblogging, News & YouTube Video Feeds Aggregator plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'media:group/media:description (XML element in the imported feed)' parameter in all versions up to, and including, 5.2.12 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires an administrator to configure a Feed-to-Post import pointing at an attacker-controlled feed URL and trigger the import via the Run Now action or setup wizard, which is the plugin's standard configuration flow.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-135674",
-      "type": "plugin",
-      "slug": "debug-log-manager",
-      "class": "xss",
-      "score": 4.7,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.5.3",
-      "affected_op": "le",
-      "fixed_version": "2.6.0",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Debug Log Manager <= 2.5.3 - Unauthenticated Stored Cross-Site Scripting via log_js_errors 'message' Parameter via ThickBox Title Reflection",
-      "description": "The Debug Log Manager \u2013 Conveniently Monitor and Inspect Errors plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'message' parameter in all versions up to, and including, 2.5.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the plugin's Error Logging feature to be enabled, which causes the necessary nonce to be publicly exposed on every front-end page and allows unauthenticated attackers to submit log entries to the AJAX endpoint without authentication. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
@@ -32708,6 +32670,27 @@
       "tested": "2026-12-16"
     },
     {
+      "cve": "CVE-2026-125301",
+      "type": "plugin",
+      "slug": "wpfront-user-role-editor",
+      "class": "privesc",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.2.5",
+      "affected_op": "le",
+      "fixed_version": "4.2.6",
+      "first_seen": "2026-12-04",
+      "published": "2026-12-02",
+      "title": "WPFront User Role Editor <= 4.2.5 - Authenticated (Subscriber+) Privilege Escalation via Account Takeover to User Switching Cache Short-Circuit",
+      "description": "The WPFront User Role Editor plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 4.2.5 The vulnerability exists because the User Switching feature writes the switch-back user stack to the object cache under a site-wide, user-agnostic key (`wpfront_ure_user_switching_stack_<COOKIEHASH>`) with no TTL, while `get_switched_users_stack()` short-circuits all validation on a cache hit \u2014 returning the cached administrator stack after only confirming that a cookie with the matching name is present, bypassing `Utils::decrypt()`, the COOKIEHASH comparison, and the 12-hour expiry check \u2014 and `admin_bar_menu_actions()` renders the switch-back UI node with no `current_user_can()` check, and the `current_user_can(self::CAP)` gate in `switch_user()` executes only after `wp_set_current_user($admin_id)` has already replaced the request context, causing it to evaluate against the administrator's capabilities rather than the attacker's. This makes it possible for authenticated attackers with Subscriber-level access and above to obtain a valid switch-back nonce bound to their own ID, trigger `wp_set_auth_cookie()` for an administrator account, and achieve complete site takeover \u2014 including the ability to manage options, install plugins, edit themes, and manipulate user accounts. Exploitation requires that a persistent object cache (e.g., Redis or Memcached) is active on the site and that an administrator has used the Switch To feature at least once while the attacker maintains an active authenticated session. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's user-switching feature wrongly trusts a cached administrator \"switch back\" record, so a logged-in subscriber can take over an administrator account, but only on sites that use a persistent object cache such as Redis or Memcached. A WAF cannot tell the attack from normal use, so no rule was written.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-132624",
       "type": "plugin",
       "slug": "so-widgets-bundle",
@@ -32832,6 +32815,27 @@
       "result": "Could not reproduce",
       "reason": "This advisory describes a broken access control / unauthenticated information-disclosure issue in User Registration before 5.3.3, but the exploit could not be reproduced on the affected version. The data-exposing endpoints the plugin adds (the read-only \"AI abilities\" that list members, membership plans, subscriptions and payments) already reject anonymous visitors with a \"not allowed\" error in 5.3.2, and version 5.3.3 ships no change to how the plugin authorizes those requests. Because the attack cannot be demonstrated and the fix adds no request the WAF could distinguish, n",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-138141",
+      "type": "plugin",
+      "slug": "defender-security",
+      "class": "privesc",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "6.5.0",
+      "affected_op": "lt",
+      "fixed_version": "6.5.0",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-10",
+      "title": "WordPress Defender Security plugin < 6.5.0 - Privilege Escalation vulnerability",
+      "description": "Incorrect Privilege Assignment vulnerability in WPMU DEV Defender Security defender-security allows Privilege Escalation.This issue affects Defender Security: from n/a before 6.5.0.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The fix does not show a single clear privilege-escalation flaw. The closest match is in the two-factor login, which skipped the one-time-code step when the login request already carried a logged-in cookie. The attacking request is an ordinary login request, so a WAF cannot tell it from normal use.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-149121",
@@ -35898,6 +35902,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This Server-Side Request Forgery lives in MetForm's \"Select\" field when its options are loaded from a CSV URL. The URL is a saved form setting that a form editor configures in the Elementor builder, and the site fetches it server-side every time the form is displayed. The dangerous request is an ordinary page view that carries no attacker payload, and the configured URL is indistinguishable from a legitimate external CSV source, so a WAF has nothing reliable to match on; the proper fix (added in 4.3.6) is a capability check plus server-side DNS/IP validation that only the plugin can p",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-135677",
+      "type": "plugin",
+      "slug": "nextgen-gallery",
+      "class": "xss",
+      "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.6.1",
+      "affected_op": "le",
+      "fixed_version": "4.6.2",
+      "first_seen": "2026-12-10",
+      "published": "2026-12-09",
+      "title": "Photo Gallery, Sliders, Proofing and Themes <= 4.6.1 - Unauthenticated Stored DOM-Based Cross-Site Scripting via Comment href Attribute",
+      "description": "The Photo Gallery, Sliders, Proofing and Themes \u2013 NextGEN Gallery plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 4.6.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page and perform an action. Exploitation requires the non-default Fancybox lightbox with the 'Try to apply to all images' context enabled, an administrator approving the pending comment, and that administrator clicking the attacker-controlled comment anchor \u2014 the attacker cannot self-trigger the sink.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is in the plugin's browser-side lightbox script, which opens ordinary links in comments as if they were gallery images. Exploiting it needs a non-default lightbox setting and an administrator who clicks the link. The attacker's request is a normal public comment containing a normal link, so a WAF cannot tell it from legitimate use.",
+      "tested": "2026-12-23"
     }
   ]
 }
