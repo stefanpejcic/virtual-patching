@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T04:17:55Z",
-  "last_checked": "2026-12-23T04:17:55Z",
+  "generated": "2026-12-23T04:46:33Z",
+  "last_checked": "2026-12-23T04:46:33Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -6500,6 +6500,24 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-147763",
+      "type": "plugin",
+      "slug": "give",
+      "class": "privesc",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.21.1",
+      "affected_op": "le",
+      "fixed_version": "4.21.1.1",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "GiveWP <= 4.21.1 - Authenticated (Custom+) Privilege Escalation via Administrator Account Takeover",
+      "description": "The GiveWP \u2013 Donation Plugin and Fundraising Platform plugin for WordPress is vulnerable to Privilege Escalation via Administrator Account Takeover in all versions up to, and including, 4.21.1 This is due to the `give_action=preview_email` endpoint reading the target `user_id` directly from the GET parameter in `Give_Email_Notification::preview_email_template_tags()` and passing it to `give_get_reset_password_url()` \u2014 which calls WordPress core's `get_password_reset_key()` for any user the requester names and echoes the resulting `wp-login.php?action=rp&key=...&login=<victim>` URL back in the preview HTML response \u2014 without any ownership or authorization check verifying that the requesting user has rights over the targeted account; `absint()` is applied to the parameter but only coerces it to an integer and does not restrict which user ID may be targeted. This makes it possible for authenticated attackers with GiveWP Manager-level access (the `manage_give_settings` capability) and above to supply an arbitrary `user_id` \u2014 such as `1` for an administrator \u2014 receive a cryptographically valid password reset URL in the response, and use it to set a new password and take over that administrator account. The endpoint is gated by the `manage_give_settings` capability and a `give-preview-email` nonce, but both are freely available to the GiveWP Manager custom role via the Give email settings page; that role intentionally lacks the `edit_users` and `promote_users` capabilities WordPress would normally require to act on another user's account. Successful exploitation gives the attacker control of a distinct, already-privileged administrator account; it does not promote the attacker's original account.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2022-3805",
       "type": "plugin",
       "slug": "jeg-elementor-kit",
@@ -8315,6 +8333,24 @@
       "published": "2025-04-26",
       "title": "Jupiter X Core <= 4.8.11 - Unauthenticated PHP Object Injection via PHAR",
       "description": "The Jupiter X Core plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 4.8.11 via deserialization of untrusted input from the 'file' parameter of the 'raven_download_file' function. This makes it possible for attackers to inject a PHP Object through a PHAR file. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. This vulnerability may be exploited by unauthenticated attackers when a form is present on the site with the file download action, and the ability to upload files is also present. Otherwise, this would be considered exploitable by Contributor-level users and above, because they could create the form needed to successfully exploit this.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-147727",
+      "type": "plugin",
+      "slug": "modula-best-grid-gallery",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.0.22",
+      "affected_op": "le",
+      "fixed_version": "3.0.23",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Modula Image Gallery <= 3.0.22 - Authenticated (Author+) Arbitrary Media File Deletion to Arbitrary Image File Deletion via 'file' Parameter",
+      "description": "The Modula Image Gallery \u2013 Photo Grid & Video Gallery plugin for WordPress is vulnerable to unauthorized file deletion in all versions up to, and including, 3.0.22 The vulnerability exists because the `maybe_delete_folder_import_source()` function's authorization gate \u2014 `Modula_Folder_Import_Path::authorize_import()` \u2014 fails to perform any ownership check on the user-supplied `file` parameter when the path resolves to NULL (an \"orphan\"), returning `true` unconditionally; this occurs because Modula crop derivatives recorded in `image_meta.resized_images` and image-optimizer derivatives such as `.webp` siblings are absent from the attachment catalog built by `resolve_folder_import_attachment()`, causing them to always resolve as orphans. This makes it possible for authenticated attackers with Author-level access and above to delete valid-image files under `wp-content/uploads` that belong to other users \u2014 specifically Modula crop derivatives and optimizer derivative files whose URLs are publicly advertised in srcset output \u2014 causing cross-user integrity and availability loss of site imagery. Exploitation requires the attacker to own or convert a gallery to Beta status to satisfy the `is_beta_gallery` permission callback on the `/modula/v2/gallery/{id}/upload/import-media-file` REST endpoint; files outside `wp-content/uploads`, including `wp-config.php`, and non-image files cannot be deleted due to the realpath confinement and `media_handle_sideload` image-validation check.",
       "state": "testing"
     },
     {
@@ -11033,6 +11069,24 @@
       "published": "2026-10-10",
       "title": "Appointment Booking Plugin <= 5.7.2 - Unauthenticated SQL Injection via 'booking[service_id]' Parameter",
       "description": "The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to generic SQL Injection via 'booking[service_id]' Parameter in all versions up to, and including, 5.7.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-151988",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.8.12",
+      "affected_op": "le",
+      "fixed_version": "6.8.13",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Essential Addons for Elementor <= 6.8.12 - Unauthenticated SQL Injection via 'args' Parameter",
+      "description": "The Essential Addons for Elementor \u2013 Popular Elementor Templates & Widgets plugin for WordPress is vulnerable to time-based SQL Injection via the 'args' parameter in all versions up to, and including, 6.8.12 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The nonce verification gate is rendered ineffective because the plugin publicly dispenses a valid nonce to unauthenticated visitors via its own wp_ajax_nopriv_eael_get_token endpoint and localizes it on every Elementor-built page, meaning no credentials or prior access are required to satisfy the nonce check.",
       "state": "testing"
     },
     {
@@ -14777,6 +14831,24 @@
       "published": "2026-12-23",
       "title": "OceanWP <= 4.2.9 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'data-mfp-src' Attribute / 'mfp-inline' Class on Post-Content Image Links",
       "description": "The OceanWP theme for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'post_content (a.mfp-inline / a[data-mfp-src])' parameter in all versions up to, and including, 4.2.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected script executes only when a visitor clicks the crafted image link to trigger the lightbox; when the clicking user is an authenticated Administrator, the demonstrated exploit chain achieves full Administrator account takeover. Exploitation by unauthenticated attackers requires that wP User Frontend (or an equivalent frontend-submission plugin) installed and configured with Post Permission = Guest Post on a form embedded in a public page. On a default installation, where that is not configured, the vulnerability requires attackers with contributor-level access and above.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-147384",
+      "type": "plugin",
+      "slug": "elementskit-lite",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.4.0",
+      "affected_op": "le",
+      "fixed_version": "4.5.0",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "ElementsKit Elementor Addons <= 4.4.0 - Unauthenticated Stored Cross-Site Scripting via Contact Form 7 Widget Element Cache",
+      "description": "The ElementsKit Elementor Addons \u2013 Advanced Widgets & Templates Addons for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'your-message (or any CF7 field reflected on validation failure)' parameter in all versions up to, and including, 4.4.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit abuses an mXSS pattern in which shortcodes smuggled through the CF7 textarea field are re-executed by do_shortcode() on cache retrieval; a nested [contact-form-7] shortcode breaks out of the enclosing textarea and a [video] shortcode emits an entity-encoded onerror handler that MediaElement decodes via innerHTML, triggering script execution for every visitor served the poisoned cache entry for up to 24 hours.",
       "state": "testing"
     },
     {
@@ -21674,6 +21746,24 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-76567",
+      "type": "plugin",
+      "slug": "pods",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.3.9.2",
+      "affected_op": "le",
+      "fixed_version": "3.3.9.3",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Pods <= 3.3.9.2 - Authenticated (Contributor+) SQL Injection via 'where' Shortcode Attribute",
+      "description": "The Pods \u2013 Custom Content Types and Fields plugin for WordPress is vulnerable to blind SQL Injection via 'where' Shortcode Attribute in all versions up to, and including, 3.3.9.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2026-0746",
       "type": "plugin",
       "slug": "ai-engine",
@@ -24767,6 +24857,24 @@
       "published": "2026-12-23",
       "title": "Swift Performance Lite <= 2.3.7.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
       "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (via WordPress core wp-comments-post.php)' parameter in all versions up to, and including, 2.3.7.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit succeeds because WordPress's comment kses allow-list permits the &lt;abbr&gt; element with a title attribute and stores a literal backslash verbatim, meaning the payload bypasses WordPress's own save-time sanitization and the injection is created entirely at render time by Swift Performance Lite's own ob_start-registered DOM re-parser.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-151673",
+      "type": "plugin",
+      "slug": "events-manager",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.10.1",
+      "affected_op": "le",
+      "fixed_version": "7.10.2",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Events Manager <= 7.10.1 - Unauthenticated Stored Cross-Site Scripting via Event Name",
+      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_name' parameter in all versions up to, and including, 7.10.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the plugin's anonymous event submission feature to be enabled and a Guest Default User to be configured, as the nonce is publicly readable from the [event_form] shortcode page and the Guest Default User holds the necessary edit_events and upload_event_images capabilities.",
       "state": "testing"
     },
     {
