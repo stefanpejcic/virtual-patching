@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T13:48:35Z",
-  "last_checked": "2026-12-23T13:48:35Z",
+  "generated": "2026-12-23T14:19:52Z",
+  "last_checked": "2026-12-23T14:19:52Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -424,6 +424,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-3360",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.9.7",
+      "affected_op": "le",
+      "fixed_version": "3.9.8",
+      "first_seen": "2026-12-08",
+      "published": "2026-04-10",
+      "title": "Tutor LMS <= 3.9.7 - Missing Authorization to Unauthenticated Arbitrary Billing Profile Overwrite via 'order_id' Parameter",
+      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to an Insecure Direct Object Reference in all versions up to, and including, 3.9.7. This is due to missing authentication and authorization checks in the `pay_incomplete_order()` function. The function accepts an attacker-controlled `order_id` parameter and uses it to look up order data, then writes billing fields to the order owner's profile (`$order_data->user_id`) without verifying the requester's identity or ownership. Because the Tutor nonce (`_tutor_nonce`) is exposed on public frontend pages, this makes it possible for unauthenticated attackers to overwrite the billing profile (name, email, phone, address) of any user who has an incomplete manual order, by sending a crafted POST request with a guessed or enumerated `order_id`.",
+      "state": "published",
+      "id": "41000510",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-92614",
       "type": "plugin",
       "slug": "events-manager",
@@ -632,6 +653,27 @@
       "id": "41000010",
       "mode": "deny",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-40743",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.9.7",
+      "affected_op": "le",
+      "fixed_version": "3.9.8",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-15",
+      "title": "WordPress Tutor LMS plugin <= 3.9.7 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Tutor LMS <= 3.9.7 versions.",
+      "state": "published",
+      "id": "41000520",
+      "mode": "deny",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-136481",
@@ -10412,24 +10454,6 @@
       "published": "2026-08-06",
       "title": "WordPress JetFormBuilder plugin <= 3.6.4.1 - Broken Access Control vulnerability",
       "description": "Unauthenticated Broken Access Control in JetFormBuilder <= 3.6.4.1 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-3360",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.9.7",
-      "affected_op": "le",
-      "fixed_version": "3.9.8",
-      "first_seen": "2026-12-08",
-      "published": "2026-04-10",
-      "title": "Tutor LMS <= 3.9.7 - Missing Authorization to Unauthenticated Arbitrary Billing Profile Overwrite via 'order_id' Parameter",
-      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to an Insecure Direct Object Reference in all versions up to, and including, 3.9.7. This is due to missing authentication and authorization checks in the `pay_incomplete_order()` function. The function accepts an attacker-controlled `order_id` parameter and uses it to look up order data, then writes billing fields to the order owner's profile (`$order_data->user_id`) without verifying the requester's identity or ownership. Because the Tutor nonce (`_tutor_nonce`) is exposed on public frontend pages, this makes it possible for unauthenticated attackers to overwrite the billing profile (name, email, phone, address) of any user who has an incomplete manual order, by sending a crafted POST request with a guessed or enumerated `order_id`.",
       "state": "testing"
     },
     {
@@ -21176,24 +21200,6 @@
       "published": "2026-03-05",
       "title": "Page and Post Clone <= 6.3 - Authenticated (Contributor+) SQL Injection via 'meta_key' Parameter",
       "description": "The Page and Post Clone plugin for WordPress is vulnerable to SQL Injection via the 'meta_key' parameter in the content_clone() function in all versions up to, and including, 6.3. This is due to insufficient escaping on the user-supplied meta_key value and insufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with Contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The injection is second-order: the malicious payload is stored as a post meta key and executed when the post is cloned.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-40743",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.9.7",
-      "affected_op": "le",
-      "fixed_version": "3.9.8",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-15",
-      "title": "WordPress Tutor LMS plugin <= 3.9.7 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Tutor LMS <= 3.9.7 versions.",
       "state": "testing"
     },
     {
