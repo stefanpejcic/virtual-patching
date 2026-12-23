@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T00:39:23Z",
-  "last_checked": "2026-12-23T00:39:23Z",
+  "generated": "2026-12-23T01:16:32Z",
+  "last_checked": "2026-12-23T01:16:32Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -30214,24 +30214,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-148597",
-      "type": "plugin",
-      "slug": "give",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.20.0.2",
-      "affected_op": "lt",
-      "fixed_version": "4.20.0.2",
-      "first_seen": "2026-12-15",
-      "published": "2026-12-15",
-      "title": "WordPress GiveWP plugin < 4.20.0.2 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Liquid Web / StellarWP GiveWP give allows Code Injection.This issue affects GiveWP: from n/a before 4.20.0.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-148748",
       "type": "plugin",
       "slug": "so-widgets-bundle",
@@ -34042,6 +34024,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets any logged-in user (even a low-privilege subscriber) open the plugin's form-preview screen, which is meant only for users who can manage User Registration forms. Because the harmful request is an ordinary logged-in request that looks exactly like one a legitimate form manager sends to the very same address, a web application firewall cannot tell the two apart and so cannot safely block it; the plugin must be updated to enforce the permission and nonce check. The firewall cannot read the account role behind a login cookie, so there is nothing in the request bytes for a r",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-148597",
+      "type": "plugin",
+      "slug": "give",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.20.0.2",
+      "affected_op": "lt",
+      "fixed_version": "4.20.0.2",
+      "first_seen": "2026-12-15",
+      "published": "2026-12-15",
+      "title": "WordPress GiveWP plugin < 4.20.0.2 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Liquid Web / StellarWP GiveWP give allows Code Injection.This issue affects GiveWP: from n/a before 4.20.0.2.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix changes how shortcode brackets in donor-supplied names are handled on donor walls and campaign blocks. I could not turn this into a working exploit in the test site, so I wrote no rule.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-148646",
