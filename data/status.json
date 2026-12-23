@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T11:32:43Z",
-  "last_checked": "2026-12-23T11:32:43Z",
+  "generated": "2026-12-23T12:00:33Z",
+  "last_checked": "2026-12-23T12:00:33Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -11249,6 +11249,24 @@
       "published": "2026-10-10",
       "title": "Appointment Booking Plugin <= 5.7.2 - Unauthenticated SQL Injection via 'booking[service_id]' Parameter",
       "description": "The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to generic SQL Injection via 'booking[service_id]' Parameter in all versions up to, and including, 5.7.2 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-18056",
+      "type": "plugin",
+      "slug": "hivepress-authentication",
+      "class": "auth-bypass",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.1.4",
+      "affected_op": "le",
+      "fixed_version": "1.1.5",
+      "first_seen": "2026-12-23",
+      "published": "2026-09-06",
+      "title": "HivePress Authentication <= 1.1.4 - Unauthenticated Authentication Bypass via 'access_token' Parameter to Facebook Authenticator",
+      "description": "The HivePress Authentication plugin for WordPress is vulnerable to Authentication Bypass via the access_token parameter in all versions up to, and including, 1.1.4. This is due to the authenticate_user function's Facebook authenticator resolving third-party identity by forwarding the attacker-supplied access_token to the Facebook Graph API and trusting the returned email and ID verbatim, without performing any application ID or audience validation \u2014 specifically, no /debug_token verification and no comparison of the token's app_id against the configured hp_facebook_app_id. This makes it possible for unauthenticated attackers to authenticate as any existing WordPress user, including administrators, whose email address is associated with a Facebook account for which the attacker can obtain any valid access token. Important Note: To exploit the vulnerability, the attacker must obtain the victim's access token.",
       "state": "testing"
     },
     {
