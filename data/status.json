@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T21:02:07Z",
-  "last_checked": "2026-12-23T21:02:07Z",
+  "generated": "2026-12-23T21:16:09Z",
+  "last_checked": "2026-12-23T21:16:09Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -28169,24 +28169,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-108486",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.58.0",
-      "affected_op": "le",
-      "fixed_version": "1.58.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-12",
-      "title": "WordPress Forminator plugin <= 1.58.0 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WPMU DEV Forminator forminator allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Forminator: from n/a through 1.58.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-120852",
       "type": "plugin",
       "slug": "cartflows",
@@ -34840,6 +34822,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "When no webhook secret was configured, the plugin accepted unsigned Stripe webhook events, letting anyone mark pending orders as paid. A forged event looks exactly like a genuine Stripe notification to the same public endpoint, so a WAF cannot separate them without also blocking real Stripe traffic.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-108486",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.58.0",
+      "affected_op": "le",
+      "fixed_version": "1.58.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-12",
+      "title": "WordPress Forminator plugin <= 1.58.0 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WPMU DEV Forminator forminator allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Forminator: from n/a through 1.58.0.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The Forminator fix covers several access-control and validation gaps (Stripe payment sessions, form model type checks, permission saving, subscriber updates). A WAF can't tell these requests from ones that real visitors or admins send.",
       "tested": "2026-12-23"
     },
     {
