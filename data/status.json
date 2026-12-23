@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T05:45:31Z",
-  "last_checked": "2026-12-23T05:45:31Z",
+  "generated": "2026-12-23T06:30:29Z",
+  "last_checked": "2026-12-23T06:30:29Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -462,6 +462,27 @@
       "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_name' parameter in all versions up to, and including, 7.10.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the plugin's anonymous event submission feature to be enabled and a Guest Default User to be configured, as the nonce is publicly readable from the [event_form] shortcode page and the Guest Default User holds the necessary edit_events and upload_event_images capabilities.",
       "state": "published",
       "id": "41000300",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-136063",
+      "type": "plugin",
+      "slug": "bdthemes-element-pack-lite",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.0.16",
+      "affected_op": "lt",
+      "fixed_version": "10.0.16",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Element Pack Elementor Addons plugin < 10.0.16 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in BdThemes Element Pack Elementor Addons bdthemes-element-pack-lite allows Code Injection.This issue affects Element Pack Elementor Addons: from n/a before 10.0.16.",
+      "state": "published",
+      "id": "41000320",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -1387,6 +1408,31 @@
       "state": "crs-covered",
       "crs_rules": [
         "941160"
+      ],
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-103483",
+      "type": "plugin",
+      "slug": "page-scroll-to-id",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.7.9",
+      "affected_op": "le",
+      "fixed_version": "1.8.0",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Page scroll to id <= 1.7.9 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'target' Attribute of [ps2id_wrap] Shortcode via Guest Comment",
+      "description": "The Page scroll to id plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an administrator to approve a comment containing the malicious shortcode payload, after which the script executes automatically for any visitor loading the affected page.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
       ],
       "tested": "2026-12-23"
     },
@@ -24887,24 +24933,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-103483",
-      "type": "plugin",
-      "slug": "page-scroll-to-id",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.7.9",
-      "affected_op": "le",
-      "fixed_version": "1.8.0",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Page scroll to id <= 1.7.9 - Unauthenticated Stored DOM-Based Cross-Site Scripting via 'target' Attribute of [ps2id_wrap] Shortcode via Guest Comment",
-      "description": "The Page scroll to id plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an administrator to approve a comment containing the malicious shortcode payload, after which the script executes automatically for any visitor loading the affected page.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-4723",
       "type": "plugin",
       "slug": "addon-elements-for-elementor-page-builder",
@@ -25103,24 +25131,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-135986",
-      "type": "plugin",
-      "slug": "bdthemes-element-pack-lite",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.0.15",
-      "affected_op": "lt",
-      "fixed_version": "10.0.15",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Element Pack Elementor Addons plugin < 10.0.15 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in BdThemes Element Pack Elementor Addons bdthemes-element-pack-lite allows Code Injection.This issue affects Element Pack Elementor Addons: from n/a before 10.0.15.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-135992",
       "type": "plugin",
       "slug": "woocommerce-products-filter",
@@ -25154,24 +25164,6 @@
       "published": "2026-12-05",
       "title": "WordPress Event Tickets plugin < 5.31.2 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Liquid Web / StellarWP Event Tickets event-tickets allows Code Injection.This issue affects Event Tickets: from n/a before 5.31.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-136063",
-      "type": "plugin",
-      "slug": "bdthemes-element-pack-lite",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.0.16",
-      "affected_op": "lt",
-      "fixed_version": "10.0.16",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Element Pack Elementor Addons plugin < 10.0.16 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in BdThemes Element Pack Elementor Addons bdthemes-element-pack-lite allows Code Injection.This issue affects Element Pack Elementor Addons: from n/a before 10.0.16.",
       "state": "testing"
     },
     {
@@ -25211,24 +25203,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-138140",
-      "type": "plugin",
-      "slug": "woolentor-addons",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.1",
-      "affected_op": "lt",
-      "fixed_version": "3.6.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress ShopLentor plugin < 3.6.1 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in DevItems ShopLentor woolentor-addons allows Code Injection.This issue affects ShopLentor: from n/a before 3.6.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-138467",
       "type": "plugin",
       "slug": "profile-builder",
@@ -25262,24 +25236,6 @@
       "published": "2026-12-05",
       "title": "WordPress Product Filter by WBW plugin < 4.0.1 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Code Injection.This issue affects Product Filter by WBW: from n/a before 4.0.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-141038",
-      "type": "plugin",
-      "slug": "essential-addons-for-elementor-lite",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.8.11",
-      "affected_op": "lt",
-      "fixed_version": "6.8.11",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Essential Addons for Elementor plugin < 6.8.11 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPDeveloper Essential Addons for Elementor essential-addons-for-elementor-lite allows Code Injection.This issue affects Essential Addons for Elementor: from n/a before 6.8.11.",
       "state": "testing"
     },
     {
@@ -34327,6 +34283,27 @@
       "tested": "2026-12-11"
     },
     {
+      "cve": "CVE-2026-135986",
+      "type": "plugin",
+      "slug": "bdthemes-element-pack-lite",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.0.15",
+      "affected_op": "lt",
+      "fixed_version": "10.0.15",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Element Pack Elementor Addons plugin < 10.0.15 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in BdThemes Element Pack Elementor Addons bdthemes-element-pack-lite allows Code Injection.This issue affects Element Pack Elementor Addons: from n/a before 10.0.15.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw lets a visitor's search term, if it contains square brackets, be run as a WordPress shortcode when the plugin's search widget prints it. On a current WordPress install the shortcode was not run, so the problem could not be shown.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-136030",
       "type": "plugin",
       "slug": "event-tickets",
@@ -34409,6 +34386,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets an attacker submit MetForm form entries without passing the plugin's security-token (nonce) check, which the vulnerable version silently skips on sites that also run WooCommerce. The form-submission endpoint is a public endpoint that ordinary logged-out visitors are meant to use, and a legitimate submission and an abusive one look identical on the wire, so a firewall cannot tell them apart or verify the WordPress nonce itself. The only real fix is to update the plugin, which restores the server-side token check on every submission.",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-138140",
+      "type": "plugin",
+      "slug": "woolentor-addons",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.1",
+      "affected_op": "lt",
+      "fixed_version": "3.6.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress ShopLentor plugin < 3.6.1 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in DevItems ShopLentor woolentor-addons allows Code Injection.This issue affects ShopLentor: from n/a before 3.6.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw lets text in a search URL parameter be run as a shortcode when the product filter widget is on a page. I could not make it run in the test site.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-138450",
@@ -34556,6 +34554,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-141038",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.8.11",
+      "affected_op": "lt",
+      "fixed_version": "6.8.11",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Essential Addons for Elementor plugin < 6.8.11 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPDeveloper Essential Addons for Elementor essential-addons-for-elementor-lite allows Code Injection.This issue affects Essential Addons for Elementor: from n/a before 6.8.11.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The likely flaw is that the Breadcrumbs widget prints the visitor's search phrase unescaped for shortcodes, so a phrase like [shortcode] can be executed. It only shows up on a search-results template built with the widget, which needs Elementor Pro. That could not be set up here.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-141048",
