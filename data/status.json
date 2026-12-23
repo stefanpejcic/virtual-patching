@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T07:50:58Z",
-  "last_checked": "2026-12-23T07:50:58Z",
+  "generated": "2026-12-23T08:20:29Z",
+  "last_checked": "2026-12-23T08:20:29Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -546,6 +546,27 @@
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPZOOM WPZOOM Social Feed Widget & Block instagram-widget-by-wpzoom allows Code Injection.This issue affects WPZOOM Social Feed Widget & Block: from n/a before 2.5.2.",
       "state": "published",
       "id": "41000310",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-141069",
+      "type": "plugin",
+      "slug": "fluentform",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.2.18",
+      "affected_op": "lt",
+      "fixed_version": "6.2.18",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress FluentForm plugin < 6.2.18 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WP ManageNinja LLC FluentForm fluentform allows Code Injection.This issue affects FluentForm: from n/a before 6.2.18.",
+      "state": "published",
+      "id": "41000350",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -25188,24 +25209,6 @@
       "published": "2026-05-31",
       "title": "Advanced Custom Fields (ACF\u00ae) <= 6.8.1 - Unauthenticated Arbitrary Post Modification via Front-End Form '_post_title' and '_post_content' Parameters",
       "description": "The Advanced Custom Fields (ACF\u00ae) plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.8.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to overwrite the post_title and post_content of any post bound to a publicly accessible acf_form() instance by injecting values into the _post_title and _post_content parameters of a form submission request.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-141069",
-      "type": "plugin",
-      "slug": "fluentform",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.2.18",
-      "affected_op": "lt",
-      "fixed_version": "6.2.18",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress FluentForm plugin < 6.2.18 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WP ManageNinja LLC FluentForm fluentform allows Code Injection.This issue affects FluentForm: from n/a before 6.2.18.",
       "state": "testing"
     },
     {
