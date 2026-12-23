@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T12:00:33Z",
-  "last_checked": "2026-12-23T12:00:33Z",
+  "generated": "2026-12-23T12:22:55Z",
+  "last_checked": "2026-12-23T12:22:55Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -231,6 +231,27 @@
       "description": "The Jeg Elementor Kit plugin for WordPress is vulnerable to authorization bypass in various functions used to update the plugin settings in versions up to, and including, 2.5.6. Unauthenticated users can use an easily available nonce, obtained from pages edited by the plugin, to update the MailChimp API key, global styles, 404 page settings, and enabled elements.",
       "state": "published",
       "id": "41000450",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-1072",
+      "type": "plugin",
+      "slug": "coming-soon",
+      "class": "authz",
+      "score": 8.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.15.21",
+      "affected_op": "le",
+      "fixed_version": "6.15.22",
+      "first_seen": "2026-12-07",
+      "published": "2024-02-05",
+      "title": "Website Builder by SeedProd \u2014 Theme Builder, Landing Page Builder, Coming Soon Page, Maintenance Mode <= 6.15.21 - Missing Authorization via seedprod_lite_new_lpage",
+      "description": "The Website Builder by SeedProd \u2014 Theme Builder, Landing Page Builder, Coming Soon Page, Maintenance Mode plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the seedprod_lite_new_lpage function in all versions up to, and including, 6.15.21. This makes it possible for unauthenticated attackers to change the contents of coming-soon, maintenance pages, login and 404 pages set up with the plugin. Version 6.15.22 addresses this issue but introduces a bug affecting admin pages. We suggest upgrading to 6.15.23.",
+      "state": "published",
+      "id": "41000460",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -1167,6 +1188,29 @@
         "942160"
       ],
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-73356",
+      "type": "plugin",
+      "slug": "breeze",
+      "class": "authz",
+      "score": 8.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.5.12",
+      "affected_op": "le",
+      "fixed_version": "2.5.13",
+      "first_seen": "2026-12-16",
+      "published": "2026-08-18",
+      "title": "WordPress Breeze plugin <= 2.5.12 - Arbitrary Content Deletion vulnerability",
+      "description": "Unauthenticated Arbitrary Content Deletion in Breeze <= 2.5.12 versions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-130331",
@@ -7418,24 +7462,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-1072",
-      "type": "plugin",
-      "slug": "coming-soon",
-      "class": "authz",
-      "score": 8.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.15.21",
-      "affected_op": "le",
-      "fixed_version": "6.15.22",
-      "first_seen": "2026-12-07",
-      "published": "2024-02-05",
-      "title": "Website Builder by SeedProd \u2014 Theme Builder, Landing Page Builder, Coming Soon Page, Maintenance Mode <= 6.15.21 - Missing Authorization via seedprod_lite_new_lpage",
-      "description": "The Website Builder by SeedProd \u2014 Theme Builder, Landing Page Builder, Coming Soon Page, Maintenance Mode plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the seedprod_lite_new_lpage function in all versions up to, and including, 6.15.21. This makes it possible for unauthenticated attackers to change the contents of coming-soon, maintenance pages, login and 404 pages set up with the plugin. Version 6.15.22 addresses this issue but introduces a bug affecting admin pages. We suggest upgrading to 6.15.23.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-5395",
       "type": "plugin",
       "slug": "fluentform",
@@ -7562,24 +7588,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-96341",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "privesc",
-      "score": 8.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.3",
-      "affected_op": "le",
-      "fixed_version": "1.57.3.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-10",
-      "title": "WordPress Forminator plugin <= 1.57.3 - Privilege Escalation vulnerability",
-      "description": "Incorrect Privilege Assignment vulnerability in WPMU DEV Forminator forminator allows Privilege Escalation.This issue affects Forminator: from n/a through 1.57.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-25700",
       "type": "plugin",
       "slug": "tutor",
@@ -7613,24 +7621,6 @@
       "published": "2026-01-22",
       "title": "WordPress User Registration plugin <= 4.4.6 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in wpeverest User Registration user-registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a through <= 4.4.6.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-73356",
-      "type": "plugin",
-      "slug": "breeze",
-      "class": "authz",
-      "score": 8.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.5.12",
-      "affected_op": "le",
-      "fixed_version": "2.5.13",
-      "first_seen": "2026-12-16",
-      "published": "2026-08-18",
-      "title": "WordPress Breeze plugin <= 2.5.12 - Arbitrary Content Deletion vulnerability",
-      "description": "Unauthenticated Arbitrary Content Deletion in Breeze <= 2.5.12 versions.",
       "state": "testing"
     },
     {
@@ -7793,24 +7783,6 @@
       "published": "2024-09-11",
       "title": "WP Delicious \u2013 Recipe Plugin for Food Bloggers (formerly Delicious Recipes) <= 1.6.9 - Improper Path Validation to Authenticated (Subscriber+) Arbitrary File Move and Read",
       "description": "The WP Delicious \u2013 Recipe Plugin for Food Bloggers (formerly Delicious Recipes) plugin for WordPress is vulnerable to arbitrary file movement and reading due to insufficient file path validation in the save_edit_profile_details() function in all versions up to, and including, 1.6.9. This makes it possible for authenticated attackers, with subscriber-level access and above, to move arbitrary files on the server, which can easily lead to remote code execution when the right file is moved (such as wp-config.php). This can also lead to the reading of arbitrary files that may contain sensitive information like wp-config.php.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-120538",
-      "type": "plugin",
-      "slug": "easy-digital-downloads",
-      "class": "auth-bypass",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.7.2",
-      "affected_op": "le",
-      "fixed_version": "3.7.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-03",
-      "title": "Easy Digital Downloads <= 3.7.2 - Unauthenticated Authentication Bypass to Administrator Account Takeover via Guest Checkout Email Binding at PayPal Capture",
-      "description": "The Easy Digital Downloads plugin for WordPress is vulnerable to authentication bypass leading to administrator account takeover in all versions up to, and including, 3.7.2. During a PayPal guest checkout, the email address entered in the guest-checkout field is trusted as proof of identity: edd_get_purchase_form_user() binds the new guest order to an existing WordPress user purely on an email-address match, rewriting the order's user_id to that user's ID. The PayPal capture sink PurchaseUser::maybe_log_in_after_capture() then looked the user up by the order email (get_user_by( 'email', $order->email )) and, when $order->user_id equalled that user's ID (which the email-binding step guarantees), issued an authenticated session with wp_set_auth_cookie(). An unauthenticated attacker who starts a guest checkout using an administrator's email address (where that administrator has no existing EDD customer record) and completes the PayPal purchase flow therefore receives an authenticated session as that administrator \u2014 a full account takeover. The same sink is reachable through the standard PayPal checkout and the REST UnbrandedCard and Fastlane flows.",
       "state": "testing"
     },
     {
@@ -18161,24 +18133,6 @@
       "published": "2025-07-04",
       "title": "WordPress Beautiful Cookie Consent Banner plugin <= 4.6.1 - Cross Site Scripting (XSS) Vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Nikel Beautiful Cookie Consent Banner beautiful-and-responsive-cookie-consent allows Reflected XSS.This issue affects Beautiful Cookie Consent Banner: from n/a through <= 4.6.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-102388",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.57.3",
-      "affected_op": "le",
-      "fixed_version": "1.57.3.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-10",
-      "title": "WordPress Forminator plugin <= 1.57.3 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPMU DEV Forminator forminator allows Stored XSS.This issue affects Forminator: from n/a through 1.57.3.",
       "state": "testing"
     },
     {
@@ -32656,6 +32610,27 @@
       "tested": "2026-12-22"
     },
     {
+      "cve": "CVE-2026-96341",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "privesc",
+      "score": 8.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.3",
+      "affected_op": "le",
+      "fixed_version": "1.57.3.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-10",
+      "title": "WordPress Forminator plugin <= 1.57.3 - Privilege Escalation vulnerability",
+      "description": "Incorrect Privilege Assignment vulnerability in WPMU DEV Forminator forminator allows Privilege Escalation.This issue affects Forminator: from n/a through 1.57.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The fix changes how Forminator validates site addresses for multisite registration forms and how drafts and merge tags are handled. The record names no request that differs from normal form use, and the privilege assignment comes from the form's stored settings, not from anything the visitor sends. A WAF therefore cannot tell an attack from a normal form submission.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-136028",
       "type": "plugin",
       "slug": "give",
@@ -32675,6 +32650,27 @@
       "result": "Not fixable by a WAF",
       "reason": "CVE-2026-136028 (GiveWP < 4.20.0, \"Incorrect Privilege Assignment\" / privilege escalation) is a server-side rendering-context logic flaw with no attacker payload a WAF can match on.",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-120538",
+      "type": "plugin",
+      "slug": "easy-digital-downloads",
+      "class": "auth-bypass",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.7.2",
+      "affected_op": "le",
+      "fixed_version": "3.7.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-03",
+      "title": "Easy Digital Downloads <= 3.7.2 - Unauthenticated Authentication Bypass to Administrator Account Takeover via Guest Checkout Email Binding at PayPal Capture",
+      "description": "The Easy Digital Downloads plugin for WordPress is vulnerable to authentication bypass leading to administrator account takeover in all versions up to, and including, 3.7.2. During a PayPal guest checkout, the email address entered in the guest-checkout field is trusted as proof of identity: edd_get_purchase_form_user() binds the new guest order to an existing WordPress user purely on an email-address match, rewriting the order's user_id to that user's ID. The PayPal capture sink PurchaseUser::maybe_log_in_after_capture() then looked the user up by the order email (get_user_by( 'email', $order->email )) and, when $order->user_id equalled that user's ID (which the email-binding step guarantees), issued an authenticated session with wp_set_auth_cookie(). An unauthenticated attacker who starts a guest checkout using an administrator's email address (where that administrator has no existing EDD customer record) and completes the PayPal purchase flow therefore receives an authenticated session as that administrator \u2014 a full account takeover. The same sink is reachable through the standard PayPal checkout and the REST UnbrandedCard and Fastlane flows.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets someone who starts a PayPal guest checkout with an administrator's email address be logged in as that administrator once the PayPal purchase completes. The attacker's request is identical to a normal guest checkout, apart from an email address that looks like any other, so a WAF cannot tell the attack from normal use.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-147758",
@@ -33620,6 +33616,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-102388",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.57.3",
+      "affected_op": "le",
+      "fixed_version": "1.57.3.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-10",
+      "title": "WordPress Forminator plugin <= 1.57.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPMU DEV Forminator forminator allows Stored XSS.This issue affects Forminator: from n/a through 1.57.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is stored cross-site scripting in how Forminator shows submitted values in the admin entries pages. The fix swaps one HTML filter for a stricter one, and I could not find a payload that works against the older filter in this test setup.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-144080",
