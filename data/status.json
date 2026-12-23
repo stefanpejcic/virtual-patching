@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T03:59:55Z",
-  "last_checked": "2026-12-23T03:59:55Z",
+  "generated": "2026-12-23T04:17:55Z",
+  "last_checked": "2026-12-23T04:17:55Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -1138,6 +1138,31 @@
         "941390"
       ],
       "tested": "2026-12-19"
+    },
+    {
+      "cve": "CVE-2026-142459",
+      "type": "plugin",
+      "slug": "dokan-lite",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.3.8",
+      "affected_op": "le",
+      "fixed_version": "5.3.9",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Dokan: AI Powered WooCommerce Multivendor Marketplace Solution <= 5.3.8 - Unauthenticated Stored Cross-Site Scripting via Order Note",
+      "description": "The Dokan: AI Powered WooCommerce Multivendor Marketplace Solution \u2013 Build Your Own Amazon, eBay, Etsy plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'note' parameter in all versions up to, and including, 5.3.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. A vendor account required to authenticate the REST request is freely obtainable, as activating Dokan enables WooCommerce's My Account registration and Dokan's default appearance settings allow any visitor to self-register with the seller (Subscriber-level) role. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own. Exploitation by unauthenticated attackers requires that dokan's default appearance setting show_register_as_vendor remains at its default 'on' (Dokan's own activation already enables WooCommerce My-account registration). On a default installation, where that is not configured, the vulnerability requires attackers with custom-level access and above.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-132612",
@@ -14755,42 +14780,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-141366",
-      "type": "plugin",
-      "slug": "dokan-lite",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.3.8",
-      "affected_op": "le",
-      "fixed_version": "5.3.9",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Dokan: AI Powered WooCommerce Multivendor Marketplace Solution <= 5.3.8 - Unauthenticated Stored Cross-Site Scripting via 'customer_note' Parameter",
-      "description": "The Dokan: AI Powered WooCommerce Multivendor Marketplace Solution \u2013 Build Your Own Amazon, eBay, Etsy plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'customer_note' parameter in all versions up to, and including, 5.3.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is delivered via a guest checkout through the WooCommerce Store API (POST /wp-json/wc/store/v1/checkout) with no authentication required, and execution is triggered by any mouse movement over the full-viewport anchor injected into the order-details view.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-151676",
-      "type": "plugin",
-      "slug": "events-manager",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.10.1",
-      "affected_op": "le",
-      "fixed_version": "7.10.2",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Events Manager <= 7.10.1 - Unauthenticated Stored Cross-Site Scripting via Event Description",
-      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'content' parameter in all versions up to, and including, 7.10.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the dbem_events_anonymous_submissions option to be enabled with a Guest Default User configured with the edit_events capability, allowing unauthenticated visitors to submit events that are stored as pending and later viewed by administrators or other site users.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-112313",
       "type": "plugin",
       "slug": "acf-extended",
@@ -23809,24 +23798,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-130324",
-      "type": "plugin",
-      "slug": "wp-asset-clean-up",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.4.1.0",
-      "affected_op": "le",
-      "fixed_version": "1.4.1.1",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Asset CleanUp: Page Speed Booster <= 1.4.1.0 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
-      "description": "The Asset CleanUp: Page Speed Booster plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (comment body sent to wp-comments-post.php)' parameter in all versions up to, and including, 1.4.1.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload only becomes persistent after an administrator triggers the Alternative Assets scan via the wpassetcleanup_alternative_assets_fetch AJAX action, at which point the attacker-controlled conditional comment value is written to the wpassetcleanup_global_data option and rendered on every subsequent Overview and CSS/JS Manager page view, persisting even after the original comment is deleted. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-137142",
       "type": "plugin",
       "slug": "forminator",
@@ -23842,24 +23813,6 @@
       "published": "2026-12-23",
       "title": "Forminator Forms <= 1.58.6 - Unauthenticated Stored Cross-Site Scripting via 'text-1[question_description]' Parameter",
       "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'text-1[question_description]' parameter in all versions up to, and including, 1.58.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires the administrator to open the affected submission on the Submissions detail screen and click the stored ThickBox anchor link, at which point WordPress ThickBox decodes the entity-encoded title attribute and injects it into the page via innerHTML, executing the payload in the administrator origin. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-142459",
-      "type": "plugin",
-      "slug": "dokan-lite",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.3.8",
-      "affected_op": "le",
-      "fixed_version": "5.3.9",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Dokan: AI Powered WooCommerce Multivendor Marketplace Solution <= 5.3.8 - Unauthenticated Stored Cross-Site Scripting via Order Note",
-      "description": "The Dokan: AI Powered WooCommerce Multivendor Marketplace Solution \u2013 Build Your Own Amazon, eBay, Etsy plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'note' parameter in all versions up to, and including, 5.3.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. A vendor account required to authenticate the REST request is freely obtainable, as activating Dokan enables WooCommerce's My Account registration and Dokan's default appearance settings allow any visitor to self-register with the seller (Subscriber-level) role. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own. Exploitation by unauthenticated attackers requires that dokan's default appearance setting show_register_as_vendor remains at its default 'on' (Dokan's own activation already enables WooCommerce My-account registration). On a default installation, where that is not configured, the vulnerability requires attackers with custom-level access and above.",
       "state": "testing"
     },
     {
@@ -24814,24 +24767,6 @@
       "published": "2026-12-23",
       "title": "Swift Performance Lite <= 2.3.7.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
       "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (via WordPress core wp-comments-post.php)' parameter in all versions up to, and including, 2.3.7.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit succeeds because WordPress's comment kses allow-list permits the &lt;abbr&gt; element with a title attribute and stores a literal backslash verbatim, meaning the payload bypasses WordPress's own save-time sanitization and the injection is created entirely at render time by Swift Performance Lite's own ob_start-registered DOM re-parser.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-151748",
-      "type": "plugin",
-      "slug": "events-manager",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.10.1",
-      "affected_op": "le",
-      "fixed_version": "7.10.2",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Events Manager <= 7.10.1 - Unauthenticated Stored Cross-Site Scripting via Location Name",
-      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'location_name' parameter in all versions up to, and including, 7.10.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the \"Allow anonymous event submissions\" plugin option to be enabled, which permits unauthenticated visitors to create locations via the public [event_form] shortcode.",
       "state": "testing"
     },
     {
@@ -33285,6 +33220,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-141366",
+      "type": "plugin",
+      "slug": "dokan-lite",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.8",
+      "affected_op": "le",
+      "fixed_version": "5.3.9",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Dokan: AI Powered WooCommerce Multivendor Marketplace Solution <= 5.3.8 - Unauthenticated Stored Cross-Site Scripting via 'customer_note' Parameter",
+      "description": "The Dokan: AI Powered WooCommerce Multivendor Marketplace Solution \u2013 Build Your Own Amazon, eBay, Etsy plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'customer_note' parameter in all versions up to, and including, 5.3.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is delivered via a guest checkout through the WooCommerce Store API (POST /wp-json/wc/store/v1/checkout) with no authentication required, and execution is triggered by any mouse movement over the full-viewport anchor injected into the order-details view.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The guest checkout note could not be turned into working script injection on the test site, because WooCommerce strips or escapes HTML in the customer note before Dokan ever displays it.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-147790",
       "type": "plugin",
       "slug": "essential-addons-for-elementor-lite",
@@ -33303,6 +33259,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The flaw needs an attacker-chosen attribute name to be saved with a cart item, but the current WooCommerce in the test site discards any name that is not a real attribute of the product, so the script never reached an order.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-151676",
+      "type": "plugin",
+      "slug": "events-manager",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.10.1",
+      "affected_op": "le",
+      "fixed_version": "7.10.2",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Events Manager <= 7.10.1 - Unauthenticated Stored Cross-Site Scripting via Event Description",
+      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'content' parameter in all versions up to, and including, 7.10.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the dbem_events_anonymous_submissions option to be enabled with a Guest Default User configured with the edit_events capability, allowing unauthenticated visitors to submit events that are stored as pending and later viewed by administrators or other site users.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-23"
     },
     {
@@ -33957,6 +33934,27 @@
       "tested": "2026-12-17"
     },
     {
+      "cve": "CVE-2026-130324",
+      "type": "plugin",
+      "slug": "wp-asset-clean-up",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.4.1.0",
+      "affected_op": "le",
+      "fixed_version": "1.4.1.1",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Asset CleanUp: Page Speed Booster <= 1.4.1.0 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
+      "description": "The Asset CleanUp: Page Speed Booster plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment (comment body sent to wp-comments-post.php)' parameter in all versions up to, and including, 1.4.1.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload only becomes persistent after an administrator triggers the Alternative Assets scan via the wpassetcleanup_alternative_assets_fetch AJAX action, at which point the attacker-controlled conditional comment value is written to the wpassetcleanup_global_data option and rendered on every subsequent Overview and CSS/JS Manager page view, persisting even after the original comment is deleted. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "In testing, a public comment containing a conditional-comment payload never reached the plugin's stored settings after an administrator ran the Alternative Assets scan. Everywhere the plugin displays that value it is HTML-escaped, so no script ran.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-132598",
       "type": "plugin",
       "slug": "independent-analytics",
@@ -34102,6 +34100,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-151748",
+      "type": "plugin",
+      "slug": "events-manager",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.10.1",
+      "affected_op": "le",
+      "fixed_version": "7.10.2",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Events Manager <= 7.10.1 - Unauthenticated Stored Cross-Site Scripting via Location Name",
+      "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'location_name' parameter in all versions up to, and including, 7.10.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the \"Allow anonymous event submissions\" plugin option to be enabled, which permits unauthenticated visitors to create locations via the public [event_form] shortcode.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-135007",
