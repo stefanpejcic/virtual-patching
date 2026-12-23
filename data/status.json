@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T07:00:32Z",
-  "last_checked": "2026-12-23T07:00:32Z",
+  "generated": "2026-12-23T07:23:03Z",
+  "last_checked": "2026-12-23T07:23:03Z",
   "openpanel_version": "2.0.39",
   "rules": [
     {
@@ -462,6 +462,27 @@
       "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, Appointments and more! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'event_name' parameter in all versions up to, and including, 7.10.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the plugin's anonymous event submission feature to be enabled and a Guest Default User to be configured, as the nonce is publicly readable from the [event_form] shortcode page and the Guest Default User holds the necessary edit_events and upload_event_images capabilities.",
       "state": "published",
       "id": "41000300",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-134976",
+      "type": "plugin",
+      "slug": "advanced-woo-search",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.75",
+      "affected_op": "lt",
+      "fixed_version": "3.75",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-05",
+      "title": "WordPress Advanced Woo Search plugin < 3.75 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in ILLID Advanced Woo Search advanced-woo-search allows Code Injection.This issue affects Advanced Woo Search: from n/a before 3.75.",
+      "state": "published",
+      "id": "41000330",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -24015,24 +24036,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-157884",
-      "type": "plugin",
-      "slug": "site-reviews",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "8.3.8",
-      "affected_op": "le",
-      "fixed_version": "8.3.9",
-      "first_seen": "2026-12-23",
-      "published": "2026-12-23",
-      "title": "Site Reviews <= 8.3.8 - Unauthenticated Stored Cross-Site Scripting via 'Assigned Post' Filter",
-      "description": "The Site Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'site-reviews[title]' parameter in all versions up to, and including, 8.3.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit relies on the admin JavaScript reading the server-rendered span's decoded text content and interpolating it into an Underscore _.template() using raw <%= name %> inside a double-quoted HTML attribute, which allows a literal double-quote \u2014 produced by the browser's second round of entity decoding \u2014 to break out of the attribute and introduce an executable event handler. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-39670",
       "type": "plugin",
       "slug": "visual-link-preview",
@@ -25092,24 +25095,6 @@
       "published": "2026-05-31",
       "title": "Advanced Custom Fields (ACF\u00ae) <= 6.8.1 - Unauthenticated Arbitrary Post Modification via Front-End Form '_post_title' and '_post_content' Parameters",
       "description": "The Advanced Custom Fields (ACF\u00ae) plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.8.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to overwrite the post_title and post_content of any post bound to a publicly accessible acf_form() instance by injecting values into the _post_title and _post_content parameters of a form submission request.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-134976",
-      "type": "plugin",
-      "slug": "advanced-woo-search",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.75",
-      "affected_op": "lt",
-      "fixed_version": "3.75",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-05",
-      "title": "WordPress Advanced Woo Search plugin < 3.75 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in ILLID Advanced Woo Search advanced-woo-search allows Code Injection.This issue affects Advanced Woo Search: from n/a before 3.75.",
       "state": "testing"
     },
     {
@@ -33992,6 +33977,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "In testing, a public comment containing a conditional-comment payload never reached the plugin's stored settings after an administrator ran the Alternative Assets scan. Everywhere the plugin displays that value it is HTML-escaped, so no script ran.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-157884",
+      "type": "plugin",
+      "slug": "site-reviews",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "8.3.8",
+      "affected_op": "le",
+      "fixed_version": "8.3.9",
+      "first_seen": "2026-12-23",
+      "published": "2026-12-23",
+      "title": "Site Reviews <= 8.3.8 - Unauthenticated Stored Cross-Site Scripting via 'Assigned Post' Filter",
+      "description": "The Site Reviews plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'site-reviews[title]' parameter in all versions up to, and including, 8.3.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit relies on the admin JavaScript reading the server-rendered span's decoded text content and interpolating it into an Underscore _.template() using raw <%= name %> inside a double-quoted HTML attribute, which allows a literal double-quote \u2014 produced by the browser's second round of entity decoding \u2014 to break out of the attribute and introduce an executable event handler. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-23"
     },
     {
