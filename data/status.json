@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T13:32:09Z",
-  "last_checked": "2026-12-23T13:32:09Z",
+  "generated": "2026-12-23T13:48:35Z",
+  "last_checked": "2026-12-23T13:48:35Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -9191,24 +9191,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-39503",
-      "type": "plugin",
-      "slug": "easy-digital-downloads",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.5",
-      "affected_op": "le",
-      "fixed_version": "3.6.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-15",
-      "title": "WordPress Easy Digital Downloads plugin <= 3.6.5 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Easy Digital Downloads <= 3.6.5 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-57705",
       "type": "plugin",
       "slug": "event-tickets",
@@ -9440,24 +9422,6 @@
       "published": "2026-06-25",
       "title": "WordPress MainWP Child plugin <= 6.1.1 - Broken Access Control vulnerability",
       "description": "Unauthenticated Broken Access Control in MainWP Child <= 6.1.1 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-2892",
-      "type": "plugin",
-      "slug": "otter-blocks",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.4",
-      "affected_op": "le",
-      "fixed_version": "3.1.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-04-30",
-      "title": "Otter Blocks <= 3.1.4 - Improper Authorization to Unauthenticated Purchase Verification Bypass via Forged Cookie",
-      "description": "The Otter Blocks plugin for WordPress is vulnerable to Purchase Verification Bypass in all versions up to, and including, 3.1.4. This is due to the 'get_customer_data' method relying on an unsigned 'o_stripe_data' cookie to determine Stripe product ownership for unauthenticated users. The 'check_purchase' method trusts this cookie data without performing server-side verification against the Stripe API for one-time 'payment' mode purchases. This makes it possible for unauthenticated attackers to bypass Stripe purchase-gated content visibility conditions by forging the 'o_stripe_data' cookie with a target product ID, which is publicly exposed in the checkout block's HTML source.",
       "state": "testing"
     },
     {
@@ -10718,24 +10682,6 @@
       "published": "2026-06-16",
       "title": "WordPress SEO Plugin by Squirrly SEO plugin <= 12.4.16 - Broken Access Control vulnerability",
       "description": "Unauthenticated Broken Access Control in SEO Plugin by Squirrly SEO <= 12.4.16 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-8679",
-      "type": "plugin",
-      "slug": "audioigniter",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.0.2",
-      "affected_op": "le",
-      "fixed_version": "2.0.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-05-22",
-      "title": "AudioIgniter Music Player <= 2.0.2 - Unauthenticated Insecure Direct Object Reference to 'audioigniter_playlist_id' Parameter",
-      "description": "The AudioIgniter plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 2.0.2. This is due to the handle_playlist_endpoint() function (hooked to template_redirect) accepting a user-controlled playlist ID via the audioigniter_playlist_id query var or the /audioigniter/playlist/{id}/ rewrite rule and returning playlist track data without performing any authentication, capability, or post_status check \u2014 only the post_type is validated. This makes it possible for unauthenticated attackers to view track metadata (titles, artists, audio URLs, buy links, download URLs, and cover images) of any playlist on the site, including those in draft, private, pending, or trash status.",
       "state": "testing"
     },
     {
@@ -32599,6 +32545,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-39503",
+      "type": "plugin",
+      "slug": "easy-digital-downloads",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.5",
+      "affected_op": "le",
+      "fixed_version": "3.6.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-15",
+      "title": "WordPress Easy Digital Downloads plugin <= 3.6.5 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Easy Digital Downloads <= 3.6.5 versions.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix in 3.6.6 mainly adds checks that a Stripe payment amount matches the order total. That flaw needs a live Stripe account and cannot be shown on this test site. A WAF also could not tell such a request from a normal checkout.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-42638",
       "type": "plugin",
       "slug": "easy-digital-downloads",
@@ -32617,6 +32584,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is a missing security-token (nonce) check in the Square payment step of checkout, so a forged checkout request could be accepted. A WAF cannot tell whether a token is valid, and the forged request looks the same as a normal Square checkout, so no safe rule exists. Update to 3.7.1.1.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-2892",
+      "type": "plugin",
+      "slug": "otter-blocks",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.4",
+      "affected_op": "le",
+      "fixed_version": "3.1.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-04-30",
+      "title": "Otter Blocks <= 3.1.4 - Improper Authorization to Unauthenticated Purchase Verification Bypass via Forged Cookie",
+      "description": "The Otter Blocks plugin for WordPress is vulnerable to Purchase Verification Bypass in all versions up to, and including, 3.1.4. This is due to the 'get_customer_data' method relying on an unsigned 'o_stripe_data' cookie to determine Stripe product ownership for unauthenticated users. The 'check_purchase' method trusts this cookie data without performing server-side verification against the Stripe API for one-time 'payment' mode purchases. This makes it possible for unauthenticated attackers to bypass Stripe purchase-gated content visibility conditions by forging the 'o_stripe_data' cookie with a target product ID, which is publicly exposed in the checkout block's HTML source.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin trusts an unsigned cookie to decide whether a visitor bought a Stripe product, so anyone can forge it. A WAF cannot tell a forged cookie from the genuine one the plugin itself sets after a real purchase.",
       "tested": "2026-12-23"
     },
     {
@@ -32722,6 +32710,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "Forminator accepts a saved-draft ID from the public form submission without checking that it belongs to the visitor, so anyone who knows another person's draft ID can delete or overwrite that draft. A WAF cannot stop this, because the malicious request is the same form submission, with the same fields and a valid public nonce, that legitimate visitors send when they resume a draft. Only the plugin can check who owns the draft, so the fix is to update to 1.58.0.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-8679",
+      "type": "plugin",
+      "slug": "audioigniter",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.0.2",
+      "affected_op": "le",
+      "fixed_version": "2.0.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-05-22",
+      "title": "AudioIgniter Music Player <= 2.0.2 - Unauthenticated Insecure Direct Object Reference to 'audioigniter_playlist_id' Parameter",
+      "description": "The AudioIgniter plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 2.0.2. This is due to the handle_playlist_endpoint() function (hooked to template_redirect) accepting a user-controlled playlist ID via the audioigniter_playlist_id query var or the /audioigniter/playlist/{id}/ rewrite rule and returning playlist track data without performing any authentication, capability, or post_status check \u2014 only the post_type is validated. This makes it possible for unauthenticated attackers to view track metadata (titles, artists, audio URLs, buy links, download URLs, and cover images) of any playlist on the site, including those in draft, private, pending, or trash status.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin returns a playlist's track data to anyone who asks for its ID, even when the playlist is a draft, private or trashed. A WAF cannot block this, because the attack request is identical to the one every visitor's player sends for a published playlist. Only the playlist's status differs, and the WAF cannot see that.",
       "tested": "2026-12-23"
     },
     {
