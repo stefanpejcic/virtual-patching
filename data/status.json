@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T13:22:07Z",
-  "last_checked": "2026-12-23T13:22:07Z",
+  "generated": "2026-12-23T13:32:09Z",
+  "last_checked": "2026-12-23T13:32:09Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -9854,24 +9854,6 @@
       "published": "2026-04-17",
       "title": "Unlimited Elements For Elementor <= 2.0.6 - Authenticated (Contributor+) Arbitrary File Read via Path Traversal in Repeater JSON/CSV URL with Path Traversal",
       "description": "The Unlimited Elements for Elementor plugin for WordPress is vulnerable to Arbitrary File Read via the Repeater JSON/CSV URL parameter in versions up to, and including, 2.0.6. This is due to insufficient path traversal sanitization in the URLtoRelative() and urlToPath() functions, combined with the ability to enable debug output in widget settings. The URLtoRelative() function only performs a simple string replacement to remove the site's base URL without sanitizing path traversal sequences (../), and the cleanPath() function only normalizes directory separators without removing traversal components. This allows an attacker to provide a URL like http://site.com/../../../../etc/passwd which, after URLtoRelative() strips the domain, results in /../../../../etc/passwd being concatenated with the base path and ultimately resolved to /etc/passwd. This makes it possible for authenticated attackers with Author-level access and above to read arbitrary local files from the WordPress host, including sensitive files such as wp-config.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-59530",
-      "type": "plugin",
-      "slug": "woo-stripe-payment",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.7",
-      "affected_op": "le",
-      "fixed_version": "4.0.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-27",
-      "title": "WordPress Stripe For WooCommerce plugin <= 4.0.7 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Stripe For WooCommerce <= 4.0.7 versions.",
       "state": "testing"
     },
     {
@@ -27353,24 +27335,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-12654",
-      "type": "plugin",
-      "slug": "woo-stripe-payment",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.7",
-      "affected_op": "le",
-      "fixed_version": "4.0.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-24",
-      "title": "Payment Plugins for Stripe WooCommerce <= 4.0.7 - Missing Authorization to Unauthenticated Arbitrary Order Status Modification via Empty Webhook Secret",
-      "description": "The Payment Plugins for Stripe WooCommerce plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 4.0.7. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to mark arbitrary pending asynchronous WooCommerce orders as paid by forging a charge.pending event with attacker-controlled metadata.order_id, metadata.gateway_id, and a charge object carrying status=succeeded and captured=true, triggering payment_complete() and downstream fulfillment flows with an attacker-supplied transaction ID. Exploitation requires the merchant to have left the webhook_secret_test or webhook_secret_live option blank, which is the plugin's default state until a Stripe-issued whsec_ value is manually configured; once a non-empty secret is set, the signature verification cannot be bypassed.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-131704",
       "type": "plugin",
       "slug": "wordpress-popup",
@@ -32677,6 +32641,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-59530",
+      "type": "plugin",
+      "slug": "woo-stripe-payment",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.7",
+      "affected_op": "le",
+      "fixed_version": "4.0.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-27",
+      "title": "WordPress Stripe For WooCommerce plugin <= 4.0.7 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Stripe For WooCommerce <= 4.0.7 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin accepted Stripe webhook notifications without checking a signature when no webhook secret had been configured, so anyone could send fake payment events. A forged event is byte-for-byte the same kind of request that Stripe itself sends to the same public endpoint, so a WAF cannot tell them apart.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-65459",
       "type": "plugin",
       "slug": "forminator",
@@ -34858,6 +34843,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The advisory gives no usable detail, and I could not get script code to appear in any page of the vulnerable Polylang 3.9.1, so I could not write a rule for it.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-12654",
+      "type": "plugin",
+      "slug": "woo-stripe-payment",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.7",
+      "affected_op": "le",
+      "fixed_version": "4.0.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-24",
+      "title": "Payment Plugins for Stripe WooCommerce <= 4.0.7 - Missing Authorization to Unauthenticated Arbitrary Order Status Modification via Empty Webhook Secret",
+      "description": "The Payment Plugins for Stripe WooCommerce plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 4.0.7. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to mark arbitrary pending asynchronous WooCommerce orders as paid by forging a charge.pending event with attacker-controlled metadata.order_id, metadata.gateway_id, and a charge object carrying status=succeeded and captured=true, triggering payment_complete() and downstream fulfillment flows with an attacker-supplied transaction ID. Exploitation requires the merchant to have left the webhook_secret_test or webhook_secret_live option blank, which is the plugin's default state until a Stripe-issued whsec_ value is manually configured; once a non-empty secret is set, the signature verification cannot be bypassed.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "When no webhook secret was configured, the plugin accepted unsigned Stripe webhook events, letting anyone mark pending orders as paid. A forged event looks exactly like a genuine Stripe notification to the same public endpoint, so a WAF cannot separate them without also blocking real Stripe traffic.",
       "tested": "2026-12-23"
     },
     {
