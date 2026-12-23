@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T12:22:55Z",
-  "last_checked": "2026-12-23T12:22:55Z",
+  "generated": "2026-12-23T12:38:00Z",
+  "last_checked": "2026-12-23T12:38:00Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -252,6 +252,27 @@
       "description": "The Website Builder by SeedProd \u2014 Theme Builder, Landing Page Builder, Coming Soon Page, Maintenance Mode plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the seedprod_lite_new_lpage function in all versions up to, and including, 6.15.21. This makes it possible for unauthenticated attackers to change the contents of coming-soon, maintenance pages, login and 404 pages set up with the plugin. Version 6.15.22 addresses this issue but introduces a bug affecting admin pages. We suggest upgrading to 6.15.23.",
       "state": "published",
       "id": "41000460",
+      "mode": "deny",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-109447",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "privesc",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.3",
+      "affected_op": "le",
+      "fixed_version": "4.0.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-16",
+      "title": "User Profile Builder <= 4.0.3 - Unauthenticated Privilege Escalation to 'role' Parameter via Legacy Meta-Name Collision on [wppb-register]",
+      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 4.0.3 via the `role` parameter handled by the `wppb_add_meta_to_user_on_activation()` function. The vulnerability exists because the activation handler passes the attacker-supplied role value directly to `WP_User::set_role()` with no allow-list validation, and the 4.0.3 reserved-name check exempts pre-existing form fields from the block, allowing a legacy field with meta-name `role` to persist and bridge attacker-controlled request input into the serialized signup record stored in `wp_signups`. This makes it possible for unauthenticated attackers to gain a fully activated WordPress administrator account by submitting `role=administrator` through the public `[wppb-register]` shortcode form and subsequently clicking the confirmation activation link. Exploitation requires the site to have a legacy form field with meta-name `role` carried over from before the 4.0.3 upgrade, email confirmation enabled, and open user registration \u2014 all stable site-state conditions once established.",
+      "state": "published",
+      "id": "41000470",
       "mode": "deny",
       "tested": "2026-12-23"
     },
@@ -1283,6 +1304,31 @@
         "941110"
       ],
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-100186",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.3",
+      "affected_op": "le",
+      "fixed_version": "4.0.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-16",
+      "title": "User Profile Builder <= 4.0.3 - Unauthenticated Stored Cross-Site Scripting via First Name Field",
+      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via First Name Field in all versions up to, and including, 4.0.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable when the Email Confirmation feature is enabled in Profile Builder.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-23"
     },
     {
       "cve": "CVE-2026-139941",
@@ -8200,24 +8246,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-109447",
-      "type": "plugin",
-      "slug": "profile-builder",
-      "class": "privesc",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.3",
-      "affected_op": "le",
-      "fixed_version": "4.0.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-16",
-      "title": "User Profile Builder <= 4.0.3 - Unauthenticated Privilege Escalation to 'role' Parameter via Legacy Meta-Name Collision on [wppb-register]",
-      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 4.0.3 via the `role` parameter handled by the `wppb_add_meta_to_user_on_activation()` function. The vulnerability exists because the activation handler passes the attacker-supplied role value directly to `WP_User::set_role()` with no allow-list validation, and the 4.0.3 reserved-name check exempts pre-existing form fields from the block, allowing a legacy field with meta-name `role` to persist and bridge attacker-controlled request input into the serialized signup record stored in `wp_signups`. This makes it possible for unauthenticated attackers to gain a fully activated WordPress administrator account by submitting `role=administrator` through the public `[wppb-register]` shortcode form and subsequently clicking the confirmation activation link. Exploitation requires the site to have a legacy form field with meta-name `role` carried over from before the 4.0.3 upgrade, email confirmation enabled, and open user registration \u2014 all stable site-state conditions once established.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-1779",
       "type": "plugin",
       "slug": "user-registration",
@@ -10411,24 +10439,6 @@
       "published": "2026-10-09",
       "title": "WordPress Forminator plugin <= 1.57.2 - Payment Bypass vulnerability",
       "description": "Authentication Bypass by Spoofing vulnerability in WPMU DEV Forminator forminator allows Identity Spoofing.This issue affects Forminator: from n/a through 1.57.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-97638",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.3.1",
-      "affected_op": "le",
-      "fixed_version": "1.58.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-30",
-      "title": "Forminator Forms <= 1.57.3.1 - Insecure Direct Object Reference to Unauthenticated Arbitrary Draft Deletion and Takeover via 'previous_draft_id' Parameter",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 1.57.3.1 via the 'previous_draft_id' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to delete arbitrary saved drafts belonging to other users and take over those draft identifiers by overwriting them with attacker-controlled form submissions. This requires the attacker to have obtained a victim's draft_id, which may be harvested from a shared \"continue later\" link; the nominally present nonce check is effectively bypassed because the nonce is publicly obtainable by any unauthenticated visitor loading a form page.",
       "state": "testing"
     },
     {
@@ -14137,24 +14147,6 @@
       "published": "2026-10-01",
       "title": "Forminator Forms <= 1.57.2 - Unauthenticated Stored Cross-Site Scripting via 'postdata-1[post-custom]' Parameter",
       "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'postdata-1[post-custom]' Parameter in all versions up to, and including, 1.57.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The required form submission nonce is freely obtainable by unauthenticated users via the publicly accessible wp_ajax_nopriv_forminator_get_nonce endpoint, making the full attack chain exploitable without any authentication or prior account.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-100186",
-      "type": "plugin",
-      "slug": "profile-builder",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.3",
-      "affected_op": "le",
-      "fixed_version": "4.0.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-16",
-      "title": "User Profile Builder <= 4.0.3 - Unauthenticated Stored Cross-Site Scripting via First Name Field",
-      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via First Name Field in all versions up to, and including, 4.0.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable when the Email Confirmation feature is enabled in Profile Builder.",
       "state": "testing"
     },
     {
@@ -18403,24 +18395,6 @@
       "published": "2026-09-30",
       "title": "WordPress Ultimate Maps by Supsystic plugin <= 1.5.5 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in Ultimate Maps by Supsystic <= 1.5.5 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-115807",
-      "type": "plugin",
-      "slug": "profile-builder",
-      "class": "privesc",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.0.3",
-      "affected_op": "le",
-      "fixed_version": "4.0.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-24",
-      "title": "User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor <= 4.0.3 - Authenticated (Author+) Limited Privilege Escalation via Gutenberg Block 'Assigned Role' Attribute",
-      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Limited Privilege Escalation in all versions up to, and including, 4.0.3. This is due to the Gutenberg Register block passing the attacker-controlled Assigned Role attribute directly into the `[wppb-register]` shortcode without server-side authorization. The role guard in the form builder only downgrades roles that carry the manage_options or remove_users capability, leaving the Editor role and other privileged non-Administrator roles completely unrestricted. This makes it possible for authenticated attackers with Author-level access and above to create new WordPress accounts bearing the Editor role (or any other role that lacks the two guarded capabilities).",
       "state": "testing"
     },
     {
@@ -32757,6 +32731,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-97638",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.3.1",
+      "affected_op": "le",
+      "fixed_version": "1.58.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-30",
+      "title": "Forminator Forms <= 1.57.3.1 - Insecure Direct Object Reference to Unauthenticated Arbitrary Draft Deletion and Takeover via 'previous_draft_id' Parameter",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 1.57.3.1 via the 'previous_draft_id' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to delete arbitrary saved drafts belonging to other users and take over those draft identifiers by overwriting them with attacker-controlled form submissions. This requires the attacker to have obtained a victim's draft_id, which may be harvested from a shared \"continue later\" link; the nominally present nonce check is effectively bypassed because the nonce is publicly obtainable by any unauthenticated visitor loading a form page.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Forminator accepts a saved-draft ID from the public form submission without checking that it belongs to the visitor, so anyone who knows another person's draft ID can delete or overwrite that draft. A WAF cannot stop this, because the malicious request is the same form submission, with the same fields and a valid public nonce, that legitimate visitors send when they resume a draft. Only the plugin can check who owns the draft, so the fix is to update to 1.58.0.",
+      "tested": "2026-12-23"
+    },
+    {
       "cve": "CVE-2026-132624",
       "type": "plugin",
       "slug": "so-widgets-bundle",
@@ -33636,6 +33631,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The flaw is stored cross-site scripting in how Forminator shows submitted values in the admin entries pages. The fix swaps one HTML filter for a stricter one, and I could not find a payload that works against the older filter in this test setup.",
+      "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-115807",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "privesc",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.0.3",
+      "affected_op": "le",
+      "fixed_version": "4.0.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-24",
+      "title": "User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor <= 4.0.3 - Authenticated (Author+) Limited Privilege Escalation via Gutenberg Block 'Assigned Role' Attribute",
+      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Limited Privilege Escalation in all versions up to, and including, 4.0.3. This is due to the Gutenberg Register block passing the attacker-controlled Assigned Role attribute directly into the `[wppb-register]` shortcode without server-side authorization. The role guard in the form builder only downgrades roles that carry the manage_options or remove_users capability, leaving the Editor role and other privileged non-Administrator roles completely unrestricted. This makes it possible for authenticated attackers with Author-level access and above to create new WordPress accounts bearing the Editor role (or any other role that lacks the two guarded capabilities).",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "An Author-level user can save a page containing a registration block with a privileged role such as Editor, and visitors who register through that page then receive that role. The saving request looks the same as the one an administrator legitimately sends, and a firewall cannot tell which WordPress role is making it, so it cannot be separated from normal use.",
       "tested": "2026-12-23"
     },
     {
