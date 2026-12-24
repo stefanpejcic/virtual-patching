@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T21:21:13Z",
-  "last_checked": "2026-12-24T21:21:13Z",
+  "generated": "2026-12-24T21:29:14Z",
+  "last_checked": "2026-12-24T21:29:14Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -863,6 +863,27 @@
       "id": "41000540",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2025-47636",
+      "type": "plugin",
+      "slug": "list-category-posts",
+      "class": "lfi",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "0.91.0",
+      "affected_op": "le",
+      "fixed_version": "0.92.0",
+      "first_seen": "2026-12-07",
+      "published": "2025-05-07",
+      "title": "WordPress List category posts plugin <= 0.91.0 - Local File Inclusion Vulnerability",
+      "description": "Path Traversal: '.../...//' vulnerability in Fernando Briano List category posts list-category-posts allows PHP Local File Inclusion.This issue affects List category posts: from n/a through <= 0.91.0.",
+      "state": "published",
+      "id": "41001220",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-8073",
@@ -3462,6 +3483,28 @@
         "941390"
       ],
       "tested": "2026-12-19"
+    },
+    {
+      "cve": "CVE-2025-10163",
+      "type": "plugin",
+      "slug": "list-category-posts",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "0.91.0",
+      "affected_op": "le",
+      "fixed_version": "0.92.0",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-11",
+      "title": "List Category Posts <= 0.91.0 - Authenticated (Contributor+) SQL Injection via Plugin's Shortcode",
+      "description": "The List category posts plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018starting_with\u2019 parameter of the catlist shortcode in all versions up to, and including, 0.91.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-76567",
@@ -10714,24 +10757,6 @@
       "published": "2024-09-26",
       "title": "Advanced File Manager <= 5.2.8 - Authenticated (Subscriber+) Arbitrary File Upload",
       "description": "The Advanced File Manager plugin for WordPress is vulnerable to arbitrary file uploads via the 'class_fma_connector.php' file in all versions up to, and including, 5.2.8. This makes it possible for authenticated attackers, with Subscriber-level access and above, and granted permissions by an Administrator, to upload a new .htaccess file allowing them to subsequently upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-47636",
-      "type": "plugin",
-      "slug": "list-category-posts",
-      "class": "lfi",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "0.91.0",
-      "affected_op": "le",
-      "fixed_version": "0.92.0",
-      "first_seen": "2026-12-07",
-      "published": "2025-05-07",
-      "title": "WordPress List category posts plugin <= 0.91.0 - Local File Inclusion Vulnerability",
-      "description": "Path Traversal: '.../...//' vulnerability in Fernando Briano List category posts list-category-posts allows PHP Local File Inclusion.This issue affects List category posts: from n/a through <= 0.91.0.",
       "state": "testing"
     },
     {
@@ -21010,24 +21035,6 @@
       "published": "2024-05-03",
       "title": "WordPress RomethemeKit For Elementor plugin <= 1.4.1 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Rometheme RomethemeKit For Elementor.This issue affects RomethemeKit For Elementor: from n/a through 1.4.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-10163",
-      "type": "plugin",
-      "slug": "list-category-posts",
-      "class": "sqli",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "0.91.0",
-      "affected_op": "le",
-      "fixed_version": "0.92.0",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-11",
-      "title": "List Category Posts <= 0.91.0 - Authenticated (Contributor+) SQL Injection via Plugin's Shortcode",
-      "description": "The List category posts plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018starting_with\u2019 parameter of the catlist shortcode in all versions up to, and including, 0.91.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
       "state": "testing"
     },
     {
