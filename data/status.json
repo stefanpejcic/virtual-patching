@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T13:06:13Z",
-  "last_checked": "2026-12-24T13:06:13Z",
+  "generated": "2026-12-24T13:43:16Z",
+  "last_checked": "2026-12-24T13:43:16Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -907,6 +907,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-32553",
+      "type": "plugin",
+      "slug": "suretriggers",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.1.35",
+      "affected_op": "le",
+      "fixed_version": "1.1.36",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-18",
+      "title": "WordPress OttoKit plugin <= 1.1.35 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Unauthenticated Server Side Request Forgery (SSRF) in OttoKit <= 1.1.35 versions.",
+      "state": "published",
+      "id": "41001060",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-120676",
       "type": "plugin",
       "slug": "forminator",
@@ -945,6 +966,27 @@
       "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Forged Upload Record via Select Field in all versions up to, and including, 1.56.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit is possible because Forminator_Core::sanitize_array() skips all filtering for keys prefixed with 'select-', and set_field_data() treats a submitted 'return' member as a trusted internal flag \u2014 allowing an unauthenticated attacker to forge and persist a complete upload field record with an arbitrary file_url value without any sanitization or validation.",
       "state": "published",
       "id": "41000910",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-11395",
+      "type": "plugin",
+      "slug": "cf7-to-zapier",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.0.0",
+      "affected_op": "le",
+      "fixed_version": "5.0.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-18",
+      "title": "CF7 to Webhook <= 5.0.0 - Unauthenticated Server-Side Request Forgery via CF7 Field Placeholder in Webhook URL Host",
+      "description": "The CF7 to Webhook plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 5.0.0 via the pull_the_trigger. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services. Exploitation requires that the admin-configured webhook URL contains a Contact Form 7 field placeholder in the host segment of the URL, and that the affected form is publicly accessible.",
+      "state": "published",
+      "id": "41001070",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -13254,24 +13296,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-129029",
-      "type": "plugin",
-      "slug": "suretriggers",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.1.42",
-      "affected_op": "le",
-      "fixed_version": "1.1.43",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-20",
-      "title": "WordPress OttoKit plugin <= 1.1.42 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in Brainstorm Force OttoKit suretriggers allows Server Side Request Forgery.This issue affects OttoKit: from n/a through 1.1.42.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-133411",
       "type": "plugin",
       "slug": "supportcandy",
@@ -13305,24 +13329,6 @@
       "published": "2026-09-05",
       "title": "SureForms <= 2.12.2 - Unauthenticated Stored Cross-Site Scripting via Text Field Entity-Encoded Payload",
       "description": "The SureForms \u2013 Contact Form Builder, AI Forms, Payment Form, Survey & Quiz plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Text Field Entity-Encoded Payload in all versions up to, and including, 2.12.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-32553",
-      "type": "plugin",
-      "slug": "suretriggers",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.1.35",
-      "affected_op": "le",
-      "fixed_version": "1.1.36",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-18",
-      "title": "WordPress OttoKit plugin <= 1.1.35 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Unauthenticated Server Side Request Forgery (SSRF) in OttoKit <= 1.1.35 versions.",
       "state": "testing"
     },
     {
@@ -14781,24 +14787,6 @@
       "published": "2026-10-03",
       "title": "SEOPress <= 10.2 - Unauthenticated Stored Cross-Site Scripting via Author Display Name",
       "description": "The SEOPress \u2013 AI SEO Plugin & On-site SEO plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Author Display Name in all versions up to, and including, 10.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the 'Track Authors' custom dimension to be configured in the plugin's Google Analytics 4 or Matomo settings, and the attacker must be able to publish public singular content (e.g., via bbPress forum topics) so that the injected display name is rendered in the tracking script.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-11395",
-      "type": "plugin",
-      "slug": "cf7-to-zapier",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.0.0",
-      "affected_op": "le",
-      "fixed_version": "5.0.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-18",
-      "title": "CF7 to Webhook <= 5.0.0 - Unauthenticated Server-Side Request Forgery via CF7 Field Placeholder in Webhook URL Host",
-      "description": "The CF7 to Webhook plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 5.0.0 via the pull_the_trigger. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services. Exploitation requires that the admin-configured webhook URL contains a Contact Form 7 field placeholder in the host segment of the URL, and that the affected form is publicly accessible.",
       "state": "testing"
     },
     {
@@ -32283,6 +32271,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-129029",
+      "type": "plugin",
+      "slug": "suretriggers",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.1.42",
+      "affected_op": "le",
+      "fixed_version": "1.1.43",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-20",
+      "title": "WordPress OttoKit plugin <= 1.1.42 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in Brainstorm Force OttoKit suretriggers allows Server Side Request Forgery.This issue affects OttoKit: from n/a through 1.1.42.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The 1.1.43 update contains no server-side change that fixes a request-forwarding flaw, and testing the plugin's outbound-request paths showed no flaw reachable without the site's secret key.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-119632",
