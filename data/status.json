@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T11:18:42Z",
-  "last_checked": "2026-12-24T11:18:42Z",
+  "generated": "2026-12-24T11:39:57Z",
+  "last_checked": "2026-12-24T11:39:57Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -2305,6 +2305,50 @@
         "942160"
       ],
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2025-13065",
+      "type": "plugin",
+      "slug": "astra-sites",
+      "class": "upload",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.4.41",
+      "affected_op": "le",
+      "fixed_version": "4.4.42",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-06",
+      "title": "Starter Templates <= 4.4.41 - Authenticated (Author+) Arbitrary File Upload via WXR Upload Bypass",
+      "description": "The Starter Templates plugin for WordPress is vulnerable to arbitrary file upload in all versions up to, and including, 4.4.41. This is due to insufficient file type validation detecting WXR files, allowing double extension files to bypass sanitization while being accepted as a valid WXR file. This makes it possible for authenticated attackers, with author-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933110"
+      ],
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-74012",
+      "type": "plugin",
+      "slug": "simple-tags",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.51.0",
+      "affected_op": "le",
+      "fixed_version": "3.52.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-18",
+      "title": "WordPress TaxoPress plugin <= 3.51.0 - PHP Object Injection vulnerability",
+      "description": "Deserialization of Untrusted Data vulnerability in TaxoPress allows Object Injection.\n\nThis issue affects TaxoPress: from n/a through 3.51.0.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933170"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-78175",
@@ -5768,24 +5812,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13065",
-      "type": "plugin",
-      "slug": "astra-sites",
-      "class": "upload",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.4.41",
-      "affected_op": "le",
-      "fixed_version": "4.4.42",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-06",
-      "title": "Starter Templates <= 4.4.41 - Authenticated (Author+) Arbitrary File Upload via WXR Upload Bypass",
-      "description": "The Starter Templates plugin for WordPress is vulnerable to arbitrary file upload in all versions up to, and including, 4.4.41. This is due to insufficient file type validation detecting WXR files, allowing double extension files to bypass sanitization while being accepted as a valid WXR file. This makes it possible for authenticated attackers, with author-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-7847",
       "type": "plugin",
       "slug": "ai-engine",
@@ -5819,24 +5845,6 @@
       "published": "2026-08-25",
       "title": "All-in-One WP Migration and Backup <= 7.109 - Unauthenticated Second-Order SQL Injection via Archive Restore to Remote Code Execution",
       "description": "The All-in-One WP Migration and Backup plugin for WordPress is vulnerable to SQL Injection via archive restore functionality in all versions up to, and including, 7.109 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. This can be leveraged to obtain the ai1wm_secret_key when a site administrator performs an archive restore and achieve remote code execution once able to leverage the ai1wm_secret_key value.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-6518",
-      "type": "plugin",
-      "slug": "cmp-coming-soon-maintenance",
-      "class": "upload",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.1.16",
-      "affected_op": "le",
-      "fixed_version": "4.1.17",
-      "first_seen": "2026-12-07",
-      "published": "2026-04-18",
-      "title": "CMP \u2013 Coming Soon & Maintenance Plugin by NiteoThemes <= 4.1.16 - Missing Authorization to Authenticated (Administrator+) Arbitrary File Upload and Remote Code Execution",
-      "description": "The CMP \u2013 Coming Soon & Maintenance Plugin by NiteoThemes plugin for WordPress is vulnerable to arbitrary file upload and remote code execution in all versions up to, and including, 4.1.16 via the `cmp_theme_update_install` AJAX action. This is due to the function only checking for the `publish_pages` capability (available to Editors and above) instead of `manage_options` (Administrators only), combined with a lack of proper validation on the user-supplied file URL and no verification of the downloaded file's content before extraction. This makes it possible for authenticated attackers, with Administrator-level access and above, to force the server to download and extract a malicious ZIP file from a remote attacker-controlled URL into a web-accessible directory (`wp-content/plugins/cmp-premium-themes/`), resulting in remote code execution. Due to the lack of a nonce for Editors, they are unable to exploit this vulnerability.",
       "state": "testing"
     },
     {
@@ -6200,24 +6208,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-39478",
-      "type": "plugin",
-      "slug": "gotmls",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.23.87",
-      "affected_op": "le",
-      "fixed_version": "4.23.88",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-15",
-      "title": "WordPress Anti-Malware Security and Brute-Force Firewall plugin <= 4.23.87 - PHP Object Injection vulnerability",
-      "description": "Contributor PHP Object Injection in Anti-Malware Security and Brute-Force Firewall <= 4.23.87 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-7641",
       "type": "plugin",
       "slug": "import-users-from-csv-with-meta",
@@ -6575,24 +6565,6 @@
       "published": "2026-03-03",
       "title": "Page Builder by SiteOrigin <= 2.33.5 - Authenticated (Contributor+) Local File Inclusion",
       "description": "The Page Builder by SiteOrigin plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 2.33.5 via the locate_template() function. This makes it possible for authenticated attackers, with Contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-74012",
-      "type": "plugin",
-      "slug": "simple-tags",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.51.0",
-      "affected_op": "le",
-      "fixed_version": "3.52.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-18",
-      "title": "WordPress TaxoPress plugin <= 3.51.0 - PHP Object Injection vulnerability",
-      "description": "Deserialization of Untrusted Data vulnerability in TaxoPress allows Object Injection.\n\nThis issue affects TaxoPress: from n/a through 3.51.0.",
       "state": "testing"
     },
     {
@@ -31388,6 +31360,48 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw is a PHP object-injection bug in All-in-One WP Migration's backup-import routine: when the plugin rebuilds your database from a \".wpress\" backup it mis-parses crafted serialized values while rewriting table prefixes, which an attacker can abuse to inject PHP objects. The malicious data lives inside the compressed backup archive that an administrator uploads and imports, so from the outside the request looks exactly like a normal, legitimate migration. A WAF cannot open the archive to inspect the serialized payload hidden inside it, and it has no safe way to tell a poisoned b",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-6518",
+      "type": "plugin",
+      "slug": "cmp-coming-soon-maintenance",
+      "class": "upload",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.1.16",
+      "affected_op": "le",
+      "fixed_version": "4.1.17",
+      "first_seen": "2026-12-07",
+      "published": "2026-04-18",
+      "title": "CMP \u2013 Coming Soon & Maintenance Plugin by NiteoThemes <= 4.1.16 - Missing Authorization to Authenticated (Administrator+) Arbitrary File Upload and Remote Code Execution",
+      "description": "The CMP \u2013 Coming Soon & Maintenance Plugin by NiteoThemes plugin for WordPress is vulnerable to arbitrary file upload and remote code execution in all versions up to, and including, 4.1.16 via the `cmp_theme_update_install` AJAX action. This is due to the function only checking for the `publish_pages` capability (available to Editors and above) instead of `manage_options` (Administrators only), combined with a lack of proper validation on the user-supplied file URL and no verification of the downloaded file's content before extraction. This makes it possible for authenticated attackers, with Administrator-level access and above, to force the server to download and extract a malicious ZIP file from a remote attacker-controlled URL into a web-accessible directory (`wp-content/plugins/cmp-premium-themes/`), resulting in remote code execution. Due to the lack of a nonce for Editors, they are unable to exploit this vulnerability.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "cannot-reproduce",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-39478",
+      "type": "plugin",
+      "slug": "gotmls",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.23.87",
+      "affected_op": "le",
+      "fixed_version": "4.23.88",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-15",
+      "title": "WordPress Anti-Malware Security and Brute-Force Firewall plugin <= 4.23.87 - PHP Object Injection vulnerability",
+      "description": "Contributor PHP Object Injection in Anti-Malware Security and Brute-Force Firewall <= 4.23.87 versions.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix only hardens a helper that filters serialized data (a \"+\" in the object length slipped past it). Every place in the plugin that passes request data to it needs an administrator, and I found no route a contributor can use.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-119633",
