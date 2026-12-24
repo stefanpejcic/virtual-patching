@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T20:33:16Z",
-  "last_checked": "2026-12-24T20:33:16Z",
+  "generated": "2026-12-24T20:48:45Z",
+  "last_checked": "2026-12-24T20:48:45Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -653,6 +653,27 @@
       "id": "41000460",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-0867",
+      "type": "plugin",
+      "slug": "email-log",
+      "class": "rce",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.4.8",
+      "affected_op": "le",
+      "fixed_version": "2.4.9",
+      "first_seen": "2026-12-07",
+      "published": "2024-05-24",
+      "title": "Email Log <= 2.4.8 - Unauthenticated Hook Injection",
+      "description": "The Email Log plugin for WordPress is vulnerable to Unauthenticated Hook Injection in all versions up to, and including, 2.4.8 via the check_nonce function. This makes it possible for unauthenticated attackers to execute actions with hooks in WordPress under certain circumstances. The action the attacker wishes to execute needs to have a nonce check, and the nonce needs to be known to the attacker. Furthermore, the absence of a capability check is a requirement.",
+      "state": "published",
+      "id": "41001190",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2024-7626",
@@ -8720,24 +8741,6 @@
       "published": "2023-10-20",
       "title": "Essential Blocks <= 4.2.0 - Unauthenticated PHP Object Injection via products",
       "description": "The Essential Blocks plugin for WordPress is vulnerable to PHP Object Injection in versions up to, and including, 4.2.0 via deserialization of untrusted input in the get_products function. This allows unauthenticated attackers to inject a PHP Object. No POP chain is present in the vulnerable plugin. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-0867",
-      "type": "plugin",
-      "slug": "email-log",
-      "class": "rce",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.4.8",
-      "affected_op": "le",
-      "fixed_version": "2.4.9",
-      "first_seen": "2026-12-07",
-      "published": "2024-05-24",
-      "title": "Email Log <= 2.4.8 - Unauthenticated Hook Injection",
-      "description": "The Email Log plugin for WordPress is vulnerable to Unauthenticated Hook Injection in all versions up to, and including, 2.4.8 via the check_nonce function. This makes it possible for unauthenticated attackers to execute actions with hooks in WordPress under certain circumstances. The action the attacker wishes to execute needs to have a nonce check, and the nonce needs to be known to the attacker. Furthermore, the absence of a capability check is a requirement.",
       "state": "testing"
     },
     {
