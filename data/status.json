@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T12:18:48Z",
-  "last_checked": "2026-12-24T12:18:48Z",
+  "generated": "2026-12-24T12:51:05Z",
+  "last_checked": "2026-12-24T12:51:05Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -382,6 +382,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2024-3018",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "5.9.13",
+      "affected_op": "le",
+      "fixed_version": "5.9.14",
+      "first_seen": "2026-12-07",
+      "published": "2024-03-30",
+      "title": "Essential Addons for Elementor <= 5.9.13 - Authenticated (Author+) PHP Object Injection via error_resetpassword",
+      "description": "The Essential Addons for Elementor plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 5.9.13 via deserialization of untrusted input from the 'error_resetpassword' attribute of the \"Login | Register Form\" widget (disabled by default). This makes it possible for authenticated attackers, with author-level access and above, to inject a PHP Object. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code.",
+      "state": "published",
+      "id": "41001030",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2025-11755",
       "type": "plugin",
       "slug": "delicious-recipes",
@@ -441,6 +462,27 @@
       "description": "The Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.0.276 via deserialization of untrusted input in the updateMeta REST API endpoint. This makes it possible forauthenticated attackers, with Contributor-level access and above, to inject a PHP Object. The additional presence of a POP chain allows attackers to achieve remote code execution by writing a webshell to the uploads directory.",
       "state": "published",
       "id": "41000990",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-10962",
+      "type": "plugin",
+      "slug": "wpvivid-backuprestore",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "0.9.107",
+      "affected_op": "le",
+      "fixed_version": "0.9.108",
+      "first_seen": "2026-12-07",
+      "published": "2024-11-14",
+      "title": "Migration, Backup, Staging \u2013 WPvivid <= 0.9.107 - Unauthenticated PHP Object Injection",
+      "description": "The Migration, Backup, Staging \u2013 WPvivid plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 0.9.107 via deserialization of untrusted input in the 'replace_row_data' and 'replace_serialize_data' functions. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code. An administrator must create a staging site to trigger the exploit.",
+      "state": "published",
+      "id": "41001020",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -2506,6 +2548,28 @@
         "930120"
       ],
       "tested": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-2471",
+      "type": "plugin",
+      "slug": "wp-mail-logging",
+      "class": "deserialization",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.15.0",
+      "affected_op": "le",
+      "fixed_version": "1.16.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-28",
+      "title": "WP Mail Logging <= 1.15.0 - Unauthenticated PHP Object Injection via Email Log Message Field",
+      "description": "The WP Mail Logging plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.15.0 via deserialization of untrusted input from the email log message field. This is due to the `BaseModel` class constructor calling `maybe_unserialize()` on all properties retrieved from the database without validation. This makes it possible for unauthenticated attackers to inject a PHP Object by submitting a double-serialized payload through any public-facing form that sends email (e.g., Contact Form 7). When the email is logged and subsequently viewed by an administrator, the malicious payload is deserialized into an arbitrary PHP object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933170"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2025-11691",
@@ -5804,24 +5868,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-6933",
-      "type": "plugin",
-      "slug": "better-search-replace",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.4.4",
-      "affected_op": "le",
-      "fixed_version": "1.4.5",
-      "first_seen": "2026-12-07",
-      "published": "2024-02-05",
-      "title": "Better Search Replace <= 1.4.4 - Unauthenticated PHP Object Injection",
-      "description": "The Better Search Replace plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.4 via deserialization of untrusted input. This makes it possible for unauthenticated attackers to inject a PHP Object. No POP chain is present in the vulnerable plugin. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-3849",
       "type": "plugin",
       "slug": "click-to-chat-for-whatsapp",
@@ -5981,24 +6027,6 @@
       "published": "2024-03-30",
       "title": "ElementsKit Elementor addons <= 3.0.6 - Authenticated (Contributor+) Local File Inclusion in render_raw",
       "description": "The ElementsKit Elementor addons plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.0.6 via the render_raw function. This makes it possible for authenticated attackers, with contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-3018",
-      "type": "plugin",
-      "slug": "essential-addons-for-elementor-lite",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "5.9.13",
-      "affected_op": "le",
-      "fixed_version": "5.9.14",
-      "first_seen": "2026-12-07",
-      "published": "2024-03-30",
-      "title": "Essential Addons for Elementor <= 5.9.13 - Authenticated (Author+) PHP Object Injection via error_resetpassword",
-      "description": "The Essential Addons for Elementor plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 5.9.13 via deserialization of untrusted input from the 'error_resetpassword' attribute of the \"Login | Register Form\" widget (disabled by default). This makes it possible for authenticated attackers, with author-level access and above, to inject a PHP Object. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code.",
       "state": "testing"
     },
     {
@@ -6758,24 +6786,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-10962",
-      "type": "plugin",
-      "slug": "wpvivid-backuprestore",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "0.9.107",
-      "affected_op": "le",
-      "fixed_version": "0.9.108",
-      "first_seen": "2026-12-07",
-      "published": "2024-11-14",
-      "title": "Migration, Backup, Staging \u2013 WPvivid <= 0.9.107 - Unauthenticated PHP Object Injection",
-      "description": "The Migration, Backup, Staging \u2013 WPvivid plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 0.9.107 via deserialization of untrusted input in the 'replace_row_data' and 'replace_serialize_data' functions. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code. An administrator must create a staging site to trigger the exploit.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-7717",
       "type": "plugin",
       "slug": "wp-events-manager",
@@ -6899,24 +6909,6 @@
       "published": "2026-10-16",
       "title": "WP Photo Album Plus <= 9.3.02.002 - Authenticated (Custom+) Command Injection via 'value' Parameter (crop item) in update-photo AJAX Action",
       "description": "The WP Photo Album Plus plugin for WordPress is vulnerable to authenticated Command Injection in all versions up to, and including, 9.3.02.002 via the `value` parameter of the `update-photo` AJAX action. This is due to insufficient shell escaping within the `wppa_image_magick_a()` function, where the attacker-controlled `value` parameter is concatenated raw \u2014 without `escapeshellarg()` \u2014 into an ImageMagick command string before being passed to `exec()`; further, `wppa_decode()` actively restores percent-encoded shell metacharacters (e.g., `%26`\u2192`&`, `%23`\u2192`#`) rather than stripping them, allowing crafted payloads to survive sanitization and break out of the ImageMagick argument context. This makes it possible for authenticated attackers holding the plugin-defined `wppa_upload` capability to execute arbitrary operating-system commands as the web-server user, achieving full remote code execution on the underlying server. Exploitation requires ImageMagick to be enabled on the server; the `wppa_upload` capability is a plugin-level privilege that site administrators may grant to lower-privileged WordPress roles via the plugin's Users settings, broadening the pool of potential attackers beyond administrators.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-6979",
-      "type": "plugin",
-      "slug": "customer-reviews-woocommerce",
-      "class": "upload",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "5.38.9",
-      "affected_op": "le",
-      "fixed_version": "5.43.1",
-      "first_seen": "2026-12-08",
-      "published": "2024-01-11",
-      "title": "Customer Reviews for WooCommerce <= 5.38.9 - Authenticated (Author+) Arbitrary File Upload",
-      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the ivole_import_upload_csv AJAX action in all versions up to, and including, 5.38.9. This makes it possible for authenticated attackers, with author-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
       "state": "testing"
     },
     {
@@ -8828,24 +8820,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-58592",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "deserialization",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.10.2",
-      "affected_op": "le",
-      "fixed_version": "2.10.3",
-      "first_seen": "2026-12-07",
-      "published": "2025-11-06",
-      "title": "WordPress TranslatePress Plugin <= 2.10.2 - Deserialization of untrusted data Vulnerability",
-      "description": "Deserialization of Untrusted Data vulnerability in Cozmoslabs TranslatePress translatepress-multilingual allows Object Injection.This issue affects TranslatePress: from n/a through <= 2.10.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-119071",
       "type": "plugin",
       "slug": "w3-total-cache",
@@ -10517,24 +10491,6 @@
       "published": "2026-01-07",
       "title": "Yoco Payments <= 3.9.0 - Unauthenticated Arbitrary File Read",
       "description": "The Yoco Payments plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 3.9.0 via the file parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-2471",
-      "type": "plugin",
-      "slug": "wp-mail-logging",
-      "class": "deserialization",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.15.0",
-      "affected_op": "le",
-      "fixed_version": "1.16.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-28",
-      "title": "WP Mail Logging <= 1.15.0 - Unauthenticated PHP Object Injection via Email Log Message Field",
-      "description": "The WP Mail Logging plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.15.0 via deserialization of untrusted input from the email log message field. This is due to the `BaseModel` class constructor calling `maybe_unserialize()` on all properties retrieved from the database without validation. This makes it possible for unauthenticated attackers to inject a PHP Object by submitting a double-serialized payload through any public-facing form that sends email (e.g., Contact Form 7). When the email is logged and subsequently viewed by an administrator, the malicious payload is deserialized into an arbitrary PHP object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present.",
       "state": "testing"
     },
     {
@@ -31354,6 +31310,27 @@
       "tested": "2026-12-11"
     },
     {
+      "cve": "CVE-2023-6933",
+      "type": "plugin",
+      "slug": "better-search-replace",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.4.4",
+      "affected_op": "le",
+      "fixed_version": "1.4.5",
+      "first_seen": "2026-12-07",
+      "published": "2024-02-05",
+      "title": "Better Search Replace <= 1.4.4 - Unauthenticated PHP Object Injection",
+      "description": "The Better Search Replace plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.4 via deserialization of untrusted input. This makes it possible for unauthenticated attackers to inject a PHP Object. No POP chain is present in the vulnerable plugin. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin unserializes objects already stored in the database when a logged-in administrator runs a search/replace. The attacker's payload never travels in a request to this plugin, so a rule for this plugin has nothing to match. Generic web-application rules already block serialized PHP objects in ordinary public form fields.",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-6518",
       "type": "plugin",
       "slug": "cmp-coming-soon-maintenance",
@@ -31414,6 +31391,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw needs an administrator to run UpdraftPlus's database search and replace over a database that already holds a malicious serialized object. The request that triggers it is the same search-and-replace form an administrator normally submits, so a WAF cannot tell it from normal use.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2023-6979",
+      "type": "plugin",
+      "slug": "customer-reviews-woocommerce",
+      "class": "upload",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "5.38.9",
+      "affected_op": "le",
+      "fixed_version": "5.43.1",
+      "first_seen": "2026-12-08",
+      "published": "2024-01-11",
+      "title": "Customer Reviews for WooCommerce <= 5.38.9 - Authenticated (Author+) Arbitrary File Upload",
+      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the ivole_import_upload_csv AJAX action in all versions up to, and including, 5.38.9. This makes it possible for authenticated attackers, with author-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-24"
     },
     {
@@ -31562,6 +31560,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw lets someone who starts a PayPal guest checkout with an administrator's email address be logged in as that administrator once the PayPal purchase completes. The attacker's request is identical to a normal guest checkout, apart from an email address that looks like any other, so a WAF cannot tell the attack from normal use.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2025-58592",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "deserialization",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.10.2",
+      "affected_op": "le",
+      "fixed_version": "2.10.3",
+      "first_seen": "2026-12-07",
+      "published": "2025-11-06",
+      "title": "WordPress TranslatePress Plugin <= 2.10.2 - Deserialization of untrusted data Vulnerability",
+      "description": "Deserialization of Untrusted Data vulnerability in Cozmoslabs TranslatePress translatepress-multilingual allows Object Injection.This issue affects TranslatePress: from n/a through <= 2.10.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is real but only runs when an optional setting is on, and only when some other part of the site saves attacker-controlled text as post meta. TranslatePress has no request of its own that carries the attack, so a WAF rule cannot be tied to this plugin.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-147758",
