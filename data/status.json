@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T13:43:16Z",
-  "last_checked": "2026-12-24T13:43:16Z",
+  "generated": "2026-12-24T13:57:14Z",
+  "last_checked": "2026-12-24T13:57:14Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1033,6 +1033,27 @@
       "tested": "2026-12-17"
     },
     {
+      "cve": "CVE-2023-41804",
+      "type": "plugin",
+      "slug": "astra-sites",
+      "class": "ssrf",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.2.4",
+      "affected_op": "le",
+      "fixed_version": "3.2.5",
+      "first_seen": "2026-12-07",
+      "published": "2023-12-07",
+      "title": "WordPress Starter Templates Plugin <= 3.2.4 is vulnerable to Server Side Request Forgery (SSRF)",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in Brainstorm Force Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates.This issue affects Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates: from n/a through 3.2.4.",
+      "state": "published",
+      "id": "41001080",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-138541",
       "type": "plugin",
       "slug": "qi-blocks",
@@ -1264,6 +1285,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2024-3344",
+      "type": "plugin",
+      "slug": "otter-blocks",
+      "class": "upload",
+      "score": 6.4,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.6.8",
+      "affected_op": "le",
+      "fixed_version": "2.6.9",
+      "first_seen": "2026-12-07",
+      "published": "2024-04-11",
+      "title": "Otter Blocks \u2013 Gutenberg Blocks, Page Builder for Gutenberg Editor & FSE <= 2.6.8 - Authenticated (Author+) Limited File Upload to Stored Cross-Site Scripting",
+      "description": "The Otter Blocks \u2013 Gutenberg Blocks, Page Builder for Gutenberg Editor & FSE plugin for WordPress is vulnerable to Stored Cross-Site Scripting via SVG file upload in all versions up to, and including, 2.6.8 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "state": "published",
+      "id": "41001090",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-136481",
       "type": "plugin",
       "slug": "supportcandy",
@@ -1304,6 +1346,27 @@
       "id": "41000100",
       "mode": "deny",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-39670",
+      "type": "plugin",
+      "slug": "visual-link-preview",
+      "class": "ssrf",
+      "score": 6.0,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.3.0",
+      "affected_op": "le",
+      "fixed_version": "2.3.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-04-08",
+      "title": "WordPress Visual Link Preview plugin <= 2.3.0 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in Brecht Visual Link Preview visual-link-preview allows Server Side Request Forgery.This issue affects Visual Link Preview: from n/a through <= 2.3.0.",
+      "state": "published",
+      "id": "41001100",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-141032",
@@ -13566,24 +13629,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-1273",
-      "type": "plugin",
-      "slug": "ultimate-post",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.0.8",
-      "affected_op": "le",
-      "fixed_version": "5.0.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-04",
-      "title": "PostX <= 5.0.8 - Authenticated (Administrator+) Server-Side Request Forgery via REST API Endpoints",
-      "description": "The Post Grid Gutenberg Blocks for News, Magazines, Blog Websites \u2013 PostX plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 5.0.8 via the `/ultp/v3/starter_dummy_post/` and `/ultp/v3/starter_import_content/` REST API endpoints. This makes it possible for authenticated attackers, with Administrator-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-18109",
       "type": "plugin",
       "slug": "w3-total-cache",
@@ -15381,24 +15426,6 @@
       "published": "2023-06-21",
       "title": "WordPress Popup box Plugin <= 3.4.4 is vulnerable to Cross Site Scripting (XSS)",
       "description": "Unauth. Reflected Cross-Site Scripting (XSS) vulnerability in Popup Box Team Popup box plugin <=\u00a03.4.4 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-41804",
-      "type": "plugin",
-      "slug": "astra-sites",
-      "class": "ssrf",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.2.4",
-      "affected_op": "le",
-      "fixed_version": "3.2.5",
-      "first_seen": "2026-12-07",
-      "published": "2023-12-07",
-      "title": "WordPress Starter Templates Plugin <= 3.2.4 is vulnerable to Server Side Request Forgery (SSRF)",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in Brainstorm Force Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates.This issue affects Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates: from n/a through 3.2.4.",
       "state": "testing"
     },
     {
@@ -19578,24 +19605,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2022-36376",
-      "type": "plugin",
-      "slug": "seo-by-rank-math",
-      "class": "ssrf",
-      "score": 6.8,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.95",
-      "affected_op": "le",
-      "fixed_version": "1.0.216",
-      "first_seen": "2026-12-07",
-      "published": "2022-09-09",
-      "title": "WordPress Rank Math SEO plugin <= 1.0.95 - Server-Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in Rank Math SEO plugin <= 1.0.95 at WordPress.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-8725",
       "type": "plugin",
       "slug": "file-manager-advanced",
@@ -21900,24 +21909,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-3344",
-      "type": "plugin",
-      "slug": "otter-blocks",
-      "class": "upload",
-      "score": 6.4,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.6.8",
-      "affected_op": "le",
-      "fixed_version": "2.6.9",
-      "first_seen": "2026-12-07",
-      "published": "2024-04-11",
-      "title": "Otter Blocks \u2013 Gutenberg Blocks, Page Builder for Gutenberg Editor & FSE <= 2.6.8 - Authenticated (Author+) Limited File Upload to Stored Cross-Site Scripting",
-      "description": "The Otter Blocks \u2013 Gutenberg Blocks, Page Builder for Gutenberg Editor & FSE plugin for WordPress is vulnerable to Stored Cross-Site Scripting via SVG file upload in all versions up to, and including, 2.6.8 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-47437",
       "type": "plugin",
       "slug": "litespeed-cache",
@@ -23931,24 +23922,6 @@
       "published": "2026-12-02",
       "title": "Appointment Booking Plugin <= 5.7.10 - Unauthenticated Stored Cross-Site Scripting via Customer First/Last Name",
       "description": "The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'customer[first_name] (and customer[last_name]) inside the url-encoded `params` of route steps__load_step' parameter in all versions up to, and including, 5.7.10 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Execution requires an administrator to open a seeded \"New Booking Notification\" workflow's Send Email action preview on the Scheduled Jobs screen and click within the previewed message body; because this workflow is seeded automatically on plugin activation with no additional administrator configuration required, no prior setup by the site owner is needed to establish the execution path. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-39670",
-      "type": "plugin",
-      "slug": "visual-link-preview",
-      "class": "ssrf",
-      "score": 6.0,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:L",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.3.0",
-      "affected_op": "le",
-      "fixed_version": "2.3.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-04-08",
-      "title": "WordPress Visual Link Preview plugin <= 2.3.0 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in Brecht Visual Link Preview visual-link-preview allows Server Side Request Forgery.This issue affects Visual Link Preview: from n/a through <= 2.3.0.",
       "state": "testing"
     },
     {
@@ -32294,6 +32267,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-1273",
+      "type": "plugin",
+      "slug": "ultimate-post",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.0.8",
+      "affected_op": "le",
+      "fixed_version": "5.0.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-04",
+      "title": "PostX <= 5.0.8 - Authenticated (Administrator+) Server-Side Request Forgery via REST API Endpoints",
+      "description": "The Post Grid Gutenberg Blocks for News, Magazines, Blog Websites \u2013 PostX plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 5.0.8 via the `/ultp/v3/starter_dummy_post/` and `/ultp/v3/starter_import_content/` REST API endpoints. This makes it possible for authenticated attackers, with Administrator-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw needs an administrator account, and the plugin only lets the importer contact its vendor's own domains. I could not make it reach an internal address in testing. The only route left is the vendor's server redirecting the request, which a WAF cannot see or block.",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-119632",
       "type": "plugin",
       "slug": "forminator",
@@ -33279,6 +33273,27 @@
       "result": "Inconclusive",
       "reason": "/home/wafbot/vp/testenv/testenv.sh wp eval \"$d=WPMU_PLUGIN_DIR; if(!is_dir($d)) mkdir($d,0755,true); file_put_contents($d.'/zz-login-url.php', '<?php add_filter(\\\"login_url\\\", function($u){return home_url(\\\"/member-login/\\\");},999);');\"",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2022-36376",
+      "type": "plugin",
+      "slug": "seo-by-rank-math",
+      "class": "ssrf",
+      "score": 6.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.95",
+      "affected_op": "le",
+      "fixed_version": "1.0.216",
+      "first_seen": "2026-12-07",
+      "published": "2022-09-09",
+      "title": "WordPress Rank Math SEO plugin <= 1.0.95 - Server-Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in Rank Math SEO plugin <= 1.0.95 at WordPress.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-112311",
