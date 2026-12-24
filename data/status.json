@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T18:02:52Z",
-  "last_checked": "2026-12-24T18:02:52Z",
+  "generated": "2026-12-24T19:36:59Z",
+  "last_checked": "2026-12-24T19:36:59Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -674,6 +674,27 @@
       "id": "41000470",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-92235",
+      "type": "plugin",
+      "slug": "wp-ultimate-review",
+      "class": "rce",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.4.2",
+      "affected_op": "le",
+      "fixed_version": "2.4.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-22",
+      "title": "WP Ultimate Review <= 2.4.2 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via 'xs_submit_review_data[xs_reviw_summery]' Parameter",
+      "description": "The The WP Ultimate Review plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.4.2. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute arbitrary shortcodes.",
+      "state": "published",
+      "id": "41001170",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-147727",
@@ -2842,6 +2863,30 @@
         "930110"
       ],
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-9843",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.5.1",
+      "affected_op": "le",
+      "fixed_version": "1.5.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-20",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.1 - Unauthenticated Arbitrary File Deletion via CF7 File Field POST Value",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the view_page function in all versions up to, and including, 1.5.1. This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). Successful exploitation requires an administrator to view or edit the poisoned form entry, at which point PHP's bracket parser reshapes the attacker-crafted JSON key to bypass the stored-path isset check and trigger deletion of the traversal-specified file.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110",
+        "930120"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-130331",
@@ -8621,24 +8666,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-9843",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.5.1",
-      "affected_op": "le",
-      "fixed_version": "1.5.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-20",
-      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.1 - Unauthenticated Arbitrary File Deletion via CF7 File Field POST Value",
-      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the view_page function in all versions up to, and including, 1.5.1. This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). Successful exploitation requires an administrator to view or edit the poisoned form entry, at which point PHP's bracket parser reshapes the attacker-crafted JSON key to bypass the stored-path isset check and trigger deletion of the traversal-specified file.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-4386",
       "type": "plugin",
       "slug": "essential-blocks",
@@ -9158,24 +9185,6 @@
       "published": "2026-10-17",
       "title": "User Registration & Membership <= 5.2.8 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via Referer Header via 'referrer_url' Smart Tag",
       "description": "The User Registration & Membership plugin for WordPress is vulnerable to Arbitrary Shortcode Execution in versions up to, and including, 5.2.8 This is due to insufficient input sanitization in the 'referrer_url' branch of UR_Smart_Tags::process(), where the attacker-controlled HTTP_REFERER header is only passed through sanitize_text_field() \u2014 which does not strip WordPress shortcode delimiters \u2014 before being substituted into a Content Restriction message that is subsequently executed via apply_shortcodes()/do_shortcode(). This makes it possible for unauthenticated attackers to execute arbitrary registered shortcodes on any restricted page whose message uses the supported {{referrer_url}} smart tag.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-92235",
-      "type": "plugin",
-      "slug": "wp-ultimate-review",
-      "class": "rce",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.4.2",
-      "affected_op": "le",
-      "fixed_version": "2.4.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-22",
-      "title": "WP Ultimate Review <= 2.4.2 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via 'xs_submit_review_data[xs_reviw_summery]' Parameter",
-      "description": "The The WP Ultimate Review plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.4.2. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute arbitrary shortcodes.",
       "state": "testing"
     },
     {
@@ -19850,24 +19859,6 @@
       "published": "2026-05-27",
       "title": "WordPress Checkout Files Upload for WooCommerce plugin <= 2.2.5 - Insecure Direct Object References (IDOR) vulnerability",
       "description": "Authorization Bypass Through User-Controlled Key vulnerability in WP Wham Checkout Files Upload for WooCommerce checkout-files-upload-woocommerce allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Checkout Files Upload for WooCommerce: from n/a through <= 2.2.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-9145",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "lfi",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.1",
-      "affected_op": "le",
-      "fixed_version": "1.5.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-02",
-      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.1 - Unauthenticated Arbitrary File Copy/Upload via Elementor Pro Form Upload Field 'raw_value'",
-      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Copy via the create_entry_el() function in versions up to, and including, 1.5.1. The function reads raw_value from Elementor Pro's Form_Record object for upload-type fields and passes it directly to PHP's copy() without validating that the value corresponds to a legitimately uploaded file \u2014 when no file is present in $_FILES, raw_value reflects the attacker-controlled POST string. copy() accepts both local filesystem paths and URL sources, so the attacker can target any file readable by the PHP process or supply an attacker-controlled remote URL. Elementor Pro is a prerequisite for triggering the code path (it owns the elementor_pro/forms/new_record hook and populates the Form_Record object), but the bug itself is entirely in Contact Form Entries' handler. This could allow unauthenticated attackers to disclose arbitrary files on the affected site's server. The file is copied to a directory unknown to the attacker; the hashed directory name provides defense-in-depth but is generated from non-cryptographic sources (uniqid() + rand()) and should not be relied upon as the primary mitigation.",
       "state": "testing"
     },
     {
@@ -33347,6 +33338,27 @@
       "result": "Could not reproduce",
       "reason": "This plugin only runs on top of the paid ACF Pro plugin, which cannot be installed in the test environment, so the flaw could not be demonstrated.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-9145",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "lfi",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.1",
+      "affected_op": "le",
+      "fixed_version": "1.5.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-02",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.1 - Unauthenticated Arbitrary File Copy/Upload via Elementor Pro Form Upload Field 'raw_value'",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Copy via the create_entry_el() function in versions up to, and including, 1.5.1. The function reads raw_value from Elementor Pro's Form_Record object for upload-type fields and passes it directly to PHP's copy() without validating that the value corresponds to a legitimately uploaded file \u2014 when no file is present in $_FILES, raw_value reflects the attacker-controlled POST string. copy() accepts both local filesystem paths and URL sources, so the attacker can target any file readable by the PHP process or supply an attacker-controlled remote URL. Elementor Pro is a prerequisite for triggering the code path (it owns the elementor_pro/forms/new_record hook and populates the Form_Record object), but the bug itself is entirely in Contact Form Entries' handler. This could allow unauthenticated attackers to disclose arbitrary files on the affected site's server. The file is copied to a directory unknown to the attacker; the hashed directory name provides defense-in-depth but is generated from non-cryptographic sources (uniqid() + rand()) and should not be relied upon as the primary mitigation.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw can only be triggered through Elementor Pro's form submission, which is a premium plugin that cannot be installed in the test environment. Without it the vulnerable code never receives a request, so the exploit could not be shown.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-5193",
