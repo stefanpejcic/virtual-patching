@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T00:16:15Z",
-  "last_checked": "2026-12-24T00:16:15Z",
+  "generated": "2026-12-24T00:34:56Z",
+  "last_checked": "2026-12-24T00:34:56Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1031,6 +1031,27 @@
       "id": "41000350",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-81777",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.8.0",
+      "affected_op": "le",
+      "fixed_version": "6.8.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-28",
+      "title": "WordPress Essential Addons for Elementor plugin <= 6.8.0 - Bypass vulnerability vulnerability",
+      "description": "Authentication Bypass by Spoofing vulnerability in WPDeveloper Essential Addons for Elementor allows Identity Spoofing.\n\nThis issue affects Essential Addons for Elementor: from n/a through 6.8.0.",
+      "state": "published",
+      "id": "41000660",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-105876",
@@ -25865,24 +25886,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-81777",
-      "type": "plugin",
-      "slug": "essential-addons-for-elementor-lite",
-      "class": "auth-bypass",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.8.0",
-      "affected_op": "le",
-      "fixed_version": "6.8.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-28",
-      "title": "WordPress Essential Addons for Elementor plugin <= 6.8.0 - Bypass vulnerability vulnerability",
-      "description": "Authentication Bypass by Spoofing vulnerability in WPDeveloper Essential Addons for Elementor allows Identity Spoofing.\n\nThis issue affects Essential Addons for Elementor: from n/a through 6.8.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-47183",
       "type": "plugin",
       "slug": "give",
@@ -26438,24 +26441,6 @@
       "published": "2026-04-08",
       "title": "MainWP Child Reports <= 2.2.6 - Missing Authorization to Authenticated (Subscriber+) Information Disclosure via Heartbeat API",
       "description": "The MainWP Child Reports plugin for WordPress is vulnerable to Missing Authorization in all versions up to and including 2.2.6. This is due to a missing capability check in the heartbeat_received() function in the Live_Update class. This makes it possible for authenticated attackers, with Subscriber-level access and above, to obtain MainWP Child Reports activity log entries (including action summaries, user information, IP addresses, and contextual data) via the WordPress Heartbeat API by sending a crafted heartbeat request with the 'wp-mainwp-stream-heartbeat' data key.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-4945",
-      "type": "plugin",
-      "slug": "otter-blocks",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.7",
-      "affected_op": "le",
-      "fixed_version": "3.1.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-07",
-      "title": "Otter Blocks <= 3.1.7 - Missing Authorization to Unauthenticated Purchase Verification Bypass",
-      "description": "The Otter Blocks \u2013 Gutenberg Blocks, Page Builder for Gutenberg Editor & FSE plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 3.1.7 via the 'watch_checkout' function due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to pay for a lower-cost product while obtaining entitlement for a premium product by manipulating the product_id parameter independently of the price_id parameter in the Stripe checkout URL.",
       "state": "testing"
     },
     {
@@ -34784,6 +34769,27 @@
       "result": "Could not reproduce",
       "reason": "The advisory gives no usable detail, and I could not get script code to appear in any page of the vulnerable Polylang 3.9.1, so I could not write a rule for it.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-4945",
+      "type": "plugin",
+      "slug": "otter-blocks",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.7",
+      "affected_op": "le",
+      "fixed_version": "3.1.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-07",
+      "title": "Otter Blocks <= 3.1.7 - Missing Authorization to Unauthenticated Purchase Verification Bypass",
+      "description": "The Otter Blocks \u2013 Gutenberg Blocks, Page Builder for Gutenberg Editor & FSE plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 3.1.7 via the 'watch_checkout' function due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to pay for a lower-cost product while obtaining entitlement for a premium product by manipulating the product_id parameter independently of the price_id parameter in the Stripe checkout URL.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Otter Blocks' Stripe checkout block trusts a product ID taken from the checkout's return URL instead of checking it against what the buyer actually paid for. The tampering happens in the buyer's Stripe checkout flow and on Stripe's servers, and the request that reaches the website looks the same as a normal purchase return, so a WAF has nothing to match.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-12654",
