@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T08:14:07Z",
-  "last_checked": "2026-12-24T08:14:07Z",
+  "generated": "2026-12-24T08:16:30Z",
+  "last_checked": "2026-12-24T08:16:30Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -14497,24 +14497,6 @@
       "published": "2026-08-06",
       "title": "Forminator Forms <= 1.56.1 - Unauthenticated Stored Cross-Site Scripting via Forged Upload Record via Select Field",
       "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Forged Upload Record via Select Field in all versions up to, and including, 1.56.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit is possible because Forminator_Core::sanitize_array() skips all filtering for keys prefixed with 'select-', and set_field_data() treats a submitted 'return' member as a trusted internal flag \u2014 allowing an unauthenticated attacker to forge and persist a complete upload field record with an arbitrary file_url value without any sanitization or validation.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-18328",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.0",
-      "affected_op": "le",
-      "fixed_version": "1.57.0.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-08-25",
-      "title": "Forminator Forms <= 1.57.0 - Unauthenticated DOM-Based Cross-Site Scripting via 'error_description' Parameter",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to DOM-Based Reflected Cross-Site Scripting via the 'error_description' parameter in all versions up to, and including, 1.57.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The vulnerability is only triggerable on pages hosting a Forminator form configured to use the Stripe Checkout Sessions payment API, which became the default in 1.56.0.",
       "state": "testing"
     },
     {
@@ -32221,6 +32203,27 @@
       "result": "Could not reproduce",
       "reason": "The draft text I saved with markup came back escaped on the resume page, both on the normal page and on the ajax-loaded variant I tried. The remaining weakness is in browser-side merge-tag code, which this test environment cannot show.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-18328",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.0",
+      "affected_op": "le",
+      "fixed_version": "1.57.0.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-08-25",
+      "title": "Forminator Forms <= 1.57.0 - Unauthenticated DOM-Based Cross-Site Scripting via 'error_description' Parameter",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to DOM-Based Reflected Cross-Site Scripting via the 'error_description' parameter in all versions up to, and including, 1.57.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The vulnerability is only triggerable on pages hosting a Forminator form configured to use the Stripe Checkout Sessions payment API, which became the default in 1.56.0.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "2026-12-24",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-107628",
