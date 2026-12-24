@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T11:39:57Z",
-  "last_checked": "2026-12-24T11:39:57Z",
+  "generated": "2026-12-24T11:54:49Z",
+  "last_checked": "2026-12-24T11:54:49Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -378,6 +378,27 @@
       "description": "Unrestricted Upload of File with Dangerous Type vulnerability in Cozmoslabs WP Webhooks wp-webhooks allows Path Traversal.This issue affects WP Webhooks: from n/a through <= 3.3.8.",
       "state": "published",
       "id": "41000980",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-11755",
+      "type": "plugin",
+      "slug": "delicious-recipes",
+      "class": "upload",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.9.0",
+      "affected_op": "le",
+      "fixed_version": "1.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2025-11-01",
+      "title": "Delicious Recipes <= 1.9.0 - Authenticated (Contributor+) Arbitrary File Upload",
+      "description": "The WP Delicious \u2013 Recipe Plugin for Food Bloggers (formerly Delicious Recipes) plugin for WordPress is vulnerable to arbitrary file uploads when importing recipes via CSV in all versions up to, and including, 1.9.0. This flaw allows an attacker with at least Contributor-level permissions to upload a malicious PHP file by providing a remote URL during a recipe import process, leading to Remote Code Execution (RCE).",
+      "state": "published",
+      "id": "41001000",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -2325,6 +2346,28 @@
       "state": "crs-covered",
       "crs_rules": [
         "933110"
+      ],
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-64353",
+      "type": "plugin",
+      "slug": "polylang",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.7.3",
+      "affected_op": "le",
+      "fixed_version": "3.7.4",
+      "first_seen": "2026-12-07",
+      "published": "2025-10-31",
+      "title": "WordPress Polylang plugin <= 3.7.3 - Deserialization of untrusted data vulnerability",
+      "description": "Deserialization of Untrusted Data vulnerability in Chouby Polylang polylang allows Object Injection.This issue affects Polylang: from n/a through <= 3.7.3.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933170"
       ],
       "tested": "2026-12-24"
     },
@@ -5992,24 +6035,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-11755",
-      "type": "plugin",
-      "slug": "delicious-recipes",
-      "class": "upload",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.9.0",
-      "affected_op": "le",
-      "fixed_version": "1.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2025-11-01",
-      "title": "Delicious Recipes <= 1.9.0 - Authenticated (Contributor+) Arbitrary File Upload",
-      "description": "The WP Delicious \u2013 Recipe Plugin for Food Bloggers (formerly Delicious Recipes) plugin for WordPress is vulnerable to arbitrary file uploads when importing recipes via CSV in all versions up to, and including, 1.9.0. This flaw allows an attacker with at least Contributor-level permissions to upload a malicious PHP file by providing a remote URL during a recipe import process, leading to Remote Code Execution (RCE).",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-13069",
       "type": "plugin",
       "slug": "enable-svg-webp-ico-upload",
@@ -6334,24 +6359,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-64353",
-      "type": "plugin",
-      "slug": "polylang",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.7.3",
-      "affected_op": "le",
-      "fixed_version": "3.7.4",
-      "first_seen": "2026-12-07",
-      "published": "2025-10-31",
-      "title": "WordPress Polylang plugin <= 3.7.3 - Deserialization of untrusted data vulnerability",
-      "description": "Deserialization of Untrusted Data vulnerability in Chouby Polylang polylang allows Object Injection.This issue affects Polylang: from n/a through <= 3.7.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-105436",
       "type": "plugin",
       "slug": "mainwp-child",
@@ -6619,24 +6626,6 @@
       "published": "2023-08-31",
       "title": "WP Project Manager <= 2.6.4 - Arbitrary Usermeta Update to Authenticated (Subscriber+) Privilege Escalation",
       "description": "The WP Project Manager plugin for WordPress is vulnerable to privilege escalation in versions up to, and including, 2.6.4 due to insufficient restriction on the 'save_users_map_name' function. This makes it possible for authenticated attackers, with minimal permissions such as a subscriber, to modify their user role by supplying the 'usernames' parameter.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-10957",
-      "type": "plugin",
-      "slug": "updraftplus",
-      "class": "deserialization",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.24.11",
-      "affected_op": "le",
-      "fixed_version": "1.24.12",
-      "first_seen": "2026-12-07",
-      "published": "2025-01-04",
-      "title": "UpdraftPlus: WP Backup & Migration Plugin 1.23.8 - 1.24.11 - Unauthenticated PHP Object Injection",
-      "description": "The UpdraftPlus: WP Backup & Migration Plugin plugin for WordPress is vulnerable to PHP Object Injection in all versions from 1.23.8 to 1.24.11 via deserialization of untrusted input in the 'recursive_unserialized_replace' function. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. An administrator must perform a search and replace action to trigger the exploit.",
       "state": "testing"
     },
     {
@@ -31401,6 +31390,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The fix only hardens a helper that filters serialized data (a \"+\" in the object length slipped past it). Every place in the plugin that passes request data to it needs an administrator, and I found no route a contributor can use.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-10957",
+      "type": "plugin",
+      "slug": "updraftplus",
+      "class": "deserialization",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.24.11",
+      "affected_op": "le",
+      "fixed_version": "1.24.12",
+      "first_seen": "2026-12-07",
+      "published": "2025-01-04",
+      "title": "UpdraftPlus: WP Backup & Migration Plugin 1.23.8 - 1.24.11 - Unauthenticated PHP Object Injection",
+      "description": "The UpdraftPlus: WP Backup & Migration Plugin plugin for WordPress is vulnerable to PHP Object Injection in all versions from 1.23.8 to 1.24.11 via deserialization of untrusted input in the 'recursive_unserialized_replace' function. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. An administrator must perform a search and replace action to trigger the exploit.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw needs an administrator to run UpdraftPlus's database search and replace over a database that already holds a malicious serialized object. The request that triggers it is the same search-and-replace form an administrator normally submits, so a WAF cannot tell it from normal use.",
       "tested": "2026-12-24"
     },
     {
