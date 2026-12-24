@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T09:42:13Z",
-  "last_checked": "2026-12-24T09:42:13Z",
+  "generated": "2026-12-24T10:40:25Z",
+  "last_checked": "2026-12-24T10:40:25Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -151,6 +151,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2024-10392",
+      "type": "plugin",
+      "slug": "gpt3-ai-content-generator",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.8.89",
+      "affected_op": "le",
+      "fixed_version": "1.8.90",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-31",
+      "title": "AI Power: Complete AI Pack <= 1.8.89 - Unauthenticated Arbitrary File Upload",
+      "description": "The AI Power: Complete AI Pack plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'handle_image_upload' function in all versions up to, and including, 1.8.89. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "published",
+      "id": "41000950",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2023-6875",
       "type": "plugin",
       "slug": "post-smtp",
@@ -193,6 +214,27 @@
       "tested": "2026-12-22"
     },
     {
+      "cve": "CVE-2023-4596",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.24.6",
+      "affected_op": "le",
+      "fixed_version": "1.25.0",
+      "first_seen": "2026-12-08",
+      "published": "2023-08-30",
+      "title": "Forminator <= 1.24.6 - Unauthenticated Arbitrary File Upload",
+      "description": "The Forminator plugin for WordPress is vulnerable to arbitrary file uploads due to file type validation occurring after a file has been uploaded to the server in the upload_post_image() function in versions up to, and including, 1.24.6. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "published",
+      "id": "41000970",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-15748",
       "type": "plugin",
       "slug": "forminator",
@@ -231,6 +273,27 @@
       "description": "The Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.13 via the settings parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
       "state": "published",
       "id": "41000880",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-3962",
+      "type": "plugin",
+      "slug": "woocommerce-product-addon",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "32.0.18",
+      "affected_op": "le",
+      "fixed_version": "32.0.19",
+      "first_seen": "2026-12-13",
+      "published": "2024-04-26",
+      "title": "Product Addons & Fields for WooCommerce <= 32.0.18 - Unauthenticated Arbitrary File Upload via ppom_upload_file",
+      "description": "The Product Addons & Fields for WooCommerce plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the ppom_upload_file function in all versions up to, and including, 32.0.18. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible. Successful exploitation requires the PPOM Pro plugin to be installed along with a WooCommerce product that contains a file upload field to retrieve the correct nonce.",
+      "state": "published",
+      "id": "41000960",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -2067,6 +2130,28 @@
         "942170"
       ],
       "tested": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2025-7384",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "deserialization",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.4.3",
+      "affected_op": "le",
+      "fixed_version": "1.4.4",
+      "first_seen": "2026-12-07",
+      "published": "2025-08-13",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.4.3 - Unauthenticated PHP Object Injection to Arbitrary File Deletion",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.3 via deserialization of untrusted input in the get_lead_detail function. This makes it possible for unauthenticated attackers to inject a PHP Object. The additional presence of a POP chain in the Contact Form 7 plugin, which is likely to be used alongside, allows attackers to delete arbitrary files, leading to a denial of service or remote code execution when the wp-config.php file is deleted.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933170"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-49781",
@@ -4052,24 +4137,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-7384",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "deserialization",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.4.3",
-      "affected_op": "le",
-      "fixed_version": "1.4.4",
-      "first_seen": "2026-12-07",
-      "published": "2025-08-13",
-      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.4.3 - Unauthenticated PHP Object Injection to Arbitrary File Deletion",
-      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.3 via deserialization of untrusted input in the get_lead_detail function. This makes it possible for unauthenticated attackers to inject a PHP Object. The additional presence of a POP chain in the Contact Form 7 plugin, which is likely to be used alongside, allows attackers to delete arbitrary files, leading to a denial of service or remote code execution when the wp-config.php file is deleted.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-15158",
       "type": "plugin",
       "slug": "blocksy-companion",
@@ -4376,24 +4443,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2019-25138",
-      "type": "plugin",
-      "slug": "user-submitted-posts",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "20190426",
-      "affected_op": "lt",
-      "fixed_version": "20190426",
-      "first_seen": "2026-12-07",
-      "published": "2023-06-07",
-      "title": "User Submitted Posts <= 20190312 - Unauthenticated Arbitrary File Upload",
-      "description": "The User Submitted Posts plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the usp_check_images function in versions up to, and including, 20190312. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected sites server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-0232",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -4502,24 +4551,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-10392",
-      "type": "plugin",
-      "slug": "gpt3-ai-content-generator",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.8.89",
-      "affected_op": "le",
-      "fixed_version": "1.8.90",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-31",
-      "title": "AI Power: Complete AI Pack <= 1.8.89 - Unauthenticated Arbitrary File Upload",
-      "description": "The AI Power: Complete AI Pack plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'handle_image_upload' function in all versions up to, and including, 1.8.89. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-13365",
       "type": "plugin",
       "slug": "security-malware-firewall",
@@ -4607,24 +4638,6 @@
       "published": "2026-07-13",
       "title": "WordPress Kirki plugin <= 6.0.12 - PHP Object Injection vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in Themeum Kirki kirki allows Object Injection.This issue affects Kirki: from n/a through <= 6.0.12.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-4596",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.24.6",
-      "affected_op": "le",
-      "fixed_version": "1.25.0",
-      "first_seen": "2026-12-08",
-      "published": "2023-08-30",
-      "title": "Forminator <= 1.24.6 - Unauthenticated Arbitrary File Upload",
-      "description": "The Forminator plugin for WordPress is vulnerable to arbitrary file uploads due to file type validation occurring after a file has been uploaded to the server in the upload_post_image() function in versions up to, and including, 1.24.6. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
       "state": "testing"
     },
     {
@@ -4787,24 +4800,6 @@
       "published": "2026-11-26",
       "title": "WordPress Ultimate Member plugin <= 2.14.1 - PHP Object Injection vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in Ultimate Member Ultimate Member ultimate-member allows Object Injection.This issue affects Ultimate Member: from n/a through 2.14.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-3962",
-      "type": "plugin",
-      "slug": "woocommerce-product-addon",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "32.0.18",
-      "affected_op": "le",
-      "fixed_version": "32.0.19",
-      "first_seen": "2026-12-13",
-      "published": "2024-04-26",
-      "title": "Product Addons & Fields for WooCommerce <= 32.0.18 - Unauthenticated Arbitrary File Upload via ppom_upload_file",
-      "description": "The Product Addons & Fields for WooCommerce plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the ppom_upload_file function in all versions up to, and including, 32.0.18. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible. Successful exploitation requires the PPOM Pro plugin to be installed along with a WooCommerce product that contains a file upload field to retrieve the correct nonce.",
       "state": "testing"
     },
     {
@@ -31001,6 +30996,27 @@
       "result": "Could not reproduce",
       "reason": "The privilege escalation could not be triggered in a test site running version 1.1.40, and the 1.1.41 update contains no change related to user roles or permissions.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2019-25138",
+      "type": "plugin",
+      "slug": "user-submitted-posts",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "20190426",
+      "affected_op": "lt",
+      "fixed_version": "20190426",
+      "first_seen": "2026-12-07",
+      "published": "2023-06-07",
+      "title": "User Submitted Posts <= 20190312 - Unauthenticated Arbitrary File Upload",
+      "description": "The User Submitted Posts plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the usp_check_images function in versions up to, and including, 20190312. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected sites server which may make remote code execution possible.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "cannot-reproduce",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-78267",
