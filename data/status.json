@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T20:48:45Z",
-  "last_checked": "2026-12-24T20:48:45Z",
+  "generated": "2026-12-24T21:21:13Z",
+  "last_checked": "2026-12-24T21:21:13Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -760,6 +760,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2025-13035",
+      "type": "plugin",
+      "slug": "code-snippets",
+      "class": "rce",
+      "score": 8.0,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "R",
+      "affected_max": "3.9.1",
+      "affected_op": "le",
+      "fixed_version": "3.9.2",
+      "first_seen": "2026-12-07",
+      "published": "2025-11-19",
+      "title": "Code Snippets <= 3.9.1 - Authenticated (Contributor+) PHP Code Injection via extract() and PHP Filter Chains",
+      "description": "The Code Snippets plugin for WordPress is vulnerable to PHP Code Injection in all versions up to, and including, 3.9.1. This is due to the plugin's use of extract() on attacker-controlled shortcode attributes within the `evaluate_shortcode_from_flat_file` method, which can be used to overwrite the `$filepath` variable and subsequently passed to require_once. This makes it possible for authenticated attackers, with Contributor-level access and above, to execute arbitrary PHP code on the server via the `[code_snippet]` shortcode using PHP filter chains granted they can trick an administrator into enabling the \"Enable file-based execution\" setting and creating at least one active Content snippet.",
+      "state": "published",
+      "id": "41001200",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-109694",
       "type": "plugin",
       "slug": "fluent-crm",
@@ -903,6 +924,27 @@
       "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.44.2 via deserialization of untrusted input in the 'entry_delete_upload_files' function. This makes it possible for unauthenticated attackers to inject a PHP Object through a PHAR file. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. Deserialization occurs when the form submission is deleted, whether by an Administrator or via auto-deletion determined by plugin settings.",
       "state": "published",
       "id": "41001040",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-5192",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "lfi",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.52.1",
+      "affected_op": "le",
+      "fixed_version": "1.52.2",
+      "first_seen": "2026-12-08",
+      "published": "2026-05-05",
+      "title": "Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.52.1 - Unauthenticated Arbitrary File Read via 'upload-1[file][file_path]'",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Path Traversal in versions up to, and including, 1.52.1 via the 'upload-1[file][file_path]' parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information. Successful exploitation requires a publicly accessible form with a File Upload field where Save and Continue is enabled in that form's Behavior settings and the Save and Continue email notification is configured to attach uploaded files in Email Notifications.",
+      "state": "published",
+      "id": "41001210",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -2973,6 +3015,29 @@
       "state": "crs-covered",
       "crs_rules": [
         "933170"
+      ],
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-3585",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "lfi",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.15.17",
+      "affected_op": "le",
+      "fixed_version": "6.15.17.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-03-10",
+      "title": "The Events Calendar <= 6.15.17 - Authenticated (Author+) Arbitrary File Read via ajax_create_import",
+      "description": "The The Events Calendar plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 6.15.17 via the 'ajax_create_import' function. This makes it possible for authenticated attackers, with Author-level access and above, to read the contents of arbitrary files on the server, which can contain sensitive information.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930120",
+        "932160"
       ],
       "tested": "2026-12-24"
     },
@@ -9464,24 +9529,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13035",
-      "type": "plugin",
-      "slug": "code-snippets",
-      "class": "rce",
-      "score": 8.0,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:C/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "R",
-      "affected_max": "3.9.1",
-      "affected_op": "le",
-      "fixed_version": "3.9.2",
-      "first_seen": "2026-12-07",
-      "published": "2025-11-19",
-      "title": "Code Snippets <= 3.9.1 - Authenticated (Contributor+) PHP Code Injection via extract() and PHP Filter Chains",
-      "description": "The Code Snippets plugin for WordPress is vulnerable to PHP Code Injection in all versions up to, and including, 3.9.1. This is due to the plugin's use of extract() on attacker-controlled shortcode attributes within the `evaluate_shortcode_from_flat_file` method, which can be used to overwrite the `$filepath` variable and subsequently passed to require_once. This makes it possible for authenticated attackers, with Contributor-level access and above, to execute arbitrary PHP code on the server via the `[code_snippet]` shortcode using PHP filter chains granted they can trick an administrator into enabling the \"Enable file-based execution\" setting and creating at least one active Content snippet.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-26526",
       "type": "plugin",
       "slug": "bookly-responsive-appointment-booking-tool",
@@ -9533,24 +9580,6 @@
       "published": "2024-05-17",
       "title": "WordPress Phlox Core Elements plugin <= 2.14.0 - Unauthenticated Local File Inclusion vulnerability",
       "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in By Averta Shortcodes and extra features for Phlox theme allows PHP Local File Inclusion.This issue affects Shortcodes and extra features for Phlox theme: from n/a through 2.14.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-23888",
-      "type": "plugin",
-      "slug": "seo-by-rank-math",
-      "class": "lfi",
-      "score": 7.6,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.0.107.2",
-      "affected_op": "le",
-      "fixed_version": "1.0.216",
-      "first_seen": "2026-12-07",
-      "published": "2024-05-17",
-      "title": "WordPress Rank Math SEO plugin <= 1.0.107.2 - Local File Inclusion vulnerability",
-      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Rank Math Rank Math SEO allows Path Traversal.This issue affects Rank Math SEO: from n/a through 1.0.107.2.",
       "state": "testing"
     },
     {
@@ -10976,24 +11005,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-3585",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "lfi",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.15.17",
-      "affected_op": "le",
-      "fixed_version": "6.15.17.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-03-10",
-      "title": "The Events Calendar <= 6.15.17 - Authenticated (Author+) Arbitrary File Read via ajax_create_import",
-      "description": "The The Events Calendar plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 6.15.17 via the 'ajax_create_import' function. This makes it possible for authenticated attackers, with Author-level access and above, to read the contents of arbitrary files on the server, which can contain sensitive information.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-39769",
       "type": "plugin",
       "slug": "graphina-elementor-charts-and-graphs",
@@ -11009,24 +11020,6 @@
       "published": "2026-10-06",
       "title": "WordPress Graphina plugin <= 3.1.12 - Broken Authentication vulnerability",
       "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Iqonic Designs Graphina \u2013 Charts and Graphs For Elementor graphina-elementor-charts-and-graphs allows Password Recovery Exploitation.This issue affects Graphina \u2013 Charts and Graphs For Elementor: from n/a through 3.1.12.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-5192",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "lfi",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.52.1",
-      "affected_op": "le",
-      "fixed_version": "1.52.2",
-      "first_seen": "2026-12-08",
-      "published": "2026-05-05",
-      "title": "Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.52.1 - Unauthenticated Arbitrary File Read via 'upload-1[file][file_path]'",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Path Traversal in versions up to, and including, 1.52.1 via the 'upload-1[file][file_path]' parameter. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information. Successful exploitation requires a publicly accessible form with a File Upload field where Save and Continue is enabled in that form's Behavior settings and the Save and Continue email notification is configured to attach uploaded files in Email Notifications.",
       "state": "testing"
     },
     {
@@ -11315,24 +11308,6 @@
       "published": "2025-08-20",
       "title": "Redirection for Contact Form 7 <= 3.2.4 - Unauthenticated PHP Object Injection via PHAR Deserialization",
       "description": "The Redirection for Contact Form 7 plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 3.2.4 via deserialization of untrusted input in the delete_associated_files function. This makes it possible for unauthenticated attackers to inject a PHP Object. This vulnerability may be exploited by unauthenticated attackers when a form is present on the site with a file upload action, and doesn't affect sites with PHP version > 8. This vulnerability also requires the 'Redirection For Contact Form 7 Extension - Create Post' extension to be installed and activated in order to be exploited. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. We confirmed there is a usable gadget in Contact Form 7 plugin that makes arbitrary file deletion possible when installed with this plugin. Given Contact Form 7 is a requirement of this plugin, it is likely that any site with this plugin and the 'Redirection For Contact Form 7 Extension - Create Post' extension enabled is vulnerable to arbitrary file deletion.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-103358",
-      "type": "plugin",
-      "slug": "email-template-customizer-for-woo",
-      "class": "rce",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.3.4",
-      "affected_op": "le",
-      "fixed_version": "1.3.7",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-14",
-      "title": "WordPress Email Template Customizer for WooCommerce plugin <= 1.3.4 - Content Injection vulnerability",
-      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in VillaTheme Email Template Customizer for WooCommerce email-template-customizer-for-woo allows Code Injection.This issue affects Email Template Customizer for WooCommerce: from n/a through 1.3.4.",
       "state": "testing"
     },
     {
@@ -31603,6 +31578,27 @@
       "tested": "2026-12-16"
     },
     {
+      "cve": "CVE-2023-23888",
+      "type": "plugin",
+      "slug": "seo-by-rank-math",
+      "class": "lfi",
+      "score": 7.6,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.0.107.2",
+      "affected_op": "le",
+      "fixed_version": "1.0.216",
+      "first_seen": "2026-12-07",
+      "published": "2024-05-17",
+      "title": "WordPress Rank Math SEO plugin <= 1.0.107.2 - Local File Inclusion vulnerability",
+      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Rank Math Rank Math SEO allows Path Traversal.This issue affects Rank Math SEO: from n/a through 1.0.107.2.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-125301",
       "type": "plugin",
       "slug": "wpfront-user-role-editor",
@@ -31894,6 +31890,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The rating filter value is checked against the list 1-5 before it reaches the SQL query. On the PHP version of the test site (8.1) that check rejects any value containing SQL text, so the injection could not be shown.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-103358",
+      "type": "plugin",
+      "slug": "email-template-customizer-for-woo",
+      "class": "rce",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.3.4",
+      "affected_op": "le",
+      "fixed_version": "1.3.7",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-14",
+      "title": "WordPress Email Template Customizer for WooCommerce plugin <= 1.3.4 - Content Injection vulnerability",
+      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in VillaTheme Email Template Customizer for WooCommerce email-template-customizer-for-woo allows Code Injection.This issue affects Email Template Customizer for WooCommerce: from n/a through 1.3.4.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The record describes an unauthenticated code-injection flaw, but in the plugin version available for testing I could not find any request that logged-out visitors can send to reach it.",
       "tested": "2026-12-24"
     },
     {
