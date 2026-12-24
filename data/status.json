@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T08:07:34Z",
-  "last_checked": "2026-12-24T08:07:34Z",
+  "generated": "2026-12-24T08:14:07Z",
+  "last_checked": "2026-12-24T08:14:07Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1962,6 +1962,50 @@
         "942170"
       ],
       "tested": "2026-12-04"
+    },
+    {
+      "cve": "CVE-2026-78006",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "deserialization",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.17.4",
+      "affected_op": "le",
+      "fixed_version": "6.17.4.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-12",
+      "title": "The Events Calendar <= 6.17.4 - Unauthenticated PHP Object Injection to Remote Code Execution",
+      "description": "The The Events Calendar plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 6.17.4 via the is_safe_widget_instance function. This is due to insufficient protection in is_safe_widget_instance, which can be bypassed because PHP fires magic methods during its pre-parse, combined with enable_rendering_widget_copied() forging a valid wp_hash integrity attribute before unserialize() is reached. This makes it possible for unauthenticated attackers to execute code on the server. This is exploitable without authentication or approval because the plugin's V2 single-event template runs do_blocks() over buffered comment HTML, and WordPress returns a moderation-hash URL that allows an unauthenticated commenter to immediately view their own pending comment, delivering the injected block markup to the vulnerable code path before any moderation occurs. This does require comments to be enabled and visible on events.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941180"
+      ],
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-95606",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "deserialization",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.17.4",
+      "affected_op": "le",
+      "fixed_version": "6.17.4.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-07",
+      "title": "WordPress The Events Calendar plugin <= 6.17.4 - PHP Object Injection vulnerability",
+      "description": "Deserialization of Untrusted Data vulnerability in Liquid Web / StellarWP The Events Calendar allows Object Injection.\n\nThis issue affects The Events Calendar: from n/a through 6.17.4.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941180"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-138545",
@@ -4520,24 +4564,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-78006",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "deserialization",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.17.4",
-      "affected_op": "le",
-      "fixed_version": "6.17.4.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-12",
-      "title": "The Events Calendar <= 6.17.4 - Unauthenticated PHP Object Injection to Remote Code Execution",
-      "description": "The The Events Calendar plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 6.17.4 via the is_safe_widget_instance function. This is due to insufficient protection in is_safe_widget_instance, which can be bypassed because PHP fires magic methods during its pre-parse, combined with enable_rendering_widget_copied() forging a valid wp_hash integrity attribute before unserialize() is reached. This makes it possible for unauthenticated attackers to execute code on the server. This is exploitable without authentication or approval because the plugin's V2 single-event template runs do_blocks() over buffered comment HTML, and WordPress returns a moderation-hash URL that allows an unauthenticated commenter to immediately view their own pending comment, delivering the injected block markup to the vulnerable code path before any moderation occurs. This does require comments to be enabled and visible on events.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-78159",
       "type": "plugin",
       "slug": "the-events-calendar",
@@ -4556,24 +4582,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-78265",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "deserialization",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.17.2",
-      "affected_op": "le",
-      "fixed_version": "6.17.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-08-24",
-      "title": "WordPress The Events Calendar plugin <= 6.17.2 - PHP Object Injection vulnerability",
-      "description": "Unauthenticated PHP Object Injection in The Events Calendar <= 6.17.2 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-8181",
       "type": "plugin",
       "slug": "burst-statistics",
@@ -4589,24 +4597,6 @@
       "published": "2026-05-14",
       "title": "Burst Statistics 3.4.0 - 3.4.1.1 - Authentication Bypass to Admin Account Takeover",
       "description": "The Burst Statistics \u2013 Privacy-Friendly WordPress Analytics (Google Analytics Alternative) plugin for WordPress is vulnerable to Authentication Bypass in versions 3.4.0 to 3.4.1.1. This is due to incorrect return-value handling in the `is_mainwp_authenticated()` function when validating application passwords from the Authorization header. This makes it possible for unauthenticated attackers, with knowledge of an administrator username, to impersonate that administrator for the duration of the request by supplying any random Basic Authentication password achieving privilege escalation.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-95606",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "deserialization",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.17.4",
-      "affected_op": "le",
-      "fixed_version": "6.17.4.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-07",
-      "title": "WordPress The Events Calendar plugin <= 6.17.4 - PHP Object Injection vulnerability",
-      "description": "Deserialization of Untrusted Data vulnerability in Liquid Web / StellarWP The Events Calendar allows Object Injection.\n\nThis issue affects The Events Calendar: from n/a through 6.17.4.",
       "state": "testing"
     },
     {
@@ -31118,6 +31108,27 @@
       "result": "Inconclusive",
       "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-78265",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "deserialization",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.17.2",
+      "affected_op": "le",
+      "fixed_version": "6.17.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-08-24",
+      "title": "WordPress The Events Calendar plugin <= 6.17.2 - PHP Object Injection vulnerability",
+      "description": "Unauthenticated PHP Object Injection in The Events Calendar <= 6.17.2 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets the plugin re-sign a widget's serialized data so WordPress will unserialize it. That only happens through widget editing endpoints (which require a logged-in site manager) or through widget blocks saved in post content by someone with editing rights. A WAF cannot tell this from normal use of the block editor, and no logged-out request reaches the code.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-119481",
