@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T00:51:25Z",
-  "last_checked": "2026-12-24T00:51:25Z",
+  "generated": "2026-12-24T01:34:55Z",
+  "last_checked": "2026-12-24T01:34:55Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1073,6 +1073,27 @@
       "id": "41000490",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2025-12714",
+      "type": "plugin",
+      "slug": "seo-by-rank-math",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.271",
+      "affected_op": "le",
+      "fixed_version": "1.0.271.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-05-29",
+      "title": "Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings <= 1.0.271 - Missing Authorization to Unauthenticated Homepage Settings Modification",
+      "description": "The Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings plugin for WordPress is vulnerable to unauthorized access due to a missing capability check on the update_site_editor_homepage function in all versions up to, and including, 1.0.271. This makes it possible for unauthenticated attackers to modify several plugin settings including homepage title, meta description, breadcrumbs label, and social media metadata, which can have severe impact on SEO rankings and display malicious content across all site pages where breadcrumbs are used.",
+      "state": "published",
+      "id": "41000670",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-119368",
@@ -25796,24 +25817,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-7665",
-      "type": "plugin",
-      "slug": "essential-addons-for-elementor-lite",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.6.4",
-      "affected_op": "le",
-      "fixed_version": "6.6.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-06",
-      "title": "Essential Addons for Elementor <= 6.6.4 - Missing Authorization to Unauthenticated Information Exposure via 'load_more' AJAX Handler",
-      "description": "The Essential Addons for Elementor \u2013 Popular Elementor Templates & Widgets plugin for WordPress is vulnerable to Information Exposure in all versions up to, and including, 6.6.4 via the ajax_load_more function due to insufficient restrictions on which posts can be included. This makes it possible for unauthenticated attackers to extract data from password protected, private, or draft posts that they should not have access to.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-47183",
       "type": "plugin",
       "slug": "give",
@@ -26477,24 +26480,6 @@
       "published": "2024-09-26",
       "title": "Sight \u2013 Professional Image Gallery and Portfolio <= 1.1.2 - Missing Authorization to Sensitive Information Exposure in handler_post_title",
       "description": "The Sight \u2013 Professional Image Gallery and Portfolio plugin for WordPress is vulnerable to unauthorized access of data due to a missing capability check on the 'handler_post_title' function in all versions up to, and including, 1.1.2. This makes it possible for unauthenticated attackers to expose private, pending, trashed, and draft post titles. Successful exploitation requires the Elementor plugin to be installed and activated.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-12714",
-      "type": "plugin",
-      "slug": "seo-by-rank-math",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.271",
-      "affected_op": "le",
-      "fixed_version": "1.0.271.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-05-29",
-      "title": "Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings <= 1.0.271 - Missing Authorization to Unauthenticated Homepage Settings Modification",
-      "description": "The Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings plugin for WordPress is vulnerable to unauthorized access due to a missing capability check on the update_site_editor_homepage function in all versions up to, and including, 1.0.271. This makes it possible for unauthenticated attackers to modify several plugin settings including homepage title, meta description, breadcrumbs label, and social media metadata, which can have severe impact on SEO rankings and display malicious content across all site pages where breadcrumbs are used.",
       "state": "testing"
     },
     {
@@ -28871,24 +28856,6 @@
       "published": "2026-05-14",
       "title": "User Registration & Membership <= 5.1.5 - Unauthenticated Missing Authorization to Admin Approval Bypass via 'action' Parameter",
       "description": "The User Registration & Membership plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 5.1.5. This is due to the is_admin_creation_process() method relying solely on the presence of action=createuser in the $_REQUEST superglobal without performing any authentication or capability check. This makes it possible for unauthenticated attackers to bypass the admin approval requirement when registering new accounts via the fallback submission path.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-6965",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.9.9",
-      "affected_op": "le",
-      "fixed_version": "3.9.10",
-      "first_seen": "2026-12-08",
-      "published": "2026-05-13",
-      "title": "Tutor LMS <= 3.9.9 - Insecure Direct Object Reference to Authenticated (Instructor+) Arbitrary Post Deletion via 'course' GET Parameter",
-      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to and including 3.9.9. This is due to the `get_course_id_by()` function unconditionally trusting the user-supplied `course` GET parameter as the authoritative course ID for content ownership lookups, which is then consumed by `can_user_manage()`, the plugin's sole authorization gate for instructor-level operations, causing it to evaluate instructor membership against the attacker-controlled course rather than the course that actually owns the target content object. This makes it possible for authenticated attackers, with instructor-level access and above, to perform unauthorized operations on any other instructor's course content, including permanently deleting lessons, assignments, quizzes (with cascading deletion of all student attempt data), topics, announcements, and Q&A threads, as well as creating or modifying lessons, topics, and announcements in victim courses, manipulating student quiz grades, and reading unpublished lesson and quiz content.",
       "state": "testing"
     },
     {
@@ -34729,6 +34696,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-7665",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.6.4",
+      "affected_op": "le",
+      "fixed_version": "6.6.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-06",
+      "title": "Essential Addons for Elementor <= 6.6.4 - Missing Authorization to Unauthenticated Information Exposure via 'load_more' AJAX Handler",
+      "description": "The Essential Addons for Elementor \u2013 Popular Elementor Templates & Widgets plugin for WordPress is vulnerable to Information Exposure in all versions up to, and including, 6.6.4 via the ajax_load_more function due to insufficient restrictions on which posts can be included. This makes it possible for unauthenticated attackers to extract data from password protected, private, or draft posts that they should not have access to.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's product quick-view popup, which any visitor can call, also returns the details of password-protected products. A firewall cannot tell this request from a normal quick-view click, because the only difference is which product number is requested.",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-4945",
       "type": "plugin",
       "slug": "otter-blocks",
@@ -34894,6 +34882,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "Profile Builder lets a visitor filling in the registration form name any existing media-library file as their avatar or upload, so they can take over files they don't own. A WAF cannot block this, because the malicious request is the same as a normal registration that sends the ID of a file it just uploaded.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-6965",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.9.9",
+      "affected_op": "le",
+      "fixed_version": "3.9.10",
+      "first_seen": "2026-12-08",
+      "published": "2026-05-13",
+      "title": "Tutor LMS <= 3.9.9 - Insecure Direct Object Reference to Authenticated (Instructor+) Arbitrary Post Deletion via 'course' GET Parameter",
+      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to and including 3.9.9. This is due to the `get_course_id_by()` function unconditionally trusting the user-supplied `course` GET parameter as the authoritative course ID for content ownership lookups, which is then consumed by `can_user_manage()`, the plugin's sole authorization gate for instructor-level operations, causing it to evaluate instructor membership against the attacker-controlled course rather than the course that actually owns the target content object. This makes it possible for authenticated attackers, with instructor-level access and above, to perform unauthorized operations on any other instructor's course content, including permanently deleting lessons, assignments, quizzes (with cascading deletion of all student attempt data), topics, announcements, and Q&A threads, as well as creating or modifying lessons, topics, and announcements in victim courses, manipulating student quiz grades, and reading unpublished lesson and quiz content.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Tutor LMS trusts a \"course\" value in the request when checking whether an instructor may edit or delete course content, so an instructor can act on another instructor's course. A firewall cannot tell this apart from normal use, so no rule was written.",
       "tested": "2026-12-24"
     },
     {
