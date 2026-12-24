@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T12:52:20Z",
-  "last_checked": "2026-12-24T12:52:20Z",
+  "generated": "2026-12-24T13:06:13Z",
+  "last_checked": "2026-12-24T13:06:13Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -487,6 +487,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2025-6463",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "lfi",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.44.2",
+      "affected_op": "le",
+      "fixed_version": "1.44.3",
+      "first_seen": "2026-12-08",
+      "published": "2025-07-02",
+      "title": "Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.44.2 - Unauthenticated Arbitrary File Deletion Triggered via Administrator Form Submission Deletion",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the 'entry_delete_upload_files' function in all versions up to, and including, 1.44.2. This makes it possible for unauthenticated attackers to include arbitrary file paths in a form submission. The file will be deleted when the form submission is deleted, whether by an Administrator or via auto-deletion determined by plugin settings. This can easily lead to remote code execution when the right file is deleted (such as wp-config.php).",
+      "state": "published",
+      "id": "41001050",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-133408",
       "type": "plugin",
       "slug": "erp",
@@ -737,6 +758,27 @@
       "id": "41000440",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2025-6464",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "deserialization",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.44.2",
+      "affected_op": "le",
+      "fixed_version": "1.44.3",
+      "first_seen": "2026-12-08",
+      "published": "2025-07-02",
+      "title": "Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.44.2 - Unauthenticated PHP Object Injection (PHAR) Triggered via Administrator Form Submission Deletion",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.44.2 via deserialization of untrusted input in the 'entry_delete_upload_files' function. This makes it possible for unauthenticated attackers to inject a PHP Object through a PHAR file. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. Deserialization occurs when the form submission is deleted, whether by an Administrator or via auto-deletion determined by plugin settings.",
+      "state": "published",
+      "id": "41001040",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-96336",
@@ -6966,24 +7008,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-6463",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "lfi",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.44.2",
-      "affected_op": "le",
-      "fixed_version": "1.44.3",
-      "first_seen": "2026-12-08",
-      "published": "2025-07-02",
-      "title": "Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.44.2 - Unauthenticated Arbitrary File Deletion Triggered via Administrator Form Submission Deletion",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the 'entry_delete_upload_files' function in all versions up to, and including, 1.44.2. This makes it possible for unauthenticated attackers to include arbitrary file paths in a form submission. The file will be deleted when the form submission is deleted, whether by an Administrator or via auto-deletion determined by plugin settings. This can easily lead to remote code execution when the right file is deleted (such as wp-config.php).",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-1426",
       "type": "plugin",
       "slug": "woocommerce-ajax-filters",
@@ -10797,24 +10821,6 @@
       "published": "2025-11-05",
       "title": "The Events Calendar 6.15.1.1 - 6.15.9 - Unauthenticated SQL Injection via s",
       "description": "The The Events Calendar plugin for WordPress is vulnerable to blind SQL Injection via the 's' parameter in versions 6.15.1.1 to 6.15.9 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-6464",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "deserialization",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.44.2",
-      "affected_op": "le",
-      "fixed_version": "1.44.3",
-      "first_seen": "2026-12-08",
-      "published": "2025-07-02",
-      "title": "Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.44.2 - Unauthenticated PHP Object Injection (PHAR) Triggered via Administrator Form Submission Deletion",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.44.2 via deserialization of untrusted input in the 'entry_delete_upload_files' function. This makes it possible for unauthenticated attackers to inject a PHP Object through a PHAR file. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present. Deserialization occurs when the form submission is deleted, whether by an Administrator or via auto-deletion determined by plugin settings.",
       "state": "testing"
     },
     {
