@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T11:54:49Z",
-  "last_checked": "2026-12-24T11:54:49Z",
+  "generated": "2026-12-24T12:18:48Z",
+  "last_checked": "2026-12-24T12:18:48Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -399,6 +399,27 @@
       "description": "The WP Delicious \u2013 Recipe Plugin for Food Bloggers (formerly Delicious Recipes) plugin for WordPress is vulnerable to arbitrary file uploads when importing recipes via CSV in all versions up to, and including, 1.9.0. This flaw allows an attacker with at least Contributor-level permissions to upload a malicious PHP file by providing a remote URL during a recipe import process, leading to Remote Code Execution (RCE).",
       "state": "published",
       "id": "41001000",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-9849",
+      "type": "plugin",
+      "slug": "real3d-flipbook-lite",
+      "class": "upload",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.8",
+      "affected_op": "le",
+      "fixed_version": "4.8.5",
+      "first_seen": "2026-12-07",
+      "published": "2024-11-16",
+      "title": "Real3D Flipbook Lite \u2013 3D FlipBook, PDF Viewer, PDF Embedder <= 4.8 - Authenticated (Author+) Arbitrary File Upload",
+      "description": "The Real3D Flipbook Lite \u2013 3D FlipBook, PDF Viewer, PDF Embedder plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'r3dfb_save_thumbnail_callback' function in all versions up to, and including, 4.8. This makes it possible for authenticated attackers, with Author-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "published",
+      "id": "41001010",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -6464,24 +6485,6 @@
       "published": "2025-01-21",
       "title": "String Locator <= 2.6.6 - Unauthenticated PHP Object Injection",
       "description": "The String locator plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.6.6 via deserialization of untrusted input in the 'recursive_unserialize_replace' function. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code. An administrator must perform a search and replace action to trigger the exploit.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-9849",
-      "type": "plugin",
-      "slug": "real3d-flipbook-lite",
-      "class": "upload",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.8",
-      "affected_op": "le",
-      "fixed_version": "4.8.5",
-      "first_seen": "2026-12-07",
-      "published": "2024-11-16",
-      "title": "Real3D Flipbook Lite \u2013 3D FlipBook, PDF Viewer, PDF Embedder <= 4.8 - Authenticated (Author+) Arbitrary File Upload",
-      "description": "The Real3D Flipbook Lite \u2013 3D FlipBook, PDF Viewer, PDF Embedder plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'r3dfb_save_thumbnail_callback' function in all versions up to, and including, 4.8. This makes it possible for authenticated attackers, with Author-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
       "state": "testing"
     },
     {
