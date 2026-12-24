@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-23T21:16:09Z",
-  "last_checked": "2026-12-23T21:16:09Z",
+  "generated": "2026-12-24T00:16:15Z",
+  "last_checked": "2026-12-24T00:16:15Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -29933,24 +29933,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-106596",
-      "type": "plugin",
-      "slug": "visualcomposer",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "45.16.3",
-      "affected_op": "le",
-      "fixed_version": "45.16.4",
-      "first_seen": "2026-12-13",
-      "published": "2026-10-08",
-      "title": "WordPress Visual Composer Website Builder plugin <= 45.16.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Visual Composer Website Builder: from n/a through 45.16.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-24625",
       "type": "plugin",
       "slug": "woo-addon-uploads",
@@ -35243,6 +35225,27 @@
       "result": "Could not reproduce",
       "reason": "The vulnerable plugin version could not be installed in the test environment, so the flaw could not be exercised. The most likely issue, a password-protected post's content being shown without the password, would in any case look identical to a normal page view, so a WAF could not tell it apart.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-106596",
+      "type": "plugin",
+      "slug": "visualcomposer",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "45.16.3",
+      "affected_op": "le",
+      "fixed_version": "45.16.4",
+      "first_seen": "2026-12-13",
+      "published": "2026-10-08",
+      "title": "WordPress Visual Composer Website Builder plugin <= 45.16.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Visual Composer Website Builder: from n/a through 45.16.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Visual Composer checked read permission on posts and templates with a function result that is always true, so a user who can open the editor could read posts or templates they should not see. A WAF cannot tell this request from a normal editor request, so it cannot block it.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-150900",
