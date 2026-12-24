@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T04:32:18Z",
-  "last_checked": "2026-12-24T04:32:18Z",
+  "generated": "2026-12-24T05:18:37Z",
+  "last_checked": "2026-12-24T05:18:37Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1365,6 +1365,27 @@
       "description": "Missing Authorization vulnerability in WPMU DEV - Your All-in-One WordPress Platform Forminator forminator allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Forminator: from n/a through <= 1.50.2.",
       "state": "published",
       "id": "41000730",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2023-32798",
+      "type": "plugin",
+      "slug": "simple-page-ordering",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.5.0",
+      "affected_op": "le",
+      "fixed_version": "2.5.1",
+      "first_seen": "2026-12-08",
+      "published": "2024-12-13",
+      "title": "WordPress Simple Page Ordering plugin <= 2.5.0 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in 10up Simple Page Ordering allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Page Ordering: from n/a through 2.5.0.",
+      "state": "published",
+      "id": "41000830",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -25316,24 +25337,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-40005",
-      "type": "plugin",
-      "slug": "easy-digital-downloads",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.5",
-      "affected_op": "le",
-      "fixed_version": "3.2.0",
-      "first_seen": "2026-12-07",
-      "published": "2024-12-13",
-      "title": "WordPress Easy Digital Downloads plugin <= 3.1.5 - Broken Access Control",
-      "description": "Missing Authorization vulnerability in Syed Balkhi Easy Digital Downloads easy-digital-downloads allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Easy Digital Downloads: from n/a through <= 3.1.5.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-41952",
       "type": "plugin",
       "slug": "fluentform",
@@ -27926,24 +27929,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-35777",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.1.2.2",
-      "affected_op": "le",
-      "fixed_version": "6.1.3",
-      "first_seen": "2026-12-08",
-      "published": "2024-12-13",
-      "title": "WordPress The Events Calendar plugin <= 6.1.2.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in The Events Calendar The Events Calendar allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects The Events Calendar: from n/a through 6.1.2.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-41848",
       "type": "plugin",
       "slug": "carousel-slider",
@@ -28211,24 +28196,6 @@
       "published": "2024-12-09",
       "title": "WordPress User Registration plugin <= 2.3.2.1 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in WPEverest User Registration allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects User Registration: from n/a through 2.3.2.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-32798",
-      "type": "plugin",
-      "slug": "simple-page-ordering",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.5.0",
-      "affected_op": "le",
-      "fixed_version": "2.5.1",
-      "first_seen": "2026-12-08",
-      "published": "2024-12-13",
-      "title": "WordPress Simple Page Ordering plugin <= 2.5.0 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in 10up Simple Page Ordering allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Page Ordering: from n/a through 2.5.0.",
       "state": "testing"
     },
     {
@@ -34504,6 +34471,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2023-40005",
+      "type": "plugin",
+      "slug": "easy-digital-downloads",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.5",
+      "affected_op": "le",
+      "fixed_version": "3.2.0",
+      "first_seen": "2026-12-07",
+      "published": "2024-12-13",
+      "title": "WordPress Easy Digital Downloads plugin <= 3.1.5 - Broken Access Control",
+      "description": "Missing Authorization vulnerability in Syed Balkhi Easy Digital Downloads easy-digital-downloads allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Easy Digital Downloads: from n/a through <= 3.1.5.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The fix adds a missing capability check when deleting an order or customer note, but the request is already protected by a per-note security token that only shop administrators are shown. A WAF cannot tell a low-privileged user's request from an administrator's, and the request has no attack payload to match.",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2025-12348",
       "type": "plugin",
       "slug": "email-subscribers",
@@ -34690,6 +34678,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The plugin's public submission form accepts a category ID without checking it against the categories the site owner allowed, so a visitor can file a post under a restricted category. The malicious request looks exactly like a normal form submission, differing only in a category number, so a WAF cannot tell it apart from normal use.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2023-35777",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.1.2.2",
+      "affected_op": "le",
+      "fixed_version": "6.1.3",
+      "first_seen": "2026-12-08",
+      "published": "2024-12-13",
+      "title": "WordPress The Events Calendar plugin <= 6.1.2.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in The Events Calendar The Events Calendar allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects The Events Calendar: from n/a through 6.1.2.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is that the plugin's calendar (iCal) export included the content of password-protected and private events for anyone who requested it. A WAF cannot help, because the attacker's request is the same one every visitor sends to download a calendar file, and only the server can tell which events the visitor may see.",
       "tested": "2026-12-24"
     },
     {
