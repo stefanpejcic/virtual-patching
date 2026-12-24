@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T06:36:22Z",
-  "last_checked": "2026-12-24T06:36:22Z",
+  "generated": "2026-12-24T07:02:32Z",
+  "last_checked": "2026-12-24T07:02:32Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -25094,24 +25094,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-2159",
-      "type": "plugin",
-      "slug": "cmp-coming-soon-maintenance",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.1.7",
-      "affected_op": "le",
-      "fixed_version": "4.1.8",
-      "first_seen": "2026-12-07",
-      "published": "2023-06-09",
-      "title": "CMP \u2013 Coming Soon & Maintenance <= 4.1.7 - Maintenance Mode Bypass",
-      "description": "The CMP \u2013 Coming Soon & Maintenance plugin for WordPress is vulnerable to Maintenance Mode Bypass in versions up to, and including, 4.1.7. A correct cmp_bypass GET parameter in the URL (equal to the md5-hashed home_url in the default setting) allows users to visit a site placed in maintenance mode thus bypassing the plugin's provided feature.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-10861",
       "type": "plugin",
       "slug": "ays-popup-box",
@@ -26477,24 +26459,6 @@
       "published": "2025-01-08",
       "title": "SureForms \u2013 Drag and Drop Form Builder for WordPress <= 1.2.2 - Missing Authorization to Unauthenticated Protected Post Disclosure",
       "description": "The SureForms \u2013 Drag and Drop Form Builder for WordPress plugin for WordPress is vulnerable to Information Exposure in all versions up to, and including, 1.2.2 via the handle_export_form() function due to a missing capability check. This makes it possible for unauthenticated attackers to export data from password protected, private, or draft posts that they should not have access to.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-32532",
-      "type": "plugin",
-      "slug": "sg-cachepress",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.4.6",
-      "affected_op": "le",
-      "fixed_version": "7.6.4",
-      "first_seen": "2026-12-07",
-      "published": "2024-04-17",
-      "title": "WordPress Speed Optimizer plugin <= 7.4.6 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in SiteGround Speed Optimizer.This issue affects Speed Optimizer: from n/a through 7.4.6.",
       "state": "testing"
     },
     {
@@ -29861,24 +29825,6 @@
       "published": "2026-07-27",
       "title": "WordPress Feedzy plugin <= 5.2.4 - Server Side Request Forgery (SSRF) vulnerability",
       "description": "Contributor Server Side Request Forgery (SSRF) in Feedzy <= 5.2.4 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-10752",
-      "type": "plugin",
-      "slug": "acf-extended",
-      "class": "authz",
-      "score": 4.8,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "0.9.2.6",
-      "affected_op": "le",
-      "fixed_version": "0.9.2.7",
-      "first_seen": "2026-12-04",
-      "published": "2026-10-27",
-      "title": "Advanced Custom Fields: Extended <= 0.9.2.6 - Missing Authorization to Unauthenticated Arbitrary Attachment Deletion via Email Action Dynamic File Field",
-      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 0.9.2.6. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to permanently delete arbitrary WordPress media library attachments by supplying a numeric attachment ID in the form submission without any ownership or capability verification. Exploitation requires a site administrator to have configured a public-facing ACFE form with an Email action whose attachment row uses a dynamic {field:...} source bound to a submittable field with the Delete option enabled.",
       "state": "testing"
     },
     {
@@ -34279,6 +34225,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2023-2159",
+      "type": "plugin",
+      "slug": "cmp-coming-soon-maintenance",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.1.7",
+      "affected_op": "le",
+      "fixed_version": "4.1.8",
+      "first_seen": "2026-12-07",
+      "published": "2023-06-09",
+      "title": "CMP \u2013 Coming Soon & Maintenance <= 4.1.7 - Maintenance Mode Bypass",
+      "description": "The CMP \u2013 Coming Soon & Maintenance plugin for WordPress is vulnerable to Maintenance Mode Bypass in versions up to, and including, 4.1.7. A correct cmp_bypass GET parameter in the URL (equal to the md5-hashed home_url in the default setting) allows users to visit a site placed in maintenance mode thus bypassing the plugin's provided feature.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's \"bypass maintenance mode\" link uses a predictable default key (a hash of the site address), so anyone who works it out can view the site while it is in maintenance mode. A WAF cannot tell this request from the one the site owner legitimately uses to bypass maintenance mode.",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2023-41134",
       "type": "plugin",
       "slug": "antispam-bee",
@@ -34507,6 +34474,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "Otter Blocks' Stripe checkout block trusts a product ID taken from the checkout's return URL instead of checking it against what the buyer actually paid for. The tampering happens in the buyer's Stripe checkout flow and on Stripe's servers, and the request that reaches the website looks the same as a normal purchase return, so a WAF has nothing to match.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-32532",
+      "type": "plugin",
+      "slug": "sg-cachepress",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.4.6",
+      "affected_op": "le",
+      "fixed_version": "7.6.4",
+      "first_seen": "2026-12-07",
+      "published": "2024-04-17",
+      "title": "WordPress Speed Optimizer plugin <= 7.4.6 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in SiteGround Speed Optimizer.This issue affects Speed Optimizer: from n/a through 7.4.6.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-24"
     },
     {
@@ -36314,6 +36302,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This Server-Side Request Forgery lives in MetForm's \"Select\" field when its options are loaded from a CSV URL. The URL is a saved form setting that a form editor configures in the Elementor builder, and the site fetches it server-side every time the form is displayed. The dangerous request is an ordinary page view that carries no attacker payload, and the configured URL is indistinguishable from a legitimate external CSV source, so a WAF has nothing reliable to match on; the proper fix (added in 4.3.6) is a capability check plus server-side DNS/IP validation that only the plugin can p",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-10752",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "authz",
+      "score": 4.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.9.2.6",
+      "affected_op": "le",
+      "fixed_version": "0.9.2.7",
+      "first_seen": "2026-12-04",
+      "published": "2026-10-27",
+      "title": "Advanced Custom Fields: Extended <= 0.9.2.6 - Missing Authorization to Unauthenticated Arbitrary Attachment Deletion via Email Action Dynamic File Field",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 0.9.2.6. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to permanently delete arbitrary WordPress media library attachments by supplying a numeric attachment ID in the form submission without any ownership or capability verification. Exploitation requires a site administrator to have configured a public-facing ACFE form with an Email action whose attachment row uses a dynamic {field:...} source bound to a submittable field with the Delete option enabled.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin lets a public form's email action delete a media attachment whose numeric ID is submitted in a file field, without checking that the visitor may delete it. A WAF cannot tell the attack from normal use, because a legitimate visitor's file upload is submitted as exactly the same kind of numeric attachment ID.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-106602",
