@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T16:22:44Z",
-  "last_checked": "2026-12-24T16:22:44Z",
+  "generated": "2026-12-24T16:33:29Z",
+  "last_checked": "2026-12-24T16:33:29Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -382,6 +382,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2024-22144",
+      "type": "plugin",
+      "slug": "gotmls",
+      "class": "rce",
+      "score": 9.0,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.21.96",
+      "affected_op": "le",
+      "fixed_version": "4.23.56",
+      "first_seen": "2026-12-07",
+      "published": "2024-04-25",
+      "title": "WordPress Anti-Malware Security and Brute-Force Firewall plugin <= 4.21.96 - Unauthenticated Predictable Nonce Brute-Force Leading to RCE vulnerability",
+      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Eli Scheetz Anti-Malware Security and Brute-Force Firewall gotmls allows Code Injection.This issue affects Anti-Malware Security and Brute-Force Firewall: from n/a through 4.21.96.",
+      "state": "published",
+      "id": "41001150",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2025-66074",
       "type": "plugin",
       "slug": "wp-webhooks",
@@ -483,6 +504,27 @@
       "description": "The Rank Math SEO \u2013 AI SEO Tools to Dominate SEO Rankings plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.0.276 via deserialization of untrusted input in the updateMeta REST API endpoint. This makes it possible forauthenticated attackers, with Contributor-level access and above, to inject a PHP Object. The additional presence of a POP chain allows attackers to achieve remote code execution by writing a webshell to the uploads directory.",
       "state": "published",
       "id": "41000990",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-2448",
+      "type": "plugin",
+      "slug": "siteorigin-panels",
+      "class": "lfi",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.33.5",
+      "affected_op": "le",
+      "fixed_version": "2.34.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-03",
+      "title": "Page Builder by SiteOrigin <= 2.33.5 - Authenticated (Contributor+) Local File Inclusion",
+      "description": "The Page Builder by SiteOrigin plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 2.33.5 via the locate_template() function. This makes it possible for authenticated attackers, with Contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "published",
+      "id": "41001160",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -2642,6 +2684,29 @@
         "942160"
       ],
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-104801",
+      "type": "plugin",
+      "slug": "woocommerce-product-addon",
+      "class": "lfi",
+      "score": 9.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "34.0.10",
+      "affected_op": "le",
+      "fixed_version": "34.0.11",
+      "first_seen": "2026-12-13",
+      "published": "2026-10-10",
+      "title": "PPOM <= 34.0.10 - Unauthenticated Arbitrary File Deletion via 'ppom[fields][<data_name>][n][org]' Parameter",
+      "description": "The PPOM \u2013 Product Addons & Custom Fields for WooCommerce plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the rename_files function in all versions up to, and including, 34.0.10 This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). The relocated file is moved byte-identically into the publicly accessible wp-content/uploads/ppom_files/confirmed/ directory, meaning the attack also results in arbitrary file read for any web-readable file on the server.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2025-13065",
@@ -5910,24 +5975,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-104801",
-      "type": "plugin",
-      "slug": "woocommerce-product-addon",
-      "class": "lfi",
-      "score": 9.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "34.0.10",
-      "affected_op": "le",
-      "fixed_version": "34.0.11",
-      "first_seen": "2026-12-13",
-      "published": "2026-10-10",
-      "title": "PPOM <= 34.0.10 - Unauthenticated Arbitrary File Deletion via 'ppom[fields][<data_name>][n][org]' Parameter",
-      "description": "The PPOM \u2013 Product Addons & Custom Fields for WooCommerce plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the rename_files function in all versions up to, and including, 34.0.10 This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). The relocated file is moved byte-identically into the publicly accessible wp-content/uploads/ppom_files/confirmed/ directory, meaning the attack also results in arbitrary file read for any web-readable file on the server.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-110653",
       "type": "plugin",
       "slug": "latepoint",
@@ -5979,24 +6026,6 @@
       "published": "2026-10-01",
       "title": "Appointment Booking Plugin <= 5.7.0 - Unauthenticated Arbitrary Shortcode Execution via First/Last Name Field",
       "description": "The The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 5.7.0. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. The payload is planted during the unauthenticated booking flow and triggered when the Customer Cabinet block rendered by render_customer_dashboard() outputs the stored name into the content stream, where WordPress core's do_shortcode filter at priority 11 re-parses and executes it.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-22144",
-      "type": "plugin",
-      "slug": "gotmls",
-      "class": "rce",
-      "score": 9.0,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.21.96",
-      "affected_op": "le",
-      "fixed_version": "4.23.56",
-      "first_seen": "2026-12-07",
-      "published": "2024-04-25",
-      "title": "WordPress Anti-Malware Security and Brute-Force Firewall plugin <= 4.21.96 - Unauthenticated Predictable Nonce Brute-Force Leading to RCE vulnerability",
-      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Eli Scheetz Anti-Malware Security and Brute-Force Firewall gotmls allows Code Injection.This issue affects Anti-Malware Security and Brute-Force Firewall: from n/a through 4.21.96.",
       "state": "testing"
     },
     {
@@ -6789,24 +6818,6 @@
       "published": "2026-08-16",
       "title": "Royal Addons for Elementor <= 1.7.1064 - Authenticated (Contributor+) Server-Side Request Forgery via Form Builder Widget 'webhook_url' Setting",
       "description": "The Royal Elementor Addons plugin for WordPress is vulnerable to Server-Side Request Forgery in versions up to, and including, 1.7.1064 via the Form Builder widget's 'webhook_url' setting. The widget's render() method persists the attacker-controlled URL into the wpr_webhook_url_{widget_id} option on every render (including a Contributor previewing their own draft), and the wpr_form_builder_webhook AJAX handler \u2014 registered for both authenticated and unauthenticated callers \u2014 reads that option and dispatches the outbound request via the non-safe wp_remote_post(), with no host allowlist, no scheme restriction, and no private/loopback IP filter (the plugin's existing wpr_is_blocked_remote_host / wpr_is_private_or_local_ip helpers are not called on this path). This makes it possible for authenticated attackers, with Contributor-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-2448",
-      "type": "plugin",
-      "slug": "siteorigin-panels",
-      "class": "lfi",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.33.5",
-      "affected_op": "le",
-      "fixed_version": "2.34.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-03",
-      "title": "Page Builder by SiteOrigin <= 2.33.5 - Authenticated (Contributor+) Local File Inclusion",
-      "description": "The Page Builder by SiteOrigin plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 2.33.5 via the locate_template() function. This makes it possible for authenticated attackers, with Contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
       "state": "testing"
     },
     {
