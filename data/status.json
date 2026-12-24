@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T13:57:14Z",
-  "last_checked": "2026-12-24T13:57:14Z",
+  "generated": "2026-12-24T14:04:13Z",
+  "last_checked": "2026-12-24T14:04:13Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1388,6 +1388,27 @@
       "id": "41000120",
       "mode": "deny",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2025-11427",
+      "type": "plugin",
+      "slug": "wp-migrate-db",
+      "class": "ssrf",
+      "score": 5.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.7.6",
+      "affected_op": "le",
+      "fixed_version": "2.7.7",
+      "first_seen": "2026-12-07",
+      "published": "2025-11-18",
+      "title": "WP Migrate Lite <= 2.7.6 - Unauthenticated Blind Server-Side Request Forgery",
+      "description": "The WP Migrate Lite \u2013 WordPress Migration Made Easy plugin for WordPress is vulnerable to Blind Server-Side Request Forgery in all versions up to, and including, 2.7.6 via the wpmdb_flush AJAX action. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to obtain information about internal services.",
+      "state": "published",
+      "id": "41001110",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-135632",
@@ -24066,24 +24087,6 @@
       "published": "2023-06-22",
       "title": "WordPress WPForms plugins - Reflected Cross Site Scripting (XSS) vulnerability",
       "description": "Unauth. Reflected Cross-Site Scripting (XSS) vulnerability in WPForms WPForms Lite (wpforms-lite), WPForms WPForms Pro (wpforms) plugins <=\u00a01.8.1.2 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-11427",
-      "type": "plugin",
-      "slug": "wp-migrate-db",
-      "class": "ssrf",
-      "score": 5.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.7.6",
-      "affected_op": "le",
-      "fixed_version": "2.7.7",
-      "first_seen": "2026-12-07",
-      "published": "2025-11-18",
-      "title": "WP Migrate Lite <= 2.7.6 - Unauthenticated Blind Server-Side Request Forgery",
-      "description": "The WP Migrate Lite \u2013 WordPress Migration Made Easy plugin for WordPress is vulnerable to Blind Server-Side Request Forgery in all versions up to, and including, 2.7.6 via the wpmdb_flush AJAX action. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to obtain information about internal services.",
       "state": "testing"
     },
     {
