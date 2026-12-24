@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T04:11:50Z",
-  "last_checked": "2026-12-24T04:11:50Z",
+  "generated": "2026-12-24T04:16:01Z",
+  "last_checked": "2026-12-24T04:16:01Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -29489,24 +29489,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-31628",
-      "type": "plugin",
-      "slug": "sliced-invoices",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.10.0",
-      "affected_op": "le",
-      "fixed_version": "3.10.1",
-      "first_seen": "2026-12-11",
-      "published": "2025-04-01",
-      "title": "WordPress Sliced Invoices plugin <= 3.10.0 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Missing Authorization vulnerability in SlicedInvoices Sliced Invoices sliced-invoices allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Sliced Invoices: from n/a through <= 3.10.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-10585",
       "type": "plugin",
       "slug": "iwp-client",
@@ -35294,6 +35276,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets an attacker defeat the plugin's built-in math CAPTCHA (used to protect the login and comment forms against bots and brute force). In version 5.42 the CAPTCHA \"proof\" sent back by the browser is just a fixed hash of the small answer number, with no server-side record that the challenge was issued, is unused, or is still valid. An attacker who solves one CAPTCHA can replay that same answer-and-token pair forever, so the protection can be bypassed with ordinary-looking form submissions. A web application firewall cannot stop this: a forged submission contains exactly the s",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2025-31628",
+      "type": "plugin",
+      "slug": "sliced-invoices",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.10.0",
+      "affected_op": "le",
+      "fixed_version": "3.10.1",
+      "first_seen": "2026-12-11",
+      "published": "2025-04-01",
+      "title": "WordPress Sliced Invoices plugin <= 3.10.0 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Missing Authorization vulnerability in SlicedInvoices Sliced Invoices sliced-invoices allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Sliced Invoices: from n/a through <= 3.10.0.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The 3.10.1 release changes don't show a clear missing-authorization fix, and a firewall has nothing to match on. The reported flaw is an access-control logic problem where the attacker's request looks the same as a legitimate one.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-148772",
