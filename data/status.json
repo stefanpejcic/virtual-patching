@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T07:02:32Z",
-  "last_checked": "2026-12-24T07:02:32Z",
+  "generated": "2026-12-24T08:07:34Z",
+  "last_checked": "2026-12-24T08:07:34Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -23,6 +23,27 @@
       "id": "41000400",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-115867",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.5",
+      "affected_op": "le",
+      "fixed_version": "1.5.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-27",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.5 - Unauthenticated Arbitrary File Upload via Ninja Forms Submission",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.5.5 via the copy_files function. This is due to missing file extension validation in the copy_files function, which accepts attacker-controlled stream wrapper URIs as the file source and derives the destination filename without restricting executable extensions. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. The plugin places an .htaccess file in its uploads directory to block PHP execution, but this mitigation is ineffective on Nginx, LiteSpeed in certain configurations, and Apache servers with AllowOverride None, and the file is not restored if deleted.",
+      "state": "published",
+      "id": "41000890",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2023-30869",
@@ -149,6 +170,27 @@
       "id": "41050310",
       "mode": "deny",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2024-4258",
+      "type": "plugin",
+      "slug": "yotuwp-easy-youtube-embed",
+      "class": "lfi",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.3.13",
+      "affected_op": "le",
+      "fixed_version": "1.4",
+      "first_seen": "2026-12-08",
+      "published": "2024-06-15",
+      "title": "Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP <= 1.3.13 - Unauthenticated Local File Inclusion",
+      "description": "The Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.13 via the settings parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "published",
+      "id": "41000880",
+      "mode": "deny",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-89055",
@@ -1829,9 +1871,52 @@
       "id": "41000360",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2022-35726",
+      "type": "plugin",
+      "slug": "yotuwp-easy-youtube-embed",
+      "class": "auth-bypass",
+      "score": 4.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.3.4.5",
+      "affected_op": "le",
+      "fixed_version": "1.4",
+      "first_seen": "2026-12-08",
+      "published": "2022-08-23",
+      "title": "WordPress Video Gallery plugin <= 1.3.4.5 - Broken Authentication vulnerability",
+      "description": "Broken Authentication vulnerability in yotuwp Video Gallery plugin <= 1.3.4.5 at WordPress.",
+      "state": "published",
+      "id": "41000870",
+      "mode": "deny",
+      "tested": "2026-12-24"
     }
   ],
   "crs_covered": [
+    {
+      "cve": "CVE-2025-47577",
+      "type": "plugin",
+      "slug": "ti-woocommerce-wishlist",
+      "class": "upload",
+      "score": 10.0,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.9.2",
+      "affected_op": "le",
+      "fixed_version": "2.10.0",
+      "first_seen": "2026-12-08",
+      "published": "2025-05-19",
+      "title": "WordPress TI WooCommerce Wishlist plugin <= 2.9.2 - Arbitrary File Upload Vulnerability",
+      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in templateinvaders TI WooCommerce Wishlist ti-woocommerce-wishlist allows Upload a Web Shell to a Web Server.This issue affects TI WooCommerce Wishlist: from n/a through <= 2.9.2.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933110"
+      ],
+      "tested": "2026-12-24"
+    },
     {
       "cve": "CVE-2026-150559",
       "type": "plugin",
@@ -2392,6 +2477,29 @@
         "942151"
       ],
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-4551",
+      "type": "plugin",
+      "slug": "yotuwp-easy-youtube-embed",
+      "class": "lfi",
+      "score": 6.4,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.3.13",
+      "affected_op": "le",
+      "fixed_version": "1.4",
+      "first_seen": "2026-12-08",
+      "published": "2024-06-15",
+      "title": "Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP <= 1.3.13 - Authenticated (Contributor+) Arbitrary File Inclusion via Shortcode",
+      "description": "The Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.13 via the display function. This makes it possible for authenticated attackers, with contributor access and higher, to include and execute arbitrary php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-137142",
@@ -3440,24 +3548,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-47577",
-      "type": "plugin",
-      "slug": "ti-woocommerce-wishlist",
-      "class": "upload",
-      "score": 10.0,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.9.2",
-      "affected_op": "le",
-      "fixed_version": "2.10.0",
-      "first_seen": "2026-12-08",
-      "published": "2025-05-19",
-      "title": "WordPress TI WooCommerce Wishlist plugin <= 2.9.2 - Arbitrary File Upload Vulnerability",
-      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in templateinvaders TI WooCommerce Wishlist ti-woocommerce-wishlist allows Upload a Web Shell to a Web Server.This issue affects TI WooCommerce Wishlist: from n/a through <= 2.9.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-118044",
       "type": "core",
       "slug": "wordpress",
@@ -3761,24 +3851,6 @@
       "published": "2025-08-13",
       "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.4.3 - Unauthenticated PHP Object Injection to Arbitrary File Deletion",
       "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.3 via deserialization of untrusted input in the get_lead_detail function. This makes it possible for unauthenticated attackers to inject a PHP Object. The additional presence of a POP chain in the Contact Form 7 plugin, which is likely to be used alongside, allows attackers to delete arbitrary files, leading to a denial of service or remote code execution when the wp-config.php file is deleted.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-115867",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.5",
-      "affected_op": "le",
-      "fixed_version": "1.5.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-27",
-      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.5 - Unauthenticated Arbitrary File Upload via Ninja Forms Submission",
-      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.5.5 via the copy_files function. This is due to missing file extension validation in the copy_files function, which accepts attacker-controlled stream wrapper URIs as the file source and derives the destination filename without restricting executable extensions. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. The plugin places an .htaccess file in its uploads directory to block PHP execution, but this mitigation is ineffective on Nginx, LiteSpeed in certain configurations, and Apache servers with AllowOverride None, and the file is not restored if deleted.",
       "state": "testing"
     },
     {
@@ -4553,24 +4625,6 @@
       "published": "2026-08-18",
       "title": "WordPress Ultimate Maps by Supsystic plugin < 1.5.0 - PHP Object Injection vulnerability",
       "description": "Unauthenticated PHP Object Injection in Ultimate Maps by Supsystic < 1.5.0 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-4258",
-      "type": "plugin",
-      "slug": "yotuwp-easy-youtube-embed",
-      "class": "lfi",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.3.13",
-      "affected_op": "le",
-      "fixed_version": "1.4",
-      "first_seen": "2026-12-08",
-      "published": "2024-06-15",
-      "title": "Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP <= 1.3.13 - Unauthenticated Local File Inclusion",
-      "description": "The Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.13 via the settings parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
       "state": "testing"
     },
     {
@@ -22178,24 +22232,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-4551",
-      "type": "plugin",
-      "slug": "yotuwp-easy-youtube-embed",
-      "class": "lfi",
-      "score": 6.4,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.3.13",
-      "affected_op": "le",
-      "fixed_version": "1.4",
-      "first_seen": "2026-12-08",
-      "published": "2024-06-15",
-      "title": "Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP <= 1.3.13 - Authenticated (Contributor+) Arbitrary File Inclusion via Shortcode",
-      "description": "The Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.13 via the display function. This makes it possible for authenticated attackers, with contributor access and higher, to include and execute arbitrary php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-2948",
       "type": "plugin",
       "slug": "gutenverse",
@@ -30368,24 +30404,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-31435",
-      "type": "plugin",
-      "slug": "ultimate-social-media-icons",
-      "class": "authz",
-      "score": 4.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.8.6",
-      "affected_op": "le",
-      "fixed_version": "2.8.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-17",
-      "title": "WordPress Social Media Share Buttons & Social Sharing Icons plugin <= 2.8.6 - Broken Access Control vulnerability",
-      "description": ": Missing Authorization vulnerability in Inisev Social Media & Share Icons allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects Social Media & Share Icons: from n/a through 2.8.6.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-5137",
       "type": "plugin",
       "slug": "rometheme-for-elementor",
@@ -30494,24 +30512,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2022-35726",
-      "type": "plugin",
-      "slug": "yotuwp-easy-youtube-embed",
-      "class": "auth-bypass",
-      "score": 4.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.3.4.5",
-      "affected_op": "le",
-      "fixed_version": "1.4",
-      "first_seen": "2026-12-08",
-      "published": "2022-08-23",
-      "title": "WordPress Video Gallery plugin <= 1.3.4.5 - Broken Authentication vulnerability",
-      "description": "Broken Authentication vulnerability in yotuwp Video Gallery plugin <= 1.3.4.5 at WordPress.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-25486",
       "type": "plugin",
       "slug": "wp-clone-by-wp-academy",
@@ -30581,24 +30581,6 @@
       "published": "2026-09-30",
       "title": "WordPress All In One WP Security & Firewall plugin <= 5.4.8 - Bypass Vulnerability vulnerability",
       "description": "Subscriber Bypass Vulnerability in All In One WP Security & Firewall <= 5.4.8 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-9654",
-      "type": "plugin",
-      "slug": "easy-digital-downloads",
-      "class": "authz",
-      "score": 3.7,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.4",
-      "affected_op": "le",
-      "fixed_version": "3.3.5",
-      "first_seen": "2026-12-07",
-      "published": "2024-12-17",
-      "title": "Easy Digital Downloads 3.1 - 3.3.4 - Improper Authorization to Paywall Bypass",
-      "description": "The Easy Digital Downloads plugin for WordPress is vulnerable to Improper Authorization in versions 3.1 through 3.3.4. This is due to a lack of sufficient validation checks within the 'verify_guest_email' function to ensure the requesting user is the intended recipient of the purchase receipt. This makes it possible for unauthenticated attackers to bypass intended security restrictions and view the receipts of other users, which contains a link to download paid content. Successful exploitation requires knowledge of another customers email address as well as the file ID of the content they purchased.",
       "state": "testing"
     },
     {
@@ -36365,6 +36347,48 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw is in the plugin's browser-side lightbox script, which opens ordinary links in comments as if they were gallery images. Exploiting it needs a non-default lightbox setting and an administrator who clicks the link. The attacker's request is a normal public comment containing a normal link, so a WAF cannot tell it from legitimate use.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-31435",
+      "type": "plugin",
+      "slug": "ultimate-social-media-icons",
+      "class": "authz",
+      "score": 4.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.8.6",
+      "affected_op": "le",
+      "fixed_version": "2.8.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-17",
+      "title": "WordPress Social Media Share Buttons & Social Sharing Icons plugin <= 2.8.6 - Broken Access Control vulnerability",
+      "description": ": Missing Authorization vulnerability in Inisev Social Media & Share Icons allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects Social Media & Share Icons: from n/a through 2.8.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's bundled usage-tracking component let any logged-in user, whatever their role, trigger its opt-in, opt-out and install actions, because it checked neither permissions nor a security token. A WAF cannot tell a low-privilege account from an administrator, so it cannot separate the attack from normal use.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-9654",
+      "type": "plugin",
+      "slug": "easy-digital-downloads",
+      "class": "authz",
+      "score": 3.7,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.4",
+      "affected_op": "le",
+      "fixed_version": "3.3.5",
+      "first_seen": "2026-12-07",
+      "published": "2024-12-17",
+      "title": "Easy Digital Downloads 3.1 - 3.3.4 - Improper Authorization to Paywall Bypass",
+      "description": "The Easy Digital Downloads plugin for WordPress is vulnerable to Improper Authorization in versions 3.1 through 3.3.4. This is due to a lack of sufficient validation checks within the 'verify_guest_email' function to ensure the requesting user is the intended recipient of the purchase receipt. This makes it possible for unauthenticated attackers to bypass intended security restrictions and view the receipts of other users, which contains a link to download paid content. Successful exploitation requires knowledge of another customers email address as well as the file ID of the content they purchased.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The receipt page in Easy Digital Downloads shows an order's receipt, including its download links, to anyone who supplies an order ID and any value in the \"order\" parameter. The fixed version instead checks that this value is a secret hash of the order. A WAF cannot tell a valid hash from an invented one, so it cannot separate this attack from a customer opening their own receipt link.",
+      "tested": "2026-12-24"
     }
   ]
 }
