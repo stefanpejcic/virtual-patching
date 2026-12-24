@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T14:57:05Z",
-  "last_checked": "2026-12-24T14:57:05Z",
+  "generated": "2026-12-24T16:22:44Z",
+  "last_checked": "2026-12-24T16:22:44Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -273,6 +273,27 @@
       "description": "The Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.13 via the settings parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
       "state": "published",
       "id": "41000880",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-8895",
+      "type": "plugin",
+      "slug": "wp-webhooks",
+      "class": "lfi",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.5",
+      "affected_op": "le",
+      "fixed_version": "3.3.6",
+      "first_seen": "2026-12-08",
+      "published": "2025-08-21",
+      "title": "WP Webhooks  <= 3.3.5 - Unauthenticated Arbitrary File Copy",
+      "description": "The WP Webhooks plugin for WordPress is vulnerable to arbitrary file copy due to missing validation of user-supplied input in all versions up to, and including, 3.3.5. This makes it possible for unauthenticated attackers to copy arbitrary files on the affected site's server to arbitrary locations. This can be used to copy the contents of wp-config.php into a text file which can then be accessed in a browser to reveal database credentials.",
+      "state": "published",
+      "id": "41001140",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -2356,6 +2377,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2024-1467",
+      "type": "plugin",
+      "slug": "astra-sites",
+      "class": "ssrf",
+      "score": 4.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.1.6",
+      "affected_op": "le",
+      "fixed_version": "4.1.7",
+      "first_seen": "2026-12-07",
+      "published": "2024-05-09",
+      "title": "Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates <= 4.1.6 - Authenticated (Contributor+) Server-Side Request Forgery",
+      "description": "The Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 4.1.6 via the ai_api_request(). This makes it possible for authenticated attackers, with contributor-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
+      "state": "published",
+      "id": "41001130",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2022-35726",
       "type": "plugin",
       "slug": "yotuwp-easy-youtube-embed",
@@ -2528,6 +2570,28 @@
       "published": "2026-09-12",
       "title": "The Events Calendar <= 6.17.4 - Unauthenticated PHP Object Injection to Remote Code Execution",
       "description": "The The Events Calendar plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 6.17.4 via the is_safe_widget_instance function. This is due to insufficient protection in is_safe_widget_instance, which can be bypassed because PHP fires magic methods during its pre-parse, combined with enable_rendering_widget_copied() forging a valid wp_hash integrity attribute before unserialize() is reached. This makes it possible for unauthenticated attackers to execute code on the server. This is exploitable without authentication or approval because the plugin's V2 single-event template runs do_blocks() over buffered comment HTML, and WordPress returns a moderation-hash URL that allows an unauthenticated commenter to immediately view their own pending comment, delivering the injected block markup to the vulnerable code path before any moderation occurs. This does require comments to be enabled and visible on events.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941180"
+      ],
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-78159",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "rce",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.17.3",
+      "affected_op": "le",
+      "fixed_version": "6.17.3.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-12",
+      "title": "The Events Calendar <= 6.17.3 - Unauthenticated Code Injection to Remote Code Execution via Widget 'classes' Map Callable Invocation",
+      "description": "The The Events Calendar plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 6.17.3 via the parse_array function. This is due to insufficient validation of the widget 'classes' map, allowing a plain-array payload to bypass the is_safe_widget_instance() object check and reach the callable-invocation sink in Element_Classes::parse_array(). This makes it possible for unauthenticated attackers to execute code on the server. Exploitation requires that the targeted site has comments enabled on tribe_events posts and that at least one comment containing a crafted wp:legacy-widget block has been submitted, as the attack chain is triggered when do_blocks() processes the single-event HTML including the comment area.",
       "state": "crs-covered",
       "crs_rules": [
         "941180"
@@ -4370,24 +4434,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-47840",
-      "type": "plugin",
-      "slug": "qode-essential-addons",
-      "class": "rce",
-      "score": 9.9,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.5.2",
-      "affected_op": "le",
-      "fixed_version": "1.5.3",
-      "first_seen": "2026-12-07",
-      "published": "2023-12-29",
-      "title": "WordPress Qode Essential Addons Plugin <= 1.5.2 is vulnerable to Remote Code Execution (RCE)",
-      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Qode Interactive Qode Essential Addons.This issue affects Qode Essential Addons: from n/a through 1.5.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-31090",
       "type": "plugin",
       "slug": "unlimited-elements-for-elementor",
@@ -4565,24 +4611,6 @@
       "published": "2026-10-19",
       "title": "WordPress HivePress plugin <= 1.7.32 - Remote Code Execution (RCE) vulnerability",
       "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in HivePress HivePress hivepress allows Remote Code Inclusion.This issue affects HivePress: from n/a through 1.7.32.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-13486",
-      "type": "plugin",
-      "slug": "acf-extended",
-      "class": "rce",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "0.9.1.1",
-      "affected_op": "le",
-      "fixed_version": "0.9.2",
-      "first_seen": "2026-12-04",
-      "published": "2025-12-03",
-      "title": "Advanced Custom Fields: Extended 0.9.0.5 - 0.9.1.1 - Unauthenticated Remote Code Execution in prepare_form",
-      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Remote Code Execution in versions 0.9.0.5 through 0.9.1.1 via the prepare_form() function. This is due to the function accepting user input and then passing that through call_user_func_array(). This makes it possible for unauthenticated attackers to execute arbitrary code on the server, which can be leveraged to inject backdoors or create new administrative user accounts.",
       "state": "testing"
     },
     {
@@ -5090,24 +5118,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-78159",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "rce",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.17.3",
-      "affected_op": "le",
-      "fixed_version": "6.17.3.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-12",
-      "title": "The Events Calendar <= 6.17.3 - Unauthenticated Code Injection to Remote Code Execution via Widget 'classes' Map Callable Invocation",
-      "description": "The The Events Calendar plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 6.17.3 via the parse_array function. This is due to insufficient validation of the widget 'classes' map, allowing a plain-array payload to bypass the is_safe_widget_instance() object check and reach the callable-invocation sink in Element_Classes::parse_array(). This makes it possible for unauthenticated attackers to execute code on the server. Exploitation requires that the targeted site has comments enabled on tribe_events posts and that at least one comment containing a crafted wp:legacy-widget block has been submitted, as the attack chain is triggered when do_blocks() processes the single-event HTML including the comment area.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-8181",
       "type": "plugin",
       "slug": "burst-statistics",
@@ -5159,24 +5169,6 @@
       "published": "2025-04-17",
       "title": "WordPress FluentCommunity plugin <= 1.2.15 - PHP Object Injection Vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in Shahjahan Jewel FluentCommunity fluent-community allows Object Injection.This issue affects FluentCommunity: from n/a through <= 1.2.15.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-8895",
-      "type": "plugin",
-      "slug": "wp-webhooks",
-      "class": "lfi",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.5",
-      "affected_op": "le",
-      "fixed_version": "3.3.6",
-      "first_seen": "2026-12-08",
-      "published": "2025-08-21",
-      "title": "WP Webhooks  <= 3.3.5 - Unauthenticated Arbitrary File Copy",
-      "description": "The WP Webhooks plugin for WordPress is vulnerable to arbitrary file copy due to missing validation of user-supplied input in all versions up to, and including, 3.3.5. This makes it possible for unauthenticated attackers to copy arbitrary files on the affected site's server to arbitrary locations. This can be used to copy the contents of wp-config.php into a text file which can then be accessed in a browser to reveal database credentials.",
       "state": "testing"
     },
     {
@@ -30074,24 +30066,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-1467",
-      "type": "plugin",
-      "slug": "astra-sites",
-      "class": "ssrf",
-      "score": 4.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.1.6",
-      "affected_op": "le",
-      "fixed_version": "4.1.7",
-      "first_seen": "2026-12-07",
-      "published": "2024-05-09",
-      "title": "Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates <= 4.1.6 - Authenticated (Contributor+) Server-Side Request Forgery",
-      "description": "The Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 4.1.6 via the ai_api_request(). This makes it possible for authenticated attackers, with contributor-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2022-45806",
       "type": "plugin",
       "slug": "formidable",
@@ -30705,6 +30679,48 @@
     }
   ],
   "reviewed": [
+    {
+      "cve": "CVE-2023-47840",
+      "type": "plugin",
+      "slug": "qode-essential-addons",
+      "class": "rce",
+      "score": 9.9,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.5.2",
+      "affected_op": "le",
+      "fixed_version": "1.5.3",
+      "first_seen": "2026-12-07",
+      "published": "2023-12-29",
+      "title": "WordPress Qode Essential Addons Plugin <= 1.5.2 is vulnerable to Remote Code Execution (RCE)",
+      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Qode Interactive Qode Essential Addons.This issue affects Qode Essential Addons: from n/a through 1.5.2.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-13486",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "rce",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.9.1.1",
+      "affected_op": "le",
+      "fixed_version": "0.9.2",
+      "first_seen": "2026-12-04",
+      "published": "2025-12-03",
+      "title": "Advanced Custom Fields: Extended 0.9.0.5 - 0.9.1.1 - Unauthenticated Remote Code Execution in prepare_form",
+      "description": "The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to Remote Code Execution in versions 0.9.0.5 through 0.9.1.1 via the prepare_form() function. This is due to the function accepting user input and then passing that through call_user_func_array(). This makes it possible for unauthenticated attackers to execute arbitrary code on the server, which can be leveraged to inject backdoors or create new administrative user accounts.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "cannot-reproduce",
+      "tested": "2026-12-24"
+    },
     {
       "cve": "CVE-2025-14533",
       "type": "plugin",
