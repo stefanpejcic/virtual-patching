@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T01:34:55Z",
-  "last_checked": "2026-12-24T01:34:55Z",
+  "generated": "2026-12-24T01:47:07Z",
+  "last_checked": "2026-12-24T01:47:07Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -28157,24 +28157,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-2729",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.52.0",
-      "affected_op": "le",
-      "fixed_version": "1.52.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-05-05",
-      "title": "Forminator \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.52.0 - Missing Authorization to Unauthenticated Stripe PaymentIntent Reuse / Underpayment Bypass via 'paymentid' Parameter",
-      "description": "The Forminator plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 1.52.0. This is due to the plugin not properly verifying that a user is authorized to perform an action when processing attacker-supplied Stripe PaymentIntent identifiers in the public payment flow. This makes it possible for unauthenticated attackers to submit high-value paid forms as completed by reusing a previously succeeded low-value Stripe PaymentIntent, resulting in underpayment/payment bypass conditions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-27329",
       "type": "plugin",
       "slug": "yith-woocommerce-wishlist",
@@ -34819,6 +34801,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "on a live test, guessing sequential entry numbers in the 'draft' parameter did not load anyone's saved draft; only the long random draft link works.",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-2729",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.52.0",
+      "affected_op": "le",
+      "fixed_version": "1.52.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-05-05",
+      "title": "Forminator \u2013 Contact Form, Payment Form & Custom Form Builder <= 1.52.0 - Missing Authorization to Unauthenticated Stripe PaymentIntent Reuse / Underpayment Bypass via 'paymentid' Parameter",
+      "description": "The Forminator plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 1.52.0. This is due to the plugin not properly verifying that a user is authorized to perform an action when processing attacker-supplied Stripe PaymentIntent identifiers in the public payment flow. This makes it possible for unauthenticated attackers to submit high-value paid forms as completed by reusing a previously succeeded low-value Stripe PaymentIntent, resulting in underpayment/payment bypass conditions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Forminator's public payment form can accept a Stripe payment ID that was already used for a smaller payment, so a high-value form is treated as paid. The attack request looks the same as a normal paid submission, and only the server's record of used payments can tell them apart, so a WAF rule cannot block it.",
       "tested": "2026-12-24"
     },
     {
