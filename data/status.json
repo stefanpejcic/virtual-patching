@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T09:26:12Z",
-  "last_checked": "2026-12-24T09:26:12Z",
+  "generated": "2026-12-24T09:42:13Z",
+  "last_checked": "2026-12-24T09:42:13Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -42,6 +42,27 @@
       "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 1.5.5 via the copy_files function. This is due to missing file extension validation in the copy_files function, which accepts attacker-controlled stream wrapper URIs as the file source and derives the destination filename without restricting executable extensions. This makes it possible for unauthenticated attackers to upload files that may be executable, which makes remote code execution possible. The plugin places an .htaccess file in its uploads directory to block PHP execution, but this mitigation is ineffective on Nginx, LiteSpeed in certain configurations, and Apache servers with AllowOverride None, and the file is not restored if deleted.",
       "state": "published",
       "id": "41000890",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-2599",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "deserialization",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.4.7",
+      "affected_op": "le",
+      "fixed_version": "1.4.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-05",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.4.7 - Unauthenticated PHP Object Injection via 'download_csv'",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.7 via deserialization of untrusted input in the 'download_csv' function. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present.",
+      "state": "published",
+      "id": "41000930",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -210,6 +231,27 @@
       "description": "The Video Gallery \u2013 YouTube Playlist, Channel Gallery by YotuWP plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.13 via the settings parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
       "state": "published",
       "id": "41000880",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-11391",
+      "type": "plugin",
+      "slug": "woocommerce-product-addon",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "33.0.15",
+      "affected_op": "le",
+      "fixed_version": "33.0.16",
+      "first_seen": "2026-12-13",
+      "published": "2025-10-18",
+      "title": "PPOM \u2013 Product Addons & Custom Fields for WooCommerce <= 33.0.15 - Unauthenticated Arbitrary File Upload",
+      "description": "The PPOM \u2013 Product Addons & Custom Fields for WooCommerce plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the image cropper functionality in all versions up to, and including, 33.0.15. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible. While the vulnerable code is in the free version, this only affected users with the paid version of the software installed and activated.",
+      "state": "published",
+      "id": "41000940",
       "mode": "deny",
       "tested": "2026-12-24"
     },
@@ -2208,6 +2250,29 @@
       "tested": "2026-12-04"
     },
     {
+      "cve": "CVE-2025-11691",
+      "type": "plugin",
+      "slug": "woocommerce-product-addon",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "33.0.15",
+      "affected_op": "le",
+      "fixed_version": "33.0.16",
+      "first_seen": "2026-12-13",
+      "published": "2025-10-18",
+      "title": "PPOM \u2013 Product Addons & Custom Fields for WooCommerce <= 33.0.15 - Unauthenticated SQL Injection",
+      "description": "The PPOM \u2013 Product Addons & Custom Fields for WooCommerce plugin for WordPress is vulnerable to SQL Injection via the PPOM_Meta::get_fields_by_id() function in all versions up to, and including, 33.0.15 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. This is only exploitable when the Enable Legacy Price Calculations setting is enabled.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-137047",
       "type": "plugin",
       "slug": "click-to-chat-for-whatsapp",
@@ -4023,24 +4088,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-2599",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "deserialization",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.4.7",
-      "affected_op": "le",
-      "fixed_version": "1.4.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-05",
-      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.4.7 - Unauthenticated PHP Object Injection via 'download_csv'",
-      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.7 via deserialization of untrusted input in the 'download_csv' function. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-28139",
       "type": "plugin",
       "slug": "ajax-search-lite",
@@ -4455,24 +4502,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-1357",
-      "type": "plugin",
-      "slug": "wpvivid-backuprestore",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "0.9.123",
-      "affected_op": "le",
-      "fixed_version": "0.9.124",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-11",
-      "title": "Migration, Backup, Staging <= 0.9.123 - Unauthenticated Arbitrary File Upload",
-      "description": "The Migration, Backup, Staging \u2013 WPvivid Backup & Migration plugin for WordPress is vulnerable to Unauthenticated Arbitrary File Upload in versions up to and including 0.9.123. This is due to improper error handling in the RSA decryption process combined with a lack of path sanitization when writing uploaded files. When the plugin fails to decrypt a session key using openssl_private_decrypt(), it does not terminate execution and instead passes the boolean false value to the phpseclib library's AES cipher initialization. The library treats this false value as a string of null bytes, allowing an attacker to encrypt a malicious payload using a predictable null-byte key. Additionally, the plugin accepts filenames from the decrypted payload without sanitization, enabling directory traversal to escape the protected backup directory. This makes it possible for unauthenticated attackers to upload arbitrary PHP files to publicly accessible directories and achieve Remote Code Execution via the wpvivid_action=send_to_site parameter.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-10392",
       "type": "plugin",
       "slug": "gpt3-ai-content-generator",
@@ -4776,24 +4805,6 @@
       "published": "2024-04-26",
       "title": "Product Addons & Fields for WooCommerce <= 32.0.18 - Unauthenticated Arbitrary File Upload via ppom_upload_file",
       "description": "The Product Addons & Fields for WooCommerce plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the ppom_upload_file function in all versions up to, and including, 32.0.18. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible. Successful exploitation requires the PPOM Pro plugin to be installed along with a WooCommerce product that contains a file upload field to retrieve the correct nonce.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-11391",
-      "type": "plugin",
-      "slug": "woocommerce-product-addon",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "33.0.15",
-      "affected_op": "le",
-      "fixed_version": "33.0.16",
-      "first_seen": "2026-12-13",
-      "published": "2025-10-18",
-      "title": "PPOM \u2013 Product Addons & Custom Fields for WooCommerce <= 33.0.15 - Unauthenticated Arbitrary File Upload",
-      "description": "The PPOM \u2013 Product Addons & Custom Fields for WooCommerce plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the image cropper functionality in all versions up to, and including, 33.0.15. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible. While the vulnerable code is in the free version, this only affected users with the paid version of the software installed and activated.",
       "state": "testing"
     },
     {
@@ -11544,24 +11555,6 @@
       "published": "2025-07-09",
       "title": "Events Manager <= 7.0.3 - Unauthenticated SQL Injection via `orderby` Parameter",
       "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018orderby\u2019 parameter in all versions up to, and including, 7.0.3 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-11691",
-      "type": "plugin",
-      "slug": "woocommerce-product-addon",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "33.0.15",
-      "affected_op": "le",
-      "fixed_version": "33.0.16",
-      "first_seen": "2026-12-13",
-      "published": "2025-10-18",
-      "title": "PPOM \u2013 Product Addons & Custom Fields for WooCommerce <= 33.0.15 - Unauthenticated SQL Injection",
-      "description": "The PPOM \u2013 Product Addons & Custom Fields for WooCommerce plugin for WordPress is vulnerable to SQL Injection via the PPOM_Meta::get_fields_by_id() function in all versions up to, and including, 33.0.15 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. This is only exploitable when the Enable Legacy Price Calculations setting is enabled.",
       "state": "testing"
     },
     {
@@ -31050,6 +31043,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets an attacker log in as another person by linking a social account that shares that person's email address without the social provider actually verifying it. A firewall cannot help because the dangerous decision happens inside WordPress after it has already fetched the profile from the real social provider \u2014 the attacker's browser request to the site is the exact same OAuth callback a legitimate login sends, with no extra or different field a rule could key on.",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-1357",
+      "type": "plugin",
+      "slug": "wpvivid-backuprestore",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.9.123",
+      "affected_op": "le",
+      "fixed_version": "0.9.124",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-11",
+      "title": "Migration, Backup, Staging <= 0.9.123 - Unauthenticated Arbitrary File Upload",
+      "description": "The Migration, Backup, Staging \u2013 WPvivid Backup & Migration plugin for WordPress is vulnerable to Unauthenticated Arbitrary File Upload in versions up to and including 0.9.123. This is due to improper error handling in the RSA decryption process combined with a lack of path sanitization when writing uploaded files. When the plugin fails to decrypt a session key using openssl_private_decrypt(), it does not terminate execution and instead passes the boolean false value to the phpseclib library's AES cipher initialization. The library treats this false value as a string of null bytes, allowing an attacker to encrypt a malicious payload using a predictable null-byte key. Additionally, the plugin accepts filenames from the decrypted payload without sanitization, enabling directory traversal to escape the protected backup directory. This makes it possible for unauthenticated attackers to upload arbitrary PHP files to publicly accessible directories and achieve Remote Code Execution via the wpvivid_action=send_to_site parameter.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets anyone on the internet upload a PHP file and run code, because the plugin accepts a forged encrypted request. The harmful file name and content are encrypted inside the request, so a firewall sees nothing it could block, and the request has the same shape as a genuine site-to-site backup transfer.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-8206",
