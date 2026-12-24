@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T14:04:13Z",
-  "last_checked": "2026-12-24T14:04:13Z",
+  "generated": "2026-12-24T14:57:05Z",
+  "last_checked": "2026-12-24T14:57:05Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -2314,6 +2314,27 @@
       "tested": "2026-12-22"
     },
     {
+      "cve": "CVE-2025-68500",
+      "type": "plugin",
+      "slug": "bdthemes-prime-slider-lite",
+      "class": "ssrf",
+      "score": 4.9,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.0.10",
+      "affected_op": "le",
+      "fixed_version": "4.1.0",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-24",
+      "title": "WordPress Prime Slider \u2013 Addons For Elementor plugin <= 4.0.10 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in bdthemes Prime Slider \u2013 Addons For Elementor bdthemes-prime-slider-lite allows Server Side Request Forgery.This issue affects Prime Slider \u2013 Addons For Elementor: from n/a through <= 4.0.10.",
+      "state": "published",
+      "id": "41001120",
+      "mode": "deny",
+      "tested": "2026-12-24"
+    },
+    {
       "cve": "CVE-2026-135674",
       "type": "plugin",
       "slug": "debug-log-manager",
@@ -3474,6 +3495,29 @@
         "941390"
       ],
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2025-14277",
+      "type": "plugin",
+      "slug": "bdthemes-prime-slider-lite",
+      "class": "ssrf",
+      "score": 4.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.0.9",
+      "affected_op": "le",
+      "fixed_version": "4.0.10",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-18",
+      "title": "Prime Slider \u2013 Addons for Elementor <= 4.0.9 - Authenticated (Subscriber+) Server-Side Request Forgery",
+      "description": "The Prime Slider \u2013 Addons for Elementor plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 4.0.9 via the import_elementor_template AJAX action. This makes it possible for authenticated attackers, with subscriber level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "934110",
+        "934190"
+      ],
+      "tested": "2026-12-24"
     }
   ],
   "awaiting_fix": [
@@ -29544,42 +29588,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-68500",
-      "type": "plugin",
-      "slug": "bdthemes-prime-slider-lite",
-      "class": "ssrf",
-      "score": 4.9,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.0.10",
-      "affected_op": "le",
-      "fixed_version": "4.1.0",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-24",
-      "title": "WordPress Prime Slider \u2013 Addons For Elementor plugin <= 4.0.10 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in bdthemes Prime Slider \u2013 Addons For Elementor bdthemes-prime-slider-lite allows Server Side Request Forgery.This issue affects Prime Slider \u2013 Addons For Elementor: from n/a through <= 4.0.10.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-49312",
-      "type": "plugin",
-      "slug": "edwiser-bridge",
-      "class": "ssrf",
-      "score": 4.9,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.0.7",
-      "affected_op": "le",
-      "fixed_version": "3.0.8",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-17",
-      "title": "WordPress Edwiser Bridge plugin <= 3.0.7 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in WisdmLabs Edwiser Bridge edwiser-bridge.This issue affects Edwiser Bridge: from n/a through <= 3.0.7.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-51676",
       "type": "plugin",
       "slug": "happy-elementor-addons",
@@ -30081,24 +30089,6 @@
       "published": "2024-05-09",
       "title": "Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates <= 4.1.6 - Authenticated (Contributor+) Server-Side Request Forgery",
       "description": "The Starter Templates \u2014 Elementor, WordPress & Beaver Builder Templates plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 4.1.6 via the ai_api_request(). This makes it possible for authenticated attackers, with contributor-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-14277",
-      "type": "plugin",
-      "slug": "bdthemes-prime-slider-lite",
-      "class": "ssrf",
-      "score": 4.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.0.9",
-      "affected_op": "le",
-      "fixed_version": "4.0.10",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-18",
-      "title": "Prime Slider \u2013 Addons for Elementor <= 4.0.9 - Authenticated (Subscriber+) Server-Side Request Forgery",
-      "description": "The Prime Slider \u2013 Addons for Elementor plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 4.0.9 via the import_elementor_template AJAX action. This makes it possible for authenticated attackers, with subscriber level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
       "state": "testing"
     },
     {
@@ -36447,6 +36437,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This Server-Side Request Forgery lives in MetForm's \"Select\" field when its options are loaded from a CSV URL. The URL is a saved form setting that a form editor configures in the Elementor builder, and the site fetches it server-side every time the form is displayed. The dangerous request is an ordinary page view that carries no attacker payload, and the configured URL is indistinguishable from a legitimate external CSV source, so a WAF has nothing reliable to match on; the proper fix (added in 4.3.6) is a capability check plus server-side DNS/IP validation that only the plugin can p",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2024-49312",
+      "type": "plugin",
+      "slug": "edwiser-bridge",
+      "class": "ssrf",
+      "score": 4.9,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.0.7",
+      "affected_op": "le",
+      "fixed_version": "3.0.8",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-17",
+      "title": "WordPress Edwiser Bridge plugin <= 3.0.7 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in WisdmLabs Edwiser Bridge edwiser-bridge.This issue affects Edwiser Bridge: from n/a through <= 3.0.7.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-24"
     },
     {
       "cve": "CVE-2026-10752",
