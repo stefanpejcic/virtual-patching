@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T05:43:34Z",
-  "last_checked": "2026-12-25T05:43:34Z",
+  "generated": "2026-12-25T06:09:29Z",
+  "last_checked": "2026-12-25T06:09:29Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -823,6 +823,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2023-25800",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.2.0",
+      "affected_op": "le",
+      "fixed_version": "2.2.1",
+      "first_seen": "2026-12-08",
+      "published": "2023-11-03",
+      "title": "WordPress Tutor LMS Plugin <= 2.2.0 is vulnerable to SQL Injection",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Themeum Tutor LMS allows SQL Injection.This issue affects Tutor LMS: from n/a through 2.2.0.",
+      "state": "published",
+      "id": "41001410",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-109447",
       "type": "plugin",
       "slug": "profile-builder",
@@ -968,6 +989,27 @@
       "id": "41000480",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-2413",
+      "type": "plugin",
+      "slug": "pojo-accessibility",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.3",
+      "affected_op": "le",
+      "fixed_version": "4.1.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-11",
+      "title": "Ally \u2013 Web Accessibility & Usability <= 4.0.3 - Unauthenticated SQL Injection via URL Path",
+      "description": "The Ally \u2013 Web Accessibility & Usability plugin for WordPress is vulnerable to SQL Injection via the URL path in all versions up to, and including, 4.0.3. This is due to insufficient escaping on the user-supplied URL parameter in the `get_global_remediations()` method, where it is directly concatenated into an SQL JOIN clause without proper sanitization for SQL context. While `esc_url_raw()` is applied for URL safety, it does not prevent SQL metacharacters (single quotes, parentheses) from being injected. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database via time-based blind SQL injection techniques. The Remediation module must be active, which requires the plugin to be connected to an Elementor account.",
+      "state": "published",
+      "id": "41001430",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2025-12980",
@@ -2944,6 +2986,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2023-3133",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "authz",
+      "score": null,
+      "cvss": null,
+      "pr": null,
+      "ui": null,
+      "affected_max": "2.2.1",
+      "affected_op": "lt",
+      "fixed_version": "2.2.1",
+      "first_seen": "2026-12-08",
+      "published": "2023-07-04",
+      "title": "Tutor LMS < 2.2.1 - Unauthenticated Access to Tutor LMS Lesson Resources via REST API",
+      "description": "The Tutor LMS WordPress plugin before 2.2.1 does not implement adequate permission checks for REST API endpoints, allowing unauthenticated attackers to access information from Lessons that should not be publicly available.",
+      "state": "published",
+      "id": "41001420",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2021-24209",
       "type": "plugin",
       "slug": "wp-super-cache",
@@ -3694,6 +3757,29 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2025-12197",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.15.9",
+      "affected_op": "le",
+      "fixed_version": "6.15.10",
+      "first_seen": "2026-12-08",
+      "published": "2025-11-05",
+      "title": "The Events Calendar 6.15.1.1 - 6.15.9 - Unauthenticated SQL Injection via s",
+      "description": "The The Events Calendar plugin for WordPress is vulnerable to blind SQL Injection via the 's' parameter in versions 6.15.1.1 to 6.15.9 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942151"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-3585",
       "type": "plugin",
       "slug": "the-events-calendar",
@@ -3786,6 +3872,29 @@
         "941160"
       ],
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-110702",
+      "type": "plugin",
+      "slug": "ewww-image-optimizer",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.9.0",
+      "affected_op": "le",
+      "fixed_version": "8.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-26",
+      "title": "EWWW Image Optimizer <= 8.9.0 - Unauthenticated Stored Cross-Site Scripting via Comment Content via Lazy Load '--background' Attribute Rewriter",
+      "description": "The EWWW Image Optimizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 8.9.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core comment kses permits the payload's tag and attribute structure unchanged at save time, meaning the malicious content bypasses save-time sanitization and is only activated when the plugin's output-buffer filter processes the page on render.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941120",
+        "941390"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2023-7027",
@@ -9619,24 +9728,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-25800",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.2.0",
-      "affected_op": "le",
-      "fixed_version": "2.2.1",
-      "first_seen": "2026-12-08",
-      "published": "2023-11-03",
-      "title": "WordPress Tutor LMS Plugin <= 2.2.0 is vulnerable to SQL Injection",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Themeum Tutor LMS allows SQL Injection.This issue affects Tutor LMS: from n/a through 2.2.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-1779",
       "type": "plugin",
       "slug": "user-registration",
@@ -10663,24 +10754,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-2413",
-      "type": "plugin",
-      "slug": "pojo-accessibility",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.3",
-      "affected_op": "le",
-      "fixed_version": "4.1.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-11",
-      "title": "Ally \u2013 Web Accessibility & Usability <= 4.0.3 - Unauthenticated SQL Injection via URL Path",
-      "description": "The Ally \u2013 Web Accessibility & Usability plugin for WordPress is vulnerable to SQL Injection via the URL path in all versions up to, and including, 4.0.3. This is due to insufficient escaping on the user-supplied URL parameter in the `get_global_remediations()` method, where it is directly concatenated into an SQL JOIN clause without proper sanitization for SQL context. While `esc_url_raw()` is applied for URL safety, it does not prevent SQL metacharacters (single quotes, parentheses) from being injected. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database via time-based blind SQL injection techniques. The Remediation module must be active, which requires the plugin to be connected to an Elementor account.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-27366",
       "type": "plugin",
       "slug": "mainwp-child",
@@ -11365,42 +11438,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-12197",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.15.9",
-      "affected_op": "le",
-      "fixed_version": "6.15.10",
-      "first_seen": "2026-12-08",
-      "published": "2025-11-05",
-      "title": "The Events Calendar 6.15.1.1 - 6.15.9 - Unauthenticated SQL Injection via s",
-      "description": "The The Events Calendar plugin for WordPress is vulnerable to blind SQL Injection via the 's' parameter in versions 6.15.1.1 to 6.15.9 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-9807",
-      "type": "plugin",
-      "slug": "the-events-calendar",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.15.1",
-      "affected_op": "le",
-      "fixed_version": "6.15.1.1",
-      "first_seen": "2026-12-08",
-      "published": "2025-09-12",
-      "title": "The Events Calendar <= 6.15.1 -  Unauthenticated SQL Injection",
-      "description": "The The Events Calendar plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018s\u2019 parameter in all versions up to, and including, 6.15.1 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-28039",
       "type": "plugin",
       "slug": "wpdatatables",
@@ -11434,24 +11471,6 @@
       "published": "2026-10-06",
       "title": "WordPress Graphina plugin <= 3.1.12 - Broken Authentication vulnerability",
       "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Iqonic Designs Graphina \u2013 Charts and Graphs For Elementor graphina-elementor-charts-and-graphs allows Password Recovery Exploitation.This issue affects Graphina \u2013 Charts and Graphs For Elementor: from n/a through 3.1.12.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-13673",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.9.6",
-      "affected_op": "le",
-      "fixed_version": "3.9.7",
-      "first_seen": "2026-12-08",
-      "published": "2026-02-28",
-      "title": "Tutor LMS <= 3.9.6 - Unauthenticated SQL Injection via coupon_code",
-      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to SQL Injection via the 'coupon_code' parameter in all versions up to, and including, 3.9.6 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. NOTE: This vulnerability was partially mitigated in versions 3.9.4 and 3.9.6.",
       "state": "testing"
     },
     {
@@ -12910,24 +12929,6 @@
       "published": "2026-06-04",
       "title": "Gutenberg Essential Blocks \u2013 Page Builder for Gutenberg Blocks & Patterns <= 6.1.3 - Authenticated (Author+) Server-Side Request Forgery",
       "description": "The Gutenberg Essential Blocks \u2013 Page Builder for Gutenberg Blocks & Patterns plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 6.1.3 via the `save_ai_generated_image()` function. This makes it possible for authenticated attackers, with Author-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-110702",
-      "type": "plugin",
-      "slug": "ewww-image-optimizer",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.9.0",
-      "affected_op": "le",
-      "fixed_version": "8.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-26",
-      "title": "EWWW Image Optimizer <= 8.9.0 - Unauthenticated Stored Cross-Site Scripting via Comment Content via Lazy Load '--background' Attribute Rewriter",
-      "description": "The EWWW Image Optimizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 8.9.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core comment kses permits the payload's tag and attribute structure unchanged at save time, meaning the malicious content bypasses save-time sanitization and is only activated when the plugin's output-buffer filter processes the page on render.",
       "state": "testing"
     },
     {
@@ -30625,24 +30626,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-3133",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "authz",
-      "score": null,
-      "cvss": null,
-      "pr": null,
-      "ui": null,
-      "affected_max": "2.2.1",
-      "affected_op": "lt",
-      "fixed_version": "2.2.1",
-      "first_seen": "2026-12-08",
-      "published": "2023-07-04",
-      "title": "Tutor LMS < 2.2.1 - Unauthenticated Access to Tutor LMS Lesson Resources via REST API",
-      "description": "The Tutor LMS WordPress plugin before 2.2.1 does not implement adequate permission checks for REST API endpoints, allowing unauthenticated attackers to access information from Lessons that should not be publicly available.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2021-25043",
       "type": "plugin",
       "slug": "woocommerce-currency-switcher",
@@ -31935,6 +31918,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2025-9807",
+      "type": "plugin",
+      "slug": "the-events-calendar",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.15.1",
+      "affected_op": "le",
+      "fixed_version": "6.15.1.1",
+      "first_seen": "2026-12-08",
+      "published": "2025-09-12",
+      "title": "The Events Calendar <= 6.15.1 -  Unauthenticated SQL Injection",
+      "description": "The The Events Calendar plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018s\u2019 parameter in all versions up to, and including, 6.15.1 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The reported SQL injection through the search parameter of The Events Calendar could not be reproduced in the test site, so no rule was written.",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-57815",
       "type": "plugin",
       "slug": "forminator",
@@ -32038,6 +32042,27 @@
       "result": "Could not reproduce",
       "reason": "The rating filter value is checked against the list 1-5 before it reaches the SQL query. On the PHP version of the test site (8.1) that check rejects any value containing SQL text, so the injection could not be shown.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-13673",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.9.6",
+      "affected_op": "le",
+      "fixed_version": "3.9.7",
+      "first_seen": "2026-12-08",
+      "published": "2026-02-28",
+      "title": "Tutor LMS <= 3.9.6 - Unauthenticated SQL Injection via coupon_code",
+      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to SQL Injection via the 'coupon_code' parameter in all versions up to, and including, 3.9.6 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. NOTE: This vulnerability was partially mitigated in versions 3.9.4 and 3.9.6.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The coupon code lookup in Tutor LMS 3.9.6 still escapes the value, and I could not make any injected SQL run in the test site.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-103358",
