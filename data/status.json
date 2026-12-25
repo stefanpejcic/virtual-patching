@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T08:25:41Z",
-  "last_checked": "2026-12-25T08:25:41Z",
+  "generated": "2026-12-25T09:18:38Z",
+  "last_checked": "2026-12-25T09:18:38Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1367,6 +1367,27 @@
       "id": "41000910",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-92144",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.2",
+      "affected_op": "le",
+      "fixed_version": "1.57.2.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-01",
+      "title": "Forminator Forms <= 1.57.2 - Unauthenticated Stored Cross-Site Scripting via 'postdata-1[post-custom]' Parameter",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'postdata-1[post-custom]' Parameter in all versions up to, and including, 1.57.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The required form submission nonce is freely obtainable by unauthenticated users via the publicly accessible wp_ajax_nopriv_forminator_get_nonce endpoint, making the full attack chain exploitable without any authentication or prior account.",
+      "state": "published",
+      "id": "41001480",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-11395",
@@ -4010,6 +4031,30 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-14995",
+      "type": "plugin",
+      "slug": "autoptimize",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.15.1",
+      "affected_op": "le",
+      "fixed_version": "3.1.16",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-01",
+      "title": "Autoptimize <= 3.1.15.1 - Unauthenticated Stored Cross-Site Scripting via REQUEST_URI Path",
+      "description": "The Autoptimize plugin for WordPress is vulnerable to Stored Cross-Site Scripting via REQUEST_URI Path in all versions up to, and including, 3.1.15.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the Critical CSS feature to be active with a valid API key configured, as this is the precondition for unauthenticated frontend requests to trigger queue entries via ao_ccss_enqueue().",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-110702",
       "type": "plugin",
       "slug": "ewww-image-optimizer",
@@ -4226,6 +4271,31 @@
         "941390"
       ],
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-95866",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.0.2",
+      "affected_op": "le",
+      "fixed_version": "4.0.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-25",
+      "title": "User Profile Builder <= 4.0.2 - Unauthenticated Stored Cross-Site Scripting via Avatar Field",
+      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Avatar Field in all versions up to, and including, 4.0.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The zero-length multipart file branch in wppb_save_avatar_value() writes the raw request value directly to user meta, bypassing the wppb_save_attachment_id()/wppb_verify_attachment_id() validation path; the stored payload is later adopted as a WordPress attachment URL and rendered unescaped by wppb_default_fields_make_upload_button() when an administrator views the affected account.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-107759",
@@ -4718,6 +4788,30 @@
         "941160"
       ],
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-78471",
+      "type": "plugin",
+      "slug": "autoptimize",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.15.1",
+      "affected_op": "le",
+      "fixed_version": "3.1.16",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-02",
+      "title": "Autoptimize <= 3.1.15.1 - Unauthenticated Stored Cross-Site Scripting via Comment Author Name",
+      "description": "The Autoptimize plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Author Name in all versions up to, and including, 3.1.15.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires an administrator to have enabled Autoptimize's 'Lazy-load images?' option, the w3-total-cache/w3-total-cache.php file to be present on disk with the plugin disabled, a class named Minify_HTML to be loaded into scope by another plugin, and the malicious comment to be approved by a moderator before the payload renders.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941390"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-122040",
@@ -12898,24 +12992,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-14995",
-      "type": "plugin",
-      "slug": "autoptimize",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.15.1",
-      "affected_op": "le",
-      "fixed_version": "3.1.16",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-01",
-      "title": "Autoptimize <= 3.1.15.1 - Unauthenticated Stored Cross-Site Scripting via REQUEST_URI Path",
-      "description": "The Autoptimize plugin for WordPress is vulnerable to Stored Cross-Site Scripting via REQUEST_URI Path in all versions up to, and including, 3.1.15.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the Critical CSS feature to be active with a valid API key configured, as this is the precondition for unauthenticated frontend requests to trigger queue entries via ao_ccss_enqueue().",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-4329",
       "type": "plugin",
       "slug": "blackhole-bad-bots",
@@ -14302,24 +14378,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-89412",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.5",
-      "affected_op": "le",
-      "fixed_version": "3.3.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-22",
-      "title": "TranslatePress <= 3.3.5 - Unauthenticated Stored Cross-Site Scripting via Translation Memory Suggestion Panel",
-      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Translation Memory Suggestion Panel (v-html on suggestion.original) in all versions up to, and including, 3.3.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Unauthenticated attackers can seed the translation dictionary's original column with executable HTML because the front-end rendering pipeline decodes entity-encoded payloads via html_entity_decode() before persistence, and the original column is deliberately exempt from kses filtering \u2014 meaning no save-time sanitizer neutralizes the stored payload before it is later rendered in an administrator's session.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-3081",
       "type": "plugin",
       "slug": "wp-mail-logging",
@@ -14878,42 +14936,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-85235",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.2",
-      "affected_op": "le",
-      "fixed_version": "1.57.2.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-01",
-      "title": "Forminator Forms <= 1.57.2 - Unauthenticated Stored Cross-Site Scripting via Rich-Text Textarea Field",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Rich-Text Textarea Field in all versions up to, and including, 1.57.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to open the stored submission entry in the Forminator Entries view and interact with the planted link, at which point WordPress core's jQuery-based click handler on `.contextual-help-tabs a` evaluates the entity-decoded href as HTML, firing the attacker's payload in the administrator's authenticated wp-admin session.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-92144",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.2",
-      "affected_op": "le",
-      "fixed_version": "1.57.2.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-01",
-      "title": "Forminator Forms <= 1.57.2 - Unauthenticated Stored Cross-Site Scripting via 'postdata-1[post-custom]' Parameter",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'postdata-1[post-custom]' Parameter in all versions up to, and including, 1.57.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The required form submission nonce is freely obtainable by unauthenticated users via the publicly accessible wp_ajax_nopriv_forminator_get_nonce endpoint, making the full attack chain exploitable without any authentication or prior account.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-107764",
       "type": "plugin",
       "slug": "so-css",
@@ -15073,24 +15095,6 @@
       "published": "2026-09-07",
       "title": "User Profile Builder <= 3.15.7 - Unauthenticated Stored Cross-Site Scripting via 'Biographical Info' Meta Field",
       "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'Biographical Info' meta field parameter in all versions up to, and including, 3.15.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-95866",
-      "type": "plugin",
-      "slug": "profile-builder",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.0.2",
-      "affected_op": "le",
-      "fixed_version": "4.0.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-25",
-      "title": "User Profile Builder <= 4.0.2 - Unauthenticated Stored Cross-Site Scripting via Avatar Field",
-      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Avatar Field in all versions up to, and including, 4.0.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The zero-length multipart file branch in wppb_save_avatar_value() writes the raw request value directly to user meta, bypassing the wppb_save_attachment_id()/wppb_verify_attachment_id() validation path; the stored payload is later adopted as a WordPress attachment URL and rendered unescaped by wppb_default_fields_make_upload_button() when an administrator views the affected account.",
       "state": "testing"
     },
     {
@@ -24328,24 +24332,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-78471",
-      "type": "plugin",
-      "slug": "autoptimize",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.15.1",
-      "affected_op": "le",
-      "fixed_version": "3.1.16",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-02",
-      "title": "Autoptimize <= 3.1.15.1 - Unauthenticated Stored Cross-Site Scripting via Comment Author Name",
-      "description": "The Autoptimize plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Author Name in all versions up to, and including, 3.1.15.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires an administrator to have enabled Autoptimize's 'Lazy-load images?' option, the w3-total-cache/w3-total-cache.php file to be present on disk with the plugin disabled, a class named Minify_HTML to be loaded into scope by another plugin, and the malicious comment to be approved by a moderator before the payload renders.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-92991",
       "type": "plugin",
       "slug": "bdthemes-element-pack-lite",
@@ -32517,6 +32503,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-89412",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.5",
+      "affected_op": "le",
+      "fixed_version": "3.3.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-22",
+      "title": "TranslatePress <= 3.3.5 - Unauthenticated Stored Cross-Site Scripting via Translation Memory Suggestion Panel",
+      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Translation Memory Suggestion Panel (v-html on suggestion.original) in all versions up to, and including, 3.3.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Unauthenticated attackers can seed the translation dictionary's original column with executable HTML because the front-end rendering pipeline decodes entity-encoded payloads via html_entity_decode() before persistence, and the original column is deliberately exempt from kses filtering \u2014 meaning no save-time sanitizer neutralizes the stored payload before it is later rendered in an administrator's session.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The stored script injection only fires in an administrator's translation-suggestion panel, and I could not get a raw HTML payload stored in the translation dictionary on a test site.",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-96840",
       "type": "plugin",
       "slug": "ultimate-post",
@@ -32599,6 +32606,27 @@
       "result": "Could not reproduce",
       "reason": "2026-12-24",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-85235",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.2",
+      "affected_op": "le",
+      "fixed_version": "1.57.2.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-01",
+      "title": "Forminator Forms <= 1.57.2 - Unauthenticated Stored Cross-Site Scripting via Rich-Text Textarea Field",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Rich-Text Textarea Field in all versions up to, and including, 1.57.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to open the stored submission entry in the Forminator Entries view and interact with the planted link, at which point WordPress core's jQuery-based click handler on `.contextual-help-tabs a` evaluates the entity-decoded href as HTML, firing the attacker's payload in the administrator's authenticated wp-admin session.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw needs entity-encoded markup to survive in a link inside a rich-text field, but on the current WordPress core used for testing the submitted links with encoded characters were stripped before storage, so the stored payload could not be shown.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-107628",
