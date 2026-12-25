@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T09:18:38Z",
-  "last_checked": "2026-12-25T09:18:38Z",
+  "generated": "2026-12-25T09:43:36Z",
+  "last_checked": "2026-12-25T09:43:36Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1285,6 +1285,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-18405",
+      "type": "plugin",
+      "slug": "jeg-elementor-kit",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.16",
+      "affected_op": "le",
+      "fixed_version": "3.2.17",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-18",
+      "title": "Jeg Kit for Elementor <= 3.2.16 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
+      "description": "The Jeg Kit for Elementor \u2013 Powerful Addons for Elementor, Widgets & Templates for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content in all versions up to, and including, 3.2.16 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the targeted post also renders a legitimate Jeg Kit Countdown widget, which causes the countdown frontend script to be enqueued and to initialize on any matching DOM element \u2014 including forged widget markup stored in comments.",
+      "state": "published",
+      "id": "41001490",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-32553",
       "type": "plugin",
       "slug": "suretriggers",
@@ -1386,6 +1407,27 @@
       "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'postdata-1[post-custom]' Parameter in all versions up to, and including, 1.57.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The required form submission nonce is freely obtainable by unauthenticated users via the publicly accessible wp_ajax_nopriv_forminator_get_nonce endpoint, making the full attack chain exploitable without any authentication or prior account.",
       "state": "published",
       "id": "41001480",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-6431",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.15.7",
+      "affected_op": "le",
+      "fixed_version": "3.15.8",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-07",
+      "title": "User Profile Builder <= 3.15.7 - Unauthenticated Stored Cross-Site Scripting via 'Biographical Info' Meta Field",
+      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'Biographical Info' meta field parameter in all versions up to, and including, 3.15.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "state": "published",
+      "id": "41001500",
       "mode": "deny",
       "tested": "2026-12-25"
     },
@@ -4046,6 +4088,30 @@
       "published": "2026-10-01",
       "title": "Autoptimize <= 3.1.15.1 - Unauthenticated Stored Cross-Site Scripting via REQUEST_URI Path",
       "description": "The Autoptimize plugin for WordPress is vulnerable to Stored Cross-Site Scripting via REQUEST_URI Path in all versions up to, and including, 3.1.15.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the Critical CSS feature to be active with a valid API key configured, as this is the precondition for unauthenticated frontend requests to trigger queue entries via ao_ccss_enqueue().",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-77830",
+      "type": "plugin",
+      "slug": "cleantalk-spam-protect",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.86",
+      "affected_op": "le",
+      "fixed_version": "6.87",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-05",
+      "title": "Spam protection, Honeypot, Anti-Spam by CleanTalk <= 6.86 - Unauthenticated Stored Cross-Site Scripting via Comment Content aria-label Placeholder",
+      "description": "The Spam protection, Honeypot, Anti-Spam by CleanTalk plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content aria-label Placeholder in all versions up to, and including, 6.86 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is deliverable via unauthenticated comment submission and executes exclusively for non-logged-in visitors; if comment moderation is enabled, an approving moderator must first publish the comment before the script reaches other users.",
       "state": "crs-covered",
       "crs_rules": [
         "941120",
@@ -13046,24 +13112,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-77830",
-      "type": "plugin",
-      "slug": "cleantalk-spam-protect",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.86",
-      "affected_op": "le",
-      "fixed_version": "6.87",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-05",
-      "title": "Spam protection, Honeypot, Anti-Spam by CleanTalk <= 6.86 - Unauthenticated Stored Cross-Site Scripting via Comment Content aria-label Placeholder",
-      "description": "The Spam protection, Honeypot, Anti-Spam by CleanTalk plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content aria-label Placeholder in all versions up to, and including, 6.86 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with custom-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The payload is deliverable via unauthenticated comment submission and executes exclusively for non-logged-in visitors; if comment moderation is enabled, an approving moderator must first publish the comment before the script reaches other users.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-83561",
       "type": "plugin",
       "slug": "complianz-gdpr",
@@ -13388,24 +13436,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-84773",
-      "type": "plugin",
-      "slug": "ewww-image-optimizer",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.7.6",
-      "affected_op": "le",
-      "fixed_version": "8.7.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-03",
-      "title": "WordPress EWWW Image Optimizer plugin <= 8.7.6 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in EWWW Image Optimizer <= 8.7.6 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-96894",
       "type": "plugin",
       "slug": "erp",
@@ -13457,24 +13487,6 @@
       "published": "2026-08-05",
       "title": "Independent Analytics <= 2.15.0 - Unauthenticated Stored Cross-Site Scripting",
       "description": "The Independent Analytics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 404 not_found_url tracking parameter in versions up to, and including, 2.15.0. This is due to the get_cell_content() function applying urldecode() after esc_url() when rendering the URL column for 404 entries \u2014 a sequence that allows percent-encoded HTML to pass URL validation and then be reconstructed as raw markup, which wp_kses_post() does not strip because it retains img elements and data-* attributes, and because the public REST endpoint /iawp/search accepts unauthenticated requests as long as they carry a signature that is itself embedded in public page HTML. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-18405",
-      "type": "plugin",
-      "slug": "jeg-elementor-kit",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.16",
-      "affected_op": "le",
-      "fixed_version": "3.2.17",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-18",
-      "title": "Jeg Kit for Elementor <= 3.2.16 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
-      "description": "The Jeg Kit for Elementor \u2013 Powerful Addons for Elementor, Widgets & Templates for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content in all versions up to, and including, 3.2.16 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the targeted post also renders a legitimate Jeg Kit Countdown widget, which causes the countdown frontend script to be enqueued and to initialize on any matching DOM element \u2014 including forged widget markup stored in comments.",
       "state": "testing"
     },
     {
@@ -15077,24 +15089,6 @@
       "published": "2026-11-26",
       "title": "JetFormBuilder <= 3.6.8.2 - Unauthenticated Stored Cross-Site Scripting via Radio/Checkbox Option Label via Insert/Update Post",
       "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the '<form-field-name> mapped via Insert/Update Post fields_map (e.g. payload \u2192 m_select)' parameter in all versions up to, and including, 3.6.8.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that a site administrator has configured an Insert/Update Post action with a fields_map entry and a Radio or Checkbox field whose option source reads back that post meta key \u2014 all standard first-party editor controls \u2014 and that at least one field on the page has a macro Default Value so that dynamic.value.js is enqueued.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-6431",
-      "type": "plugin",
-      "slug": "profile-builder",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.15.7",
-      "affected_op": "le",
-      "fixed_version": "3.15.8",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-07",
-      "title": "User Profile Builder <= 3.15.7 - Unauthenticated Stored Cross-Site Scripting via 'Biographical Info' Meta Field",
-      "description": "The User Profile Builder \u2013 Beautiful User Registration Forms, User Profiles & User Role Editor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'Biographical Info' meta field parameter in all versions up to, and including, 3.15.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
       "state": "testing"
     },
     {
@@ -32396,6 +32390,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-84773",
+      "type": "plugin",
+      "slug": "ewww-image-optimizer",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.7.6",
+      "affected_op": "le",
+      "fixed_version": "8.7.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-03",
+      "title": "WordPress EWWW Image Optimizer plugin <= 8.7.6 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in EWWW Image Optimizer <= 8.7.6 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is in how the plugin rewrites image tags and URLs on the page (lazy load and Easy IO). The data comes from page content or the external image service, not from a request an attacker sends to the site, so a WAF has nothing specific to match.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-129029",
