@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T02:33:49Z",
-  "last_checked": "2026-12-25T02:33:49Z",
+  "generated": "2026-12-25T03:18:49Z",
+  "last_checked": "2026-12-25T03:18:49Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -128,6 +128,27 @@
       "id": "41000410",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-4295",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "sqli",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.20",
+      "affected_op": "le",
+      "fixed_version": "5.7.21",
+      "first_seen": "2026-12-07",
+      "published": "2024-06-05",
+      "title": "Email Subscribers by Icegram Express <= 5.7.20 - Unauthenticated SQL Injection via hash",
+      "description": "The Email Subscribers by Icegram Express plugin for WordPress is vulnerable to SQL Injection via the \u2018hash\u2019 parameter in all versions up to, and including, 5.7.20 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "published",
+      "id": "41001350",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-19598",
@@ -2816,6 +2837,27 @@
       "id": "41000870",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2021-24209",
+      "type": "plugin",
+      "slug": "wp-super-cache",
+      "class": "rce",
+      "score": null,
+      "cvss": null,
+      "pr": null,
+      "ui": null,
+      "affected_max": "1.7.2",
+      "affected_op": "lt",
+      "fixed_version": "1.7.2",
+      "first_seen": "2026-12-08",
+      "published": "2021-04-05",
+      "title": "WP Super Cache < 1.7.2 - Authenticated Remote Code Execution (RCE)",
+      "description": "The WP Super Cache WordPress plugin before 1.7.2 was affected by an authenticated (admin+) RCE in the settings page due to input validation failure and weak $cache_path check in the WP Super Cache Settings -> Cache Location option. Direct access to the wp-cache-config.php file is not prohibited, so this vulnerability can be exploited for a web shell injection.",
+      "state": "published",
+      "id": "41001340",
+      "mode": "deny",
+      "tested": "2026-12-25"
     }
   ],
   "crs_covered": [
@@ -2908,6 +2950,75 @@
         "933170"
       ],
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-2876",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "sqli",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.14",
+      "affected_op": "le",
+      "fixed_version": "5.7.15",
+      "first_seen": "2026-12-07",
+      "published": "2024-05-02",
+      "title": "Icegram Express - Email Subscribers, Newsletters and Marketing Automation Plugin <= 5.7.14 - Unauthenticated SQL Injection",
+      "description": "The Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce plugin for WordPress is vulnerable to SQL Injection via the 'run' function of the 'IG_ES_Subscribers_Query' class in all versions up to, and including, 5.7.14 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2024-5756",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "sqli",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.23",
+      "affected_op": "le",
+      "fixed_version": "5.7.24",
+      "first_seen": "2026-12-07",
+      "published": "2024-06-21",
+      "title": "Icegram Express - Email Subscribers, Newsletters and Marketing Automation Plugin <= 5.7.23 - Unauthenticated SQL Injection via optin",
+      "description": "The Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce plugin for WordPress is vulnerable to time-based SQL Injection via the db parameter in all versions up to, and including, 5.7.23 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2024-6172",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "sqli",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.25",
+      "affected_op": "le",
+      "fixed_version": "5.7.26",
+      "first_seen": "2026-12-07",
+      "published": "2024-07-02",
+      "title": "Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce <= 5.7.25 - Unauthenticated SQL Injection via unsubscribe",
+      "description": "The Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce plugin for WordPress is vulnerable to time-based SQL Injection via the db parameter in all versions up to, and including, 5.7.25 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. CVE-2024-37252 appears to be a duplicate of this issue.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-49781",
@@ -3041,6 +3152,29 @@
         "942160"
       ],
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2024-37252",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "sqli",
+      "score": 9.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.25",
+      "affected_op": "le",
+      "fixed_version": "5.7.26",
+      "first_seen": "2026-12-07",
+      "published": "2024-06-26",
+      "title": "WordPress Email Subscribers by Icegram Express plugin <= 5.7.25 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Icegram Email Subscribers & Newsletters allows SQL Injection.This issue affects Email Subscribers & Newsletters: from n/a through 5.7.25.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-104801",
@@ -5164,78 +5298,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-2876",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "sqli",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.14",
-      "affected_op": "le",
-      "fixed_version": "5.7.15",
-      "first_seen": "2026-12-07",
-      "published": "2024-05-02",
-      "title": "Icegram Express - Email Subscribers, Newsletters and Marketing Automation Plugin <= 5.7.14 - Unauthenticated SQL Injection",
-      "description": "The Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce plugin for WordPress is vulnerable to SQL Injection via the 'run' function of the 'IG_ES_Subscribers_Query' class in all versions up to, and including, 5.7.14 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-4295",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "sqli",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.20",
-      "affected_op": "le",
-      "fixed_version": "5.7.21",
-      "first_seen": "2026-12-07",
-      "published": "2024-06-05",
-      "title": "Email Subscribers by Icegram Express <= 5.7.20 - Unauthenticated SQL Injection via hash",
-      "description": "The Email Subscribers by Icegram Express plugin for WordPress is vulnerable to SQL Injection via the \u2018hash\u2019 parameter in all versions up to, and including, 5.7.20 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-5756",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "sqli",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.23",
-      "affected_op": "le",
-      "fixed_version": "5.7.24",
-      "first_seen": "2026-12-07",
-      "published": "2024-06-21",
-      "title": "Icegram Express - Email Subscribers, Newsletters and Marketing Automation Plugin <= 5.7.23 - Unauthenticated SQL Injection via optin",
-      "description": "The Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce plugin for WordPress is vulnerable to time-based SQL Injection via the db parameter in all versions up to, and including, 5.7.23 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-6172",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "sqli",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.25",
-      "affected_op": "le",
-      "fixed_version": "5.7.26",
-      "first_seen": "2026-12-07",
-      "published": "2024-07-02",
-      "title": "Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce <= 5.7.25 - Unauthenticated SQL Injection via unsubscribe",
-      "description": "The Email Subscribers by Icegram Express \u2013 Email Marketing, Newsletters, Automation for WordPress & WooCommerce plugin for WordPress is vulnerable to time-based SQL Injection via the db parameter in all versions up to, and including, 5.7.25 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. CVE-2024-37252 appears to be a duplicate of this issue.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-9511",
       "type": "plugin",
       "slug": "fluent-smtp",
@@ -5863,24 +5925,6 @@
       "published": "2026-08-18",
       "title": "WordPress Affiliates Manager plugin <= 2.9.53 - SQL Injection vulnerability",
       "description": "Unauthenticated SQL Injection in Affiliates Manager <= 2.9.53 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-37252",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "sqli",
-      "score": 9.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.25",
-      "affected_op": "le",
-      "fixed_version": "5.7.26",
-      "first_seen": "2026-12-07",
-      "published": "2024-06-26",
-      "title": "WordPress Email Subscribers by Icegram Express plugin <= 5.7.25 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Icegram Email Subscribers & Newsletters allows SQL Injection.This issue affects Email Subscribers & Newsletters: from n/a through 5.7.25.",
       "state": "testing"
     },
     {
@@ -30559,24 +30603,6 @@
       "published": "2023-07-04",
       "title": "Tutor LMS < 2.2.1 - Unauthenticated Access to Tutor LMS Lesson Resources via REST API",
       "description": "The Tutor LMS WordPress plugin before 2.2.1 does not implement adequate permission checks for REST API endpoints, allowing unauthenticated attackers to access information from Lessons that should not be publicly available.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2021-24209",
-      "type": "plugin",
-      "slug": "wp-super-cache",
-      "class": "rce",
-      "score": null,
-      "cvss": null,
-      "pr": null,
-      "ui": null,
-      "affected_max": "1.7.2",
-      "affected_op": "lt",
-      "fixed_version": "1.7.2",
-      "first_seen": "2026-12-08",
-      "published": "2021-04-05",
-      "title": "WP Super Cache < 1.7.2 - Authenticated Remote Code Execution (RCE)",
-      "description": "The WP Super Cache WordPress plugin before 1.7.2 was affected by an authenticated (admin+) RCE in the settings page due to input validation failure and weak $cache_path check in the WP Super Cache Settings -> Cache Location option. Direct access to the wp-cache-config.php file is not prohibited, so this vulnerability can be exploited for a web shell injection.",
       "state": "testing"
     },
     {
