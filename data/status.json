@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T10:37:59Z",
-  "last_checked": "2026-12-25T10:37:59Z",
+  "generated": "2026-12-25T10:40:19Z",
+  "last_checked": "2026-12-25T10:40:19Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -14540,24 +14540,6 @@
       "published": "2026-02-14",
       "title": "Super Page Cache <= 5.2.2 - Unauthenticated Stored Cross-Site Scripting via Activity Log",
       "description": "The Super Page Cache plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the Activity Log in all versions up to, and including, 5.2.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-19760",
-      "type": "plugin",
-      "slug": "wp-fastest-cache",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.0",
-      "affected_op": "le",
-      "fixed_version": "1.5.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-26",
-      "title": "WP Fastest Cache <= 1.5.0 - Unauthenticated Stored Cross-Site Scripting via HTTP Host Header",
-      "description": "The WP Fastest Cache \u2013 WordPress Cache Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via HTTP Host Header in all versions up to, and including, 1.5.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the Polylang or Polylang Pro plugin to be active and the Combine JS option to be enabled, as these conditions trigger the vulnerable Host-header-to-URL code path that writes attacker-controlled script src values into the shared page-cache file served to all subsequent visitors.",
       "state": "testing"
     },
     {
@@ -32566,6 +32548,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The reported injection through the author display name does not work in version 5.1.0, because the plugin already escapes that name wherever it prints it.",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-19760",
+      "type": "plugin",
+      "slug": "wp-fastest-cache",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.0",
+      "affected_op": "le",
+      "fixed_version": "1.5.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-26",
+      "title": "WP Fastest Cache <= 1.5.0 - Unauthenticated Stored Cross-Site Scripting via HTTP Host Header",
+      "description": "The WP Fastest Cache \u2013 WordPress Cache Plugin plugin for WordPress is vulnerable to Stored Cross-Site Scripting via HTTP Host Header in all versions up to, and including, 1.5.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires the Polylang or Polylang Pro plugin to be active and the Combine JS option to be enabled, as these conditions trigger the vulnerable Host-header-to-URL code path that writes attacker-controlled script src values into the shared page-cache file served to all subsequent visitors.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw needs a forged HTTP Host header (plus Polylang and the Combine JS option) so that attacker text is written into the cached page. The test environment does not allow changing the Host header, so the attack could not be shown.",
       "tested": "2026-12-25"
     },
     {
