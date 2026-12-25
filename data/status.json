@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T04:38:07Z",
-  "last_checked": "2026-12-25T04:38:07Z",
+  "generated": "2026-12-25T04:52:39Z",
+  "last_checked": "2026-12-25T04:52:39Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -3377,6 +3377,29 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2024-4845",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "sqli",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "5.7.22",
+      "affected_op": "le",
+      "fixed_version": "5.7.23",
+      "first_seen": "2026-12-07",
+      "published": "2024-06-12",
+      "title": "Icegram Express  <= 5.7.22 - Authenticated (Subscriber+) SQL Injection Vulnerability via options[list_id]",
+      "description": "The Icegram Express plugin for WordPress is vulnerable to SQL Injection via the \u2018options[list_id]\u2019 parameter in all versions up to, and including, 5.7.22 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Subscriber-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2025-64353",
       "type": "plugin",
       "slug": "polylang",
@@ -3421,6 +3444,52 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2024-1751",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.6.1",
+      "affected_op": "le",
+      "fixed_version": "2.6.2",
+      "first_seen": "2026-12-08",
+      "published": "2024-03-13",
+      "title": "Tutor LMS \u2013 eLearning and online course solution <= 2.6.1 - Authenticated (Subscriber+) SQL Injection",
+      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to time-based SQL Injection via the question_id parameter in all versions up to, and including, 2.6.1 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with subscriber/student access or higher, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2024-4318",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.7.0",
+      "affected_op": "le",
+      "fixed_version": "2.7.1",
+      "first_seen": "2026-12-08",
+      "published": "2024-05-16",
+      "title": "Tutor LMS <= 2.7.0 - Authenticated (Instructor+) SQL Injection",
+      "description": "The Tutor LMS plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018question_id\u2019 parameter in versions up to, and including, 2.7.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Instructor-level permissions and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-78175",
       "type": "plugin",
       "slug": "tutor",
@@ -3442,6 +3511,29 @@
         "942540"
       ],
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2023-31212",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "sqli",
+      "score": 8.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.3.0",
+      "affected_op": "le",
+      "fixed_version": "1.3.7",
+      "first_seen": "2026-12-07",
+      "published": "2023-10-31",
+      "title": "WordPress Contact Form Entries Plugin <= 1.3.0 is vulnerable to SQL Injection",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in CRM Perks Database for Contact Form 7, WPforms, Elementor forms contact-form-entries allows SQL Injection.This issue affects Database for Contact Form 7, WPforms, Elementor forms: from n/a through 1.3.0.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942151",
+        "942320"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-150902",
@@ -6821,24 +6913,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-4845",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "sqli",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "5.7.22",
-      "affected_op": "le",
-      "fixed_version": "5.7.23",
-      "first_seen": "2026-12-07",
-      "published": "2024-06-12",
-      "title": "Icegram Express  <= 5.7.22 - Authenticated (Subscriber+) SQL Injection Vulnerability via options[list_id]",
-      "description": "The Icegram Express plugin for WordPress is vulnerable to SQL Injection via the \u2018options[list_id]\u2019 parameter in all versions up to, and including, 5.7.22 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Subscriber-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-6666",
       "type": "plugin",
       "slug": "erp",
@@ -7775,42 +7849,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-1751",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.6.1",
-      "affected_op": "le",
-      "fixed_version": "2.6.2",
-      "first_seen": "2026-12-08",
-      "published": "2024-03-13",
-      "title": "Tutor LMS \u2013 eLearning and online course solution <= 2.6.1 - Authenticated (Subscriber+) SQL Injection",
-      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to time-based SQL Injection via the question_id parameter in all versions up to, and including, 2.6.1 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with subscriber/student access or higher, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-4318",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.7.0",
-      "affected_op": "le",
-      "fixed_version": "2.7.1",
-      "first_seen": "2026-12-08",
-      "published": "2024-05-16",
-      "title": "Tutor LMS <= 2.7.0 - Authenticated (Instructor+) SQL Injection",
-      "description": "The Tutor LMS plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018question_id\u2019 parameter in versions up to, and including, 2.7.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Instructor-level permissions and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-3053",
       "type": "plugin",
       "slug": "uipress-lite",
@@ -8348,24 +8386,6 @@
       "published": "2026-02-20",
       "title": "WordPress New User Approve plugin <= 3.2.0 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Saad Iqbal New User Approve new-user-approve allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects New User Approve: from n/a through <= 3.2.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-31212",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "sqli",
-      "score": 8.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.3.0",
-      "affected_op": "le",
-      "fixed_version": "1.3.7",
-      "first_seen": "2026-12-07",
-      "published": "2023-10-31",
-      "title": "WordPress Contact Form Entries Plugin <= 1.3.0 is vulnerable to SQL Injection",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in CRM Perks Database for Contact Form 7, WPforms, Elementor forms contact-form-entries allows SQL Injection.This issue affects Database for Contact Form 7, WPforms, Elementor forms: from n/a through 1.3.0.",
       "state": "testing"
     },
     {
