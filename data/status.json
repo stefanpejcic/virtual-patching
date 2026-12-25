@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T06:09:29Z",
-  "last_checked": "2026-12-25T06:09:29Z",
+  "generated": "2026-12-25T06:11:56Z",
+  "last_checked": "2026-12-25T06:11:56Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -3892,6 +3892,31 @@
       "state": "crs-covered",
       "crs_rules": [
         "941120",
+        "941390"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-96571",
+      "type": "plugin",
+      "slug": "fancybox-for-wordpress",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.4.2",
+      "affected_op": "le",
+      "fixed_version": "3.4.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-18",
+      "title": "FancyBox for WordPress <= 3.4.2 - Unauthenticated Stored Cross-Site Scripting via Comment Anchor 'href' Attribute",
+      "description": "The FancyBox for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Anchor 'href' Attribute in all versions up to, and including, 3.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the attacker to wrap the payload anchor around a smilie shortcode (e.g., :mrgreen:), which WordPress renders as an &lt;img&gt; element, satisfying the plugin's a:has(img) enrollment selector and disguising the malicious link as an ordinary comment emoticon.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
         "941390"
       ],
       "tested": "2026-12-25"
@@ -13091,24 +13116,6 @@
       "published": "2026-09-03",
       "title": "WordPress EWWW Image Optimizer plugin <= 8.7.6 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in EWWW Image Optimizer <= 8.7.6 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-96571",
-      "type": "plugin",
-      "slug": "fancybox-for-wordpress",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.4.2",
-      "affected_op": "le",
-      "fixed_version": "3.4.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-18",
-      "title": "FancyBox for WordPress <= 3.4.2 - Unauthenticated Stored Cross-Site Scripting via Comment Anchor 'href' Attribute",
-      "description": "The FancyBox for WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Anchor 'href' Attribute in all versions up to, and including, 3.4.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the attacker to wrap the payload anchor around a smilie shortcode (e.g., :mrgreen:), which WordPress renders as an &lt;img&gt; element, satisfying the plugin's a:has(img) enrollment selector and disguising the malicious link as an ordinary comment emoticon.",
       "state": "testing"
     },
     {
