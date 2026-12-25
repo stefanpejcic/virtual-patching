@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T03:39:01Z",
-  "last_checked": "2026-12-25T03:39:01Z",
+  "generated": "2026-12-25T04:38:07Z",
+  "last_checked": "2026-12-25T04:38:07Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -424,6 +424,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2024-43917",
+      "type": "plugin",
+      "slug": "ti-woocommerce-wishlist",
+      "class": "sqli",
+      "score": 9.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.8.2",
+      "affected_op": "le",
+      "fixed_version": "2.9.0",
+      "first_seen": "2026-12-08",
+      "published": "2024-08-29",
+      "title": "WordPress TI WooCommerce Wishlist plugin <= 2.8.2 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in TemplateInvaders TI WooCommerce Wishlist allows SQL Injection.This issue affects TI WooCommerce Wishlist: from n/a through 2.8.2.",
+      "state": "published",
+      "id": "41001370",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-89055",
       "type": "plugin",
       "slug": "customer-reviews-woocommerce",
@@ -632,6 +653,27 @@
       "id": "41001050",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-6184",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.7.0",
+      "affected_op": "le",
+      "fixed_version": "3.7.1",
+      "first_seen": "2026-12-08",
+      "published": "2025-08-13",
+      "title": "Tutor LMS Pro \u2013 eLearning and online course solution <= 3.7.0 - Authenticated (Tutor Instructor+) SQL Injection",
+      "description": "The Tutor LMS Pro \u2013 eLearning and online course solution plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018order\u2019 parameter used in the get_submitted_assignments() function in all versions up to, and including, 3.7.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Tutor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Only the Pro version is affected.",
+      "state": "published",
+      "id": "41001380",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-133408",
@@ -3198,6 +3240,29 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2024-5057",
+      "type": "plugin",
+      "slug": "easy-digital-downloads",
+      "class": "sqli",
+      "score": 9.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.12",
+      "affected_op": "le",
+      "fixed_version": "3.3.1",
+      "first_seen": "2026-12-07",
+      "published": "2024-08-29",
+      "title": "WordPress Easy Digital Downloads plugin <= 3.2.12 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Easy Digital Downloads allows SQL Injection.This issue affects Easy Digital Downloads: from n/a through 3.2.12.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-81756",
       "type": "plugin",
       "slug": "smart-marketing-for-wp",
@@ -3236,6 +3301,29 @@
       "published": "2024-10-11",
       "title": "WordPress Multi Step for Contact Form plugin <= 2.7.7 - Unauthenticated SQL Injection vulnerability",
       "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Ninja Team Multi Step for Contact Form cf7-multi-step allows SQL Injection.This issue affects Multi Step for Contact Form: from n/a through <= 2.7.7.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2022-44580",
+      "type": "plugin",
+      "slug": "widget-google-reviews",
+      "class": "sqli",
+      "score": 9.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:L",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.2.3",
+      "affected_op": "le",
+      "fixed_version": "2.2.4",
+      "first_seen": "2026-12-07",
+      "published": "2023-03-15",
+      "title": "WordPress Plugin for Google Reviews Plugin <= 2.2.3 is vulnerable to SQL Injection",
+      "description": "SQL Injection (SQLi) vulnerability in RichPlugins Plugin for Google Reviews plugin <=\u00a02.2.3 versions.",
       "state": "crs-covered",
       "crs_rules": [
         "942100",
@@ -5995,24 +6083,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-5057",
-      "type": "plugin",
-      "slug": "easy-digital-downloads",
-      "class": "sqli",
-      "score": 9.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.12",
-      "affected_op": "le",
-      "fixed_version": "3.3.1",
-      "first_seen": "2026-12-07",
-      "published": "2024-08-29",
-      "title": "WordPress Easy Digital Downloads plugin <= 3.2.12 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Easy Digital Downloads allows SQL Injection.This issue affects Easy Digital Downloads: from n/a through 3.2.12.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-23693",
       "type": "plugin",
       "slug": "elementskit-lite",
@@ -6319,24 +6389,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-43917",
-      "type": "plugin",
-      "slug": "ti-woocommerce-wishlist",
-      "class": "sqli",
-      "score": 9.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.8.2",
-      "affected_op": "le",
-      "fixed_version": "2.9.0",
-      "first_seen": "2026-12-08",
-      "published": "2024-08-29",
-      "title": "WordPress TI WooCommerce Wishlist plugin <= 2.8.2 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in TemplateInvaders TI WooCommerce Wishlist allows SQL Injection.This issue affects TI WooCommerce Wishlist: from n/a through 2.8.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-57714",
       "type": "plugin",
       "slug": "latepoint",
@@ -6424,24 +6476,6 @@
       "published": "2026-09-25",
       "title": "Online Scheduling and Appointment Booking System <= 28.2 - Insecure Direct Object Reference to Unauthenticated Arbitrary Booking Token Disclosure and Deletion via 'order_id' Parameter",
       "description": "The Bookly plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 28.2 via the 'bookly_get_form_id', 'bookly_render_complete', 'bookly_add_to_calendar' and 'bookly_rollback_order' AJAX actions. This is due to the 'bookly_get_form_id' handler blindly storing the attacker-controlled 'order_id' from the submitted form_data into a new booking session, which the 'bookly_render_complete' handler then trusts to look up and return the corresponding Order's secret token without verifying that the current session created that order. This makes it possible for unauthenticated attackers to enumerate sequential order IDs, disclose other customers' order tokens, retrieve calendar/appointment information via 'bookly_add_to_calendar' and permanently delete arbitrary non-completed bookings via 'bookly_rollback_order', which cascade-deletes the customer_appointment and (when no other customers are attached) the underlying appointment.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2022-44580",
-      "type": "plugin",
-      "slug": "widget-google-reviews",
-      "class": "sqli",
-      "score": 9.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:L/A:L",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.2.3",
-      "affected_op": "le",
-      "fixed_version": "2.2.4",
-      "first_seen": "2026-12-07",
-      "published": "2023-03-15",
-      "title": "WordPress Plugin for Google Reviews Plugin <= 2.2.3 is vulnerable to SQL Injection",
-      "description": "SQL Injection (SQLi) vulnerability in RichPlugins Plugin for Google Reviews plugin <=\u00a02.2.3 versions.",
       "state": "testing"
     },
     {
@@ -8008,24 +8042,6 @@
       "published": "2024-09-10",
       "title": "Bit File Manager \u2013 100% Free & Open Source File Manager and Code Editor for WordPress <= 6.5.5 - Authenticated (Subscriber+) Arbitrary File Upload",
       "description": "The Bit File Manager \u2013 100% Free & Open Source File Manager and Code Editor for WordPress plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'upload' function in all versions up to, and including, 6.5.5. This makes it possible for authenticated attackers, with Subscriber-level access and above, and granted upload permissions by an administrator, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-6184",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.7.0",
-      "affected_op": "le",
-      "fixed_version": "3.7.1",
-      "first_seen": "2026-12-08",
-      "published": "2025-08-13",
-      "title": "Tutor LMS Pro \u2013 eLearning and online course solution <= 3.7.0 - Authenticated (Tutor Instructor+) SQL Injection",
-      "description": "The Tutor LMS Pro \u2013 eLearning and online course solution plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018order\u2019 parameter used in the get_submitted_assignments() function in all versions up to, and including, 3.7.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for authenticated attackers, with Tutor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Only the Pro version is affected.",
       "state": "testing"
     },
     {
