@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T01:19:55Z",
-  "last_checked": "2026-12-25T01:19:55Z",
+  "generated": "2026-12-25T01:43:35Z",
+  "last_checked": "2026-12-25T01:43:35Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1411,6 +1411,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-12757",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.9.27",
+      "affected_op": "le",
+      "fixed_version": "5.9.28",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-07",
+      "title": "Email Subscribers & Newsletters <= 5.9.27 - Unauthenticated Arbitrary Shortcode Execution via Subscriber Name Field",
+      "description": "The The Email Subscribers & Newsletters \u2013 Email Marketing, Post Notifications & Newsletter Plugin for WordPress plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 5.9.27. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
+      "state": "published",
+      "id": "41001290",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2024-9161",
       "type": "plugin",
       "slug": "seo-by-rank-math",
@@ -1535,6 +1556,27 @@
       "id": "41000690",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-100157",
+      "type": "plugin",
+      "slug": "wp-ultimate-review",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.4.3",
+      "affected_op": "le",
+      "fixed_version": "2.4.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-03",
+      "title": "WP Ultimate Review <= 2.4.3 - Unauthenticated Arbitrary Shortcode Execution via 'xs_reviw_summery' Parameter (Split-Shortcode / Late-Registered Shortcode)",
+      "description": "The The WP Ultimate Review plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.4.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. The nonce required to pass the only gate is emitted to unauthenticated visitors via the public review form, and submitted shortcode payloads are auto-published without admin approval by default, meaning exploitation requires no account and no privileged interaction.",
+      "state": "published",
+      "id": "41001270",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-56050",
@@ -1682,6 +1724,27 @@
       "id": "41001110",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-103519",
+      "type": "plugin",
+      "slug": "wp-ultimate-review",
+      "class": "rce",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.4.3",
+      "affected_op": "le",
+      "fixed_version": "2.4.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-03",
+      "title": "WP Ultimate Review <= 2.4.3 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via 'xs_reviw_summery' Parameter",
+      "description": "The The WP Ultimate Review plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.4.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute arbitrary shortcodes. The bypass relies on WordPress's own strip_shortcodes() function unwrapping the [[tag]] double-bracket escape to a bare [tag] that survives wp_insert_post storage and fires when the publicly queryable xs_review post type is rendered through the_content.",
+      "state": "published",
+      "id": "41001280",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-135632",
@@ -19795,24 +19858,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-15463",
-      "type": "plugin",
-      "slug": "acf-extended",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "0.9.2.3",
-      "affected_op": "le",
-      "fixed_version": "0.9.2.4",
-      "first_seen": "2026-12-04",
-      "published": "2026-05-12",
-      "title": "Advanced Custom Fields: Extended <= 0.9.2.3 - Unauthenticated Arbitrary Shortcode Execution",
-      "description": "The The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 0.9.2.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-3488",
       "type": "plugin",
       "slug": "wp-statistics",
@@ -20134,24 +20179,6 @@
       "published": "2026-11-08",
       "title": "WordPress FluentForm plugin <= 6.2.16 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in WP ManageNinja LLC FluentForm fluentform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FluentForm: from n/a through 6.2.16.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-12757",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.9.27",
-      "affected_op": "le",
-      "fixed_version": "5.9.28",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-07",
-      "title": "Email Subscribers & Newsletters <= 5.9.27 - Unauthenticated Arbitrary Shortcode Execution via Subscriber Name Field",
-      "description": "The The Email Subscribers & Newsletters \u2013 Email Marketing, Post Notifications & Newsletter Plugin for WordPress plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 5.9.27. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
       "state": "testing"
     },
     {
@@ -21538,24 +21565,6 @@
       "published": "2025-04-17",
       "title": "WordPress Poll Maker plugin <= 5.5.0 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Ays Pro Poll Maker poll-maker allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Poll Maker: from n/a through <= 5.5.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-100157",
-      "type": "plugin",
-      "slug": "wp-ultimate-review",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.4.3",
-      "affected_op": "le",
-      "fixed_version": "2.4.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-03",
-      "title": "WP Ultimate Review <= 2.4.3 - Unauthenticated Arbitrary Shortcode Execution via 'xs_reviw_summery' Parameter (Split-Shortcode / Late-Registered Shortcode)",
-      "description": "The The WP Ultimate Review plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.4.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. The nonce required to pass the only gate is emitted to unauthenticated visitors via the public review form, and submitted shortcode payloads are auto-published without admin approval by default, meaning exploitation requires no account and no privileged interaction.",
       "state": "testing"
     },
     {
@@ -24724,24 +24733,6 @@
       "published": "2026-08-18",
       "title": "WordPress User Registration plugin <= 5.2.6 - Broken Authentication vulnerability",
       "description": "Subscriber Broken Authentication in User Registration <= 5.2.6 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-103519",
-      "type": "plugin",
-      "slug": "wp-ultimate-review",
-      "class": "rce",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.4.3",
-      "affected_op": "le",
-      "fixed_version": "2.4.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-03",
-      "title": "WP Ultimate Review <= 2.4.3 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via 'xs_reviw_summery' Parameter",
-      "description": "The The WP Ultimate Review plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.4.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute arbitrary shortcodes. The bypass relies on WordPress's own strip_shortcodes() function unwrapping the [[tag]] double-bracket escape to a bare [tag] that survives wp_insert_post storage and fires when the publicly queryable xs_review post type is rendered through the_content.",
       "state": "testing"
     },
     {
@@ -33475,6 +33466,27 @@
       "result": "Vulnerable version unavailable",
       "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-15463",
+      "type": "plugin",
+      "slug": "acf-extended",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.9.2.3",
+      "affected_op": "le",
+      "fixed_version": "0.9.2.4",
+      "first_seen": "2026-12-04",
+      "published": "2026-05-12",
+      "title": "Advanced Custom Fields: Extended <= 0.9.2.3 - Unauthenticated Arbitrary Shortcode Execution",
+      "description": "The The Advanced Custom Fields: Extended plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 0.9.2.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is in the plugin's front-end forms feature, which only runs when the premium ACF Pro plugin is active, and that plugin can't be installed in this test environment.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-112311",
