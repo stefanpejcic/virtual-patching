@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T07:21:32Z",
-  "last_checked": "2026-12-25T07:21:32Z",
+  "generated": "2026-12-25T08:20:38Z",
+  "last_checked": "2026-12-25T08:20:38Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1388,6 +1388,27 @@
       "id": "41001070",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-96682",
+      "type": "plugin",
+      "slug": "presto-player",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.5.1",
+      "affected_op": "le",
+      "fixed_version": "4.5.2",
+      "first_seen": "2026-12-15",
+      "published": "2026-10-10",
+      "title": "Presto Player <= 4.5.1 - Unauthenticated Stored Cross-Site Scripting via Comment Content via <presto-player> Tag",
+      "description": "The Presto Player plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content via <presto-player> Tag in all versions up to, and including, 4.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an initial comment approval, though WordPress default settings will auto-approve all subsequent comments from the same author, allowing a patient unauthenticated attacker to land the payload without further admin intervention.",
+      "state": "published",
+      "id": "41001470",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-147384",
@@ -3916,6 +3937,30 @@
       "tested": "2026-12-11"
     },
     {
+      "cve": "CVE-2026-109198",
+      "type": "plugin",
+      "slug": "cleantalk-spam-protect",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.89.1",
+      "affected_op": "le",
+      "fixed_version": "6.90",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-23",
+      "title": "Anti-Spam by CleanTalk <= 6.89.1 - Unauthenticated Stored Cross-Site Scripting via 'user_email' Registration Parameter",
+      "description": "The Anti-Spam by CleanTalk \u2013 Spam Protection Without CAPTCHA plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'user_email' parameter in all versions up to, and including, 6.89.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires user registration to be open on the site, and script execution is triggered when an Administrator subsequently runs the plugin's user-spam scan and views the resulting Non-checkable users or Spam users tab \u2014 the plugin's own documented workflow.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-111111",
       "type": "plugin",
       "slug": "bdthemes-prime-slider-lite",
@@ -3983,6 +4028,31 @@
       "state": "crs-covered",
       "crs_rules": [
         "941120",
+        "941390"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-14335",
+      "type": "plugin",
+      "slug": "easy-digital-downloads",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.9",
+      "affected_op": "le",
+      "fixed_version": "3.6.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-10",
+      "title": "Easy Digital Downloads <= 3.6.9 - Unauthenticated Stored Cross-Site Scripting via PayPal IPN Parameters",
+      "description": "The Easy Digital Downloads \u2013 eCommerce Payments and Subscriptions made easy plugin for WordPress is vulnerable to Stored Cross-Site Scripting via PayPal IPN Parameters in all versions up to, and including, 3.6.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
         "941390"
       ],
       "tested": "2026-12-25"
@@ -4058,6 +4128,30 @@
         "941110"
       ],
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-109990",
+      "type": "plugin",
+      "slug": "flying-scripts",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.2.4",
+      "affected_op": "le",
+      "fixed_version": "1.2.5",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-16",
+      "title": "Flying Scripts: Delay JavaScript to Improve Site Speed & Performance <= 1.2.4 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
+      "description": "The Flying Scripts: Delay JavaScript to Improve Site Speed & Performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.2.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit bypasses WordPress core's save-time kses sanitization entirely because the payload uses only kses-allowed elements \u2014 an &lt;abbr title&gt; attribute and &lt;code&gt; text content \u2014 and the XSS is introduced post-save when the plugin's output-buffer rewriter substitutes a double-quote-bearing &lt;code&gt; body into the &lt;abbr title&gt; attribute via predictable, unsalted ___noise___ placeholder keys.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-120687",
@@ -12707,24 +12801,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-109198",
-      "type": "plugin",
-      "slug": "cleantalk-spam-protect",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.89.1",
-      "affected_op": "le",
-      "fixed_version": "6.90",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-23",
-      "title": "Anti-Spam by CleanTalk <= 6.89.1 - Unauthenticated Stored Cross-Site Scripting via 'user_email' Registration Parameter",
-      "description": "The Anti-Spam by CleanTalk \u2013 Spam Protection Without CAPTCHA plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'user_email' parameter in all versions up to, and including, 6.89.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires user registration to be open on the site, and script execution is triggered when an Administrator subsequently runs the plugin's user-spam scan and views the resulting Non-checkable users or Spam users tab \u2014 the plugin's own documented workflow.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-120485",
       "type": "plugin",
       "slug": "codepress-admin-columns",
@@ -13100,24 +13176,6 @@
       "published": "2026-11-18",
       "title": "Custom Twitter Feeds <= 2.11.1 - Unauthenticated Stored Cross-Site Scripting via 'atts[feed]' Parameter",
       "description": "The Custom Twitter Feeds \u2013 A Tweets Widget or X Feed Widget plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'atts (JSON object, specifically the inner `feed` key)' parameter in all versions up to, and including, 2.11.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The injected payload is first stored in the wp_ctf_feed_caches database table and later written into the ctf_cron_report WordPress option by the scheduled ctf_feed_update cron job, meaning execution is deferred until the cron runs and an administrator subsequently loads the Support page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-14335",
-      "type": "plugin",
-      "slug": "easy-digital-downloads",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.9",
-      "affected_op": "le",
-      "fixed_version": "3.6.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-10",
-      "title": "Easy Digital Downloads <= 3.6.9 - Unauthenticated Stored Cross-Site Scripting via PayPal IPN Parameters",
-      "description": "The Easy Digital Downloads \u2013 eCommerce Payments and Subscriptions made easy plugin for WordPress is vulnerable to Stored Cross-Site Scripting via PayPal IPN Parameters in all versions up to, and including, 3.6.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
       "state": "testing"
     },
     {
@@ -14057,24 +14115,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-107768",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.7",
-      "affected_op": "le",
-      "fixed_version": "3.3.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-16",
-      "title": "TranslatePress <= 3.3.7 - Unauthenticated Stored Cross-Site Scripting via Comment Anchor href with trp-gettext/TRPLINKPROCESSED Markers",
-      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.3.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the target site to allow unmoderated comment submission on at least one post and to have a secondary language configured \u2014 both conditions reflect TranslatePress's primary use case.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-111254",
       "type": "plugin",
       "slug": "w3-total-cache",
@@ -14252,24 +14292,6 @@
       "published": "2026-09-22",
       "title": "TranslatePress <= 3.3.5 - Unauthenticated Stored Cross-Site Scripting via Translation Memory Suggestion Panel",
       "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Translation Memory Suggestion Panel (v-html on suggestion.original) in all versions up to, and including, 3.3.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Unauthenticated attackers can seed the translation dictionary's original column with executable HTML because the front-end rendering pipeline decodes entity-encoded payloads via html_entity_decode() before persistence, and the original column is deliberately exempt from kses filtering \u2014 meaning no save-time sanitizer neutralizes the stored payload before it is later rendered in an administrator's session.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-96840",
-      "type": "plugin",
-      "slug": "ultimate-post",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.1.0",
-      "affected_op": "le",
-      "fixed_version": "5.1.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-10",
-      "title": "Post Grid Gutenberg Blocks <= 5.1.0 - Unauthenticated Stored Cross-Site Scripting via display_name User Field",
-      "description": "The Post Grid Gutenberg Blocks \u2013 PostX plugin for WordPress is vulnerable to Stored Cross-Site Scripting via display_name User Field in all versions up to, and including, 5.1.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core's pre_user_display_name filter encodes &, <, and > but leaves double-quotes intact (ENT_NOQUOTES), allowing a Subscriber-level user to store a double-quote in their display_name via /wp-admin/profile.php that subsequently breaks out of the alt=\"\" attribute at Archive_Title.php:144.",
       "state": "testing"
     },
     {
@@ -14630,24 +14652,6 @@
       "published": "2026-10-07",
       "title": "Kirki \u2013 Freeform Page Builder, Website Builder & Customizer <= 6.3.1 - Unauthenticated Stored Cross-Site Scripting via Registration Metadata",
       "description": "The Kirki \u2013 Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Stored Cross-Site Scripting via registration metadata in all versions up to, and including, 6.3.1 This is due to insufficient escaping in `ExceptionalElements::image_element()`, which concatenates a user-meta value straight into an `<img src=\"\u2026\">` attribute. This makes it possible for unauthenticated attackers to inject arbitrary web scripts that execute whenever a user accesses a page rendering a Kirki users collection whose image element is bound to one of the nine registration meta fields. Requires public user registration to be enabled and a published page carrying a `kirki-register` element, which prints the required element nonce into the public markup.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-109990",
-      "type": "plugin",
-      "slug": "flying-scripts",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.2.4",
-      "affected_op": "le",
-      "fixed_version": "1.2.5",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-16",
-      "title": "Flying Scripts: Delay JavaScript to Improve Site Speed & Performance <= 1.2.4 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
-      "description": "The Flying Scripts: Delay JavaScript to Improve Site Speed & Performance plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 1.2.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit bypasses WordPress core's save-time kses sanitization entirely because the payload uses only kses-allowed elements \u2014 an &lt;abbr title&gt; attribute and &lt;code&gt; text content \u2014 and the XSS is introduced post-save when the plugin's output-buffer rewriter substitutes a double-quote-bearing &lt;code&gt; body into the &lt;abbr title&gt; attribute via predictable, unsalted ___noise___ placeholder keys.",
       "state": "testing"
     },
     {
@@ -15425,24 +15429,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-96566",
-      "type": "plugin",
-      "slug": "newsletter",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "9.4.0",
-      "affected_op": "le",
-      "fixed_version": "9.4.1",
-      "first_seen": "2026-12-10",
-      "published": "2026-10-02",
-      "title": "Newsletter <= 9.4.0 - Unauthenticated Stored Cross-Site Scripting via 'np1' Custom Field Parameter",
-      "description": "The Newsletter \u2013 Send awesome emails from WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'np1' Custom Field Parameter in all versions up to, and including, 9.4.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The subscription endpoint (na=sa) requires no nonce, no capability check, and no CAPTCHA, and the payload can be smuggled past email-address validation by embedding the {profile_1} placeholder in the local part of the submitted address, since WordPress's is_email() permits curly braces there.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-2123",
       "type": "plugin",
       "slug": "ultimate-member",
@@ -15602,24 +15588,6 @@
       "published": "2026-11-26",
       "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.4.1 - Unauthenticated Stored Cross-Site Scripting via File Upload with <title>-Prefixed HTML Payload",
       "description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'upload-file' parameter in all versions up to, and including, 1.4.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires that the targeted contact form be configured to accept a non-script extension such as .gpx (or any extension outside the HTML/XML/PHP blocklist), and the uploaded file is served without a Content-Type header, causing browsers to MIME-sniff and execute it as text/html.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-96682",
-      "type": "plugin",
-      "slug": "presto-player",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.5.1",
-      "affected_op": "le",
-      "fixed_version": "4.5.2",
-      "first_seen": "2026-12-15",
-      "published": "2026-10-10",
-      "title": "Presto Player <= 4.5.1 - Unauthenticated Stored Cross-Site Scripting via Comment Content via <presto-player> Tag",
-      "description": "The Presto Player plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content via <presto-player> Tag in all versions up to, and including, 4.5.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This requires an initial comment approval, though WordPress default settings will auto-approve all subsequent comments from the same author, allowing a patient unauthenticated attacker to land the payload without further admin intervention.",
       "state": "testing"
     },
     {
@@ -32458,6 +32426,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-107768",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.7",
+      "affected_op": "le",
+      "fixed_version": "3.3.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-16",
+      "title": "TranslatePress <= 3.3.7 - Unauthenticated Stored Cross-Site Scripting via Comment Anchor href with trp-gettext/TRPLINKPROCESSED Markers",
+      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 3.3.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the target site to allow unmoderated comment submission on at least one post and to have a secondary language configured \u2014 both conditions reflect TranslatePress's primary use case.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw needs a comment link whose address hides a script scheme behind a TranslatePress marker, but WordPress's own comment filtering removed every such link I submitted, so it could not be shown to execute here.",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-119167",
       "type": "plugin",
       "slug": "translatepress-multilingual",
@@ -32519,6 +32508,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw needs an administrator account, and the plugin only lets the importer contact its vendor's own domains. I could not make it reach an internal address in testing. The only route left is the vendor's server redirecting the request, which a WAF cannot see or block.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-96840",
+      "type": "plugin",
+      "slug": "ultimate-post",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.1.0",
+      "affected_op": "le",
+      "fixed_version": "5.1.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-10",
+      "title": "Post Grid Gutenberg Blocks <= 5.1.0 - Unauthenticated Stored Cross-Site Scripting via display_name User Field",
+      "description": "The Post Grid Gutenberg Blocks \u2013 PostX plugin for WordPress is vulnerable to Stored Cross-Site Scripting via display_name User Field in all versions up to, and including, 5.1.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core's pre_user_display_name filter encodes &, <, and > but leaves double-quotes intact (ENT_NOQUOTES), allowing a Subscriber-level user to store a double-quote in their display_name via /wp-admin/profile.php that subsequently breaks out of the alt=\"\" attribute at Archive_Title.php:144.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The reported injection through the author display name does not work in version 5.1.0, because the plugin already escapes that name wherever it prints it.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-130121",
@@ -32645,6 +32655,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-96566",
+      "type": "plugin",
+      "slug": "newsletter",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "9.4.0",
+      "affected_op": "le",
+      "fixed_version": "9.4.1",
+      "first_seen": "2026-12-10",
+      "published": "2026-10-02",
+      "title": "Newsletter <= 9.4.0 - Unauthenticated Stored Cross-Site Scripting via 'np1' Custom Field Parameter",
+      "description": "The Newsletter \u2013 Send awesome emails from WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via 'np1' Custom Field Parameter in all versions up to, and including, 9.4.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The subscription endpoint (na=sa) requires no nonce, no capability check, and no CAPTCHA, and the payload can be smuggled past email-address validation by embedding the {profile_1} placeholder in the local part of the submitted address, since WordPress's is_email() permits curly braces there.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The described stored XSS could not be shown on the installed version, because it already rejects the email address trick and strips markup from custom field values.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-136886",
