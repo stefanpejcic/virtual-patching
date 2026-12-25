@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-24T23:31:33Z",
-  "last_checked": "2026-12-24T23:31:33Z",
+  "generated": "2026-12-25T00:34:01Z",
+  "last_checked": "2026-12-25T00:34:01Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -359,6 +359,27 @@
       "id": "41000920",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-9234",
+      "type": "plugin",
+      "slug": "gutenkit-blocks-addon",
+      "class": "authz",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.0",
+      "affected_op": "le",
+      "fixed_version": "2.1.1",
+      "first_seen": "2026-12-24",
+      "published": "2024-10-11",
+      "title": "GutenKit <= 2.1.0 - Unauthenticated Arbitrary File Upload",
+      "description": "The GutenKit \u2013 Page Builder Blocks, Patterns, and Templates for Gutenberg Block Editor plugin for WordPress is vulnerable to arbitrary file uploads due to a missing capability check on the install_and_activate_plugin_from_external() function  (install-active-plugin REST API endpoint) in all versions up to, and including, 2.1.0. This makes it possible for unauthenticated attackers to install and activate arbitrary plugins, or utilize the functionality to upload arbitrary files spoofed like plugins.",
+      "state": "published",
+      "id": "41001230",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-89055",
@@ -5555,24 +5576,6 @@
       "published": "2026-10-28",
       "title": "Jupiter X Core <= 4.61.0 - Unauthenticated Authentication Bypass via Twitter/X Social Login oauth_verifier Parameter",
       "description": "The Jupiter X Core plugin for WordPress is vulnerable to Authentication Bypass via the Twitter/X Social Login handler in all versions up to and including 4.61.0. The vulnerability exists within the verify_twitter_callback function because after exchanging the visitor's oauth_verifier for their access token, the handler never calls setOauthToken() to reassign the returned credentials to the TwitterOAuth client, causing the subsequent account/verify_credentials API call to remain signed with the site operator's stored Access Token and Access Token Secret rather than the authenticating visitor's token. This causes the X API to return the profile of the X application owner instead of the signing-in visitor, and the plugin then resolves and authenticates a WordPress account solely by matching that owner's email address via wp_set_auth_cookie(), allowing unauthenticated attackers to gain authenticated access as the WordPress user whose email corresponds to the X app owner, who is typically the site administrator.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-9234",
-      "type": "plugin",
-      "slug": "gutenkit-blocks-addon",
-      "class": "authz",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.1.0",
-      "affected_op": "le",
-      "fixed_version": "2.1.1",
-      "first_seen": "2026-12-24",
-      "published": "2024-10-11",
-      "title": "GutenKit <= 2.1.0 - Unauthenticated Arbitrary File Upload",
-      "description": "The GutenKit \u2013 Page Builder Blocks, Patterns, and Templates for Gutenberg Block Editor plugin for WordPress is vulnerable to arbitrary file uploads due to a missing capability check on the install_and_activate_plugin_from_external() function  (install-active-plugin REST API endpoint) in all versions up to, and including, 2.1.0. This makes it possible for unauthenticated attackers to install and activate arbitrary plugins, or utilize the functionality to upload arbitrary files spoofed like plugins.",
       "state": "testing"
     },
     {
@@ -29552,24 +29555,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-15827",
-      "type": "plugin",
-      "slug": "gutenkit-blocks-addon",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.4.12",
-      "affected_op": "le",
-      "fixed_version": "2.4.13",
-      "first_seen": "2026-12-24",
-      "published": "2026-07-23",
-      "title": "GutenKit <= 2.4.12 - Missing Authorization to Unauthenticated Sensitive Information Exposure via Mailchimp REST Endpoints",
-      "description": "The GutenKit Blocks plugin for WordPress is vulnerable to unauthorized access of data due to a missing capability check on the /wp-json/gutenkit/v1/mailchimp/get/lists and /wp-json/gutenkit/v1/mailchimp/get/interests REST API endpoints in versions up to, and including, 2.4.12. Both endpoints are registered with permission_callback => '__return_true', and their callbacks read the site's stored Mailchimp API key from the gutenkit_settings_list option and proxy Mailchimp audience/list, merge-field, interest-category, interest-name, and subscriber-count metadata back to the caller with no login, nonce, or capability check. This makes it possible for unauthenticated attackers to retrieve private Mailchimp audience configuration information from any site that has configured the GutenKit Mailchimp integration.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -36641,6 +36626,27 @@
       "result": "Could not reproduce",
       "reason": "cannot-reproduce",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-15827",
+      "type": "plugin",
+      "slug": "gutenkit-blocks-addon",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.4.12",
+      "affected_op": "le",
+      "fixed_version": "2.4.13",
+      "first_seen": "2026-12-24",
+      "published": "2026-07-23",
+      "title": "GutenKit <= 2.4.12 - Missing Authorization to Unauthenticated Sensitive Information Exposure via Mailchimp REST Endpoints",
+      "description": "The GutenKit Blocks plugin for WordPress is vulnerable to unauthorized access of data due to a missing capability check on the /wp-json/gutenkit/v1/mailchimp/get/lists and /wp-json/gutenkit/v1/mailchimp/get/interests REST API endpoints in versions up to, and including, 2.4.12. Both endpoints are registered with permission_callback => '__return_true', and their callbacks read the site's stored Mailchimp API key from the gutenkit_settings_list option and proxy Mailchimp audience/list, merge-field, interest-category, interest-name, and subscriber-count metadata back to the caller with no login, nonce, or capability check. This makes it possible for unauthenticated attackers to retrieve private Mailchimp audience configuration information from any site that has configured the GutenKit Mailchimp integration.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The Mailchimp list and interest endpoints in the tested vulnerable build (2.4.12) already require an editor-level login, so logged-out visitors get a 401 error.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-138138",
