@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T20:33:29Z",
-  "last_checked": "2026-12-25T20:33:29Z",
+  "generated": "2026-12-25T21:03:42Z",
+  "last_checked": "2026-12-25T21:03:42Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -1785,6 +1785,27 @@
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Themeum Tutor LMS tutor allows Reflected XSS.This issue affects Tutor LMS: from n/a through 4.1.0.",
       "state": "published",
       "id": "41001570",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-52702",
+      "type": "plugin",
+      "slug": "seo-redirection",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "9.17",
+      "affected_op": "le",
+      "fixed_version": "9.18",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-15",
+      "title": "WordPress SEO Redirection plugin <= 9.17 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in SEO Redirection <= 9.17 versions.",
+      "state": "published",
+      "id": "41001660",
       "mode": "deny",
       "tested": "2026-12-25"
     },
@@ -18132,24 +18153,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-42754",
-      "type": "plugin",
-      "slug": "favicon-by-realfavicongenerator",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.3.46",
-      "affected_op": "le",
-      "fixed_version": "1.3.47",
-      "first_seen": "2026-12-07",
-      "published": "2026-05-27",
-      "title": "WordPress Favicon plugin <= 1.3.46 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in phbernard Favicon favicon-by-realfavicongenerator allows Reflected XSS.This issue affects Favicon: from n/a through <= 1.3.46.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-129017",
       "type": "plugin",
       "slug": "site-reviews",
@@ -18921,24 +18924,6 @@
       "published": "2026-04-29",
       "title": "WordPress User Registration plugin <= 5.1.5 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in wpeverest User Registration user-registration allows Reflected XSS.This issue affects User Registration: from n/a through <= 5.1.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-52702",
-      "type": "plugin",
-      "slug": "seo-redirection",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "9.17",
-      "affected_op": "le",
-      "fixed_version": "9.18",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-15",
-      "title": "WordPress SEO Redirection plugin <= 9.17 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in SEO Redirection <= 9.17 versions.",
       "state": "testing"
     },
     {
@@ -33318,6 +33303,27 @@
       "result": "Could not reproduce",
       "reason": "The fix escapes user details shown in the activity log's user tooltip, but we could not find any request that gets script into those fields on a default site.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-42754",
+      "type": "plugin",
+      "slug": "favicon-by-realfavicongenerator",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.3.46",
+      "affected_op": "le",
+      "fixed_version": "1.3.47",
+      "first_seen": "2026-12-07",
+      "published": "2026-05-27",
+      "title": "WordPress Favicon plugin <= 1.3.46 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in phbernard Favicon favicon-by-realfavicongenerator allows Reflected XSS.This issue affects Favicon: from n/a through <= 1.3.46.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is a reflected script-injection in the favicon installer, reachable only by an administrator. I could not make it run in the test site, so no rule was written.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-56043",
