@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T04:52:39Z",
-  "last_checked": "2026-12-25T04:52:39Z",
+  "generated": "2026-12-25T05:43:34Z",
+  "last_checked": "2026-12-25T05:43:34Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -760,6 +760,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2023-25700",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 8.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.10",
+      "affected_op": "le",
+      "fixed_version": "2.2.0",
+      "first_seen": "2026-12-08",
+      "published": "2023-11-03",
+      "title": "WordPress Tutor LMS Plugin <= 2.1.10 is vulnerable to SQL Injection",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Themeum Tutor LMS allows SQL Injection.This issue affects Tutor LMS: from n/a through 2.1.10.",
+      "state": "published",
+      "id": "41001390",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2024-0867",
       "type": "plugin",
       "slug": "email-log",
@@ -1367,6 +1388,27 @@
       "id": "41001080",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2023-25990",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:L",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.1.10",
+      "affected_op": "le",
+      "fixed_version": "2.2.0",
+      "first_seen": "2026-12-08",
+      "published": "2023-11-03",
+      "title": "WordPress Tutor LMS Plugin <= 2.1.10 is vulnerable to SQL Injection",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Themeum Tutor LMS allows SQL Injection.This issue affects Tutor LMS: from n/a through 2.1.10.",
+      "state": "published",
+      "id": "41001400",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-138541",
@@ -9070,24 +9112,6 @@
       "published": "2026-05-23",
       "title": "WooCommerce PayPal Payments <= 4.0.1 - Missing Authorization to Unauthenticated Order Manipulation and Information Disclosure",
       "description": "The WooCommerce PayPal Payments plugin for WordPress is vulnerable to unauthorized order manipulation and information disclosure due to missing authorization checks on the `ppc-create-order` and `ppc-get-order` WC-AJAX endpoints in all versions up to, and including, 4.0.1. The `ppc-create-order` endpoint accepts an arbitrary WooCommerce order ID in the `pay-now` context without validating order ownership, allowing attackers to create PayPal orders for any WC order and write PayPal metadata to it. The `ppc-get-order` endpoint returns full PayPal order details for any PayPal order ID without binding to the requester's session. This makes it possible for unauthenticated attackers to chain these endpoints to manipulate other customers' order payment flows and exfiltrate sensitive order details (payer information, shipping data) by creating a PayPal order for a victim's WC order and then retrieving the PayPal order data.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-25700",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 8.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.1.10",
-      "affected_op": "le",
-      "fixed_version": "2.2.0",
-      "first_seen": "2026-12-08",
-      "published": "2023-11-03",
-      "title": "WordPress Tutor LMS Plugin <= 2.1.10 is vulnerable to SQL Injection",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Themeum Tutor LMS allows SQL Injection.This issue affects Tutor LMS: from n/a through 2.1.10.",
       "state": "testing"
     },
     {
@@ -18916,24 +18940,6 @@
       "published": "2026-08-20",
       "title": "WordPress wpDataTables plugin <= 6.5.1.4 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in wpDataTables <= 6.5.1.4 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-25990",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:L",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.1.10",
-      "affected_op": "le",
-      "fixed_version": "2.2.0",
-      "first_seen": "2026-12-08",
-      "published": "2023-11-03",
-      "title": "WordPress Tutor LMS Plugin <= 2.1.10 is vulnerable to SQL Injection",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Themeum Tutor LMS allows SQL Injection.This issue affects Tutor LMS: from n/a through 2.1.10.",
       "state": "testing"
     },
     {
