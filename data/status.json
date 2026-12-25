@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T06:11:56Z",
-  "last_checked": "2026-12-25T06:11:56Z",
+  "generated": "2026-12-25T06:56:19Z",
+  "last_checked": "2026-12-25T06:56:19Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1850,6 +1850,27 @@
       "id": "41000110",
       "mode": "deny",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-123417",
+      "type": "plugin",
+      "slug": "check-email",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.0.17",
+      "affected_op": "le",
+      "fixed_version": "2.0.18",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-18",
+      "title": "Check & Log Email <= 2.0.17 - Unauthenticated Stored Cross-Site Scripting via Comment Moderation Email Log + ThickBox Title Attribute",
+      "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.0.17 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to open the relevant log entry and click the planted anchor link in the Preview panel, at which point the ThickBox gadget parses the title attribute as live HTML in the wp-admin origin. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41001450",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-136600",
@@ -3874,6 +3895,30 @@
       "tested": "2026-12-11"
     },
     {
+      "cve": "CVE-2026-116530",
+      "type": "plugin",
+      "slug": "check-email",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.0.17",
+      "affected_op": "le",
+      "fixed_version": "2.0.18",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-18",
+      "title": "Check & Log Email <= 2.0.17 - Unauthenticated Stored Cross-Site Scripting via 'checkmail-encode' Shortcode via Comment Author Name",
+      "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'author' parameter in all versions up to, and including, 2.0.17 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires an administrator to approve the comment carrying the shortcode payload, and the target page must render the core Latest Comments block, which passes comment author names through do_shortcode via the_content.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941170",
+        "941210",
+        "941390"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-110702",
       "type": "plugin",
       "slug": "ewww-image-optimizer",
@@ -3943,6 +3988,30 @@
         "941110"
       ],
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-120687",
+      "type": "plugin",
+      "slug": "foobox-image-lightbox",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.8.7",
+      "affected_op": "le",
+      "fixed_version": "2.8.8",
+      "first_seen": "2026-12-08",
+      "published": "2026-11-14",
+      "title": "Lightbox & Modal Popup WordPress Plugin <= 2.8.7 - Unauthenticated Stored DOM-Based Cross-Site Scripting via Image Alt Attribute in .wp-caption Containers",
+      "description": "The Lightbox & Modal Popup WordPress Plugin \u2013 FooBox plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'img alt attribute inside .wp-caption container' parameter in all versions up to, and including, 2.8.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by Subscriber-level users when bbPress is installed, as its bbp_filter_kses filter chain permits img and pre tags while preserving numeric character references inside attribute values, allowing encoded payloads to bypass save-time sanitization and reach the vulnerable sink fully intact. Exploitation by attackers with subscriber-level access and above requires that bbPress 2.6.20 is installed, a public forum exists, and either the first topic has already been approved or subsequent topics clear moderation. On a default installation, where that is not configured, the vulnerability requires attackers with contributor-level access and above.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-100186",
@@ -12579,24 +12648,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-116530",
-      "type": "plugin",
-      "slug": "check-email",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.0.17",
-      "affected_op": "le",
-      "fixed_version": "2.0.18",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-18",
-      "title": "Check & Log Email <= 2.0.17 - Unauthenticated Stored Cross-Site Scripting via 'checkmail-encode' Shortcode via Comment Author Name",
-      "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'author' parameter in all versions up to, and including, 2.0.17 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires an administrator to approve the comment carrying the shortcode payload, and the target page must render the core Latest Comments block, which passes comment author names through do_shortcode via the_content.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-120485",
       "type": "plugin",
       "slug": "codepress-admin-columns",
@@ -14415,24 +14466,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-130121",
-      "type": "plugin",
-      "slug": "gpt3-ai-content-generator",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.5.28",
-      "affected_op": "le",
-      "fixed_version": "2.5.29",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-18",
-      "title": "AI Puffer <= 2.5.28 - Unauthenticated Stored Cross-Site Scripting via AI-Generated Comment Replies",
-      "description": "The AI Puffer - MCP Server for Claude & ChatGPT, with AI Chatbot plugin for WordPress is vulnerable to Stored Cross-Site Scripting via AI-generated comment replies in all versions up to, and including, 2.5.28 due to insufficient sanitization of the AI model's output in the insert_comment_reply_logic() function, which saves replies with wp_insert_comment() and bypasses the kses filtering WordPress normally applies to comment content. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page, by submitting a comment that leads the AI model to reproduce an HTML payload in its automated reply. This is only exploitable when an administrator has configured a Comment Auto-Reply automation task with 'Action on reply' set to 'Approve' (the default is 'Hold for moderation'), and the attacker's comment has been approved.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-11582",
       "type": "plugin",
       "slug": "subscribe2",
@@ -14790,24 +14823,6 @@
       "published": "2026-11-06",
       "title": "Graphina <= 3.1.13 - Unauthenticated Stored Cross-Site Scripting via Tree Chart Widget Settings",
       "description": "The Graphina \u2013 Charts and Graphs For Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'iq_tree_chart_node_font_family (and any text control serialized into chart_data['settings'])' parameter in all versions up to, and including, 3.1.13 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Elementor's Utils::kses_post_deep() does not strip the attack payload on save because the payload contains no disallowed HTML tags \u2014 only a single quote and an event-handler fragment \u2014 allowing the malicious value to survive persistence.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-120687",
-      "type": "plugin",
-      "slug": "foobox-image-lightbox",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.8.7",
-      "affected_op": "le",
-      "fixed_version": "2.8.8",
-      "first_seen": "2026-12-08",
-      "published": "2026-11-14",
-      "title": "Lightbox & Modal Popup WordPress Plugin <= 2.8.7 - Unauthenticated Stored DOM-Based Cross-Site Scripting via Image Alt Attribute in .wp-caption Containers",
-      "description": "The Lightbox & Modal Popup WordPress Plugin \u2013 FooBox plugin for WordPress is vulnerable to Stored DOM-Based Cross-Site Scripting via the 'img alt attribute inside .wp-caption container' parameter in all versions up to, and including, 2.8.7 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by Subscriber-level users when bbPress is installed, as its bbp_filter_kses filter chain permits img and pre tags while preserving numeric character references inside attribute values, allowing encoded payloads to bypass save-time sanitization and reach the vulnerable sink fully intact. Exploitation by attackers with subscriber-level access and above requires that bbPress 2.6.20 is installed, a public forum exists, and either the first topic has already been approved or subsequent topics clear moderation. On a default installation, where that is not configured, the vulnerability requires attackers with contributor-level access and above.",
       "state": "testing"
     },
     {
@@ -22512,24 +22527,6 @@
       "published": "2026-10-03",
       "title": "Calculated Fields Form <= 5.5.1.5 - Reflected DOM-Based Cross-Site Scripting via URL Parameter Substitution in Calculated Field Equation",
       "description": "The Calculated Fields Form \u2013 AI Form Builder for WordPress \u2013 Contact, Payment, Quote, Quiz & More plugin for WordPress is vulnerable to Reflected DOM-Based Cross-Site Scripting via the 'arbitrary (whichever names the admin bound via url.<name>)' parameter in all versions up to, and including, 5.5.1.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. Exploitation requires the targeted site to host a publicly accessible form in which an administrator has configured at least two fields with url.&lt;name&gt; predefined values that are used together in a concatenation equation \u2014 a plausible but not universal configuration.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-123417",
-      "type": "plugin",
-      "slug": "check-email",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.0.17",
-      "affected_op": "le",
-      "fixed_version": "2.0.18",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-18",
-      "title": "Check & Log Email <= 2.0.17 - Unauthenticated Stored Cross-Site Scripting via Comment Moderation Email Log + ThickBox Title Attribute",
-      "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.0.17 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to open the relevant log entry and click the planted anchor link in the Preview panel, at which point the ThickBox gadget parses the title attribute as live HTML in the wp-admin origin. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
@@ -32511,6 +32508,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw needs an administrator account, and the plugin only lets the importer contact its vendor's own domains. I could not make it reach an internal address in testing. The only route left is the vendor's server redirecting the request, which a WAF cannot see or block.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-130121",
+      "type": "plugin",
+      "slug": "gpt3-ai-content-generator",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.5.28",
+      "affected_op": "le",
+      "fixed_version": "2.5.29",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-18",
+      "title": "AI Puffer <= 2.5.28 - Unauthenticated Stored Cross-Site Scripting via AI-Generated Comment Replies",
+      "description": "The AI Puffer - MCP Server for Claude & ChatGPT, with AI Chatbot plugin for WordPress is vulnerable to Stored Cross-Site Scripting via AI-generated comment replies in all versions up to, and including, 2.5.28 due to insufficient sanitization of the AI model's output in the insert_comment_reply_logic() function, which saves replies with wp_insert_comment() and bypasses the kses filtering WordPress normally applies to comment content. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page, by submitting a comment that leads the AI model to reproduce an HTML payload in its automated reply. This is only exploitable when an administrator has configured a Comment Auto-Reply automation task with 'Action on reply' set to 'Approve' (the default is 'Hold for moderation'), and the attacker's comment has been approved.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "When the AI comment auto-reply feature is set to approve replies, the AI's reply is saved without WordPress's HTML filtering, so a script it writes runs for visitors. The attacker's only request is an ordinary public comment, and the harmful HTML is created later by the AI model, so a WAF cannot tell the attack from a normal comment.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-119632",
