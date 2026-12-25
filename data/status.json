@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T01:43:35Z",
-  "last_checked": "2026-12-25T01:43:35Z",
+  "generated": "2026-12-25T02:06:04Z",
+  "last_checked": "2026-12-25T02:06:04Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1432,6 +1432,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2025-13891",
+      "type": "plugin",
+      "slug": "modula-best-grid-gallery",
+      "class": "lfi",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.13.3",
+      "affected_op": "le",
+      "fixed_version": "2.13.4",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-12",
+      "title": "Image Gallery \u2013 Photo Grid & Video Gallery (Modula) <= 2.13.3 - Missing Authorization to Arbitrary Directory Listing",
+      "description": "The Image Gallery \u2013 Photo Grid & Video Gallery plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 2.13.3. This is due to the modula_list_folders AJAX endpoint that lacks proper path validation and base directory restrictions. While the endpoint verifies user capabilities (Author+ with upload_files and edit_posts permissions), it fails to validate that user-supplied directory paths reside within safe directories. This makes it possible for authenticated attackers, with Author-level access and above, to enumerate arbitrary directories on the server via the modula_list_folders endpoint.",
+      "state": "published",
+      "id": "41001300",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2024-9161",
       "type": "plugin",
       "slug": "seo-by-rank-math",
@@ -1598,6 +1619,27 @@
       "id": "41000600",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-30509",
+      "type": "plugin",
+      "slug": "sellkit",
+      "class": "lfi",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.8.1",
+      "affected_op": "le",
+      "fixed_version": "1.8.3",
+      "first_seen": "2026-12-21",
+      "published": "2024-05-17",
+      "title": "WordPress SellKit plugin <= 1.8.1 - Arbitrary File Download vulnerability",
+      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Artbees SellKit allows Relative Path Traversal.This issue affects SellKit: from n/a through 1.8.1.",
+      "state": "published",
+      "id": "41001310",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2024-3344",
@@ -20596,24 +20638,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13891",
-      "type": "plugin",
-      "slug": "modula-best-grid-gallery",
-      "class": "lfi",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.13.3",
-      "affected_op": "le",
-      "fixed_version": "2.13.4",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-12",
-      "title": "Image Gallery \u2013 Photo Grid & Video Gallery (Modula) <= 2.13.3 - Missing Authorization to Arbitrary Directory Listing",
-      "description": "The Image Gallery \u2013 Photo Grid & Video Gallery plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 2.13.3. This is due to the modula_list_folders AJAX endpoint that lacks proper path validation and base directory restrictions. While the endpoint verifies user capabilities (Author+ with upload_files and edit_posts permissions), it fails to validate that user-supplied directory paths reside within safe directories. This makes it possible for authenticated attackers, with Author-level access and above, to enumerate arbitrary directories on the server via the modula_list_folders endpoint.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-3472",
       "type": "plugin",
       "slug": "ocean-extra",
@@ -21853,24 +21877,6 @@
       "published": "2026-11-21",
       "title": "Shortcodes Ultimate <= 7.9.1 - Unauthenticated Local File Inclusion via 'Host' Header via %CURRENT_URL% in [su_qrcode]",
       "description": "The Shortcodes Ultimate plugin for WordPress is vulnerable to Local File Inclusion in versions up to, and including, 7.9.1 This is due to su_get_current_url() interpolating the raw Host request header into the authority portion of a URL that is then passed to esc_url() \u2014 which by design preserves '[' and ']' inside the authority so IPv6 literal hosts remain valid \u2014 and the [su_qrcode] shortcode substituting that value into its data attribute (the documented %CURRENT_URL% token) before feeding it to do_shortcode(). This makes it possible for unauthenticated attackers to include arbitrary PHP files that reside within the active theme's root directory (bounded because '/' inside an attribute value terminates parse_url()'s host and is then percent-encoded and stripped), and \u2014 when the shipped-default 'Unsafe features' option remains on \u2014 to read arbitrary post meta of any post, on any front-end page that renders [su_qrcode data=\"%CURRENT_URL%\"].",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-30509",
-      "type": "plugin",
-      "slug": "sellkit",
-      "class": "lfi",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.8.1",
-      "affected_op": "le",
-      "fixed_version": "1.8.3",
-      "first_seen": "2026-12-21",
-      "published": "2024-05-17",
-      "title": "WordPress SellKit plugin <= 1.8.1 - Arbitrary File Download vulnerability",
-      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Artbees SellKit allows Relative Path Traversal.This issue affects SellKit: from n/a through 1.8.1.",
       "state": "testing"
     },
     {
