@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-25T17:35:37Z",
-  "last_checked": "2026-12-25T17:35:37Z",
-  "openpanel_version": "2.0.40",
+  "generated": "2026-12-25T19:51:40Z",
+  "last_checked": "2026-12-25T19:51:40Z",
+  "openpanel_version": "2.1.0",
   "rules": [
     {
       "cve": "CVE-2026-8809",
@@ -1701,6 +1701,27 @@
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Cozmoslabs TranslatePress translatepress-multilingual allows Stored XSS.This issue affects TranslatePress: from n/a through 3.3.6.",
       "state": "published",
       "id": "41001590",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-56071",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.53.1",
+      "affected_op": "le",
+      "fixed_version": "1.53.2",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-25",
+      "title": "WordPress Forminator plugin <= 1.53.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Forminator <= 1.53.1 versions.",
+      "state": "published",
+      "id": "41001650",
       "mode": "deny",
       "tested": "2026-12-25"
     },
@@ -18543,24 +18564,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-56043",
-      "type": "plugin",
-      "slug": "customer-reviews-woocommerce",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.110.1",
-      "affected_op": "le",
-      "fixed_version": "5.111.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-26",
-      "title": "WordPress Customer Reviews for WooCommerce plugin <= 5.110.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Customer Reviews for WooCommerce <= 5.110.1 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-57699",
       "type": "plugin",
       "slug": "sliderpro",
@@ -18702,24 +18705,6 @@
       "published": "2026-11-22",
       "title": "WordPress CartFlows plugin <= 3.3.2 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Brainstorm Force CartFlows cartflows allows Reflected XSS.This issue affects CartFlows: from n/a through 3.3.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-56071",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.53.1",
-      "affected_op": "le",
-      "fixed_version": "1.53.2",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-25",
-      "title": "WordPress Forminator plugin <= 1.53.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Forminator <= 1.53.1 versions.",
       "state": "testing"
     },
     {
@@ -33330,6 +33315,27 @@
       "result": "Could not reproduce",
       "reason": "The fix escapes user details shown in the activity log's user tooltip, but we could not find any request that gets script into those fields on a default site.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-56043",
+      "type": "plugin",
+      "slug": "customer-reviews-woocommerce",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.110.1",
+      "affected_op": "le",
+      "fixed_version": "5.111.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-26",
+      "title": "WordPress Customer Reviews for WooCommerce plugin <= 5.110.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Customer Reviews for WooCommerce <= 5.110.1 versions.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The only change in the fix is a check that the review form exists and that media uploads are enabled. No script injection could be shown here, so no rule was written.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-102388",
