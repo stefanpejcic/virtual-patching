@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T00:34:01Z",
-  "last_checked": "2026-12-25T00:34:01Z",
+  "generated": "2026-12-25T01:16:44Z",
+  "last_checked": "2026-12-25T01:16:44Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1117,6 +1117,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2024-8271",
+      "type": "plugin",
+      "slug": "woocommerce-currency-switcher",
+      "class": "rce",
+      "score": 7.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.4.2.1",
+      "affected_op": "le",
+      "fixed_version": "1.4.8",
+      "first_seen": "2026-12-08",
+      "published": "2024-09-14",
+      "title": "FOX \u2013 Currency Switcher Professional for WooCommerce <= 1.4.2.1 - Unauthenticated Arbitrary Shortcode Execution",
+      "description": "The The FOX \u2013 Currency Switcher Professional for WooCommerce plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 1.4.2.1. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode in the 'woocs_get_custom_price_html' function. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
+      "state": "published",
+      "id": "41001240",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-32553",
       "type": "plugin",
       "slug": "suretriggers",
@@ -1367,6 +1388,27 @@
       "id": "41000010",
       "mode": "deny",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2026-39468",
+      "type": "plugin",
+      "slug": "meta-box",
+      "class": "lfi",
+      "score": 6.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:N/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.11.1",
+      "affected_op": "le",
+      "fixed_version": "5.11.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-15",
+      "title": "WordPress Meta Box \u2013 WordPress Custom Fields Framework plugin <= 5.11.1 - Arbitrary File Deletion vulnerability",
+      "description": "Contributor Arbitrary File Deletion in Meta Box \u2013 WordPress Custom Fields Framework <= 5.11.1 versions.",
+      "state": "published",
+      "id": "41001250",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2024-9161",
@@ -3105,6 +3147,29 @@
         "942160"
       ],
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-119114",
+      "type": "plugin",
+      "slug": "wp-fastest-cache",
+      "class": "lfi",
+      "score": 7.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.4",
+      "affected_op": "le",
+      "fixed_version": "1.5.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-21",
+      "title": "WP Fastest Cache <= 1.5.4 - Unauthenticated Arbitrary Directory Deletion via Path Traversal via Permalink Path Traversal in singleDeleteCache / delete_next_prev_cache",
+      "description": "The WP Fastest Cache \u2013 WordPress Cache Plugin plugin for WordPress is vulnerable to arbitrary directory deletion due to insufficient file path validation in the singleDeleteCache function in all versions up to, and including, 1.5.4 This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). Successful exploitation requires either the Custom Permalinks plugin or the GeoDirectory plugin to be co-installed, as these provide the necessary mechanism to write a traversal-bearing permalink value into the database that WP Fastest Cache then consumes without validation.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-137047",
@@ -10421,24 +10486,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-50457",
-      "type": "plugin",
-      "slug": "qode-essential-addons",
-      "class": "lfi",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.6.3",
-      "affected_op": "le",
-      "fixed_version": "1.6.4",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-28",
-      "title": "WordPress Qode Essential Addons plugin <= 1.6.3 - Local File Inclusion vulnerability",
-      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Qode Qode Essential Addons qode-essential-addons.This issue affects Qode Essential Addons: from n/a through <= 1.6.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-6742",
       "type": "plugin",
       "slug": "sureforms",
@@ -11861,24 +11908,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-119114",
-      "type": "plugin",
-      "slug": "wp-fastest-cache",
-      "class": "lfi",
-      "score": 7.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.4",
-      "affected_op": "le",
-      "fixed_version": "1.5.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-21",
-      "title": "WP Fastest Cache <= 1.5.4 - Unauthenticated Arbitrary Directory Deletion via Path Traversal via Permalink Path Traversal in singleDeleteCache / delete_next_prev_cache",
-      "description": "The WP Fastest Cache \u2013 WordPress Cache Plugin plugin for WordPress is vulnerable to arbitrary directory deletion due to insufficient file path validation in the singleDeleteCache function in all versions up to, and including, 1.5.4 This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). Successful exploitation requires either the Custom Permalinks plugin or the GeoDirectory plugin to be co-installed, as these provide the necessary mechanism to write a traversal-bearing permalink value into the database that WP Fastest Cache then consumes without validation.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-27459",
       "type": "plugin",
       "slug": "user-registration",
@@ -12056,24 +12085,6 @@
       "published": "2026-01-28",
       "title": "New User Approve <= 3.2.2 - Missing Authorization to Unauthenticated Arbitrary User Approval, Denial, and Information Disclosure",
       "description": "The New User Approve plugin for WordPress is vulnerable to unauthorized access of data and modification of data due to a missing capability check on multiple REST API endpoints in all versions up to, and including, 3.2.2. This makes it possible for unauthenticated attackers to approve or deny user accounts, retrieve sensitive user information including emails and roles, and force logout of privileged users.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-8271",
-      "type": "plugin",
-      "slug": "woocommerce-currency-switcher",
-      "class": "rce",
-      "score": 7.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.4.2.1",
-      "affected_op": "le",
-      "fixed_version": "1.4.8",
-      "first_seen": "2026-12-08",
-      "published": "2024-09-14",
-      "title": "FOX \u2013 Currency Switcher Professional for WooCommerce <= 1.4.2.1 - Unauthenticated Arbitrary Shortcode Execution",
-      "description": "The The FOX \u2013 Currency Switcher Professional for WooCommerce plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 1.4.2.1. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode in the 'woocs_get_custom_price_html' function. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
       "state": "testing"
     },
     {
@@ -19688,24 +19699,6 @@
       "published": "2026-11-22",
       "title": "Members WordPress Plugin before 3.3.1 Missing Authorization via Latest Posts Block",
       "description": "Members WordPress plugin before 3.3.1 contains a missing authorization vulnerability that allows unauthenticated visitors to read role-restricted posts by viewing Latest Posts blocks in full-content mode. The block renders raw post_content without firing the_content filter, bypassing members_content_permissions_protect() and exposing complete bodies of restricted posts.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-39468",
-      "type": "plugin",
-      "slug": "meta-box",
-      "class": "lfi",
-      "score": 6.8,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:N/I:N/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.11.1",
-      "affected_op": "le",
-      "fixed_version": "5.11.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-15",
-      "title": "WordPress Meta Box \u2013 WordPress Custom Fields Framework plugin <= 5.11.1 - Arbitrary File Deletion vulnerability",
-      "description": "Contributor Arbitrary File Deletion in Meta Box \u2013 WordPress Custom Fields Framework <= 5.11.1 versions.",
       "state": "testing"
     },
     {
@@ -31880,6 +31873,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin builds social-sharing preview tags from a gallery ID and image ID in the URL, and it does not check that the gallery is private. A WAF can't tell this request from a normal share link to a public gallery.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-50457",
+      "type": "plugin",
+      "slug": "qode-essential-addons",
+      "class": "lfi",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.6.3",
+      "affected_op": "le",
+      "fixed_version": "1.6.4",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-28",
+      "title": "WordPress Qode Essential Addons plugin <= 1.6.3 - Local File Inclusion vulnerability",
+      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Qode Qode Essential Addons qode-essential-addons.This issue affects Qode Essential Addons: from n/a through <= 1.6.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix sanitises a template \"slug\" (for example a shortcode's behavior attribute) that the plugin puts into a file path before including it. In this environment that path could not be steered outside the plugin folder.",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2025-69313",
