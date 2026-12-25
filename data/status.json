@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T11:20:06Z",
-  "last_checked": "2026-12-25T11:20:06Z",
+  "generated": "2026-12-25T11:31:07Z",
+  "last_checked": "2026-12-25T11:31:07Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -36979,6 +36979,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The Mailchimp list and interest endpoints in the tested vulnerable build (2.4.12) already require an editor-level login, so logged-out visitors get a 401 error.",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-159684",
+      "type": "plugin",
+      "slug": "extensions-for-elementor-form",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.7.15",
+      "affected_op": "lt",
+      "fixed_version": "2.7.15",
+      "first_seen": "2026-12-25",
+      "published": "2026-12-25",
+      "title": "WordPress Cool Formkit Lite plugin < 2.7.15 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Cool Plugins Cool Formkit Lite extensions-for-elementor-form allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Cool Formkit Lite: from n/a before 2.7.15.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin let visitors submit its public form against draft, private or password-protected pages. The fix adds a check on the page's status. A WAF cannot tell this attack from a normal form submission, because the request is the same and only the page's status on the server differs.",
       "tested": "2026-12-25"
     },
     {
