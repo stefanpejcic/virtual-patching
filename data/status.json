@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T19:51:40Z",
-  "last_checked": "2026-12-25T19:51:40Z",
+  "generated": "2026-12-25T20:33:29Z",
+  "last_checked": "2026-12-25T20:33:29Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -17358,24 +17358,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-54191",
-      "type": "plugin",
-      "slug": "pods",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.3.8",
-      "affected_op": "le",
-      "fixed_version": "3.3.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-16",
-      "title": "WordPress Pods plugin <= 3.3.8 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Pods <= 3.3.8 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-57673",
       "type": "plugin",
       "slug": "optimole-wp",
@@ -33230,6 +33212,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The unauthenticated XSS in this release could not be demonstrated on a test site, so no WAF rule was written.",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-54191",
+      "type": "plugin",
+      "slug": "pods",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.3.8",
+      "affected_op": "le",
+      "fixed_version": "3.3.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-16",
+      "title": "WordPress Pods plugin <= 3.3.8 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Pods <= 3.3.8 versions.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix changes how a redirect URL is written into inline JavaScript in several Pods form and admin screens. I could not get an injected script to run on the vulnerable version, so no WAF rule was written or verified.",
       "tested": "2026-12-25"
     },
     {
