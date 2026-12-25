@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T12:04:15Z",
-  "last_checked": "2026-12-25T12:04:15Z",
+  "generated": "2026-12-25T12:37:31Z",
+  "last_checked": "2026-12-25T12:37:31Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -4338,6 +4338,30 @@
       "state": "crs-covered",
       "crs_rules": [
         "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2023-4308",
+      "type": "plugin",
+      "slug": "user-submitted-posts",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "20230809",
+      "affected_op": "le",
+      "fixed_version": "20230811",
+      "first_seen": "2026-12-07",
+      "published": "2023-08-15",
+      "title": "User Submitted Posts <= 20230809 - Unauthenticated Stored Cross-Site Scripting via 'user-submitted-content'",
+      "description": "The User Submitted Posts plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the \u2018user-submitted-content\u2019 parameter in versions up to, and including, 20230809 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
+      "state": "crs-covered",
+      "crs_rules": [
         "941120",
         "941160",
         "941390"
@@ -14363,24 +14387,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-4308",
-      "type": "plugin",
-      "slug": "user-submitted-posts",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "20230809",
-      "affected_op": "le",
-      "fixed_version": "20230811",
-      "first_seen": "2026-12-07",
-      "published": "2023-08-15",
-      "title": "User Submitted Posts <= 20230809 - Unauthenticated Stored Cross-Site Scripting via 'user-submitted-content'",
-      "description": "The User Submitted Posts plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the \u2018user-submitted-content\u2019 parameter in versions up to, and including, 20230809 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-13692",
       "type": "plugin",
       "slug": "unlimited-elements-for-elementor",
@@ -14504,24 +14510,6 @@
       "published": "2026-10-02",
       "title": "W3 Total Cache <= 2.10.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
       "description": "The W3 Total Cache plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content via Output-Buffer Regex Rewrite in all versions up to, and including, 2.10.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This vulnerability is only exploitable when the 'Remove query strings from static resources' option is enabled in W3 Total Cache, as mutate_url() must strip the '?' delimiter and everything following it \u2014 including the closing quote of the outer attribute \u2014 to break the attribute boundary.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-3081",
-      "type": "plugin",
-      "slug": "wp-mail-logging",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.11.1",
-      "affected_op": "le",
-      "fixed_version": "1.11.2",
-      "first_seen": "2026-12-07",
-      "published": "2023-07-12",
-      "title": "WP Mail Logging <= 1.11.1 - Unauthenticated Stored Cross-Site Scripting via Email",
-      "description": "The WP Mail Logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via email contents in versions up to, and including, 1.11.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Note: An incomplete fix was released in 1.11.1.",
       "state": "testing"
     },
     {
@@ -32533,6 +32521,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The reported injection through the author display name does not work in version 5.1.0, because the plugin already escapes that name wherever it prints it.",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2023-3081",
+      "type": "plugin",
+      "slug": "wp-mail-logging",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.11.1",
+      "affected_op": "le",
+      "fixed_version": "1.11.2",
+      "first_seen": "2026-12-07",
+      "published": "2023-07-12",
+      "title": "WP Mail Logging <= 1.11.1 - Unauthenticated Stored Cross-Site Scripting via Email",
+      "description": "The WP Mail Logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via email contents in versions up to, and including, 1.11.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Note: An incomplete fix was released in 1.11.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin shows logged emails to admins without fully escaping some fields (subject, recipient, headers). An attacker has to get script into one of those fields through some other form on the site that sends email. WP Mail Logging has no public request of its own, and the request that carries the payload belongs to whatever other plugin sends the email. A WAF rule cannot tell that request apart from normal use without blocking script-like text on every form of the site.",
       "tested": "2026-12-25"
     },
     {
