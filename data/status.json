@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T10:40:19Z",
-  "last_checked": "2026-12-25T10:40:19Z",
+  "generated": "2026-12-25T11:02:47Z",
+  "last_checked": "2026-12-25T11:02:47Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1327,6 +1327,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-75981",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.5",
+      "affected_op": "le",
+      "fixed_version": "3.2.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-19",
+      "title": "TranslatePress \u2013 Translate Multilingual sites with AI Translation <= 3.2.5 - Unauthenticated Stored Cross-Site Scripting",
+      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to unauthenticated Stored Cross-Site Scripting in versions up to and including 3.2.5. The special gettext markers '#!trpst#' and '#!trpen#' are unconditionally rewritten to '<' and '>' by translate_page() in includes/class-translation-render.php (lines 538-539). Because those markers are plain text with no HTML-special characters, an unauthenticated attacker can embed them in a comment; the markers survive wp_kses, and when the post is viewed in a secondary language the substitution turns the attacker's '#!trpst#img ... #!trpen#' into a real <img> tag. remove_tags_from_output() only strips <script>/<style>, so an <img onerror=...> executes in the visitor's browser.",
+      "state": "published",
+      "id": "41001550",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-76053",
       "type": "plugin",
       "slug": "translatepress-multilingual",
@@ -1409,6 +1430,27 @@
       "id": "41000590",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-18323",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.0.2",
+      "affected_op": "le",
+      "fixed_version": "1.57.0.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-08-25",
+      "title": "Forminator Forms <= 1.57.0.2 - Unauthenticated Stored Cross-Site Scripting via Radio Field (Save and Continue Draft)",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Radio Field (Save and Continue Draft) in all versions up to, and including, 1.57.0.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable because the Save-and-Continue draft submission AJAX endpoint is registered as nopriv, allowing unauthenticated attackers to bypass radio field option-membership validation and persist a crafted payload that, when rendered on the Submissions admin page, is auto-executed via the bundled Inputmask library's data-attribute callback binding.",
+      "state": "published",
+      "id": "41001540",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-18324",
@@ -2037,6 +2079,27 @@
       "description": "The Check & Log Email \u2013 Easy Email Testing & Mail logging plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment' parameter in all versions up to, and including, 2.0.17 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires an administrator to open the relevant log entry and click the planted anchor link in the Preview panel, at which point the ThickBox gadget parses the title attribute as live HTML in the wp-admin origin. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "published",
       "id": "41001450",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-17505",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.2.5",
+      "affected_op": "le",
+      "fixed_version": "3.2.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-05",
+      "title": "TranslatePress <= 3.2.5 - Reflected Cross-Site Scripting",
+      "description": "The Translate Multilingual sites \u2013 TranslatePress plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 's' parameter in versions up to, and including, 3.2.5. This is due to the translate_page() function unconditionally replacing the plugin's internal #!trpst# and #!trpen# marker tokens with literal angle brackets across the entire HTML page output after WordPress has already sanitized and escaped user input \u2014 allowing the attacker to bypass WordPress's normal HTML escaping by using these tokens, which are not HTML special characters, in the search query. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a specially crafted link.",
+      "state": "published",
+      "id": "41001560",
       "mode": "deny",
       "tested": "2026-12-25"
     },
@@ -4276,6 +4339,30 @@
       "crs_rules": [
         "941120",
         "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-18510",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.6",
+      "affected_op": "le",
+      "fixed_version": "3.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-06",
+      "title": "TranslatePress <= 3.2.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
+      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content (URL-encoded gettext markers) in all versions up to, and including, 3.2.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Comment moderation may delay exploitation for first-time commenters, but does not prevent it, as the payload uses only WordPress-permitted tags and attributes with percent-encoded characters that pass wp_kses URL validation unmodified.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941170",
+        "941210",
         "941390"
       ],
       "tested": "2026-12-25"
@@ -14345,24 +14432,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-18510",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.6",
-      "affected_op": "le",
-      "fixed_version": "3.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-06",
-      "title": "TranslatePress <= 3.2.6 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
-      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Content (URL-encoded gettext markers) in all versions up to, and including, 3.2.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Comment moderation may delay exploitation for first-time commenters, but does not prevent it, as the payload uses only WordPress-permitted tags and attributes with percent-encoded characters that pass wp_kses URL validation unmodified.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-2724",
       "type": "plugin",
       "slug": "unlimited-elements-for-elementor",
@@ -14378,24 +14447,6 @@
       "published": "2026-03-10",
       "title": "Unlimited Elements For Elementor <= 2.0.5 - Unauthenticated Stored Cross-Site Scripting via Form Entry Fields",
       "description": "The Unlimited Elements for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the form entry fields in all versions up to, and including, 2.0.5. This is due to insufficient input sanitization and output escaping on form submission data displayed in the admin Form Entries Trash view. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever an administrator views the trashed form entries.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-75981",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.5",
-      "affected_op": "le",
-      "fixed_version": "3.2.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-19",
-      "title": "TranslatePress \u2013 Translate Multilingual sites with AI Translation <= 3.2.5 - Unauthenticated Stored Cross-Site Scripting",
-      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to unauthenticated Stored Cross-Site Scripting in versions up to and including 3.2.5. The special gettext markers '#!trpst#' and '#!trpen#' are unconditionally rewritten to '<' and '>' by translate_page() in includes/class-translation-render.php (lines 538-539). Because those markers are plain text with no HTML-special characters, an unauthenticated attacker can embed them in a comment; the markers survive wp_kses, and when the post is viewed in a secondary language the substitution turns the attacker's '#!trpst#img ... #!trpen#' into a real <img> tag. remove_tags_from_output() only strips <script>/<style>, so an <img onerror=...> executes in the visitor's browser.",
       "state": "testing"
     },
     {
@@ -14918,24 +14969,6 @@
       "published": "2026-11-06",
       "title": "Graphina <= 3.1.13 - Unauthenticated Stored Cross-Site Scripting via Tree Chart Widget Settings",
       "description": "The Graphina \u2013 Charts and Graphs For Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'iq_tree_chart_node_font_family (and any text control serialized into chart_data['settings'])' parameter in all versions up to, and including, 3.1.13 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Elementor's Utils::kses_post_deep() does not strip the attack payload on save because the payload contains no disallowed HTML tags \u2014 only a single quote and an event-handler fragment \u2014 allowing the malicious value to survive persistence.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-18323",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.0.2",
-      "affected_op": "le",
-      "fixed_version": "1.57.0.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-08-25",
-      "title": "Forminator Forms <= 1.57.0.2 - Unauthenticated Stored Cross-Site Scripting via Radio Field (Save and Continue Draft)",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Radio Field (Save and Continue Draft) in all versions up to, and including, 1.57.0.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable because the Save-and-Continue draft submission AJAX endpoint is registered as nopriv, allowing unauthenticated attackers to bypass radio field option-membership validation and persist a crafted payload that, when rendered on the Submissions admin page, is auto-executed via the bundled Inputmask library's data-attribute callback binding.",
       "state": "testing"
     },
     {
@@ -22928,24 +22961,6 @@
       "published": "2026-11-10",
       "title": "Product Filter for WooCommerce by WBW <= 3.4.5 - Reflected Cross-Site Scripting via 'text_no_products' Parameter",
       "description": "The Product Filter for WooCommerce by WBW plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'text_no_products' parameter in all versions up to, and including, 3.4.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-17505",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.2.5",
-      "affected_op": "le",
-      "fixed_version": "3.2.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-05",
-      "title": "TranslatePress <= 3.2.5 - Reflected Cross-Site Scripting",
-      "description": "The Translate Multilingual sites \u2013 TranslatePress plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 's' parameter in versions up to, and including, 3.2.5. This is due to the translate_page() function unconditionally replacing the plugin's internal #!trpst# and #!trpen# marker tokens with literal angle brackets across the entire HTML page output after WordPress has already sanitized and escaped user input \u2014 allowing the attacker to bypass WordPress's normal HTML escaping by using these tokens, which are not HTML special characters, in the search query. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a specially crafted link.",
       "state": "testing"
     },
     {
