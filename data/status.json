@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T09:43:36Z",
-  "last_checked": "2026-12-25T09:43:36Z",
+  "generated": "2026-12-25T10:37:59Z",
+  "last_checked": "2026-12-25T10:37:59Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1327,6 +1327,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-76053",
+      "type": "plugin",
+      "slug": "translatepress-multilingual",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.3",
+      "affected_op": "le",
+      "fixed_version": "3.3.4",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-28",
+      "title": "TranslatePress <= 3.3.3 - Unauthenticated Stored Cross-Site Scripting via Comment Noise-Key Injection into HTML Parser",
+      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Noise-Key Injection into HTML Parser in all versions up to, and including, 3.3.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation is possible because WordPress's comment KSES allowlist permits the payload structure \u2014 an anchor tag with href and title attributes alongside a code tag \u2014 causing the malicious comment to be stored verbatim in the database, where it is later processed by the vulnerable parser during page translation.",
+      "state": "published",
+      "id": "41001530",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-120114",
       "type": "plugin",
       "slug": "debug-log-manager",
@@ -1344,6 +1365,27 @@
       "description": "The Debug Log Manager \u2013 Conveniently Monitor and Inspect Errors plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'message (and pageUrl)' parameter in all versions up to, and including, 2.5.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation requires that the site administrator has debug logging enabled with JS error logging active, and that the attacker can obtain the publicly emitted dlmVars.jsErrorLogging nonce \u2014 which is broadcast on every frontend page \u2014 to pass the nonce check on the unauthenticated endpoint.",
       "state": "published",
       "id": "41001460",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-6176",
+      "type": "plugin",
+      "slug": "customer-reviews-woocommerce",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.106.0",
+      "affected_op": "le",
+      "fixed_version": "5.107.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-08-28",
+      "title": "Customer Reviews for WooCommerce <= 5.106.0 - Unauthenticated Stored Cross-Site Scripting via Aggregated Review Form",
+      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the aggregated review form submission in versions up to and including 5.106.0. This is due to insufficient input sanitization and output escaping on user-supplied review comment text. The plugin accepts review submissions from unauthenticated users through the 'cr_local_forms_submit' AJAX action without sanitizing HTML content before storing it via wp_insert_comment(), and later renders this stored content on product pages through comment_text() without proper escaping. This makes it possible for unauthenticated attackers with a valid review form URL (obtainable through review reminder emails sent to customers who placed orders) to inject arbitrary web scripts in pages that will execute whenever a user accesses the affected product page.",
+      "state": "published",
+      "id": "41001510",
       "mode": "deny",
       "tested": "2026-12-25"
     },
@@ -1367,6 +1409,27 @@
       "id": "41000590",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-18324",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.57.0.1",
+      "affected_op": "le",
+      "fixed_version": "1.57.0.2",
+      "first_seen": "2026-12-08",
+      "published": "2026-08-28",
+      "title": "Forminator Forms <= 1.57.0.1 - Unauthenticated Stored Cross-Site Scripting via Rich-Text Textarea Field",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Rich-Text Textarea Field in all versions up to, and including, 1.57.0.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the targeted Textarea field has the Rich-Text editor option enabled.",
+      "state": "published",
+      "id": "41001520",
+      "mode": "deny",
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-18325",
@@ -14336,24 +14399,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-76053",
-      "type": "plugin",
-      "slug": "translatepress-multilingual",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.3",
-      "affected_op": "le",
-      "fixed_version": "3.3.4",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-28",
-      "title": "TranslatePress <= 3.3.3 - Unauthenticated Stored Cross-Site Scripting via Comment Noise-Key Injection into HTML Parser",
-      "description": "The TranslatePress \u2013 Translate Multilingual sites with AI Translation plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Comment Noise-Key Injection into HTML Parser in all versions up to, and including, 3.3.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation is possible because WordPress's comment KSES allowlist permits the payload structure \u2014 an anchor tag with href and title attributes alongside a code tag \u2014 causing the malicious comment to be stored verbatim in the database, where it is later processed by the vulnerable parser during page translation.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-78438",
       "type": "plugin",
       "slug": "w3-total-cache",
@@ -14840,24 +14885,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-6176",
-      "type": "plugin",
-      "slug": "customer-reviews-woocommerce",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.106.0",
-      "affected_op": "le",
-      "fixed_version": "5.107.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-08-28",
-      "title": "Customer Reviews for WooCommerce <= 5.106.0 - Unauthenticated Stored Cross-Site Scripting via Aggregated Review Form",
-      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the aggregated review form submission in versions up to and including 5.106.0. This is due to insufficient input sanitization and output escaping on user-supplied review comment text. The plugin accepts review submissions from unauthenticated users through the 'cr_local_forms_submit' AJAX action without sanitizing HTML content before storing it via wp_insert_comment(), and later renders this stored content on product pages through comment_text() without proper escaping. This makes it possible for unauthenticated attackers with a valid review form URL (obtainable through review reminder emails sent to customers who placed orders) to inject arbitrary web scripts in pages that will execute whenever a user accesses the affected product page.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-75962",
       "type": "plugin",
       "slug": "post-smtp",
@@ -14927,24 +14954,6 @@
       "published": "2026-08-25",
       "title": "Forminator Forms <= 1.57.0.2 - Unauthenticated Stored Cross-Site Scripting via Radio Field (Save and Continue Draft)",
       "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Radio Field (Save and Continue Draft) in all versions up to, and including, 1.57.0.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable because the Save-and-Continue draft submission AJAX endpoint is registered as nopriv, allowing unauthenticated attackers to bypass radio field option-membership validation and persist a crafted payload that, when rendered on the Submissions admin page, is auto-executed via the bundled Inputmask library's data-attribute callback binding.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-18324",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.57.0.1",
-      "affected_op": "le",
-      "fixed_version": "1.57.0.2",
-      "first_seen": "2026-12-08",
-      "published": "2026-08-28",
-      "title": "Forminator Forms <= 1.57.0.1 - Unauthenticated Stored Cross-Site Scripting via Rich-Text Textarea Field",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via Rich-Text Textarea Field in all versions up to, and including, 1.57.0.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the targeted Textarea field has the Rich-Text editor option enabled.",
       "state": "testing"
     },
     {
