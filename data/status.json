@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T16:47:45Z",
-  "last_checked": "2026-12-25T16:47:45Z",
+  "generated": "2026-12-25T17:35:37Z",
+  "last_checked": "2026-12-25T17:35:37Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1764,6 +1764,27 @@
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Themeum Tutor LMS tutor allows Reflected XSS.This issue affects Tutor LMS: from n/a through 4.1.0.",
       "state": "published",
       "id": "41001570",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-57319",
+      "type": "plugin",
+      "slug": "woocommerce-currency-switcher",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.4.8",
+      "affected_op": "le",
+      "fixed_version": "1.4.9",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-26",
+      "title": "WordPress FOX plugin <= 1.4.8 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in FOX <= 1.4.8 versions.",
+      "state": "published",
+      "id": "41001640",
       "mode": "deny",
       "tested": "2026-12-25"
     },
@@ -5033,6 +5054,31 @@
         "941160"
       ],
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2026-57345",
+      "type": "plugin",
+      "slug": "seo-automated-link-building",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.0.3",
+      "affected_op": "le",
+      "fixed_version": "3.0.4",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-02",
+      "title": "WordPress Internal Links Manager plugin <= 3.0.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Internal Links Manager <= 3.0.3 versions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-66582",
@@ -17471,24 +17517,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-57345",
-      "type": "plugin",
-      "slug": "seo-automated-link-building",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.0.3",
-      "affected_op": "le",
-      "fixed_version": "3.0.4",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-02",
-      "title": "WordPress Internal Links Manager plugin <= 3.0.3 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Internal Links Manager <= 3.0.3 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-36385",
       "type": "plugin",
       "slug": "ultimate-post",
@@ -19394,24 +19422,6 @@
       "published": "2026-09-30",
       "title": "WordPress Happyforms plugin <= 1.26.15 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in Happyforms <= 1.26.15 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-57319",
-      "type": "plugin",
-      "slug": "woocommerce-currency-switcher",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.4.8",
-      "affected_op": "le",
-      "fixed_version": "1.4.9",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-26",
-      "title": "WordPress FOX plugin <= 1.4.8 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in FOX <= 1.4.8 versions.",
       "state": "testing"
     },
     {
