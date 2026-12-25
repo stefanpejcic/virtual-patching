@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-25T15:15:20Z",
-  "last_checked": "2026-12-25T15:15:20Z",
+  "generated": "2026-12-25T16:28:42Z",
+  "last_checked": "2026-12-25T16:28:42Z",
   "openpanel_version": "2.0.40",
   "rules": [
     {
@@ -1642,6 +1642,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-66702",
+      "type": "plugin",
+      "slug": "seo-by-rank-math",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.0.274.1",
+      "affected_op": "le",
+      "fixed_version": "1.0.275",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-06",
+      "title": "WordPress Rank Math SEO plugin <= 1.0.274.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Rank Math SEO <= 1.0.274.1 versions.",
+      "state": "published",
+      "id": "41001610",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
       "cve": "CVE-2026-103062",
       "type": "plugin",
       "slug": "translatepress-multilingual",
@@ -1701,6 +1722,27 @@
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Themeum Tutor LMS tutor allows Reflected XSS.This issue affects Tutor LMS: from n/a through 4.1.0.",
       "state": "published",
       "id": "41001570",
+      "mode": "deny",
+      "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-66596",
+      "type": "plugin",
+      "slug": "newsletter",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "9.3.3",
+      "affected_op": "le",
+      "fixed_version": "9.3.4",
+      "first_seen": "2026-12-10",
+      "published": "2026-08-19",
+      "title": "WordPress Newsletter plugin <= 9.3.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Newsletter <= 9.3.3 versions.",
+      "state": "published",
+      "id": "41001600",
       "mode": "deny",
       "tested": "2026-12-25"
     },
@@ -4974,6 +5016,31 @@
         "941390"
       ],
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-66623",
+      "type": "plugin",
+      "slug": "ultimate-social-media-icons",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.9.9",
+      "affected_op": "le",
+      "fixed_version": "3.0.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-24",
+      "title": "WordPress Social Media & Share Icons plugin <= 2.9.9 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Social Media & Share Icons <= 2.9.9 versions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-25"
     },
     {
       "cve": "CVE-2026-108484",
@@ -17408,24 +17475,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-66702",
-      "type": "plugin",
-      "slug": "seo-by-rank-math",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.0.274.1",
-      "affected_op": "le",
-      "fixed_version": "1.0.275",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-06",
-      "title": "WordPress Rank Math SEO plugin <= 1.0.274.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Rank Math SEO <= 1.0.274.1 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-36385",
       "type": "plugin",
       "slug": "ultimate-post",
@@ -17693,24 +17742,6 @@
       "published": "2026-11-04",
       "title": "WordPress Unlimited Elements For Elementor (Free Widgets, Addons, Templates) plugin <= 2.0.26 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Unlimited Elements Unlimited Elements For Elementor (Free Widgets, Addons, Templates) unlimited-elements-for-elementor allows Reflected XSS.This issue affects Unlimited Elements For Elementor (Free Widgets, Addons, Templates): from n/a through 2.0.26.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-66623",
-      "type": "plugin",
-      "slug": "ultimate-social-media-icons",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.9.9",
-      "affected_op": "le",
-      "fixed_version": "3.0.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-24",
-      "title": "WordPress Social Media & Share Icons plugin <= 2.9.9 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Social Media & Share Icons <= 2.9.9 versions.",
       "state": "testing"
     },
     {
@@ -19493,24 +19524,6 @@
       "published": "2026-02-20",
       "title": "WordPress Mollie Payments for WooCommerce plugin <= 8.1.1 - Reflected Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Mollie Mollie Payments for WooCommerce mollie-payments-for-woocommerce allows Reflected XSS.This issue affects Mollie Payments for WooCommerce: from n/a through <= 8.1.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-66596",
-      "type": "plugin",
-      "slug": "newsletter",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "9.3.3",
-      "affected_op": "le",
-      "fixed_version": "9.3.4",
-      "first_seen": "2026-12-10",
-      "published": "2026-08-19",
-      "title": "WordPress Newsletter plugin <= 9.3.3 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Newsletter <= 9.3.3 versions.",
       "state": "testing"
     },
     {
