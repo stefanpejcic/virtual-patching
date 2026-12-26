@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T03:33:28Z",
-  "last_checked": "2026-12-26T03:33:28Z",
+  "generated": "2026-12-26T03:47:55Z",
+  "last_checked": "2026-12-26T03:47:55Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -23150,24 +23150,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-0470",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.38.2",
-      "affected_op": "le",
-      "fixed_version": "1.38.3",
-      "first_seen": "2026-12-08",
-      "published": "2025-01-31",
-      "title": "Forminator <= 1.38.2 - Reflected Cross-Site Scripting via Title Parameter",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the title parameter in all versions up to, and including, 1.38.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-1505",
       "type": "plugin",
       "slug": "woocommerce-ajax-filters",
@@ -34357,6 +34339,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is a DOM-based cross-site scripting issue. The malicious content sits in the part of the web address after the \"#\", which the visitor's browser handles itself and never sends to the server, so a firewall cannot see or block it.",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2025-0470",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.38.2",
+      "affected_op": "le",
+      "fixed_version": "1.38.3",
+      "first_seen": "2026-12-08",
+      "published": "2025-01-31",
+      "title": "Forminator <= 1.38.2 - Reflected Cross-Site Scripting via Title Parameter",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the title parameter in all versions up to, and including, 1.38.2 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "cannot-reproduce",
       "tested": "2026-12-26"
     },
     {
