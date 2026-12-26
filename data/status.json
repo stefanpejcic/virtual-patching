@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T01:55:54Z",
-  "last_checked": "2026-12-26T01:55:54Z",
+  "generated": "2026-12-26T02:39:36Z",
+  "last_checked": "2026-12-26T02:39:36Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -2146,6 +2146,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2025-13922",
+      "type": "plugin",
+      "slug": "simple-tags",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.40.1",
+      "affected_op": "le",
+      "fixed_version": "3.41.0",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-06",
+      "title": "Tag, Category, and Taxonomy Manager \u2013 AI Autotagger with OpenAI <= 3.40.1 - Authenticated (Contributor+) SQL Injection via ORDER BY Clause",
+      "description": "The Tag, Category, and Taxonomy Manager \u2013 AI Autotagger with OpenAI plugin for WordPress is vulnerable to time-based blind SQL Injection via the 'existing_terms_orderby' parameter in the AI preview AJAX endpoint in all versions up to, and including, 3.40.1. This is due to insufficient escaping on user-supplied parameters and lack of SQL query parameterization. This makes it possible for authenticated attackers, with Contributor-level access and above who have AI metabox permissions, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database, cause performance degradation, or enable data inference through time-based techniques.",
+      "state": "published",
+      "id": "41001730",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-103911",
       "type": "plugin",
       "slug": "forminator",
@@ -2398,6 +2419,48 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-126988",
+      "type": "plugin",
+      "slug": "contact-form-entries",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.5.6",
+      "affected_op": "le",
+      "fixed_version": "1.5.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-28",
+      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.6 - Unauthenticated Stored Cross-Site Scripting via 'post_id' Parameter via Elementor Pro Form Submission",
+      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_id' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The malicious payload is stored via the unauthenticated Elementor Pro form submission endpoint and is surfaced to administrators through the 'Entries by Same User' box, which correlates entries by the attacker-controlled vx_user cookie value with no form restriction, allowing a payload-carrying entry to be reached from an ordinary clean entry. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41001740",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-121516",
+      "type": "plugin",
+      "slug": "qode-wishlist-for-woocommerce",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.2.9",
+      "affected_op": "le",
+      "fixed_version": "1.3.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-07",
+      "title": "QODE Wishlist for WooCommerce <= 1.2.9 - Unauthenticated Stored Cross-Site Scripting via 'table_title' Shared Wishlist Field via Guest Cookie",
+      "description": "The QODE Wishlist for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'qode_wishlist_for_woocommerce_guests_items' parameter in all versions up to, and including, 1.2.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by guests because the required wp_rest nonce is publicly emitted to unauthenticated visitors on the /wishlist/ page, and the attacker controls the transient key, meaning the payload is stored site-wide and only requires a victim to open a crafted share URL and click the injected title link. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41001760",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-17505",
       "type": "plugin",
       "slug": "translatepress-multilingual",
@@ -2417,6 +2480,27 @@
       "id": "41001560",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-125034",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.58.5",
+      "affected_op": "le",
+      "fixed_version": "1.58.6",
+      "first_seen": "2026-12-08",
+      "published": "2026-11-26",
+      "title": "Forminator Forms <= 1.58.5 - Unauthenticated Stored Cross-Site Scripting via Rich-Text Textarea Field",
+      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'textarea-1' parameter in all versions up to, and including, 1.58.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Execution is not automatic on page load; the injected script runs only when an administrator actively clicks the stored ThickBox link, at which point WordPress ThickBox JS decodes the entity-encoded title attribute and writes it into #TB_ajaxWindowTitle via innerHTML in the administrator's origin. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41001750",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-136600",
@@ -5540,6 +5624,31 @@
         "930110"
       ],
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-137140",
+      "type": "plugin",
+      "slug": "customer-reviews-woocommerce",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.129.0",
+      "affected_op": "le",
+      "fixed_version": "5.130.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-12-02",
+      "title": "Customer Reviews for WooCommerce <= 5.129.0 - Unauthenticated Stored Cross-Site Scripting via 'display_name' Parameter",
+      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'order.display_name' parameter in all versions up to, and including, 5.129.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-137142",
@@ -20459,24 +20568,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13922",
-      "type": "plugin",
-      "slug": "simple-tags",
-      "class": "sqli",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.40.1",
-      "affected_op": "le",
-      "fixed_version": "3.41.0",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-06",
-      "title": "Tag, Category, and Taxonomy Manager \u2013 AI Autotagger with OpenAI <= 3.40.1 - Authenticated (Contributor+) SQL Injection via ORDER BY Clause",
-      "description": "The Tag, Category, and Taxonomy Manager \u2013 AI Autotagger with OpenAI plugin for WordPress is vulnerable to time-based blind SQL Injection via the 'existing_terms_orderby' parameter in the AI preview AJAX endpoint in all versions up to, and including, 3.40.1. This is due to insufficient escaping on user-supplied parameters and lack of SQL query parameterization. This makes it possible for authenticated attackers, with Contributor-level access and above who have AI metabox permissions, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database, cause performance degradation, or enable data inference through time-based techniques.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-0683",
       "type": "plugin",
       "slug": "supportcandy",
@@ -22115,24 +22206,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-126988",
-      "type": "plugin",
-      "slug": "contact-form-entries",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.5.6",
-      "affected_op": "le",
-      "fixed_version": "1.5.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-28",
-      "title": "Database for Contact Form 7, WPforms, Elementor forms <= 1.5.6 - Unauthenticated Stored Cross-Site Scripting via 'post_id' Parameter via Elementor Pro Form Submission",
-      "description": "The Database for Contact Form 7, WPforms, Elementor forms plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'post_id' parameter in all versions up to, and including, 1.5.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The malicious payload is stored via the unauthenticated Elementor Pro form submission endpoint and is surfaced to administrators through the 'Entries by Same User' box, which correlates entries by the attacker-controlled vx_user cookie value with no form restriction, allowing a payload-carrying entry to be reached from an ordinary clean entry. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-136224",
       "type": "plugin",
       "slug": "calculated-fields-form",
@@ -22454,24 +22527,6 @@
       "published": "2025-02-19",
       "title": "Pure Chat \u2013 Live Chat & More! <= 2.4 - Reflected Cross-Site Scripting via purechatWidgetName Parameter",
       "description": "The Pure Chat \u2013 Live Chat & More! plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the \u2018purechatWidgetName\u2019 parameter in all versions up to, and including, 2.4 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-121516",
-      "type": "plugin",
-      "slug": "qode-wishlist-for-woocommerce",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.2.9",
-      "affected_op": "le",
-      "fixed_version": "1.3.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-07",
-      "title": "QODE Wishlist for WooCommerce <= 1.2.9 - Unauthenticated Stored Cross-Site Scripting via 'table_title' Shared Wishlist Field via Guest Cookie",
-      "description": "The QODE Wishlist for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'qode_wishlist_for_woocommerce_guests_items' parameter in all versions up to, and including, 1.2.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by guests because the required wp_rest nonce is publicly emitted to unauthenticated visitors on the /wishlist/ page, and the attacker controls the transient key, meaning the payload is stored site-wide and only requires a victim to open a crafted share URL and click the injected title link. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
@@ -22979,24 +23034,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-137140",
-      "type": "plugin",
-      "slug": "customer-reviews-woocommerce",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.129.0",
-      "affected_op": "le",
-      "fixed_version": "5.130.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-12-02",
-      "title": "Customer Reviews for WooCommerce <= 5.129.0 - Unauthenticated Stored Cross-Site Scripting via 'display_name' Parameter",
-      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'order.display_name' parameter in all versions up to, and including, 5.129.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-3355",
       "type": "plugin",
       "slug": "customer-reviews-woocommerce",
@@ -23084,24 +23121,6 @@
       "published": "2025-02-28",
       "title": "Advanced AJAX Product Filters <= 1.6.8.1 - Reflected Cross-Site Scripting",
       "description": "The Advanced AJAX Product Filters plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'nonce' parameter in all versions up to, and including, 1.6.8.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-125034",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.58.5",
-      "affected_op": "le",
-      "fixed_version": "1.58.6",
-      "first_seen": "2026-12-08",
-      "published": "2026-11-26",
-      "title": "Forminator Forms <= 1.58.5 - Unauthenticated Stored Cross-Site Scripting via Rich-Text Textarea Field",
-      "description": "The Forminator Forms \u2013 Contact Form, Payment Form & Custom Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'textarea-1' parameter in all versions up to, and including, 1.58.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Execution is not automatic on page load; the injected script runs only when an administrator actively clicks the stored ThickBox link, at which point WordPress ThickBox JS decodes the entity-encoded title attribute and writes it into #TB_ajaxWindowTitle via innerHTML in the administrator's origin. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
