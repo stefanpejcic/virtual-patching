@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T11:39:46Z",
-  "last_checked": "2026-12-26T11:39:46Z",
+  "generated": "2026-12-26T12:02:39Z",
+  "last_checked": "2026-12-26T12:02:39Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -9213,24 +9213,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-47637",
-      "type": "plugin",
-      "slug": "litespeed-cache",
-      "class": "lfi",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "6.4.1",
-      "affected_op": "le",
-      "fixed_version": "6.5.4",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-16",
-      "title": "WordPress LiteSpeed Cache plugin <= 6.4.1 - Path Traversal vulnerability",
-      "description": "Relative Path Traversal vulnerability in LiteSpeed Technologies LiteSpeed Cache litespeed-cache allows Path Traversal.This issue affects LiteSpeed Cache: from n/a through <= 6.4.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-13641",
       "type": "plugin",
       "slug": "nextgen-gallery",
@@ -11028,24 +11010,6 @@
       "published": "2024-08-17",
       "title": "Metform Elementor Contact Form Builder <= 3.2.4 - Unauthenticated Double-Extension Arbitrary File Upload",
       "description": "The Metform Elementor Contact Form Builder for WordPress is vulnerable to Arbitrary File Upload due to insufficient file type validation in versions up to, and including, 3.2.4. This allows unauthenticated visitors to perform a \"double extension\" attack and upload files containing a malicious extension but ending with a benign extension, which may make remote code execution possible in some configurations.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-50550",
-      "type": "plugin",
-      "slug": "litespeed-cache",
-      "class": "privesc",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.5.1",
-      "affected_op": "le",
-      "fixed_version": "6.5.4",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-29",
-      "title": "WordPress LiteSpeed Cache plugin <= 6.5.1 - Privilege Escalation vulnerability",
-      "description": "Incorrect Privilege Assignment vulnerability in LiteSpeed Technologies LiteSpeed Cache litespeed-cache allows Privilege Escalation.This issue affects LiteSpeed Cache: from n/a through <= 6.5.1.",
       "state": "testing"
     },
     {
@@ -17400,24 +17364,6 @@
       "published": "2024-07-22",
       "title": "WordPress Permalink Manager Lite plugin <= 2.4.3.3 - Reflected Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation (XSS or 'Cross-site Scripting') vulnerability in Maciej Bis Permalink Manager Lite allows Reflected XSS.This issue affects Permalink Manager Lite: from n/a through 2.4.3.3.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-47374",
-      "type": "plugin",
-      "slug": "litespeed-cache",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "6.5.0.2",
-      "affected_op": "le",
-      "fixed_version": "6.5.4",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-05",
-      "title": "WordPress LiteSpeed Cache plugin <= 6.5.0.2 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in LiteSpeed Technologies LiteSpeed Cache litespeed-cache allows Stored XSS.This issue affects LiteSpeed Cache: from n/a through <= 6.5.0.2.",
       "state": "testing"
     },
     {
@@ -30542,6 +30488,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2024-47637",
+      "type": "plugin",
+      "slug": "litespeed-cache",
+      "class": "lfi",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "6.4.1",
+      "affected_op": "le",
+      "fixed_version": "6.5.4",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-16",
+      "title": "WordPress LiteSpeed Cache plugin <= 6.4.1 - Path Traversal vulnerability",
+      "description": "Relative Path Traversal vulnerability in LiteSpeed Technologies LiteSpeed Cache litespeed-cache allows Path Traversal.This issue affects LiteSpeed Cache: from n/a through <= 6.4.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The CVE record gives no detail, and the fix diff has no request parameter that carries a file path. The closest change moves the plugin's debug log files to a hard-to-guess name in a new folder, and that is not something a request rule can block.",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2024-10957",
       "type": "plugin",
       "slug": "updraftplus",
@@ -31064,6 +31031,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is that the social login accepts an account returned by an outside login provider (WordPress.com) without checking that the provider verified the email address, so a real login can be matched to an existing user. A WAF cannot help because the attacker's request is the same ordinary OAuth callback every user sends, and the problem is in the provider's answer, which the WAF never sees.",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2024-50550",
+      "type": "plugin",
+      "slug": "litespeed-cache",
+      "class": "privesc",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.5.1",
+      "affected_op": "le",
+      "fixed_version": "6.5.4",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-29",
+      "title": "WordPress LiteSpeed Cache plugin <= 6.5.1 - Privilege Escalation vulnerability",
+      "description": "Incorrect Privilege Assignment vulnerability in LiteSpeed Technologies LiteSpeed Cache litespeed-cache allows Privilege Escalation.This issue affects LiteSpeed Cache: from n/a through <= 6.5.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is a weak random generator that makes the crawler's login-simulation hash guessable, so an attacker can brute-force it. A WAF cannot tell a guess from a genuine crawler request, because both are ordinary requests with a single cookie value.",
       "tested": "2026-12-26"
     },
     {
@@ -33248,6 +33236,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The XSS fixes in 4.18.0 escape the campaign block and campaign grid attributes, filter the campaign grid shortcode attributes, and escape the Stripe webhook response message. The first three need an editor to place a block or shortcode. For the webhook I sent a forged Stripe event with a script payload, and the request returned the normal site page. The listener did not run in this environment, so no reflection was shown.",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2024-47374",
+      "type": "plugin",
+      "slug": "litespeed-cache",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.5.0.2",
+      "affected_op": "le",
+      "fixed_version": "6.5.4",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-05",
+      "title": "WordPress LiteSpeed Cache plugin <= 6.5.0.2 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in LiteSpeed Technologies LiteSpeed Cache litespeed-cache allows Stored XSS.This issue affects LiteSpeed Cache: from n/a through <= 6.5.0.2.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The XSS fixes in this release are all in admin-only settings pages, mostly values the administrator or a remote service supplies (Cloudflare domain and zone, a purge-button confirmation text, crawler vary group names). I found no request from an ordinary visitor that stores a script in them.",
       "tested": "2026-12-26"
     },
     {
