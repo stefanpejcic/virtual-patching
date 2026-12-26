@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T04:26:47Z",
-  "last_checked": "2026-12-26T04:26:47Z",
+  "generated": "2026-12-26T04:34:46Z",
+  "last_checked": "2026-12-26T04:34:46Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -5777,6 +5777,31 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2024-3731",
+      "type": "plugin",
+      "slug": "customer-reviews-woocommerce",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.47.0",
+      "affected_op": "le",
+      "fixed_version": "5.48.0",
+      "first_seen": "2026-12-08",
+      "published": "2024-04-19",
+      "title": "Customer Reviews for WooCommerce <= 5.47.0 - Reflected Cross-Site Scripting via 's'",
+      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 's' parameter in all versions up to, and including, 5.47.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-137140",
       "type": "plugin",
       "slug": "customer-reviews-woocommerce",
@@ -5792,6 +5817,31 @@
       "published": "2026-12-02",
       "title": "Customer Reviews for WooCommerce <= 5.129.0 - Unauthenticated Stored Cross-Site Scripting via 'display_name' Parameter",
       "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'order.display_name' parameter in all versions up to, and including, 5.129.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2024-4041",
+      "type": "plugin",
+      "slug": "wordpress-seo",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "22.5",
+      "affected_op": "le",
+      "fixed_version": "22.6",
+      "first_seen": "2026-12-08",
+      "published": "2024-05-09",
+      "title": "Yoast SEO <= 22.5 - Reflected Cross-Site Scripting",
+      "description": "The Yoast SEO plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via URLs in all versions up to, and including, 22.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
       "state": "crs-covered",
       "crs_rules": [
         "941100",
@@ -23127,24 +23177,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-3731",
-      "type": "plugin",
-      "slug": "customer-reviews-woocommerce",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.47.0",
-      "affected_op": "le",
-      "fixed_version": "5.48.0",
-      "first_seen": "2026-12-08",
-      "published": "2024-04-19",
-      "title": "Customer Reviews for WooCommerce <= 5.47.0 - Reflected Cross-Site Scripting via 's'",
-      "description": "The Customer Reviews for WooCommerce plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 's' parameter in all versions up to, and including, 5.47.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-2242",
       "type": "plugin",
       "slug": "contact-form-7",
@@ -23160,24 +23192,6 @@
       "published": "2024-03-13",
       "title": "Contact Form 7 <= 5.9 - Reflected Cross-Site Scripting",
       "description": "The Contact Form 7 plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the \u2018active-tab\u2019 parameter in all versions up to, and including, 5.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-4041",
-      "type": "plugin",
-      "slug": "wordpress-seo",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "22.5",
-      "affected_op": "le",
-      "fixed_version": "22.6",
-      "first_seen": "2026-12-08",
-      "published": "2024-05-09",
-      "title": "Yoast SEO <= 22.5 - Reflected Cross-Site Scripting",
-      "description": "The Yoast SEO plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via URLs in all versions up to, and including, 22.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
       "state": "testing"
     },
     {
