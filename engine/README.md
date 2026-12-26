@@ -26,8 +26,8 @@ clean snapshot, so a case file must contain its whole setup. Tokens and time per
 `~/pipeline/ai_usage.log`. `run_ai.py` stops a run above its step/token budget (status `over-budget`). Up to 3 CVEs of
 the same plugin with the same vulnerable and fixed version share one run. WooCommerce is part of the clean site.
 
-CVEs without a released fix are checked again once a week. `pipeline/boost.env` raises the AI caps of `config.env`
-until a given date, to work off a backlog.
+CVEs without a released fix are checked again once a week. `pipeline/boost.env` replaces the AI caps of `config.env`
+until a given date.
 
 If the AI hits a usage limit, the CVE goes back to the queue and the AI step pauses until the reset time
 claude reports.
@@ -37,8 +37,9 @@ claude reports.
 `worker/worker.py vpl1@host vpl2@host ...` works on the same queue from another machine: each argument is a plain user on a
 test box with its own environment (`worker/lane-setup.sh`), and the AI runs next to `worker.py` with the lane's bash as its
 only tool (`worker/lane_mcp.py`). Results are pushed to the `worker-results` branch; the pipeline server imports them
-(`queue.py import`, at the start of a cycle and before publishing) and publishes them. The plugins are split 1:3 between the
-server and the worker (`worker_share`), each starts with its own part. Worker rules use ids from 41050000.
+(`queue.py import`, at the start of a cycle and before publishing) and publishes them. While a worker runs, set
+`VP_WORKER=1` in the server's `config.env`: the plugins are then split 1:3 between the server and the worker (`worker_share`),
+each starts with its own part. Remove it when the worker stops. Worker rules use ids from 41050000.
 
 ## Install / update on the server
 

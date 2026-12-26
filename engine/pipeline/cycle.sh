@@ -25,13 +25,13 @@ cool="$P/.ai_cooldown_until"
 # Every AI start is logged in .ai_runs (epoch per line); manual starts count too.
 runs="$P/.ai_runs"
 # AI caps: runs (one CVE, or a few of the same plugin version) in any rolling hour / 24 h, so the account keeps
-# quota for interactive work. boost.env raises them for a limited time.
+# quota for interactive work. boost.env replaces them for a limited time.
 max=${VP_AI_PER_HOUR:-2}
 dmax=${VP_AI_PER_DAY:-20}
 boost="$(dirname "$(readlink -f "$0")")/boost.env"
 if [ -f "$boost" ] && . "$boost" && [ "$(date +%s)" -lt "$(date -d "${BOOST_UNTIL:-1970-01-01}" +%s || echo 0)" ]; then
     max=${BOOST_AI_PER_HOUR:-$max}; dmax=${BOOST_AI_PER_DAY:-$dmax}
-    echo "$(ts) AI caps raised to $max/hour, $dmax/day until $BOOST_UNTIL"
+    echo "$(ts) AI caps set to $max/hour, $dmax/day until $BOOST_UNTIL"
 fi
 
 started() { awk -v t=$(( $(date +%s) - $1 )) '$1 > t' "$runs" 2>/dev/null | wc -l; }   # AI runs in the last $1 seconds
