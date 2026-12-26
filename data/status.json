@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T01:22:23Z",
-  "last_checked": "2026-12-26T01:22:23Z",
+  "generated": "2026-12-26T01:55:54Z",
+  "last_checked": "2026-12-26T01:55:54Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -2207,6 +2207,27 @@
       "id": "41000620",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-15022",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "4.0.0",
+      "affected_op": "le",
+      "fixed_version": "4.0.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-07-16",
+      "title": "Tutor LMS <= 4.0.0 - Authenticated (Subscriber+) SQL Injection via Stored Quiz Answer Array",
+      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to generic SQL Injection via Stored Quiz Answer Array in all versions up to, and including, 4.0.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with custom-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The payload is stored at quiz-attempt time via the wp_ajax_tutor_quiz_abandon handler, but the injected SQL executes only when a privileged user or Tutor REST API key holder requests the /wp-json/tutor/v1/quiz-attempt-details/{id} endpoint, making this a second-order (stored) injection chain.",
+      "state": "published",
+      "id": "41001720",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-40743",
@@ -18566,24 +18587,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2021-36821",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.14.11",
-      "affected_op": "le",
-      "fixed_version": "1.14.12",
-      "first_seen": "2026-12-08",
-      "published": "2023-03-16",
-      "title": "WordPress Forminator plugin <= 1.14.11 - Stored Cross-Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation (XSS or 'Cross-site Scripting') vulnerability in WPMU DEV Forminator allows Stored XSS.This issue affects Forminator: from n/a through 1.14.11.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-45459",
       "type": "plugin",
       "slug": "woocommerce-products-slider",
@@ -21155,24 +21158,6 @@
       "published": "2026-11-01",
       "title": "WordPress JetFormBuilder plugin <= 3.6.7.1 - Attachment Deletion Via Media-Field Preset vulnerability",
       "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Crocoblock JetFormBuilder jetformbuilder allows Path Traversal.This issue affects JetFormBuilder: from n/a through 3.6.7.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-15022",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "sqli",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "4.0.0",
-      "affected_op": "le",
-      "fixed_version": "4.0.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-07-16",
-      "title": "Tutor LMS <= 4.0.0 - Authenticated (Subscriber+) SQL Injection via Stored Quiz Answer Array",
-      "description": "The Tutor LMS \u2013 eLearning and online course solution plugin for WordPress is vulnerable to generic SQL Injection via Stored Quiz Answer Array in all versions up to, and including, 4.0.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with custom-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The payload is stored at quiz-attempt time via the wp_ajax_tutor_quiz_abandon handler, but the injected SQL executes only when a privileged user or Tutor REST API key holder requests the /wp-json/tutor/v1/quiz-attempt-details/{id} endpoint, making this a second-order (stored) injection chain.",
       "state": "testing"
     },
     {
@@ -33398,6 +33383,27 @@
       "result": "Could not reproduce",
       "reason": "The only change in the fix is a check that the review form exists and that media uploads are enabled. No script injection could be shown here, so no rule was written.",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2021-36821",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.14.11",
+      "affected_op": "le",
+      "fixed_version": "1.14.12",
+      "first_seen": "2026-12-08",
+      "published": "2023-03-16",
+      "title": "WordPress Forminator plugin <= 1.14.11 - Stored Cross-Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation (XSS or 'Cross-site Scripting') vulnerability in WPMU DEV Forminator allows Stored XSS.This issue affects Forminator: from n/a through 1.14.11.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is stored script injection in content that only an administrator can enter (quiz result texts and similar rich-text settings), so it cannot be triggered by a logged-out visitor. A firewall cannot tell this from an administrator normally saving formatted text, and it would block legitimate use of the plugin's rich-text editors.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-102388",
