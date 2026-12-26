@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T15:17:08Z",
-  "last_checked": "2026-12-26T15:17:08Z",
+  "generated": "2026-12-26T15:31:00Z",
+  "last_checked": "2026-12-26T15:31:00Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -13290,24 +13290,6 @@
       "published": "2026-06-15",
       "title": "WordPress LatePoint plugin <= 5.5.1 - Privilege Escalation vulnerability",
       "description": "Contributor Privilege Escalation in LatePoint <= 5.5.1 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-5356",
-      "type": "plugin",
-      "slug": "latepoint",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.4.0",
-      "affected_op": "le",
-      "fixed_version": "5.4.1",
-      "first_seen": "2026-12-23",
-      "published": "2026-07-08",
-      "title": "LatePoint - Calendar Booking Plugin for Appointments and Events <= 5.4.0 - Unauthenticated Stripe PaymentIntent Amount-Binding Bypass",
-      "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Improper Input Validation in all versions up to, and including, 5.4.0. This is due to the plugin's Stripe Connect payment processor accepting a client-supplied PaymentIntent ID. This makes it possible for unauthenticated attackers to pay an arbitrary amount by supplying a previously succeeded PaymentIntent token.",
       "state": "testing"
     },
     {
@@ -31905,6 +31887,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-5356",
+      "type": "plugin",
+      "slug": "latepoint",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.4.0",
+      "affected_op": "le",
+      "fixed_version": "5.4.1",
+      "first_seen": "2026-12-23",
+      "published": "2026-07-08",
+      "title": "LatePoint - Calendar Booking Plugin for Appointments and Events <= 5.4.0 - Unauthenticated Stripe PaymentIntent Amount-Binding Bypass",
+      "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Improper Input Validation in all versions up to, and including, 5.4.0. This is due to the plugin's Stripe Connect payment processor accepting a client-supplied PaymentIntent ID. This makes it possible for unauthenticated attackers to pay an arbitrary amount by supplying a previously succeeded PaymentIntent token.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets a visitor reuse an old, already-paid Stripe payment ID to book something that costs more. The malicious request looks exactly like a normal paid booking, and the amount check happens against Stripe's servers, so a WAF cannot tell them apart.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-151988",
