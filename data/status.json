@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T04:34:46Z",
-  "last_checked": "2026-12-26T04:34:46Z",
+  "generated": "2026-12-26T04:54:06Z",
+  "last_checked": "2026-12-26T04:54:06Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -2732,6 +2732,27 @@
       "id": "41001320",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-131612",
+      "type": "plugin",
+      "slug": "essential-addons-for-elementor-lite",
+      "class": "xss",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.8.9",
+      "affected_op": "le",
+      "fixed_version": "6.8.10",
+      "first_seen": "2026-12-07",
+      "published": "2026-12-02",
+      "title": "Essential Addons for Elementor <= 6.8.9 - Unauthenticated Stored Cross-Site Scripting via Image Custom Profile Field Upload",
+      "description": "The Essential Addons for Elementor \u2013 Popular Elementor Templates & Widgets plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'avatar_doc (any image custom profile field name)' parameter in all versions up to, and including, 6.8.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the site has open registration enabled and a published Login | Register widget with at least one image custom profile field defined, and relies on stock Apache on Debian/Ubuntu serving the stored file without a Content-Type header, allowing browsers to sniff an HTML-bodied audio file as text/html in the site's origin.",
+      "state": "published",
+      "id": "41001840",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-103519",
@@ -5777,6 +5798,31 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2021-25022",
+      "type": "plugin",
+      "slug": "updraftplus",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.16.66",
+      "affected_op": "lt",
+      "fixed_version": "1.16.66",
+      "first_seen": "2026-12-07",
+      "published": "2022-01-03",
+      "title": "UpdraftPlus < 1.16.66 - Reflected Cross-Site Scripting",
+      "description": "The UpdraftPlus WordPress Backup Plugin WordPress plugin before 1.16.66 does not sanitise and escape the backup_timestamp and job_id parameter before outputting then back in admin pages, leading to Reflected Cross-Site Scripting issues",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941110",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2024-3731",
       "type": "plugin",
       "slug": "customer-reviews-woocommerce",
@@ -5949,6 +5995,31 @@
         "941390"
       ],
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-57691",
+      "type": "plugin",
+      "slug": "gotmls",
+      "class": "xss",
+      "score": 5.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.23.89",
+      "affected_op": "le",
+      "fixed_version": "4.23.90",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-13",
+      "title": "WordPress Anti-Malware Security and Brute-Force Firewall plugin <= 4.23.89 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Eli Anti-Malware Security and Brute-Force Firewall gotmls allows Reflected XSS.This issue affects Anti-Malware Security and Brute-Force Firewall: from n/a through <= 4.23.89.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-132612",
@@ -22763,24 +22834,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2021-25022",
-      "type": "plugin",
-      "slug": "updraftplus",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.16.66",
-      "affected_op": "lt",
-      "fixed_version": "1.16.66",
-      "first_seen": "2026-12-07",
-      "published": "2022-01-03",
-      "title": "UpdraftPlus < 1.16.66 - Reflected Cross-Site Scripting",
-      "description": "The UpdraftPlus WordPress Backup Plugin WordPress plugin before 1.16.66 does not sanitise and escape the backup_timestamp and job_id parameter before outputting then back in admin pages, leading to Reflected Cross-Site Scripting issues",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-3547",
       "type": "plugin",
       "slug": "unlimited-elements-for-elementor",
@@ -23771,24 +23824,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-57691",
-      "type": "plugin",
-      "slug": "gotmls",
-      "class": "xss",
-      "score": 5.8,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.23.89",
-      "affected_op": "le",
-      "fixed_version": "4.23.90",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-13",
-      "title": "WordPress Anti-Malware Security and Brute-Force Firewall plugin <= 4.23.89 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Eli Anti-Malware Security and Brute-Force Firewall gotmls allows Reflected XSS.This issue affects Anti-Malware Security and Brute-Force Firewall: from n/a through <= 4.23.89.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-40799",
       "type": "plugin",
       "slug": "simple-cloudflare-turnstile",
@@ -23984,24 +24019,6 @@
       "published": "2026-09-18",
       "title": "Biggopti Library (Various Versions) - Cross-Site Scripting via display_id from Sigmative API",
       "description": "The Biggop Library is vulnerable to Cross-Site Scripting via the \u2018display_id\u2019 parameter from the Sigmative API in various versions due to insufficient output escaping. This makes it possible for attackers who can compromise the Sigmative API server to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-131612",
-      "type": "plugin",
-      "slug": "essential-addons-for-elementor-lite",
-      "class": "xss",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.8.9",
-      "affected_op": "le",
-      "fixed_version": "6.8.10",
-      "first_seen": "2026-12-07",
-      "published": "2026-12-02",
-      "title": "Essential Addons for Elementor <= 6.8.9 - Unauthenticated Stored Cross-Site Scripting via Image Custom Profile Field Upload",
-      "description": "The Essential Addons for Elementor \u2013 Popular Elementor Templates & Widgets plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'avatar_doc (any image custom profile field name)' parameter in all versions up to, and including, 6.8.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires that the site has open registration enabled and a published Login | Register widget with at least one image custom profile field defined, and relies on stock Apache on Debian/Ubuntu serving the stored file without a Content-Type header, allowing browsers to sniff an HTML-bodied audio file as text/html in the site's origin.",
       "state": "testing"
     },
     {
