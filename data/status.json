@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T07:54:08Z",
-  "last_checked": "2026-12-26T07:54:08Z",
+  "generated": "2026-12-26T08:17:37Z",
+  "last_checked": "2026-12-26T08:17:37Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -8189,24 +8189,6 @@
       "published": "2026-08-18",
       "title": "WordPress Affiliates Manager plugin <= 2.9.53 - SQL Injection vulnerability",
       "description": "Unauthenticated SQL Injection in Affiliates Manager <= 2.9.53 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-23693",
-      "type": "plugin",
-      "slug": "elementskit-lite",
-      "class": "auth-bypass",
-      "score": 9.3,
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:H/SA:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.7.9",
-      "affected_op": "lt",
-      "fixed_version": "3.7.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-23",
-      "title": "ElementsKit Elementor Addons < 3.7.9 Unauthenticated Mailchimp REST Endpoint",
-      "description": "ElementsKit Elementor Addons \u2013 Advanced Widgets & Templates Addons for Elementor (elementskit-lite) WordPress plugin versions prior to 3.7.9 expose the REST endpoint /wp-json/elementskit/v1/widget/mailchimp/subscribe without authentication. The endpoint accepts client-supplied Mailchimp API credentials and insufficiently validates certain parameters, including the list parameter, when constructing upstream Mailchimp API requests. An unauthenticated attacker can abuse the endpoint as an open proxy to Mailchimp, potentially triggering unauthorized API calls, manipulating subscription data, exhausting API quotas, or causing resource consumption on the affected WordPress site.",
       "state": "testing"
     },
     {
@@ -30740,6 +30722,27 @@
       "result": "Not fixable by a WAF",
       "reason": "CVE-2026-141060 (WooCommerce Multilingual & Multicurrency < 5.9.2, \"Arbitrary Code Execution\" / Code Injection).",
       "tested": "2026-12-09"
+    },
+    {
+      "cve": "CVE-2026-23693",
+      "type": "plugin",
+      "slug": "elementskit-lite",
+      "class": "auth-bypass",
+      "score": 9.3,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:H/SA:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.7.9",
+      "affected_op": "lt",
+      "fixed_version": "3.7.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-23",
+      "title": "ElementsKit Elementor Addons < 3.7.9 Unauthenticated Mailchimp REST Endpoint",
+      "description": "ElementsKit Elementor Addons \u2013 Advanced Widgets & Templates Addons for Elementor (elementskit-lite) WordPress plugin versions prior to 3.7.9 expose the REST endpoint /wp-json/elementskit/v1/widget/mailchimp/subscribe without authentication. The endpoint accepts client-supplied Mailchimp API credentials and insufficiently validates certain parameters, including the list parameter, when constructing upstream Mailchimp API requests. An unauthenticated attacker can abuse the endpoint as an open proxy to Mailchimp, potentially triggering unauthorized API calls, manipulating subscription data, exhausting API quotas, or causing resource consumption on the affected WordPress site.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The endpoint named in the CVE (a Mailchimp \"subscribe\" route that takes client-supplied API credentials) does not exist in this plugin version, and the 3.7.9 release does not change any Mailchimp code, so the flaw could not be shown.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-92229",
