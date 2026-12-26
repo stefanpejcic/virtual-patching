@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T21:17:29Z",
-  "last_checked": "2026-12-26T21:17:29Z",
+  "generated": "2026-12-26T21:33:27Z",
+  "last_checked": "2026-12-26T21:33:27Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -1659,6 +1659,27 @@
       "description": "The WooCommerce Square plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.1 via the get_token_by_id  function due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to expose arbitrary Square \"ccof\" (credit card on file) values and leverage this value to potentially make fraudulent charges on the target site.",
       "state": "published",
       "id": "41002210",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2021-36913",
+      "type": "plugin",
+      "slug": "wpcf7-redirect",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.4.0",
+      "affected_op": "le",
+      "fixed_version": "2.6.0",
+      "first_seen": "2026-12-08",
+      "published": "2022-10-11",
+      "title": "Redirection for Contact Form 7 <= 2.4.0 - Unauthenticated Options Change and Content Injection vulnerability",
+      "description": "Unauthenticated Options Change and Content Injection vulnerability in Qube One Redirection for Contact Form 7 plugin <= 2.4.0 at WordPress allows attackers to change options and inject scripts into the footer HTML. Requires an additional extension (plugin) AccessiBe.",
+      "state": "published",
+      "id": "41002250",
       "mode": "deny",
       "tested": "2026-12-26"
     },
@@ -12282,24 +12303,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-35916",
-      "type": "plugin",
-      "slug": "woocommerce-payments",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.9.0",
-      "affected_op": "le",
-      "fixed_version": "5.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2023-12-20",
-      "title": "WordPress WooCommerce Payments Plugin <= 5.9.0 is vulnerable to Insecure Direct Object References (IDOR)",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in Automattic WooPayments \u2013 Fully Integrated Solution Built and Supported by Woo.This issue affects WooPayments \u2013 Fully Integrated Solution Built and Supported by Woo: from n/a through 5.9.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-2317",
       "type": "plugin",
       "slug": "woo-product-filter",
@@ -12642,24 +12645,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-51502",
-      "type": "plugin",
-      "slug": "woocommerce-gateway-stripe",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.6.1",
-      "affected_op": "le",
-      "fixed_version": "7.6.2",
-      "first_seen": "2026-12-08",
-      "published": "2024-01-05",
-      "title": "WordPress WooCommerce Stripe Payment Gateway Plugin <= 7.6.1 is vulnerable to Insecure Direct Object References (IDOR)",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in WooCommerce WooCommerce Stripe Payment Gateway.This issue affects WooCommerce Stripe Payment Gateway: from n/a through 7.6.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-28039",
       "type": "plugin",
       "slug": "wpdatatables",
@@ -12783,24 +12768,6 @@
       "published": "2026-03-25",
       "title": "WordPress News Magazine X theme <= 1.2.50 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in wproyal News Magazine X news-magazine-x allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects News Magazine X: from n/a through <= 1.2.50.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2021-36913",
-      "type": "plugin",
-      "slug": "wpcf7-redirect",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:C/C:H/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.4.0",
-      "affected_op": "le",
-      "fixed_version": "2.6.0",
-      "first_seen": "2026-12-08",
-      "published": "2022-10-11",
-      "title": "Redirection for Contact Form 7 <= 2.4.0 - Unauthenticated Options Change and Content Injection vulnerability",
-      "description": "Unauthenticated Options Change and Content Injection vulnerability in Qube One Redirection for Contact Form 7 plugin <= 2.4.0 at WordPress allows attackers to change options and inject scripts into the footer HTML. Requires an additional extension (plugin) AccessiBe.",
       "state": "testing"
     },
     {
@@ -31262,6 +31229,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2023-35916",
+      "type": "plugin",
+      "slug": "woocommerce-payments",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.9.0",
+      "affected_op": "le",
+      "fixed_version": "5.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2023-12-20",
+      "title": "WordPress WooCommerce Payments Plugin <= 5.9.0 is vulnerable to Insecure Direct Object References (IDOR)",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in Automattic WooPayments \u2013 Fully Integrated Solution Built and Supported by Woo.This issue affects WooPayments \u2013 Fully Integrated Solution Built and Supported by Woo: from n/a through 5.9.0.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets someone use an order ID to be redirected to the payment-update page of a subscription that belongs to another customer, because the order key and the user's permissions were not checked. A WAF cannot tell this request from a normal one, because it cannot check whether the order key is valid or who owns the order.",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2024-13558",
       "type": "plugin",
       "slug": "woo-rfq-for-woocommerce",
@@ -31406,6 +31394,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The plugin let anyone, without logging in, call an endpoint that saves the checkout card-form appearance settings, because it had no permission check. A WAF cannot help, since the attacker's request is the same one the store's own checkout page sends for every visitor.",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2023-51502",
+      "type": "plugin",
+      "slug": "woocommerce-gateway-stripe",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.6.1",
+      "affected_op": "le",
+      "fixed_version": "7.6.2",
+      "first_seen": "2026-12-08",
+      "published": "2024-01-05",
+      "title": "WordPress WooCommerce Stripe Payment Gateway Plugin <= 7.6.1 is vulnerable to Insecure Direct Object References (IDOR)",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in WooCommerce WooCommerce Stripe Payment Gateway.This issue affects WooCommerce Stripe Payment Gateway: from n/a through 7.6.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The Stripe voucher payment methods (Boleto, OXXO) let a visitor pass any order number to a payment-update request without proving they own that order. A WAF cannot tell the attacker's request from a real customer's, so it cannot block this.",
       "tested": "2026-12-26"
     },
     {
