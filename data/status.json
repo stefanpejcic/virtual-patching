@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T15:31:00Z",
-  "last_checked": "2026-12-26T15:31:00Z",
+  "generated": "2026-12-26T16:16:04Z",
+  "last_checked": "2026-12-26T16:16:04Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -12210,24 +12210,6 @@
       "published": "2025-12-17",
       "title": "Ninja Forms \u2013 The Contact Form Builder That Grows With You <= 3.13.2 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Exposure via Unscoped Bearer Token",
       "description": "The Ninja Forms \u2013 The Contact Form Builder That Grows With You plugin for WordPress is vulnerable to Insecure Direct Object Reference in versions up to, and including, 3.13.2. This is due to the plugin not properly verifying that a user is authorized before the `ninja-forms-views` REST endpoints return form metadata and submission content. This makes it possible for unauthenticated attackers to read arbitrary form definitions and submission records via a leaked bearer token granted they can load any page containing the Submissions Table block. NOTE: The developer released a patch for this issue in 3.13.1, but inadvertently introduced a REST API endpoint in which a valid bearer token could be minted for arbitrary form IDs, making this patch ineffective.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-1239",
-      "type": "plugin",
-      "slug": "ninja-forms",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.14.1",
-      "affected_op": "le",
-      "fixed_version": "3.14.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-01",
-      "title": "Ninja Forms <= 3.14.1 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via token/refresh REST Endpoint",
-      "description": "The Ninja Forms \u2013 The Contact Form Builder That Grows With You plugin for WordPress is vulnerable to unauthorized access of data due to a missing authorization check on the 'ninja-forms-views/token/refresh' REST callback in all versions up to, and including, 3.14.1. This makes it possible for unauthenticated attackers to view form submissions, which could potentially contain sensitive information.",
       "state": "testing"
     },
     {
@@ -31299,6 +31281,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin unpacks an uploaded ZIP into the uploads folder before it deletes the files that are not images, so a PHP file inside the ZIP exists for a very short time. Whether the ZIP is dangerous depends on what is inside it, and the unpack request itself only carries a file ID, so a WAF cannot tell it from normal use.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-1239",
+      "type": "plugin",
+      "slug": "ninja-forms",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.14.1",
+      "affected_op": "le",
+      "fixed_version": "3.14.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-01",
+      "title": "Ninja Forms <= 3.14.1 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via token/refresh REST Endpoint",
+      "description": "The Ninja Forms \u2013 The Contact Form Builder That Grows With You plugin for WordPress is vulnerable to unauthorized access of data due to a missing authorization check on the 'ninja-forms-views/token/refresh' REST callback in all versions up to, and including, 3.14.1. This makes it possible for unauthenticated attackers to view form submissions, which could potentially contain sensitive information.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Ninja Forms issues access tokens to anyone who views a page containing its submissions-table block, and the fix only stops tokens being issued on unpublished draft previews. A token request and a legitimate token refresh look identical, so a WAF cannot tell the attack from normal use.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-2892",
