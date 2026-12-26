@@ -211,17 +211,15 @@ def vulnerable_version(c, r):
     return max(below, key=safe_vkey) if below else None
 
 
-# 0  broken access control an attacker uses without an account: no payload for CRS to see, but a rule can
-#    require a login for that action/route
-# 1  upload / deserialization / ssrf: CRS has only partial generic coverage
-# 2  lfi / rce: CRS covers the common forms (traversal, shell syntax), not every sink
-# 3  sqli / xss and anything else: CRS covers these well, expect crs-covered
-# 4  access control that needs an account: a WAF cannot tell a subscriber from an admin, expect not-waf
+# Order of the backlog, from the results of 2026-12-22..26 (612 CVEs): share that ended in a rule / cost per CVE.
+# 0  no account needed: access control (34 %, cheapest), upload, rce, ssrf, lfi (43-62 %)
+# 1  the same kinds with an account (43-80 %), and sqli without one
+# 2  other sqli, deserialization (CRS blocks many), access control that needs an account (a WAF cannot tell roles apart)
+# 3  xss and anything else: 28 %, expensive, often covered by CRS or not reproducible
 TIER_SQL = """CASE
-    WHEN class IN ('authz', 'auth-bypass', 'privesc') AND pr = 'N' THEN 0
-    WHEN class IN ('upload', 'deserialization', 'ssrf') THEN 1
-    WHEN class IN ('lfi', 'rce') THEN 2
-    WHEN class IN ('authz', 'auth-bypass', 'privesc') THEN 4
+    WHEN pr = 'N' AND class IN ('authz', 'auth-bypass', 'privesc', 'upload', 'rce', 'ssrf', 'lfi') THEN 0
+    WHEN class IN ('upload', 'rce', 'ssrf', 'lfi') OR (class = 'sqli' AND pr = 'N') THEN 1
+    WHEN class IN ('sqli', 'deserialization', 'authz', 'auth-bypass', 'privesc') THEN 2
     ELSE 3 END"""
 
 
@@ -230,7 +228,8 @@ def next_():
     rows = c.execute(f"""SELECT * FROM cves WHERE status='ready' AND type='plugin' AND slug IS NOT NULL
                         AND fixed_version IS NOT NULL
                         ORDER BY (source='delta') DESC, {TIER_SQL}, score DESC, published DESC""").fetchall()
-    rows.sort(key=lambda r: r['source'] != 'delta' and worker_share(r['slug']))   # stable: the order above within each half
+    if os.environ.get('VP_WORKER') == '1':   # only while a worker runs: without one its 3/4 would wait for nothing
+        rows.sort(key=lambda r: r['source'] != 'delta' and worker_share(r['slug']))   # stable: the order above within each half
     for r in rows:
         vuln = vulnerable_version(c, r)
         if not vuln:

@@ -111,9 +111,13 @@ def vulnerable(x):
 def tier(x):
     """Same order as queue.py TIER_SQL."""
     c, pr = x['class'], x['pr']
-    if c in ('authz', 'auth-bypass', 'privesc'):
-        return 0 if pr == 'N' else 4
-    return 1 if c in ('upload', 'deserialization', 'ssrf') else 2 if c in ('lfi', 'rce') else 3
+    access = c in ('authz', 'auth-bypass', 'privesc')
+    direct = c in ('upload', 'rce', 'ssrf', 'lfi')
+    if pr == 'N' and (access or direct):
+        return 0
+    if direct or (c == 'sqli' and pr == 'N'):
+        return 1
+    return 2 if access or c in ('sqli', 'deserialization') else 3
 
 
 def take():
