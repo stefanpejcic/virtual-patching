@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T06:08:32Z",
-  "last_checked": "2026-12-26T06:08:32Z",
+  "generated": "2026-12-26T06:24:29Z",
+  "last_checked": "2026-12-26T06:24:29Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -3805,6 +3805,69 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2022-25617",
+      "type": "plugin",
+      "slug": "code-snippets",
+      "class": "xss",
+      "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.14.3",
+      "affected_op": "le",
+      "fixed_version": "2.14.4",
+      "first_seen": "2026-12-07",
+      "published": "2022-05-18",
+      "title": "WordPress Code Snippets plugin <= 2.14.3 - Reflected Cross-Site Scripting (XSS) vulnerability",
+      "description": "Reflected Cross-Site Scripting (XSS) vulnerability in Code Snippets plugin <= 2.14.3 at WordPress via &orderby vulnerable parameter.",
+      "state": "published",
+      "id": "41001910",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-15452",
+      "type": "plugin",
+      "slug": "instagram-feed",
+      "class": "xss",
+      "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.11.3",
+      "affected_op": "le",
+      "fixed_version": "6.11.4",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-05",
+      "title": "Smash Balloon Social Photo Feed <= 6.11.3 - Reflected Cross-Site Scripting via REQUEST_URI Query String",
+      "description": "The Smash Balloon Social Photo Feed \u2013 Easy Social Feeds Plugin plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via REQUEST_URI Query String in all versions up to, and including, 6.11.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
+      "state": "published",
+      "id": "41001900",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-130150",
+      "type": "plugin",
+      "slug": "product-import-export-for-woo",
+      "class": "xss",
+      "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.6.9",
+      "affected_op": "le",
+      "fixed_version": "2.7.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-21",
+      "title": "Product Import Export for WooCommerce <= 2.6.9 - Unauthenticated Stored Cross-Site Scripting via Product Review Import Placeholder Re-expansion",
+      "description": "The Product Import Export for WooCommerce \u2013 CSV Product Importer & Exporter plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'author (initial store via wp-comments-post.php) / CSV cell on import' parameter in all versions up to, and including, 2.6.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires an administrator to approve the attacker's review, then export and re-import it using the plugin's default column mapping, with the import taking the INSERT branch \u2014 which occurs automatically on any site whose database table prefix is not the literal 'wp_', when the CSV has no comment_ID mapping, or when the original review has been trashed. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
+      "state": "published",
+      "id": "41001890",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-100193",
       "type": "plugin",
       "slug": "tutor",
@@ -6394,6 +6457,30 @@
         "934190"
       ],
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2021-24873",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "xss",
+      "score": null,
+      "cvss": null,
+      "pr": null,
+      "ui": null,
+      "affected_max": "1.9.11",
+      "affected_op": "lt",
+      "fixed_version": "1.9.11",
+      "first_seen": "2026-12-08",
+      "published": "2021-11-23",
+      "title": "Tutor LMS < 1.9.11 - Reflected Cross-Site Scripting",
+      "description": "The Tutor LMS WordPress plugin before 1.9.11 does not sanitise and escape user input before outputting back in attributes in the Student Registration page, leading to a Reflected Cross-Site Scripting issue",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941390"
+      ],
+      "tested": "2026-12-26"
     }
   ],
   "awaiting_fix": [
@@ -29422,24 +29509,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2022-25617",
-      "type": "plugin",
-      "slug": "code-snippets",
-      "class": "xss",
-      "score": 4.7,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.14.3",
-      "affected_op": "le",
-      "fixed_version": "2.14.4",
-      "first_seen": "2026-12-07",
-      "published": "2022-05-18",
-      "title": "WordPress Code Snippets plugin <= 2.14.3 - Reflected Cross-Site Scripting (XSS) vulnerability",
-      "description": "Reflected Cross-Site Scripting (XSS) vulnerability in Code Snippets plugin <= 2.14.3 at WordPress via &orderby vulnerable parameter.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-100184",
       "type": "plugin",
       "slug": "calculated-fields-form",
@@ -29494,24 +29563,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-15452",
-      "type": "plugin",
-      "slug": "instagram-feed",
-      "class": "xss",
-      "score": 4.7,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "6.11.3",
-      "affected_op": "le",
-      "fixed_version": "6.11.4",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-05",
-      "title": "Smash Balloon Social Photo Feed <= 6.11.3 - Reflected Cross-Site Scripting via REQUEST_URI Query String",
-      "description": "The Smash Balloon Social Photo Feed \u2013 Easy Social Feeds Plugin plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via REQUEST_URI Query String in all versions up to, and including, 6.11.3 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-3866",
       "type": "plugin",
       "slug": "ninja-forms",
@@ -29545,24 +29596,6 @@
       "published": "2026-09-19",
       "title": "LiteSpeed Cache <= 7.9 - Reflected Cross-Site Scripting via ESI 'esi' Parameter",
       "description": "The LiteSpeed Cache plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'esi' parameter in all versions up to, and including, 7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. Exploitation requires that the attacker supply a validly signed 'esi' value in the GET query string while submitting a separate attacker-controlled 'esi' payload as a POST body field, relying on PHP's default $_REQUEST merge order to have the POST value take precedence at the point of execution.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-130150",
-      "type": "plugin",
-      "slug": "product-import-export-for-woo",
-      "class": "xss",
-      "score": 4.7,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.6.9",
-      "affected_op": "le",
-      "fixed_version": "2.7.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-21",
-      "title": "Product Import Export for WooCommerce <= 2.6.9 - Unauthenticated Stored Cross-Site Scripting via Product Review Import Placeholder Re-expansion",
-      "description": "The Product Import Export for WooCommerce \u2013 CSV Product Importer & Exporter plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'author (initial store via wp-comments-post.php) / CSV cell on import' parameter in all versions up to, and including, 2.6.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The exploit requires an administrator to approve the attacker's review, then export and re-import it using the plugin's default column mapping, with the import taking the INSERT branch \u2014 which occurs automatically on any site whose database table prefix is not the literal 'wp_', when the CSV has no comment_ID mapping, or when the original review has been trashed. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "testing"
     },
     {
@@ -30193,42 +30226,6 @@
       "published": "2021-11-17",
       "title": "Stream < 3.8.2 - Admin+ SQL Injection",
       "description": "The Stream WordPress plugin before 3.8.2 does not sanitise and validate the order GET parameter from the Stream Records admin dashboard before using it in a SQL statement, leading to an SQL injection issue.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2021-24873",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "xss",
-      "score": null,
-      "cvss": null,
-      "pr": null,
-      "ui": null,
-      "affected_max": "1.9.11",
-      "affected_op": "lt",
-      "fixed_version": "1.9.11",
-      "first_seen": "2026-12-08",
-      "published": "2021-11-23",
-      "title": "Tutor LMS < 1.9.11 - Reflected Cross-Site Scripting",
-      "description": "The Tutor LMS WordPress plugin before 1.9.11 does not sanitise and escape user input before outputting back in attributes in the Student Registration page, leading to a Reflected Cross-Site Scripting issue",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2021-25043",
-      "type": "plugin",
-      "slug": "woocommerce-currency-switcher",
-      "class": "xss",
-      "score": null,
-      "cvss": null,
-      "pr": null,
-      "ui": null,
-      "affected_max": "1.3.7.3",
-      "affected_op": "lt",
-      "fixed_version": "1.4.2",
-      "first_seen": "2026-12-08",
-      "published": "2022-01-10",
-      "title": "WOOCS < 1.3.7.3 - Reflected Cross-Site Scripting",
-      "description": "The WOOCS WordPress plugin before 1.3.7.3 does not sanitise and escape the custom_prices parameter before outputting it back in the response, leading to a Reflected Cross-Site Scripting issue",
       "state": "testing"
     },
     {
@@ -37510,6 +37507,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The receipt page in Easy Digital Downloads shows an order's receipt, including its download links, to anyone who supplies an order ID and any value in the \"order\" parameter. The fixed version instead checks that this value is a secret hash of the order. A WAF cannot tell a valid hash from an invented one, so it cannot separate this attack from a customer opening their own receipt link.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2021-25043",
+      "type": "plugin",
+      "slug": "woocommerce-currency-switcher",
+      "class": "xss",
+      "score": null,
+      "cvss": null,
+      "pr": null,
+      "ui": null,
+      "affected_max": "1.3.7.3",
+      "affected_op": "lt",
+      "fixed_version": "1.4.2",
+      "first_seen": "2026-12-08",
+      "published": "2022-01-10",
+      "title": "WOOCS < 1.3.7.3 - Reflected Cross-Site Scripting",
+      "description": "The WOOCS WordPress plugin before 1.3.7.3 does not sanitise and escape the custom_prices parameter before outputting it back in the response, leading to a Reflected Cross-Site Scripting issue",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-26"
     }
   ]
 }
