@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T17:48:39Z",
-  "last_checked": "2026-12-26T17:48:39Z",
+  "generated": "2026-12-26T18:02:10Z",
+  "last_checked": "2026-12-26T18:02:10Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -12021,24 +12021,6 @@
       "published": "2024-11-28",
       "title": "File Manager Pro \u2013 Filester <= 1.8.6- Authenticated (Subscriber+) Arbitrary File Upload",
       "description": "The File Manager Pro \u2013 Filester plugin for WordPress is vulnerable to arbitrary file uploads due to missing validation in the 'fsConnector' function in all versions up to, and including, 1.8.6. This makes it possible for authenticated attackers, with Subscriber-level access and above, and granted permissions by an Administrator, to upload a new .htaccess file allowing them to subsequently upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-11517",
-      "type": "plugin",
-      "slug": "event-tickets",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.26.5",
-      "affected_op": "le",
-      "fixed_version": "5.26.6",
-      "first_seen": "2026-12-07",
-      "published": "2025-10-18",
-      "title": "Event Tickets and Registration <= 5.26.5 - Unauthenticated Ticket Payment Bypass",
-      "description": "The Event Tickets and Registration plugin for WordPress is vulnerable to payment bypass in all versions up to, and including, 5.26.5. This is due to the /wp-json/tribe/tickets/v1/commerce/free/order endpoint not verifying that a ticket type should be free allowing the user to bypass the payment. This makes it possible for unauthenticated attackers to obtain access to paid tickets, without paying for them, causing a loss of revenue for the target.",
       "state": "testing"
     },
     {
@@ -31046,6 +31028,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The record only says \"unauthenticated broken access control\" in Bookly 28.2 and names no action or parameter. The candidate unauthenticated paths in the 28.3 changes could not be shown to cause harm in the test site.",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2025-11517",
+      "type": "plugin",
+      "slug": "event-tickets",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.26.5",
+      "affected_op": "le",
+      "fixed_version": "5.26.6",
+      "first_seen": "2026-12-07",
+      "published": "2025-10-18",
+      "title": "Event Tickets and Registration <= 5.26.5 - Unauthenticated Ticket Payment Bypass",
+      "description": "The Event Tickets and Registration plugin for WordPress is vulnerable to payment bypass in all versions up to, and including, 5.26.5. This is due to the /wp-json/tribe/tickets/v1/commerce/free/order endpoint not verifying that a ticket type should be free allowing the user to bypass the payment. This makes it possible for unauthenticated attackers to obtain access to paid tickets, without paying for them, causing a loss of revenue for the target.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The free-order endpoint did not check that the cart total was zero, so a visitor could complete an order for paid tickets without paying. The request is identical to the one every legitimate free-ticket checkout sends, and the deciding fact (the cart contents and price) lives on the server, so a WAF cannot tell the attack from normal use. Update to 5.26.6 or later.",
       "tested": "2026-12-26"
     },
     {
