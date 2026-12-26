@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T00:32:12Z",
-  "last_checked": "2026-12-26T00:32:12Z",
+  "generated": "2026-12-26T00:50:36Z",
+  "last_checked": "2026-12-26T00:50:36Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -1703,6 +1703,27 @@
       "id": "41001590",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2024-32582",
+      "type": "plugin",
+      "slug": "debug-log-manager",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.3.1",
+      "affected_op": "le",
+      "fixed_version": "2.3.2",
+      "first_seen": "2026-12-07",
+      "published": "2024-04-18",
+      "title": "WordPress Debug Log Manager plugin <= 2.3.1 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bowo Debug Log Manager allows Stored XSS.This issue affects Debug Log Manager: from n/a through 2.3.1.",
+      "state": "published",
+      "id": "41001680",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-56071",
@@ -17504,24 +17525,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-32694",
-      "type": "plugin",
-      "slug": "real3d-flipbook-lite",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.62",
-      "affected_op": "le",
-      "fixed_version": "3.62.2",
-      "first_seen": "2026-12-07",
-      "published": "2024-04-22",
-      "title": "WordPress 3D FlipBook, PDF Viewer, PDF Embedder plugin <= 3.62 - Reflected Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Creative interactive media 3D FlipBook, PDF Viewer, PDF Embedder \u2013 Real 3D FlipBook WordPress Plugin allows Reflected XSS.This issue affects 3D FlipBook, PDF Viewer, PDF Embedder \u2013 Real 3D FlipBook WordPress Plugin: from n/a through 3.62.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-56226",
       "type": "plugin",
       "slug": "royal-elementor-addons",
@@ -18113,24 +18116,6 @@
       "published": "2026-10-29",
       "title": "WordPress OceanWP theme <= 4.2.7 - Cross Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in OceanWP OceanWP oceanwp allows Reflected XSS.This issue affects OceanWP: from n/a through 4.2.7.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-32582",
-      "type": "plugin",
-      "slug": "debug-log-manager",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.3.1",
-      "affected_op": "le",
-      "fixed_version": "2.3.2",
-      "first_seen": "2026-12-07",
-      "published": "2024-04-18",
-      "title": "WordPress Debug Log Manager plugin <= 2.3.1 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Bowo Debug Log Manager allows Stored XSS.This issue affects Debug Log Manager: from n/a through 2.3.1.",
       "state": "testing"
     },
     {
@@ -33221,6 +33206,27 @@
       "result": "Could not reproduce",
       "reason": "The fix changes how a redirect URL is written into inline JavaScript in several Pods form and admin screens. I could not get an injected script to run on the vulnerable version, so no WAF rule was written or verified.",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2024-32694",
+      "type": "plugin",
+      "slug": "real3d-flipbook-lite",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.62",
+      "affected_op": "le",
+      "fixed_version": "3.62.2",
+      "first_seen": "2026-12-07",
+      "published": "2024-04-22",
+      "title": "WordPress 3D FlipBook, PDF Viewer, PDF Embedder plugin <= 3.62 - Reflected Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Creative interactive media 3D FlipBook, PDF Viewer, PDF Embedder \u2013 Real 3D FlipBook WordPress Plugin allows Reflected XSS.This issue affects 3D FlipBook, PDF Viewer, PDF Embedder \u2013 Real 3D FlipBook WordPress Plugin: from n/a through 3.62.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is a browser-side (DOM) cross-site scripting issue. The plugin's script copies URL parameters into the flipbook settings and the browser renders them. The server's response never contains the attacker's input, so it cannot be shown or blocked reliably in this test setup.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-135962",
