@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T06:24:29Z",
-  "last_checked": "2026-12-26T06:24:29Z",
+  "generated": "2026-12-26T07:42:07Z",
+  "last_checked": "2026-12-26T07:42:07Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -3950,6 +3950,27 @@
       "id": "41000870",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2021-24772",
+      "type": "plugin",
+      "slug": "stream",
+      "class": "sqli",
+      "score": null,
+      "cvss": null,
+      "pr": null,
+      "ui": null,
+      "affected_max": "3.8.2",
+      "affected_op": "lt",
+      "fixed_version": "3.8.2",
+      "first_seen": "2026-12-08",
+      "published": "2021-11-17",
+      "title": "Stream < 3.8.2 - Admin+ SQL Injection",
+      "description": "The Stream WordPress plugin before 3.8.2 does not sanitise and validate the order GET parameter from the Stream Records admin dashboard before using it in a SQL statement, leading to an SQL injection issue.",
+      "state": "published",
+      "id": "41001920",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2023-3133",
@@ -30193,42 +30214,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2021-24153",
-      "type": "plugin",
-      "slug": "wordpress-seo",
-      "class": "xss",
-      "score": null,
-      "cvss": null,
-      "pr": null,
-      "ui": null,
-      "affected_max": "3.4.1",
-      "affected_op": "lt",
-      "fixed_version": "18.0",
-      "first_seen": "2026-12-08",
-      "published": "2021-04-05",
-      "title": "Yoast SEO < 3.4.1 - Authenticated Stored Cross-Site Scripting (XSS)",
-      "description": "A Stored Cross-Site Scripting vulnerability was discovered in the Yoast SEO WordPress plugin before 3.4.1, which had built-in blacklist filters which were blacklisting Parenthesis as well as several functions such as alert but bypasses were found.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2021-24772",
-      "type": "plugin",
-      "slug": "stream",
-      "class": "sqli",
-      "score": null,
-      "cvss": null,
-      "pr": null,
-      "ui": null,
-      "affected_max": "3.8.2",
-      "affected_op": "lt",
-      "fixed_version": "3.8.2",
-      "first_seen": "2026-12-08",
-      "published": "2021-11-17",
-      "title": "Stream < 3.8.2 - Admin+ SQL Injection",
-      "description": "The Stream WordPress plugin before 3.8.2 does not sanitise and validate the order GET parameter from the Stream Records admin dashboard before using it in a SQL statement, leading to an SQL injection issue.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2021-25061",
       "type": "plugin",
       "slug": "wp-booking-system",
@@ -37507,6 +37492,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The receipt page in Easy Digital Downloads shows an order's receipt, including its download links, to anyone who supplies an order ID and any value in the \"order\" parameter. The fixed version instead checks that this value is a secret hash of the order. A WAF cannot tell a valid hash from an invented one, so it cannot separate this attack from a customer opening their own receipt link.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2021-24153",
+      "type": "plugin",
+      "slug": "wordpress-seo",
+      "class": "xss",
+      "score": null,
+      "cvss": null,
+      "pr": null,
+      "ui": null,
+      "affected_max": "3.4.1",
+      "affected_op": "lt",
+      "fixed_version": "18.0",
+      "first_seen": "2026-12-08",
+      "published": "2021-04-05",
+      "title": "Yoast SEO < 3.4.1 - Authenticated Stored Cross-Site Scripting (XSS)",
+      "description": "A Stored Cross-Site Scripting vulnerability was discovered in the Yoast SEO WordPress plugin before 3.4.1, which had built-in blacklist filters which were blacklisting Parenthesis as well as several functions such as alert but bypasses were found.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2021-25043",
