@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T00:50:36Z",
-  "last_checked": "2026-12-26T00:50:36Z",
+  "generated": "2026-12-26T01:07:14Z",
+  "last_checked": "2026-12-26T01:07:14Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -1661,6 +1661,27 @@
       "id": "41001630",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2024-22300",
+      "type": "plugin",
+      "slug": "email-subscribers",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.7.11",
+      "affected_op": "le",
+      "fixed_version": "5.7.12",
+      "first_seen": "2026-12-07",
+      "published": "2024-03-27",
+      "title": "WordPress Icegram Express plugin <= 5.7.11 - Reflected Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Icegram Email Subscribers & Newsletters allows Reflected XSS.This issue affects Email Subscribers & Newsletters: from n/a through 5.7.11.",
+      "state": "published",
+      "id": "41001690",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-66702",
@@ -5287,6 +5308,30 @@
         "941160"
       ],
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2024-29777",
+      "type": "plugin",
+      "slug": "forminator",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.29.0",
+      "affected_op": "le",
+      "fixed_version": "1.29.2",
+      "first_seen": "2026-12-08",
+      "published": "2024-03-27",
+      "title": "WordPress Forminator plugin <= 1.29.0 - Reflected Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPMU DEV - Your All-in-One WordPress Platform Forminator forminator.This issue affects Forminator: from n/a through <= 1.29.0.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941390"
+      ],
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-57814",
@@ -16517,24 +16562,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-22300",
-      "type": "plugin",
-      "slug": "email-subscribers",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.7.11",
-      "affected_op": "le",
-      "fixed_version": "5.7.12",
-      "first_seen": "2026-12-07",
-      "published": "2024-03-27",
-      "title": "WordPress Icegram Express plugin <= 5.7.11 - Reflected Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Icegram Email Subscribers & Newsletters allows Reflected XSS.This issue affects Email Subscribers & Newsletters: from n/a through 5.7.11.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-47640",
       "type": "plugin",
       "slug": "erp",
@@ -18602,24 +18629,6 @@
       "published": "2023-03-16",
       "title": "WordPress Forminator plugin <= 1.14.11 - Stored Cross-Site Scripting (XSS) vulnerability",
       "description": "Improper Neutralization of Input During Web Page Generation (XSS or 'Cross-site Scripting') vulnerability in WPMU DEV Forminator allows Stored XSS.This issue affects Forminator: from n/a through 1.14.11.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-29777",
-      "type": "plugin",
-      "slug": "forminator",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.29.0",
-      "affected_op": "le",
-      "fixed_version": "1.29.2",
-      "first_seen": "2026-12-08",
-      "published": "2024-03-27",
-      "title": "WordPress Forminator plugin <= 1.29.0 - Reflected Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WPMU DEV - Your All-in-One WordPress Platform Forminator forminator.This issue affects Forminator: from n/a through <= 1.29.0.",
       "state": "testing"
     },
     {
