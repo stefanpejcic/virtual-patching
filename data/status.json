@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T15:11:32Z",
-  "last_checked": "2026-12-26T15:11:32Z",
+  "generated": "2026-12-26T15:17:08Z",
+  "last_checked": "2026-12-26T15:17:08Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -12102,24 +12102,6 @@
       "published": "2026-03-30",
       "title": "Download Monitor <= 5.1.7 - Insecure Direct Object Reference to Unauthenticated Arbitrary Order Completion via 'token' and 'order_id'",
       "description": "The Download Monitor plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.7 via the executePayment() function due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to complete arbitrary pending orders by exploiting a mismatch between the PayPal transaction token and the local order, allowing theft of paid digital goods by paying a minimal amount for a low-cost item and using that payment token to finalize a high-value order.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-57705",
-      "type": "plugin",
-      "slug": "event-tickets",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.28.5",
-      "affected_op": "le",
-      "fixed_version": "5.28.5.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-13",
-      "title": "WordPress Event Tickets plugin <= 5.28.5 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Nexcess Event Tickets event-tickets allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Event Tickets: from n/a through <= 5.28.5.",
       "state": "testing"
     },
     {
@@ -31272,6 +31254,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw is a missing security-token (nonce) check in the Square payment step of checkout, so a forged checkout request could be accepted. A WAF cannot tell whether a token is valid, and the forged request looks the same as a normal Square checkout, so no safe rule exists. Update to 3.7.1.1.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-57705",
+      "type": "plugin",
+      "slug": "event-tickets",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.28.5",
+      "affected_op": "le",
+      "fixed_version": "5.28.5.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-13",
+      "title": "WordPress Event Tickets plugin <= 5.28.5 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Nexcess Event Tickets event-tickets allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Event Tickets: from n/a through <= 5.28.5.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is in Stripe checkout. The plugin did not check that the payment the buyer paid matches the order total, so a cheap payment could be used to complete a pricier order. The attacking request looks the same as a normal checkout request, so a WAF cannot tell them apart.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-96333",
