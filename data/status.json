@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T09:05:32Z",
-  "last_checked": "2026-12-26T09:05:32Z",
+  "generated": "2026-12-26T09:20:46Z",
+  "last_checked": "2026-12-26T09:20:46Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -4460,6 +4460,31 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-65048",
+      "type": "plugin",
+      "slug": "ninja-forms",
+      "class": "xss",
+      "score": 9.3,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N",
+      "pr": "N",
+      "ui": "A",
+      "affected_max": "3.14.9",
+      "affected_op": "lt",
+      "fixed_version": "3.14.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-21",
+      "title": "Ninja Forms Unauthenticated Stored Cross-Site Scripting via Repeatable Fieldset Submission Index",
+      "description": "Ninja Forms plugin for WordPress versions 3.10.4 through 3.14.9 contains an unauthenticated stored cross-site scripting vulnerability in the Repeatable Fieldset feature where parseSubmissionIndex() accepts arbitrary strings as submission indexes without numeric validation, and admin_form_element() interpolates the index directly into HTML without escaping. An unauthenticated attacker can submit a public form with a crafted repeater child key containing malicious script payloads, which execute in an administrator's browser when viewing submissions in the WordPress admin panel, enabling session-cookie theft, creation of administrator accounts, installation of malicious plugins, and arbitrary modification of site content.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-81756",
       "type": "plugin",
       "slug": "smart-marketing-for-wp",
@@ -8291,24 +8316,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-65048",
-      "type": "plugin",
-      "slug": "ninja-forms",
-      "class": "xss",
-      "score": 9.3,
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N",
-      "pr": "N",
-      "ui": "A",
-      "affected_max": "3.14.9",
-      "affected_op": "lt",
-      "fixed_version": "3.14.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-21",
-      "title": "Ninja Forms Unauthenticated Stored Cross-Site Scripting via Repeatable Fieldset Submission Index",
-      "description": "Ninja Forms plugin for WordPress versions 3.10.4 through 3.14.9 contains an unauthenticated stored cross-site scripting vulnerability in the Repeatable Fieldset feature where parseSubmissionIndex() accepts arbitrary strings as submission indexes without numeric validation, and admin_form_element() interpolates the index directly into HTML without escaping. An unauthenticated attacker can submit a public form with a crafted repeater child key containing malicious script payloads, which execute in an administrator's browser when viewing submissions in the WordPress admin panel, enabling session-cookie theft, creation of administrator accounts, installation of malicious plugins, and arbitrary modification of site content.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-39764",
       "type": "plugin",
       "slug": "radius-booking",
@@ -10217,24 +10224,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-52233",
-      "type": "plugin",
-      "slug": "post-smtp",
-      "class": "authz",
-      "score": 8.6,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.8.6",
-      "affected_op": "le",
-      "fixed_version": "2.8.7",
-      "first_seen": "2026-12-08",
-      "published": "2024-06-11",
-      "title": "WordPress POST SMTP Mailer plugin <= 2.8.6 - Broken Access Control on API vulnerability",
-      "description": "Missing Authorization vulnerability in Post SMTP Post SMTP Mailer/Email Log.This issue affects Post SMTP Mailer/Email Log: from n/a through 2.8.6.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-30496",
       "type": "plugin",
       "slug": "bdthemes-element-pack-lite",
@@ -10700,24 +10689,6 @@
       "published": "2025-12-18",
       "title": "WordPress PopupKit plugin <= 2.1.5 - SQL Injection vulnerability",
       "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Roxnor PopupKit popup-builder-block allows Blind SQL Injection.This issue affects PopupKit: from n/a through <= 2.1.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-65049",
-      "type": "plugin",
-      "slug": "ninja-forms",
-      "class": "authz",
-      "score": 8.4,
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:H/SC:N/SI:H/SA:H",
-      "pr": "N",
-      "ui": "A",
-      "affected_max": "3.14.9",
-      "affected_op": "lt",
-      "fixed_version": "3.14.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-21",
-      "title": "Ninja Forms Cross-Site Network-Wide Data Deletion on WordPress Multisite via nf_delete_all_data AJAX Action",
-      "description": "Ninja Forms plugin version 3.14.8 and prior for WordPress Multisite contains an incorrect authorization vulnerability that allows a subsite Administrator to trigger network-wide deletion of all Ninja Forms data by exploiting a site-scoped capability check combined with unsafe multisite migration defaults. Attackers can send a crafted POST request to the admin-ajax.php endpoint with the nf_delete_all_data action and a per-site nonce to invoke migration routines that unconditionally iterate all blogs via switch_to_blog(), dropping all nf3_* tables and clearing options and transients across every subsite in the network without requiring super-admin or network-admin privileges.",
       "state": "testing"
     },
     {
@@ -18947,24 +18918,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-29128",
-      "type": "plugin",
-      "slug": "post-smtp",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.8.6",
-      "affected_op": "le",
-      "fixed_version": "2.8.7",
-      "first_seen": "2026-12-08",
-      "published": "2024-03-19",
-      "title": "WordPress POST SMTP Mailer plugin <= 2.8.6 - Reflected Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Post SMTP POST SMTP allows Reflected XSS.This issue affects POST SMTP: from n/a through 2.8.6.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134489",
       "type": "plugin",
       "slug": "kirki",
@@ -23246,24 +23199,6 @@
       "published": "2026-09-11",
       "title": "HUSKY <= 1.4.3 - Reflected Cross-Site Scripting",
       "description": "The HUSKY \u2013 Products Filter Professional for WooCommerce plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via SEO-friendly permalink filter URL segments in versions up to, and including, 1.4.3. This is due to insufficient input sanitization and output escaping in the wp_load_js() function, which reads filter values from the URL path via the url_request extension's parse_url_query() and embeds them into an inline JavaScript string using json_encode() without escaping single quotes. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a specially crafted link.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-6629",
-      "type": "plugin",
-      "slug": "post-smtp",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.8.6",
-      "affected_op": "le",
-      "fixed_version": "2.8.7",
-      "first_seen": "2026-12-08",
-      "published": "2024-01-03",
-      "title": "POST SMTP Mailer <= 2.8.6 - Reflected Cross-Site Scripting via msg",
-      "description": "The POST SMTP Mailer \u2013 Email log, Delivery Failure Notifications and Best Mail SMTP for WordPress plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the \u2018msg\u2019 parameter in all versions up to, and including, 2.8.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. CVE-2023-6621 appears to be a duplicate of this issue. CVE-2024-29128 appears to be a duplicate of this issue.",
       "state": "testing"
     },
     {
@@ -31066,6 +31001,27 @@
       "tested": "2026-12-11"
     },
     {
+      "cve": "CVE-2023-52233",
+      "type": "plugin",
+      "slug": "post-smtp",
+      "class": "authz",
+      "score": 8.6,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.8.6",
+      "affected_op": "le",
+      "fixed_version": "2.8.7",
+      "first_seen": "2026-12-08",
+      "published": "2024-06-11",
+      "title": "WordPress POST SMTP Mailer plugin <= 2.8.6 - Broken Access Control on API vulnerability",
+      "description": "Missing Authorization vulnerability in Post SMTP Post SMTP Mailer/Email Log.This issue affects Post SMTP Mailer/Email Log: from n/a through 2.8.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is a missing CSRF/nonce check on the plugin's \"disconnect mobile app\" admin action. The request is an ordinary logged-in administrator request and is byte-for-byte what a legitimate click sends, so a WAF cannot tell it apart.",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2025-69063",
       "type": "plugin",
       "slug": "new-user-approve",
@@ -31127,6 +31083,27 @@
       "result": "Inconclusive",
       "reason": "stopped by Claude cyber safeguards",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-65049",
+      "type": "plugin",
+      "slug": "ninja-forms",
+      "class": "authz",
+      "score": 8.4,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:A/VC:N/VI:H/VA:H/SC:N/SI:H/SA:H",
+      "pr": "N",
+      "ui": "A",
+      "affected_max": "3.14.9",
+      "affected_op": "lt",
+      "fixed_version": "3.14.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-21",
+      "title": "Ninja Forms Cross-Site Network-Wide Data Deletion on WordPress Multisite via nf_delete_all_data AJAX Action",
+      "description": "Ninja Forms plugin version 3.14.8 and prior for WordPress Multisite contains an incorrect authorization vulnerability that allows a subsite Administrator to trigger network-wide deletion of all Ninja Forms data by exploiting a site-scoped capability check combined with unsafe multisite migration defaults. Attackers can send a crafted POST request to the admin-ajax.php endpoint with the nf_delete_all_data action and a per-site nonce to invoke migration routines that unconditionally iterate all blogs via switch_to_blog(), dropping all nf3_* tables and clearing options and transients across every subsite in the network without requiring super-admin or network-admin privileges.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "On WordPress Multisite, a site administrator can use the plugin's \"delete all data\" action to wipe Ninja Forms data on every site in the network. A WAF cannot tell this request from the same request a legitimate administrator sends to remove data on their own site, so no rule can block the attack without breaking normal use.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-96341",
@@ -33418,6 +33395,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2024-29128",
+      "type": "plugin",
+      "slug": "post-smtp",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.8.6",
+      "affected_op": "le",
+      "fixed_version": "2.8.7",
+      "first_seen": "2026-12-08",
+      "published": "2024-03-19",
+      "title": "WordPress POST SMTP Mailer plugin <= 2.8.6 - Reflected Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Post SMTP POST SMTP allows Reflected XSS.This issue affects POST SMTP: from n/a through 2.8.6.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The reflected XSS is in the \"msg\" parameter of the plugin's setup wizard admin page. In the test site the wizard page could not be reached or did not echo the parameter, so the issue was not demonstrated and no rule was written.",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-56043",
       "type": "plugin",
       "slug": "customer-reviews-woocommerce",
@@ -34402,6 +34400,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is a DOM-based cross-site scripting issue. The malicious content sits in the part of the web address after the \"#\", which the visitor's browser handles itself and never sends to the server, so a firewall cannot see or block it.",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2023-6629",
+      "type": "plugin",
+      "slug": "post-smtp",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.8.6",
+      "affected_op": "le",
+      "fixed_version": "2.8.7",
+      "first_seen": "2026-12-08",
+      "published": "2024-01-03",
+      "title": "POST SMTP Mailer <= 2.8.6 - Reflected Cross-Site Scripting via msg",
+      "description": "The POST SMTP Mailer \u2013 Email log, Delivery Failure Notifications and Best Mail SMTP for WordPress plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the \u2018msg\u2019 parameter in all versions up to, and including, 2.8.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. CVE-2023-6621 appears to be a duplicate of this issue. CVE-2024-29128 appears to be a duplicate of this issue.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The reflected XSS is in the \"msg\" parameter of the plugin's setup wizard admin page. In the test site the wizard page could not be reached or did not echo the parameter, so the issue was not demonstrated and no rule was written.",
       "tested": "2026-12-26"
     },
     {
