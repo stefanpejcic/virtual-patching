@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T03:47:55Z",
-  "last_checked": "2026-12-26T03:47:55Z",
+  "generated": "2026-12-26T04:04:21Z",
+  "last_checked": "2026-12-26T04:04:21Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -2478,6 +2478,27 @@
       "description": "The QODE Wishlist for WooCommerce plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'qode_wishlist_for_woocommerce_guests_items' parameter in all versions up to, and including, 1.2.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. This is exploitable by guests because the required wp_rest nonce is publicly emitted to unauthenticated visitors on the /wishlist/ page, and the attacker controls the transient key, meaning the payload is stored site-wide and only requires a victim to open a crafted share URL and click the injected title link. Successful exploitation additionally requires an action by an administrator \u2014 the attacker cannot trigger the vulnerability on their own.",
       "state": "published",
       "id": "41001760",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2025-0215",
+      "type": "plugin",
+      "slug": "updraftplus",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.24.12",
+      "affected_op": "le",
+      "fixed_version": "1.25.1",
+      "first_seen": "2026-12-07",
+      "published": "2025-01-15",
+      "title": "UpdraftPlus - Backup/Restore <= 1.24.12 - Reflected Cross-Site Scripting",
+      "description": "The UpdraftPlus: WP Backup & Migration Plugin plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the showdata and initiate_restore parameters in all versions up to, and including, 1.24.12 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick an admin user into performing an action such as clicking on a link.",
+      "state": "published",
+      "id": "41001820",
       "mode": "deny",
       "tested": "2026-12-26"
     },
@@ -22697,24 +22718,6 @@
       "published": "2024-05-10",
       "title": "Unlimited Elements For Elementor (Free Widgets, Addons, Templates) <= 1.5.102 - Reflected Cross-Site Scripting",
       "description": "The Unlimited Elements For Elementor (Free Widgets, Addons, Templates) plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'google_connect_error' parameter in all versions up to, and including, 1.5.102 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-0215",
-      "type": "plugin",
-      "slug": "updraftplus",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.24.12",
-      "affected_op": "le",
-      "fixed_version": "1.25.1",
-      "first_seen": "2026-12-07",
-      "published": "2025-01-15",
-      "title": "UpdraftPlus - Backup/Restore <= 1.24.12 - Reflected Cross-Site Scripting",
-      "description": "The UpdraftPlus: WP Backup & Migration Plugin plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the showdata and initiate_restore parameters in all versions up to, and including, 1.24.12 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick an admin user into performing an action such as clicking on a link.",
       "state": "testing"
     },
     {
