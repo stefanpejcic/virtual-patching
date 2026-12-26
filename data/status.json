@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T19:47:58Z",
-  "last_checked": "2026-12-26T19:47:58Z",
+  "generated": "2026-12-26T20:46:56Z",
+  "last_checked": "2026-12-26T20:46:56Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -1176,6 +1176,27 @@
       "description": "Missing Authorization vulnerability in BuddyPress BuddyPress buddypress.This issue affects BuddyPress: from n/a through <= 14.3.4.",
       "state": "published",
       "id": "41002220",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2022-4972",
+      "type": "plugin",
+      "slug": "download-monitor",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.7.51",
+      "affected_op": "le",
+      "fixed_version": "4.7.52",
+      "first_seen": "2026-12-07",
+      "published": "2024-10-16",
+      "title": "Download Monitor <= 4.7.51 - Missing Authorization to Unauthenticated Data Export",
+      "description": "The Download Monitor plugin for WordPress is vulnerable to authorization bypass due to a missing capability check on several REST-API routes related to reporting in versions up to, and including, 4.7.51. This makes it possible for unauthenticated attackers to view user data and other sensitive information intended for administrators.",
+      "state": "published",
+      "id": "41002240",
       "mode": "deny",
       "tested": "2026-12-26"
     },
@@ -11970,24 +11991,6 @@
       "published": "2026-07-28",
       "title": "Online Scheduling and Appointment Booking System <= 27.5 - Unauthenticated SQL Injection",
       "description": "The Online Scheduling and Appointment Booking System \u2013 Bookly plugin for WordPress is vulnerable to time-based SQL Injection via the 'staff_ids' parameter in all versions up to, and including, 27.5 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Exploitation requires a two-request chain: an attacker first calls the unauthenticated bookly_get_form_id action to seed a booking session carrying malicious staff_ids values, then triggers bookly_render_time to cause the tainted array to reach the vulnerable query; CSRF/nonce validation is absent on both endpoints, meaning this chain can be initiated cross-site.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2022-4972",
-      "type": "plugin",
-      "slug": "download-monitor",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.7.51",
-      "affected_op": "le",
-      "fixed_version": "4.7.52",
-      "first_seen": "2026-12-07",
-      "published": "2024-10-16",
-      "title": "Download Monitor <= 4.7.51 - Missing Authorization to Unauthenticated Data Export",
-      "description": "The Download Monitor plugin for WordPress is vulnerable to authorization bypass due to a missing capability check on several REST-API routes related to reporting in versions up to, and including, 4.7.51. This makes it possible for unauthenticated attackers to view user data and other sensitive information intended for administrators.",
       "state": "testing"
     },
     {
