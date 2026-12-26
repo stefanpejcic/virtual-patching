@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T12:44:50Z",
-  "last_checked": "2026-12-26T12:44:50Z",
+  "generated": "2026-12-26T13:20:26Z",
+  "last_checked": "2026-12-26T13:20:26Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -1348,6 +1348,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-107762",
+      "type": "plugin",
+      "slug": "kirki",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.3.2",
+      "affected_op": "le",
+      "fixed_version": "6.4.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-17",
+      "title": "Kirki <= 6.3.2 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Exposure via Context Smuggling via 'context' Parameter",
+      "description": "The Kirki \u2013 Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.3.2 via the 'context' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to expose arbitrary users' sensitive profile data \u2014 including email address, display name, nicename, registration date, profile image URL, and any string-valued user meta fields such as first name, last name, nickname, description, and custom meta keys \u2014 via the REST response. Exploitation requires a published page that uses a Kirki template containing at least one user-type dynamic content block; target user IDs are enumerable via standard WordPress REST endpoints, making the only prerequisite the presence of such a template on the site.",
+      "state": "published",
+      "id": "41002090",
+      "mode": "deny",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-8073",
       "type": "plugin",
       "slug": "kirki",
@@ -1493,6 +1514,27 @@
       "id": "41000550",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-108123",
+      "type": "plugin",
+      "slug": "wp-booking-system",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.0.3",
+      "affected_op": "le",
+      "fixed_version": "2.1.0.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-17",
+      "title": "WP Booking System <= 2.1.0.3 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via 'wpbs_action=email_logs' Action",
+      "description": "The WP Booking System \u2013 Booking Calendar plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.1.0.3 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to read the stored notification email body of any booking by iterating booking_id and email_log_id, exposing customer PII including names, email addresses, phone numbers, messages, and booking dates intended to be visible only to administrators. This is exploitable by any Subscriber-level user because admin_init fires on profile.php, a wp-admin page accessible to all authenticated users.",
+      "state": "published",
+      "id": "41002080",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-92614",
@@ -11730,24 +11772,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-110732",
-      "type": "plugin",
-      "slug": "ai-engine",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.8.6",
-      "affected_op": "le",
-      "fixed_version": "3.8.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-30",
-      "title": "AI Engine \u2013 The Chatbot, AI Framework & MCP for WordPress <= 3.8.6 - Missing Authorization to Administrator Account Takeover via Unauthenticated MCP OAuth Client Registration",
-      "description": "The AI Engine \u2013 The Chatbot, AI Framework & MCP for WordPress plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 3.8.6 This is due to the MCP module's OAuth 2.1 Dynamic Client Registration endpoint (/wp-json/mcp/v1/oauth/register) being registered with a permission_callback of __return_true, allowing an unauthenticated user to register an active OAuth client with an attacker-controlled redirect URI. This makes it possible for unauthenticated attackers to obtain an administrator-bound MCP access token, and thereby full administrator-level control through the MCP tools (including user creation and option updates), once an administrator approves the attacker's client on the OAuth consent screen. The consent page is additionally served without X-Frame-Options or Content-Security-Policy frame-ancestors, so that approval can be obtained via clickjacking.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-1360",
       "type": "plugin",
       "slug": "buddypress",
@@ -12684,24 +12708,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-107762",
-      "type": "plugin",
-      "slug": "kirki",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.3.2",
-      "affected_op": "le",
-      "fixed_version": "6.4.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-17",
-      "title": "Kirki <= 6.3.2 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Exposure via Context Smuggling via 'context' Parameter",
-      "description": "The Kirki \u2013 Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.3.2 via the 'context' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to expose arbitrary users' sensitive profile data \u2014 including email address, display name, nicename, registration date, profile image URL, and any string-valued user meta fields such as first name, last name, nickname, description, and custom meta keys \u2014 via the REST response. Exploitation requires a published page that uses a Kirki template containing at least one user-type dynamic content block; target user IDs are enumerable via standard WordPress REST endpoints, making the only prerequisite the presence of such a template on the site.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-57727",
       "type": "plugin",
       "slug": "kirki",
@@ -13131,24 +13137,6 @@
       "published": "2026-10-16",
       "title": "FluentCart A New Era of eCommerce <= 1.7.0 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Disclosure via 'order_id' and 'billing_address_id' Parameters",
       "description": "The FluentCart A New Era of eCommerce \u2013 Faster, Lighter, and Simpler plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 1.7.0 via the 'order_id + billing_address_id (also shipping_address_id)' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to read and exfiltrate another customer's stored billing and shipping address PII \u2014 including street address, city, state, postcode, phone number, company name, VAT number, and legal registration ID \u2014 by enumerating sequential AUTO_INCREMENT order and address ID pairs. The id-equality guard intended to restrict address reuse is bypassed because the attacker controls both halves of the compared pair, and the unauthenticated AJAX entry point imposes only a soft rate limit of 5 requests per 60 seconds rather than any authentication or ownership check.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-108123",
-      "type": "plugin",
-      "slug": "wp-booking-system",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.1.0.3",
-      "affected_op": "le",
-      "fixed_version": "2.1.0.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-17",
-      "title": "WP Booking System <= 2.1.0.3 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via 'wpbs_action=email_logs' Action",
-      "description": "The WP Booking System \u2013 Booking Calendar plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 2.1.0.3 This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to read the stored notification email body of any booking by iterating booking_id and email_log_id, exposing customer PII including names, email addresses, phone numbers, messages, and booking dates intended to be visible only to administrators. This is exploitable by any Subscriber-level user because admin_init fires on profile.php, a wp-admin page accessible to all authenticated users.",
       "state": "testing"
     },
     {
@@ -31272,6 +31260,27 @@
       "result": "Could not reproduce",
       "reason": "This plugin only runs on top of the paid ACF Pro plugin, which cannot be installed in the test environment, so the flaw could not be demonstrated.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-110732",
+      "type": "plugin",
+      "slug": "ai-engine",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.8.6",
+      "affected_op": "le",
+      "fixed_version": "3.8.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-30",
+      "title": "AI Engine \u2013 The Chatbot, AI Framework & MCP for WordPress <= 3.8.6 - Missing Authorization to Administrator Account Takeover via Unauthenticated MCP OAuth Client Registration",
+      "description": "The AI Engine \u2013 The Chatbot, AI Framework & MCP for WordPress plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 3.8.6 This is due to the MCP module's OAuth 2.1 Dynamic Client Registration endpoint (/wp-json/mcp/v1/oauth/register) being registered with a permission_callback of __return_true, allowing an unauthenticated user to register an active OAuth client with an attacker-controlled redirect URI. This makes it possible for unauthenticated attackers to obtain an administrator-bound MCP access token, and thereby full administrator-level control through the MCP tools (including user creation and option updates), once an administrator approves the attacker's client on the OAuth consent screen. The consent page is additionally served without X-Frame-Options or Content-Security-Policy frame-ancestors, so that approval can be obtained via clickjacking.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin lets anyone register an OAuth client for its MCP feature, which is how apps like Claude and ChatGPT connect. An attack only works if an administrator then approves the attacker's app. A firewall cannot tell the attacker's registration from a normal one.",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2026-96348",
