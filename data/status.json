@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T17:31:05Z",
-  "last_checked": "2026-12-26T17:31:05Z",
+  "generated": "2026-12-26T17:48:39Z",
+  "last_checked": "2026-12-26T17:48:39Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -1157,6 +1157,27 @@
       "id": "41000000",
       "mode": "deny",
       "tested": "2026-12-10"
+    },
+    {
+      "cve": "CVE-2025-62022",
+      "type": "plugin",
+      "slug": "buddypress",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "14.3.4",
+      "affected_op": "le",
+      "fixed_version": "14.4.0",
+      "first_seen": "2026-12-07",
+      "published": "2025-10-22",
+      "title": "WordPress BuddyPress plugin <= 14.3.4 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in BuddyPress BuddyPress buddypress.This issue affects BuddyPress: from n/a through <= 14.3.4.",
+      "state": "published",
+      "id": "41002220",
+      "mode": "deny",
+      "tested": "2026-12-26"
     },
     {
       "cve": "CVE-2024-2782",
@@ -11892,24 +11913,6 @@
       "published": "2024-04-09",
       "title": "CMB2 <= 2.10.1 - Authenticated (Contributor+) PHP Object Injection",
       "description": "The CMB2 plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.10.1 via deserialization of untrusted input from the text_datetime_timestamp_timezone field. This makes it possible for authenticated attackers, with contributor access or higher, to inject a PHP Object. No POP chain is present in the vulnerable plugin. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code. Please note that the plugin is a developer toolkit. For the vulnerability to become exploitable, the presence of a metabox activation in your code (via functions.php for example) is required.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-62022",
-      "type": "plugin",
-      "slug": "buddypress",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "14.3.4",
-      "affected_op": "le",
-      "fixed_version": "14.4.0",
-      "first_seen": "2026-12-07",
-      "published": "2025-10-22",
-      "title": "WordPress BuddyPress plugin <= 14.3.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in BuddyPress BuddyPress buddypress.This issue affects BuddyPress: from n/a through <= 14.3.4.",
       "state": "testing"
     },
     {
