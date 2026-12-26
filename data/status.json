@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-26T21:01:05Z",
-  "last_checked": "2026-12-26T21:01:05Z",
+  "generated": "2026-12-26T21:17:29Z",
+  "last_checked": "2026-12-26T21:17:29Z",
   "openpanel_version": "2.1.0",
   "rules": [
     {
@@ -11868,24 +11868,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-46630",
-      "type": "plugin",
-      "slug": "admin-site-enhancements",
-      "class": "auth-bypass",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.1",
-      "affected_op": "le",
-      "fixed_version": "5.8.0",
-      "first_seen": "2026-12-04",
-      "published": "2024-06-04",
-      "title": "WordPress Admin and Site Enhancements (ASE) plugin <= 5.7.1 - Password Protected View Bypass Vulnerability vulnerability",
-      "description": "Improper Authentication vulnerability in wpase Admin and Site Enhancements (ASE) allows Accessing Functionality Not Properly Constrained by ACLs.This issue affects Admin and Site Enhancements (ASE): from n/a through 5.7.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-24648",
       "type": "plugin",
       "slug": "admin-site-enhancements",
@@ -12315,24 +12297,6 @@
       "published": "2023-12-20",
       "title": "WordPress WooCommerce Payments Plugin <= 5.9.0 is vulnerable to Insecure Direct Object References (IDOR)",
       "description": "Authorization Bypass Through User-Controlled Key vulnerability in Automattic WooPayments \u2013 Fully Integrated Solution Built and Supported by Woo.This issue affects WooPayments \u2013 Fully Integrated Solution Built and Supported by Woo: from n/a through 5.9.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-33591",
-      "type": "plugin",
-      "slug": "wordpress-easy-paypal-payment-or-donation-accept-plugin",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.9.10",
-      "affected_op": "le",
-      "fixed_version": "5.0.3",
-      "first_seen": "2026-12-07",
-      "published": "2024-04-29",
-      "title": "WordPress Easy Accept Payments for PayPal plugin <= 4.9.10 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Tips and Tricks HQ Easy Accept Payments.This issue affects Easy Accept Payments: from n/a through 4.9.10.",
       "state": "testing"
     },
     {
@@ -30899,6 +30863,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2023-46630",
+      "type": "plugin",
+      "slug": "admin-site-enhancements",
+      "class": "auth-bypass",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.1",
+      "affected_op": "le",
+      "fixed_version": "5.8.0",
+      "first_seen": "2026-12-04",
+      "published": "2024-06-04",
+      "title": "WordPress Admin and Site Enhancements (ASE) plugin <= 5.7.1 - Password Protected View Bypass Vulnerability vulnerability",
+      "description": "Improper Authentication vulnerability in wpase Admin and Site Enhancements (ASE) allows Accessing Functionality Not Properly Constrained by ACLs.This issue affects Admin and Site Enhancements (ASE): from n/a through 5.7.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's password-protection feature trusts a cookie whose value is the fixed word \"authenticated\", so anyone can forge it and skip the password. A WAF cannot tell a forged cookie from the identical cookie a visitor gets after entering the correct password, so the plugin must be updated.",
+      "tested": "2026-12-26"
+    },
+    {
       "cve": "CVE-2026-112312",
       "type": "plugin",
       "slug": "acf-extended",
@@ -31295,6 +31280,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The quote-request page shows the contents of any quote request to anyone who supplies its number in the order_id parameter, with no ownership or key check. A WAF cannot block this because the plugin's own redirect after a customer submits a quote uses the same URL (the page plus ?order_id=N), so the attack looks the same as normal use.",
+      "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2024-33591",
+      "type": "plugin",
+      "slug": "wordpress-easy-paypal-payment-or-donation-accept-plugin",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.9.10",
+      "affected_op": "le",
+      "fixed_version": "5.0.3",
+      "first_seen": "2026-12-07",
+      "published": "2024-04-29",
+      "title": "WordPress Easy Accept Payments for PayPal plugin <= 4.9.10 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Tips and Tricks HQ Easy Accept Payments.This issue affects Easy Accept Payments: from n/a through 4.9.10.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The record gives no specific flaw, and the plugin code shows nothing a firewall could tell apart from normal use. The only request a logged-out visitor can send is the PayPal payment notification endpoint, which looks the same whether it is legitimate or not.",
       "tested": "2026-12-26"
     },
     {
