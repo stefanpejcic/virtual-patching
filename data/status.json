@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T19:19:01Z",
-  "last_checked": "2026-12-27T19:19:01Z",
+  "generated": "2026-12-27T19:33:16Z",
+  "last_checked": "2026-12-27T19:33:16Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -27957,24 +27957,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-150950",
-      "type": "plugin",
-      "slug": "royal-elementor-addons",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.7.1075",
-      "affected_op": "lt",
-      "fixed_version": "1.7.1075",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress Royal Elementor Addons plugin < 1.7.1075 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WProyal Royal Elementor Addons royal-elementor-addons allows Code Injection.This issue affects Royal Elementor Addons: from n/a before 1.7.1075.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-152406",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -38087,6 +38069,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is a missing server-side check in CartFlows' public checkout actions (for example removing a mandatory product from the cart, or tagging an order to a funnel). The malicious request has the same shape as the one real shoppers send, and only the plugin's stored settings decide whether it is allowed, so a WAF cannot tell them apart.",
+      "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2026-150950",
+      "type": "plugin",
+      "slug": "royal-elementor-addons",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.7.1075",
+      "affected_op": "lt",
+      "fixed_version": "1.7.1075",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress Royal Elementor Addons plugin < 1.7.1075 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WProyal Royal Elementor Addons royal-elementor-addons allows Code Injection.This issue affects Royal Elementor Addons: from n/a before 1.7.1075.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix appears to stop search text and similar values from being treated as shortcodes when a page is rendered. I could not make a shortcode in a search query run on a test site.",
       "tested": "2026-12-27"
     },
     {
