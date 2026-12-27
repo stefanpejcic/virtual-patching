@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T13:20:59Z",
-  "last_checked": "2026-12-27T13:20:59Z",
+  "generated": "2026-12-27T13:50:45Z",
+  "last_checked": "2026-12-27T13:50:45Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -191,6 +191,27 @@
       "id": "41000390",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-116512",
+      "type": "plugin",
+      "slug": "wedevs-project-manager",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.1.1",
+      "affected_op": "le",
+      "fixed_version": "4.1.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-31",
+      "title": "Project Manager <= 4.1.1 - Unauthenticated Remote Code Execution via 'id' Parameter Function Injection",
+      "description": "The Project Manager \u2013 AI Powered Project Management, Task Management, Kanban Board & Time Tracker plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 4.1.1 via the 'id' parameter parameter. This is due to unsanitized 'id' parameter value concatenated directly into the pipe-delimited validation rule string, which is then split and each token invoked as a dynamic PHP function with no allowlist check. This makes it possible for unauthenticated attackers to execute code on the server. This is exploitable by unauthenticated attackers because WordPress core executes the route argument's validate_callback inside WP_REST_Server::dispatch() before the route's permission_callback is invoked, meaning the Project_Manage_Capability authorization gate is never reached on the vulnerable code path.",
+      "state": "published",
+      "id": "41002280",
+      "mode": "deny",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2024-10392",
@@ -8534,24 +8555,6 @@
       "published": "2025-11-04",
       "title": "ShopLentor <= 3.2.5 - Unauthenticated Local PHP File Inclusion via 'load_template'",
       "description": "The ShopLentor \u2013 WooCommerce Builder for Elementor & Gutenberg +21 Modules \u2013 All in One Solution (formerly WooLentor) plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 3.2.5 via the 'load_template' function. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-116512",
-      "type": "plugin",
-      "slug": "wedevs-project-manager",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.1.1",
-      "affected_op": "le",
-      "fixed_version": "4.1.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-31",
-      "title": "Project Manager <= 4.1.1 - Unauthenticated Remote Code Execution via 'id' Parameter Function Injection",
-      "description": "The Project Manager \u2013 AI Powered Project Management, Task Management, Kanban Board & Time Tracker plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 4.1.1 via the 'id' parameter parameter. This is due to unsanitized 'id' parameter value concatenated directly into the pipe-delimited validation rule string, which is then split and each token invoked as a dynamic PHP function with no allowlist check. This makes it possible for unauthenticated attackers to execute code on the server. This is exploitable by unauthenticated attackers because WordPress core executes the route argument's validate_callback inside WP_REST_Server::dispatch() before the route's permission_callback is invoked, meaning the Project_Manage_Capability authorization gate is never reached on the vulnerable code path.",
       "state": "testing"
     },
     {
