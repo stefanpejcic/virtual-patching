@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T15:31:14Z",
-  "last_checked": "2026-12-27T15:31:14Z",
+  "generated": "2026-12-27T15:59:13Z",
+  "last_checked": "2026-12-27T15:59:13Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -8585,24 +8585,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-13365",
-      "type": "plugin",
-      "slug": "security-malware-firewall",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.149",
-      "affected_op": "le",
-      "fixed_version": "2.150",
-      "first_seen": "2026-12-07",
-      "published": "2025-02-12",
-      "title": "Security & Malware scan by CleanTalk <= 2.149 - Unauthenticated Arbitrary File Upload",
-      "description": "The Security & Malware scan by CleanTalk plugin for WordPress is vulnerable to arbitrary file uploads due to the plugin uploading and extracting .zip archives when scanning them for malware through the checkUploadedArchive() function  in all versions up to, and including, 2.149. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-6457",
       "type": "plugin",
       "slug": "woocommerce-products-filter",
@@ -8618,24 +8600,6 @@
       "published": "2024-07-16",
       "title": "HUSKY - Products Filter Professional for WooCommerce <= 1.3.6 - Unauthenticated Time-Based SQL Injection",
       "description": "The HUSKY \u2013 Products Filter Professional for WooCommerce plugin for WordPress is vulnerable to time-based SQL Injection via the \u2018woof_author\u2019 parameter in all versions up to, and including, 1.3.6 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query.  This makes it possible for unauthenticated attackers to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-1661",
-      "type": "plugin",
-      "slug": "woocommerce-products-filter",
-      "class": "lfi",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.3.6.5",
-      "affected_op": "le",
-      "fixed_version": "1.3.8.1",
-      "first_seen": "2026-12-08",
-      "published": "2025-03-11",
-      "title": "HUSKY \u2013 Products Filter Professional for WooCommerce <= 1.3.6.5 - Unauthenticated Local File Inclusion",
-      "description": "The HUSKY \u2013 Products Filter Professional for WooCommerce plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.6.5 via the 'template' parameter of the woof_text_search AJAX action. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
       "state": "testing"
     },
     {
@@ -29392,6 +29356,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2024-13365",
+      "type": "plugin",
+      "slug": "security-malware-firewall",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.149",
+      "affected_op": "le",
+      "fixed_version": "2.150",
+      "first_seen": "2026-12-07",
+      "published": "2025-02-12",
+      "title": "Security & Malware scan by CleanTalk <= 2.149 - Unauthenticated Arbitrary File Upload",
+      "description": "The Security & Malware scan by CleanTalk plugin for WordPress is vulnerable to arbitrary file uploads due to the plugin uploading and extracting .zip archives when scanning them for malware through the checkUploadedArchive() function  in all versions up to, and including, 2.149. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "I reproduced the flaw by hand but could not turn it into a verified rule, because the test harness cannot send a binary zip upload. The plugin unpacks any uploaded zip into the public uploads folder before scanning it. It only does this for requests that carry a cookie named like a WordPress login cookie, which anyone can fake.",
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2019-25224",
       "type": "plugin",
       "slug": "wp-database-backup",
@@ -29410,6 +29395,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The command injection described for this CVE is not present in the vulnerable version 2.1.1 that was tested, so it could not be demonstrated.",
+      "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2025-1661",
+      "type": "plugin",
+      "slug": "woocommerce-products-filter",
+      "class": "lfi",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.3.6.5",
+      "affected_op": "le",
+      "fixed_version": "1.3.8.1",
+      "first_seen": "2026-12-08",
+      "published": "2025-03-11",
+      "title": "HUSKY \u2013 Products Filter Professional for WooCommerce <= 1.3.6.5 - Unauthenticated Local File Inclusion",
+      "description": "The HUSKY \u2013 Products Filter Professional for WooCommerce plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.6.5 via the 'template' parameter of the woof_text_search AJAX action. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-27"
     },
     {
