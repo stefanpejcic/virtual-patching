@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T10:16:32Z",
-  "last_checked": "2026-12-27T10:16:32Z",
+  "generated": "2026-12-27T12:53:37Z",
+  "last_checked": "2026-12-27T12:53:37Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -2690,6 +2690,27 @@
       "id": "41000150",
       "mode": "deny",
       "tested": "2026-12-19"
+    },
+    {
+      "cve": "CVE-2026-159407",
+      "type": "plugin",
+      "slug": "b2bking-wholesale-for-woocommerce",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.2.90",
+      "affected_op": "lt",
+      "fixed_version": "5.2.90",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress B2BKing plugin < 5.2.90 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Kings Plugins B2BKing b2bking-wholesale-for-woocommerce allows Reflected XSS.This issue affects B2BKing: from n/a before 5.2.90.",
+      "state": "published",
+      "id": "41002260",
+      "mode": "deny",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2026-145178",
@@ -6590,6 +6611,28 @@
         "941390"
       ],
       "tested": "2026-12-19"
+    },
+    {
+      "cve": "CVE-2026-159316",
+      "type": "plugin",
+      "slug": "simply-static",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.9.8",
+      "affected_op": "lt",
+      "fixed_version": "3.9.8",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress Simply Static plugin < 3.9.8 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Patrick Posner Simply Static simply-static allows Stored XSS.This issue affects Simply Static: from n/a before 3.9.8.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941180"
+      ],
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2025-10163",
@@ -19158,42 +19201,6 @@
       "published": "2026-07-27",
       "title": "WordPress GetGenie plugin <= 4.4.3 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in GetGenie <= 4.4.3 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-159407",
-      "type": "plugin",
-      "slug": "b2bking-wholesale-for-woocommerce",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "5.2.90",
-      "affected_op": "lt",
-      "fixed_version": "5.2.90",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress B2BKing plugin < 5.2.90 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Kings Plugins B2BKing b2bking-wholesale-for-woocommerce allows Reflected XSS.This issue affects B2BKing: from n/a before 5.2.90.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-159316",
-      "type": "plugin",
-      "slug": "simply-static",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.9.8",
-      "affected_op": "lt",
-      "fixed_version": "3.9.8",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress Simply Static plugin < 3.9.8 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Patrick Posner Simply Static simply-static allows Stored XSS.This issue affects Simply Static: from n/a before 3.9.8.",
       "state": "testing"
     },
     {
