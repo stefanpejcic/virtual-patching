@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T18:20:16Z",
-  "last_checked": "2026-12-27T18:20:16Z",
+  "generated": "2026-12-27T18:32:14Z",
+  "last_checked": "2026-12-27T18:32:14Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -28047,24 +28047,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-152576",
-      "type": "plugin",
-      "slug": "give",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.21.1.1",
-      "affected_op": "lt",
-      "fixed_version": "4.21.1.1",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress GiveWP plugin < 4.21.1.1 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Liquid Web / StellarWP GiveWP give allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects GiveWP: from n/a before 4.21.1.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-152577",
       "type": "plugin",
       "slug": "event-tickets",
@@ -38162,6 +38144,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is a missing server-side check in CartFlows actions that guests can reach (cart and checkout handling, upload and funnel tagging). The abusive request looks the same as a normal shopper's request, and the plugin's own stored state decides if it is allowed, so a WAF cannot separate them.",
+      "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2026-152576",
+      "type": "plugin",
+      "slug": "give",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.21.1.1",
+      "affected_op": "lt",
+      "fixed_version": "4.21.1.1",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress GiveWP plugin < 4.21.1.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Liquid Web / StellarWP GiveWP give allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects GiveWP: from n/a before 4.21.1.1.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "GiveWP 4.21.1.1 fixes several missing-authorization and data-exposure problems. The one reachable without an account is that the PayPal Standard \"payment cancelled\" return could cancel any donation, not only a pending PayPal one. A firewall cannot tell this request from a real donor's return from PayPal, so no rule can block it safely. Update the plugin.",
       "tested": "2026-12-27"
     },
     {
