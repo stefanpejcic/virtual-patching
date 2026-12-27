@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T22:04:41Z",
-  "last_checked": "2026-12-27T22:04:41Z",
+  "generated": "2026-12-27T22:53:45Z",
+  "last_checked": "2026-12-27T22:53:45Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -5624,6 +5624,29 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2025-2328",
+      "type": "plugin",
+      "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
+      "class": "lfi",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.3.8.7",
+      "affected_op": "le",
+      "fixed_version": "1.3.8.8",
+      "first_seen": "2026-12-14",
+      "published": "2025-03-28",
+      "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.3.8.7 - Unauthenticated Arbitrary File Deletion",
+      "description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the 'dnd_remove_uploaded_files' function in all versions up to, and including, 1.3.8.7. This makes it possible for unauthenticated attackers to add arbitrary file paths (such as ../../../../wp-config.php) to uploaded files on the server, which can easily lead to remote code execution when an Administrator deletes the message. Exploiting this vulnerability requires the Flamingo plugin to be installed and activated.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2023-31212",
       "type": "plugin",
       "slug": "contact-form-entries",
@@ -10579,24 +10602,6 @@
       "published": "2024-11-20",
       "title": "Clone <= 2.4.6 - Unauthenticated PHP Object Injection via 'recursive_unserialized_replace'",
       "description": "The Clone plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.4.6 via deserialization of untrusted input in the 'recursive_unserialized_replace' function. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-2328",
-      "type": "plugin",
-      "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
-      "class": "lfi",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.3.8.7",
-      "affected_op": "le",
-      "fixed_version": "1.3.8.8",
-      "first_seen": "2026-12-14",
-      "published": "2025-03-28",
-      "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.3.8.7 - Unauthenticated Arbitrary File Deletion",
-      "description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the 'dnd_remove_uploaded_files' function in all versions up to, and including, 1.3.8.7. This makes it possible for unauthenticated attackers to add arbitrary file paths (such as ../../../../wp-config.php) to uploaded files on the server, which can easily lead to remote code execution when an Administrator deletes the message. Exploiting this vulnerability requires the Flamingo plugin to be installed and activated.",
       "state": "testing"
     },
     {
@@ -28024,24 +28029,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-159676",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.1.4",
-      "affected_op": "lt",
-      "fixed_version": "4.1.4",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress Product Filter by WBW plugin < 4.1.4 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Code Injection.This issue affects Product Filter by WBW: from n/a before 4.1.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -38271,6 +38258,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The most likely flaw is that the plugin treated any request with the Host header \"localhost\" as an administrator and so showed debug output. The test environment fixes the Host header, so this could not be demonstrated.",
+      "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2026-159676",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.1.4",
+      "affected_op": "lt",
+      "fixed_version": "4.1.4",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress Product Filter by WBW plugin < 4.1.4 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Code Injection.This issue affects Product Filter by WBW: from n/a before 4.1.4.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix stops encoded square brackets in visitor-supplied filter values (search text) from being turned back into shortcode brackets. In the test site the values were echoed back only as inert character references and no shortcode ran.",
       "tested": "2026-12-27"
     },
     {
