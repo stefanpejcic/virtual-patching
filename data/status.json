@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T13:50:45Z",
-  "last_checked": "2026-12-27T13:50:45Z",
+  "generated": "2026-12-27T14:05:25Z",
+  "last_checked": "2026-12-27T14:05:25Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -4933,6 +4933,28 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-83627",
+      "type": "plugin",
+      "slug": "hummingbird-performance",
+      "class": "rce",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.21.0",
+      "affected_op": "le",
+      "fixed_version": "3.21.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-05",
+      "title": "Hummingbird \u2013 Speed Optimization, Caching, Minify, Compress & CDN <= 3.21.0 - Unauthenticated Remote Code Execution via Cookie Name in Page Cache Debug Log",
+      "description": "The Hummingbird \u2013 Speed Optimization, Caching, Minify, Compress & CDN plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 3.21.0 via the log_msg() function in core/modules/class-page-cache.php. The page-cache debug log is written to wp-content/wphb-logs/page-caching-log.php, a directly web-accessible PHP file that is supposed to be protected by a leading '<?php die(); ?>' header. That header is guarded by class_exists( 'Filesystem' ), which can never match because class_exists() resolves string arguments in the global namespace while the class is Hummingbird\\Core\\Filesystem; when the log is created during a front-end request the header is therefore omitted entirely. get_cookies() then writes the raw name of any cookie matching the wphb_cache_ prefix into that file without sanitization. This makes it possible for unauthenticated attackers to write arbitrary PHP into the log file with a single anonymous request and execute it by requesting the file directly, resulting in full remote code execution. Exploitation requires the site administrator to have enabled Page Caching with the Debug Log option (non-default), and the log file to be created during a front-end request \u2014 a state reached by the plugin's own 'Clear logs' action, any cache flush, or unattended via the plugin's daily log-rotation cron, which can strip the protective header from an existing log file.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933100"
+      ],
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2026-49781",
       "type": "plugin",
       "slug": "suretriggers",
@@ -8465,24 +8487,6 @@
       "published": "2025-01-13",
       "title": "WordPress GiveWP Plugin <= 3.19.3 - PHP Object Injection vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in StellarWP GiveWP give allows Object Injection.This issue affects GiveWP: from n/a through <= 3.19.3.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-83627",
-      "type": "plugin",
-      "slug": "hummingbird-performance",
-      "class": "rce",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.21.0",
-      "affected_op": "le",
-      "fixed_version": "3.21.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-05",
-      "title": "Hummingbird \u2013 Speed Optimization, Caching, Minify, Compress & CDN <= 3.21.0 - Unauthenticated Remote Code Execution via Cookie Name in Page Cache Debug Log",
-      "description": "The Hummingbird \u2013 Speed Optimization, Caching, Minify, Compress & CDN plugin for WordPress is vulnerable to Remote Code Execution in all versions up to, and including, 3.21.0 via the log_msg() function in core/modules/class-page-cache.php. The page-cache debug log is written to wp-content/wphb-logs/page-caching-log.php, a directly web-accessible PHP file that is supposed to be protected by a leading '<?php die(); ?>' header. That header is guarded by class_exists( 'Filesystem' ), which can never match because class_exists() resolves string arguments in the global namespace while the class is Hummingbird\\Core\\Filesystem; when the log is created during a front-end request the header is therefore omitted entirely. get_cookies() then writes the raw name of any cookie matching the wphb_cache_ prefix into that file without sanitization. This makes it possible for unauthenticated attackers to write arbitrary PHP into the log file with a single anonymous request and execute it by requesting the file directly, resulting in full remote code execution. Exploitation requires the site administrator to have enabled Page Caching with the Debug Log option (non-default), and the log file to be created during a front-end request \u2014 a state reached by the plugin's own 'Clear logs' action, any cache flush, or unattended via the plugin's daily log-rotation cron, which can strip the protective header from an existing log file.",
       "state": "testing"
     },
     {
