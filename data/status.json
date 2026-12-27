@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T19:33:16Z",
-  "last_checked": "2026-12-27T19:33:16Z",
+  "generated": "2026-12-27T20:39:09Z",
+  "last_checked": "2026-12-27T20:39:09Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -7431,6 +7431,28 @@
         "941160"
       ],
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-159395",
+      "type": "plugin",
+      "slug": "qi-blocks",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.8",
+      "affected_op": "lt",
+      "fixed_version": "1.5.8",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress Qi Blocks plugin < 1.5.8 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Qode Interactive Qi Blocks qi-blocks allows Code Injection.This issue affects Qi Blocks: from n/a before 1.5.8.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941180"
+      ],
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2026-132646",
@@ -27939,24 +27961,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-148760",
-      "type": "plugin",
-      "slug": "qi-blocks",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.8",
-      "affected_op": "lt",
-      "fixed_version": "1.5.8",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress Qi Blocks plugin < 1.5.8 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Qode Interactive Qi Blocks qi-blocks allows Code Injection.This issue affects Qi Blocks: from n/a before 1.5.8.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-152406",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -28065,24 +28069,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-158504",
-      "type": "plugin",
-      "slug": "tutor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.2.5",
-      "affected_op": "lt",
-      "fixed_version": "4.2.5",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress Tutor LMS plugin < 4.2.5 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Themeum Tutor LMS tutor allows Code Injection.This issue affects Tutor LMS: from n/a before 4.2.5.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-158526",
       "type": "plugin",
       "slug": "ad-inserter",
@@ -28116,24 +28102,6 @@
       "published": "2026-12-27",
       "title": "WordPress Popup Maker plugin < 1.25.1 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Code Atlantic LLC Popup Maker popup-maker allows Code Injection.This issue affects Popup Maker: from n/a before 1.25.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-159395",
-      "type": "plugin",
-      "slug": "qi-blocks",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.8",
-      "affected_op": "lt",
-      "fixed_version": "1.5.8",
-      "first_seen": "2026-12-27",
-      "published": "2026-12-27",
-      "title": "WordPress Qi Blocks plugin < 1.5.8 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Qode Interactive Qi Blocks qi-blocks allows Code Injection.This issue affects Qi Blocks: from n/a before 1.5.8.",
       "state": "testing"
     },
     {
@@ -38051,6 +38019,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-148760",
+      "type": "plugin",
+      "slug": "qi-blocks",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.8",
+      "affected_op": "lt",
+      "fixed_version": "1.5.8",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress Qi Blocks plugin < 1.5.8 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Qode Interactive Qi Blocks qi-blocks allows Code Injection.This issue affects Qi Blocks: from n/a before 1.5.8.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix changes how square brackets in visitor comments are encoded. I could not make a shortcode in a public comment run on the vulnerable version. If this CVE is instead the tab-link or table-of-contents content injection fixed in the same release, it is already blocked by the standard OWASP rules.",
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2026-150414",
       "type": "plugin",
       "slug": "cartflows",
@@ -38174,6 +38163,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The plugin printed gallery content-block HTML that was not cleaned again at output. A stored script is only possible if it reaches the stored data without the save-time cleaning, and I found no request that does that, so there is nothing for a WAF to match. A logged-out visitor cannot write to galleries at all.",
+      "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2026-158504",
+      "type": "plugin",
+      "slug": "tutor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.2.5",
+      "affected_op": "lt",
+      "fixed_version": "4.2.5",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress Tutor LMS plugin < 4.2.5 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Themeum Tutor LMS tutor allows Code Injection.This issue affects Tutor LMS: from n/a before 4.2.5.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The 4.2.5 release hardens several form fields so that text typed into them (such as a first name) cannot later be run as a WordPress shortcode, but I could not make that happen on a normal install.",
       "tested": "2026-12-27"
     },
     {
