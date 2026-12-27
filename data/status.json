@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T15:03:45Z",
-  "last_checked": "2026-12-27T15:03:45Z",
+  "generated": "2026-12-27T15:31:14Z",
+  "last_checked": "2026-12-27T15:31:14Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -8600,24 +8600,6 @@
       "published": "2025-02-12",
       "title": "Security & Malware scan by CleanTalk <= 2.149 - Unauthenticated Arbitrary File Upload",
       "description": "The Security & Malware scan by CleanTalk plugin for WordPress is vulnerable to arbitrary file uploads due to the plugin uploading and extracting .zip archives when scanning them for malware through the checkUploadedArchive() function  in all versions up to, and including, 2.149. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2019-25224",
-      "type": "plugin",
-      "slug": "wp-database-backup",
-      "class": "rce",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.2",
-      "affected_op": "lt",
-      "fixed_version": "5.9",
-      "first_seen": "2026-12-08",
-      "published": "2025-07-25",
-      "title": "WP Database Backup < 5.2 - Unauthenticated OS Command Injection",
-      "description": "The WP Database Backup plugin for WordPress is vulnerable to OS Command Injection in versions before 5.2 via the mysqldump function. This vulnerability allows unauthenticated attackers to execute arbitrary commands on the host operating system.",
       "state": "testing"
     },
     {
@@ -29408,6 +29390,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw lets anyone on the internet upload a PHP file and run code, because the plugin accepts a forged encrypted request. The harmful file name and content are encrypted inside the request, so a firewall sees nothing it could block, and the request has the same shape as a genuine site-to-site backup transfer.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2019-25224",
+      "type": "plugin",
+      "slug": "wp-database-backup",
+      "class": "rce",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.2",
+      "affected_op": "lt",
+      "fixed_version": "5.9",
+      "first_seen": "2026-12-08",
+      "published": "2025-07-25",
+      "title": "WP Database Backup < 5.2 - Unauthenticated OS Command Injection",
+      "description": "The WP Database Backup plugin for WordPress is vulnerable to OS Command Injection in versions before 5.2 via the mysqldump function. This vulnerability allows unauthenticated attackers to execute arbitrary commands on the host operating system.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The command injection described for this CVE is not present in the vulnerable version 2.1.1 that was tested, so it could not be demonstrated.",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2026-8206",
