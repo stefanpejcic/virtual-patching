@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T22:53:45Z",
-  "last_checked": "2026-12-27T22:53:45Z",
+  "generated": "2026-12-27T23:03:18Z",
+  "last_checked": "2026-12-27T23:03:18Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -1010,6 +1010,27 @@
       "id": "41001990",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2024-1567",
+      "type": "plugin",
+      "slug": "royal-elementor-addons",
+      "class": "upload",
+      "score": 8.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.3.94",
+      "affected_op": "le",
+      "fixed_version": "1.3.95",
+      "first_seen": "2026-12-07",
+      "published": "2024-05-02",
+      "title": "Royal Elementor Addons and Templates <= 1.3.94 - Unauthenticated Limited File Upload",
+      "description": "The Royal Elementor Addons and Templates plugin for WordPress is vulnerable to limited file uploads due to missing file type validation in the 'file_validity' function in all versions up to, and including, 1.3.94. This makes it possible for unauthenticated attackers to upload dangerous file types such as .svgz on the affected site's server which may make cross-site scripting or remote code execution possible.",
+      "state": "published",
+      "id": "41002360",
+      "mode": "deny",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2026-73350",
@@ -11196,24 +11217,6 @@
       "published": "2023-10-31",
       "title": "WordPress GamiPress Plugin <= 2.5.7 is vulnerable to SQL Injection",
       "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in GamiPress gamipress allows SQL Injection.This issue affects GamiPress: from n/a through 2.5.7.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-1567",
-      "type": "plugin",
-      "slug": "royal-elementor-addons",
-      "class": "upload",
-      "score": 8.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.3.94",
-      "affected_op": "le",
-      "fixed_version": "1.3.95",
-      "first_seen": "2026-12-07",
-      "published": "2024-05-02",
-      "title": "Royal Elementor Addons and Templates <= 1.3.94 - Unauthenticated Limited File Upload",
-      "description": "The Royal Elementor Addons and Templates plugin for WordPress is vulnerable to limited file uploads due to missing file type validation in the 'file_validity' function in all versions up to, and including, 1.3.94. This makes it possible for unauthenticated attackers to upload dangerous file types such as .svgz on the affected site's server which may make cross-site scripting or remote code execution possible.",
       "state": "testing"
     },
     {
