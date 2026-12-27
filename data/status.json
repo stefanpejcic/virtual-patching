@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T14:05:25Z",
-  "last_checked": "2026-12-27T14:05:25Z",
+  "generated": "2026-12-27T14:17:51Z",
+  "last_checked": "2026-12-27T14:17:51Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -8379,24 +8379,6 @@
       "published": "2024-11-23",
       "title": "FluentSMTP \u2013 WP SMTP Plugin with Amazon SES, SendGrid, MailGun, Postmark, Google and Any SMTP Provider <= 2.2.82 - Unauthenticated PHP Object Injection",
       "description": "The FluentSMTP \u2013 WP SMTP Plugin with Amazon SES, SendGrid, MailGun, Postmark, Google and Any SMTP Provider plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.2.82 via deserialization of untrusted input in the 'formatResult' function. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software. If a POP chain is present via an additional plugin or theme installed on the target system, it could allow the attacker to delete arbitrary files, retrieve sensitive data, or execute code. The vulnerability was partially patched in version 2.2.82.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-18080",
-      "type": "plugin",
-      "slug": "erp",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.17.8",
-      "affected_op": "le",
-      "fixed_version": "1.17.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-26",
-      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 1.17.8 - Unauthenticated Arbitrary File Upload via CRM Email Connect IMAP Attachment",
-      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Unrestricted File Type Upload in all versions up to, and including, 1.17.8 via the save_attachments() function. This is due to missing file extension validation and missing path normalization when CRM Email Connect processes inbound IMAP email attachments. This makes it possible for unauthenticated attackers to send a crafted email to the site's configured inbound mailbox with a forged References header matching the plugin's expected pattern and an attachment filename such as `../helper.php`, causing the cron-based IMAP sync job to write attacker-controlled PHP outside of the .htaccess-protected `crm-attachments` directory and into `wp-content/uploads/`. On configurations where PHP executes in uploads, this can lead to remote code execution. Exploitation requires the CRM module and IMAP Email Connect feature to be enabled and configured.",
       "state": "testing"
     },
     {
@@ -29226,6 +29208,27 @@
       "result": "Could not reproduce",
       "reason": "The installed version (5.6.5) does not contain the flawed password-reset code, so the account takeover could not be shown here.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-18080",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.17.8",
+      "affected_op": "le",
+      "fixed_version": "1.17.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-26",
+      "title": "ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce <= 1.17.8 - Unauthenticated Arbitrary File Upload via CRM Email Connect IMAP Attachment",
+      "description": "The ERP: Complete HR, Accounting & CRM Suite Built for WooCommerce plugin for WordPress is vulnerable to Unrestricted File Type Upload in all versions up to, and including, 1.17.8 via the save_attachments() function. This is due to missing file extension validation and missing path normalization when CRM Email Connect processes inbound IMAP email attachments. This makes it possible for unauthenticated attackers to send a crafted email to the site's configured inbound mailbox with a forged References header matching the plugin's expected pattern and an attachment filename such as `../helper.php`, causing the cron-based IMAP sync job to write attacker-controlled PHP outside of the .htaccess-protected `crm-attachments` directory and into `wp-content/uploads/`. On configurations where PHP executes in uploads, this can lead to remote code execution. Exploitation requires the CRM module and IMAP Email Connect feature to be enabled and configured.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is triggered by a crafted email that the plugin pulls from its mailbox in a scheduled background job, not by a web request to the site. A web application firewall never sees that email, so it cannot block it.",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2024-28000",
