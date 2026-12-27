@@ -1,8 +1,29 @@
 {
-  "generated": "2026-12-27T12:53:37Z",
-  "last_checked": "2026-12-27T12:53:37Z",
+  "generated": "2026-12-27T13:20:59Z",
+  "last_checked": "2026-12-27T13:20:59Z",
   "openpanel_version": "2.1.1",
   "rules": [
+    {
+      "cve": "CVE-2012-10025",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "lfi",
+      "score": 10.0,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.5.1",
+      "affected_op": "le",
+      "fixed_version": "3.5.2",
+      "first_seen": "2026-12-04",
+      "published": "2025-08-05",
+      "title": "WordPress Plugin Advanced Custom Fields <= 3.5.1 Remote File Inclusion",
+      "description": "The WordPress plugin Advanced Custom Fields (ACF) version 3.5.1 and below contains a remote file inclusion (RFI) vulnerability in core/actions/export.php. When the PHP configuration directive allow_url_include is enabled (default: Off), an unauthenticated attacker can exploit the acf_abspath POST parameter to include and execute arbitrary remote PHP code. This leads to remote code execution under the web server\u2019s context, allowing full compromise of the host.",
+      "state": "published",
+      "id": "41002270",
+      "mode": "deny",
+      "tested": "2026-12-27"
+    },
     {
       "cve": "CVE-2026-8809",
       "type": "plugin",
@@ -4710,6 +4731,28 @@
   ],
   "crs_covered": [
     {
+      "cve": "CVE-2023-51409",
+      "type": "plugin",
+      "slug": "ai-engine",
+      "class": "upload",
+      "score": 10.0,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.9.98",
+      "affected_op": "le",
+      "fixed_version": "1.9.99",
+      "first_seen": "2026-12-07",
+      "published": "2024-04-12",
+      "title": "WordPress AI Engine plugin <= 1.9.98 - Unauthenticated Arbitrary File Upload vulnerability",
+      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in Jordy Meow AI Engine: ChatGPT Chatbot.This issue affects AI Engine: ChatGPT Chatbot: from n/a through 1.9.98.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933110"
+      ],
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2025-47577",
       "type": "plugin",
       "slug": "ti-woocommerce-wishlist",
@@ -7936,42 +7979,6 @@
   ],
   "testing": [
     {
-      "cve": "CVE-2012-10025",
-      "type": "plugin",
-      "slug": "advanced-custom-fields",
-      "class": "lfi",
-      "score": 10.0,
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.5.1",
-      "affected_op": "le",
-      "fixed_version": "3.5.2",
-      "first_seen": "2026-12-04",
-      "published": "2025-08-05",
-      "title": "WordPress Plugin Advanced Custom Fields <= 3.5.1 Remote File Inclusion",
-      "description": "The WordPress plugin Advanced Custom Fields (ACF) version 3.5.1 and below contains a remote file inclusion (RFI) vulnerability in core/actions/export.php. When the PHP configuration directive allow_url_include is enabled (default: Off), an unauthenticated attacker can exploit the acf_abspath POST parameter to include and execute arbitrary remote PHP code. This leads to remote code execution under the web server\u2019s context, allowing full compromise of the host.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-51409",
-      "type": "plugin",
-      "slug": "ai-engine",
-      "class": "upload",
-      "score": 10.0,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.9.98",
-      "affected_op": "le",
-      "fixed_version": "1.9.99",
-      "first_seen": "2026-12-07",
-      "published": "2024-04-12",
-      "title": "WordPress AI Engine plugin <= 1.9.98 - Unauthenticated Arbitrary File Upload vulnerability",
-      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in Jordy Meow AI Engine: ChatGPT Chatbot.This issue affects AI Engine: ChatGPT Chatbot: from n/a through 1.9.98.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-37099",
       "type": "plugin",
       "slug": "give",
@@ -8023,24 +8030,6 @@
       "published": "2026-08-28",
       "title": "WordPress GiveWP plugin <= 4.16.7.1 - Remote Code Execution (RCE) vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in Liquid Web / StellarWP GiveWP allows Object Injection.\n\nThis issue affects GiveWP: from n/a through 4.16.7.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-31377",
-      "type": "plugin",
-      "slug": "wp-photo-album-plus",
-      "class": "upload",
-      "score": 10.0,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.7.01.001",
-      "affected_op": "le",
-      "fixed_version": "8.8.00.004",
-      "first_seen": "2026-12-08",
-      "published": "2024-05-13",
-      "title": "WordPress WP Photo Album Plus plugin <= 8.7.01.001 - Unauth. Arbitrary File Upload vulnerability",
-      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in J.N. Breetvelt a.K.A. OpaJaap WP Photo Album Plus.This issue affects WP Photo Album Plus: from n/a through 8.7.01.001.",
       "state": "testing"
     },
     {
@@ -29105,6 +29094,27 @@
     }
   ],
   "reviewed": [
+    {
+      "cve": "CVE-2024-31377",
+      "type": "plugin",
+      "slug": "wp-photo-album-plus",
+      "class": "upload",
+      "score": 10.0,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.7.01.001",
+      "affected_op": "le",
+      "fixed_version": "8.8.00.004",
+      "first_seen": "2026-12-08",
+      "published": "2024-05-13",
+      "title": "WordPress WP Photo Album Plus plugin <= 8.7.01.001 - Unauth. Arbitrary File Upload vulnerability",
+      "description": "Unrestricted Upload of File with Dangerous Type vulnerability in J.N. Breetvelt a.K.A. OpaJaap WP Photo Album Plus.This issue affects WP Photo Album Plus: from n/a through 8.7.01.001.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-27"
+    },
     {
       "cve": "CVE-2023-47840",
       "type": "plugin",
