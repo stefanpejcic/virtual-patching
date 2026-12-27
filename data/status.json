@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T16:35:48Z",
-  "last_checked": "2026-12-27T16:35:48Z",
+  "generated": "2026-12-27T17:18:26Z",
+  "last_checked": "2026-12-27T17:18:26Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -571,6 +571,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-92084",
+      "type": "plugin",
+      "slug": "beaver-builder-lite-version",
+      "class": "rce",
+      "score": 9.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.11.0.5",
+      "affected_op": "le",
+      "fixed_version": "2.11.0.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-03",
+      "title": "Beaver Builder Page Builder <= 2.11.0.5 - Unauthenticated Arbitrary Shortcode Execution via Sidebar Module Widget Output",
+      "description": "The The Beaver Builder Page Builder \u2013 Drag and Drop Website Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.11.0.5. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. Exploitation requires the target site to have a Beaver Builder page containing the Sidebar module populated with a widget that displays attacker-controllable text, such as the core Recent Comments widget, with comment moderation disabled or the attacker's comment approved.",
+      "state": "published",
+      "id": "41002310",
+      "mode": "deny",
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2026-89055",
       "type": "plugin",
       "slug": "customer-reviews-woocommerce",
@@ -611,6 +632,27 @@
       "id": "41001950",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-92966",
+      "type": "plugin",
+      "slug": "latepoint",
+      "class": "rce",
+      "score": 9.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.0",
+      "affected_op": "le",
+      "fixed_version": "5.7.1",
+      "first_seen": "2026-12-23",
+      "published": "2026-10-01",
+      "title": "Appointment Booking Plugin <= 5.7.0 - Unauthenticated Arbitrary Shortcode Execution via First/Last Name Field",
+      "description": "The The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 5.7.0. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. The payload is planted during the unauthenticated booking flow and triggered when the Customer Cabinet block rendered by render_customer_dashboard() outputs the stored name into the content stream, where WordPress core's do_shortcode filter at priority 11 re-parses and executes it.",
+      "state": "published",
+      "id": "41002320",
+      "mode": "deny",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2024-22144",
@@ -6809,6 +6851,29 @@
       "tested": "2026-12-27"
     },
     {
+      "cve": "CVE-2026-95865",
+      "type": "plugin",
+      "slug": "beaver-builder-lite-version",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "2.11.0.5",
+      "affected_op": "le",
+      "fixed_version": "2.11.0.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-03",
+      "title": "Beaver Builder Page Builder <= 2.11.0.5 - Authenticated (Contributor+) SQL Injection via 'fields[][value]' Parameter",
+      "description": "The Beaver Builder Page Builder \u2013 Drag and Drop Website Builder plugin for WordPress is vulnerable to blind SQL Injection via 'fields[][value]' Parameter in all versions up to, and including, 2.11.0.5 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The vulnerable get_autosuggest_values AJAX endpoint is reachable by any Contributor who owns a draft post, as the required fl_ajax_update nonce is emitted into the block editor for any user who can edit a Beaver Builder post type.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2025-10163",
       "type": "plugin",
       "slug": "list-category-posts",
@@ -9064,42 +9129,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-92084",
-      "type": "plugin",
-      "slug": "beaver-builder-lite-version",
-      "class": "rce",
-      "score": 9.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.11.0.5",
-      "affected_op": "le",
-      "fixed_version": "2.11.0.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-03",
-      "title": "Beaver Builder Page Builder <= 2.11.0.5 - Unauthenticated Arbitrary Shortcode Execution via Sidebar Module Widget Output",
-      "description": "The The Beaver Builder Page Builder \u2013 Drag and Drop Website Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.11.0.5. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. Exploitation requires the target site to have a Beaver Builder page containing the Sidebar module populated with a widget that displays attacker-controllable text, such as the core Recent Comments widget, with comment moderation disabled or the attacker's comment approved.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-92966",
-      "type": "plugin",
-      "slug": "latepoint",
-      "class": "rce",
-      "score": 9.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.0",
-      "affected_op": "le",
-      "fixed_version": "5.7.1",
-      "first_seen": "2026-12-23",
-      "published": "2026-10-01",
-      "title": "Appointment Booking Plugin <= 5.7.0 - Unauthenticated Arbitrary Shortcode Execution via First/Last Name Field",
-      "description": "The The Appointment Booking Plugin \u2013 LatePoint | Calendar & Scheduling for WordPress plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 5.7.0. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. The payload is planted during the unauthenticated booking flow and triggered when the Customer Cabinet block rendered by render_customer_dashboard() outputs the stored name into the content stream, where WordPress core's do_shortcode filter at priority 11 re-parses and executes it.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-30226",
       "type": "plugin",
       "slug": "betterdocs",
@@ -10249,24 +10278,6 @@
       "published": "2024-07-02",
       "title": "LA-Studio Element Kit for Elementor <= 1.3.8.1 - Authenticated (Contributor+) Local File Inclusion",
       "description": "The LA-Studio Element Kit for Elementor plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.3.8.1 via the 'map_style' parameter. This makes it possible for authenticated attackers, with Contributor-level access and above, to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-19793",
-      "type": "plugin",
-      "slug": "wp-import-export-lite",
-      "class": "upload",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.9.32",
-      "affected_op": "le",
-      "fixed_version": "3.9.33",
-      "first_seen": "2026-12-08",
-      "published": "2026-11-21",
-      "title": "WP Import Export Lite <= 3.9.32 - Unauthenticated Stored Code Execution via Placeholder Substitution in Imported Comment Content",
-      "description": "The WP Import Export Lite plugin for WordPress is vulnerable to Limited Code Injection in all versions up to, and including, 3.9.32 via the 'comment' parameter. This is due to a two-stage shortcode check that evaluates the raw mapping placeholder before data substitution, causing the neutralizer to be skipped when attacker-controlled comment content containing a malicious [wpie_function] shortcode is substituted at runtime. This makes it possible for unauthenticated attackers to inject arbitrary PHP callables on the server. Exploitation requires an Administrator to perform the standard Export With Settings For Import followed by a New Import migration workflow, which is a routine operational task; the attacker themselves requires no account or authentication, needing only the ability to submit a pending comment on any comments-open post.",
       "state": "testing"
     },
     {
@@ -20440,24 +20451,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-95865",
-      "type": "plugin",
-      "slug": "beaver-builder-lite-version",
-      "class": "sqli",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "2.11.0.5",
-      "affected_op": "le",
-      "fixed_version": "2.11.0.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-03",
-      "title": "Beaver Builder Page Builder <= 2.11.0.5 - Authenticated (Contributor+) SQL Injection via 'fields[][value]' Parameter",
-      "description": "The Beaver Builder Page Builder \u2013 Drag and Drop Website Builder plugin for WordPress is vulnerable to blind SQL Injection via 'fields[][value]' Parameter in all versions up to, and including, 2.11.0.5 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. The vulnerable get_autosuggest_values AJAX endpoint is reachable by any Contributor who owns a draft post, as the required fl_ajax_update nonce is emitted into the block editor for any user who can edit a Beaver Builder post type.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-33919",
       "type": "plugin",
       "slug": "rometheme-for-elementor",
@@ -30208,6 +30201,27 @@
       "result": "Not fixable by a WAF",
       "reason": "Profile Builder let a low-privileged post author (for example an author) embed a registration form in a page and choose which role new sign-ups receive, including administrator. A WAF cannot tell this apart from an administrator saving the same content.",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-19793",
+      "type": "plugin",
+      "slug": "wp-import-export-lite",
+      "class": "upload",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.9.32",
+      "affected_op": "le",
+      "fixed_version": "3.9.33",
+      "first_seen": "2026-12-08",
+      "published": "2026-11-21",
+      "title": "WP Import Export Lite <= 3.9.32 - Unauthenticated Stored Code Execution via Placeholder Substitution in Imported Comment Content",
+      "description": "The WP Import Export Lite plugin for WordPress is vulnerable to Limited Code Injection in all versions up to, and including, 3.9.32 via the 'comment' parameter. This is due to a two-stage shortcode check that evaluates the raw mapping placeholder before data substitution, causing the neutralizer to be skipped when attacker-controlled comment content containing a malicious [wpie_function] shortcode is substituted at runtime. This makes it possible for unauthenticated attackers to inject arbitrary PHP callables on the server. Exploitation requires an Administrator to perform the standard Export With Settings For Import followed by a New Import migration workflow, which is a routine operational task; the attacker themselves requires no account or authentication, needing only the ability to submit a pending comment on any comments-open post.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2026-119633",
