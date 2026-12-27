@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-26T21:33:27Z",
-  "last_checked": "2026-12-26T21:33:27Z",
-  "openpanel_version": "2.1.0",
+  "generated": "2026-12-27T07:15:31Z",
+  "last_checked": "2026-12-27T07:15:31Z",
+  "openpanel_version": "2.1.1",
   "rules": [
     {
       "cve": "CVE-2026-8809",
@@ -19158,6 +19158,24 @@
       "published": "2026-07-27",
       "title": "WordPress GetGenie plugin <= 4.4.3 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in GetGenie <= 4.4.3 versions.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-159407",
+      "type": "plugin",
+      "slug": "b2bking-wholesale-for-woocommerce",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.2.90",
+      "affected_op": "lt",
+      "fixed_version": "5.2.90",
+      "first_seen": "2026-12-27",
+      "published": "2026-12-27",
+      "title": "WordPress B2BKing plugin < 5.2.90 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Kings Plugins B2BKing b2bking-wholesale-for-woocommerce allows Reflected XSS.This issue affects B2BKing: from n/a before 5.2.90.",
       "state": "testing"
     },
     {
