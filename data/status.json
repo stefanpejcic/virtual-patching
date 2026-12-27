@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T15:59:13Z",
-  "last_checked": "2026-12-27T15:59:13Z",
+  "generated": "2026-12-27T16:09:31Z",
+  "last_checked": "2026-12-27T16:09:31Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -422,6 +422,27 @@
       "id": "41000920",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2024-7772",
+      "type": "plugin",
+      "slug": "jupiterx-core",
+      "class": "upload",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.6.5",
+      "affected_op": "le",
+      "fixed_version": "4.6.6",
+      "first_seen": "2026-12-21",
+      "published": "2024-09-26",
+      "title": "Jupiter X Core <= 4.6.5 - Unauthenticated Arbitrary File Upload",
+      "description": "The Jupiter X Core plugin for WordPress is vulnerable to arbitrary file uploads due to a mishandled file type validation in the 'validate' function in all versions up to, and including, 4.6.5. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "published",
+      "id": "41002290",
+      "mode": "deny",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2024-9234",
@@ -5000,6 +5021,29 @@
       "tested": "2026-12-27"
     },
     {
+      "cve": "CVE-2024-5147",
+      "type": "plugin",
+      "slug": "wpzoom-elementor-addons",
+      "class": "lfi",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.1.37",
+      "affected_op": "le",
+      "fixed_version": "1.1.38",
+      "first_seen": "2026-12-07",
+      "published": "2024-05-22",
+      "title": "WPZOOM Addons for Elementor (Templates, Widgets) <= 1.1.37 - Unauthenticated Local File Inclusion",
+      "description": "The WPZOOM Addons for Elementor (Templates, Widgets) plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.1.37 via the 'grid_style' parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-27"
+    },
+    {
       "cve": "CVE-2026-54806",
       "type": "plugin",
       "slug": "wp-security-audit-log",
@@ -8549,42 +8593,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-12209",
-      "type": "plugin",
-      "slug": "wp-health",
-      "class": "lfi",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.17.0",
-      "affected_op": "le",
-      "fixed_version": "3.0.0",
-      "first_seen": "2026-12-07",
-      "published": "2024-12-08",
-      "title": "WP Umbrella: Update Backup Restore & Monitoring <= 2.17.0 - Unauthenticated Local File Inclusion",
-      "description": "The WP Umbrella: Update Backup Restore & Monitoring plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 2.17.0 via the 'filename' parameter of the 'umbrella-restore' action. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-5147",
-      "type": "plugin",
-      "slug": "wpzoom-elementor-addons",
-      "class": "lfi",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.1.37",
-      "affected_op": "le",
-      "fixed_version": "1.1.38",
-      "first_seen": "2026-12-07",
-      "published": "2024-05-22",
-      "title": "WPZOOM Addons for Elementor (Templates, Widgets) <= 1.1.37 - Unauthenticated Local File Inclusion",
-      "description": "The WPZOOM Addons for Elementor (Templates, Widgets) plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.1.37 via the 'grid_style' parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-6457",
       "type": "plugin",
       "slug": "woocommerce-products-filter",
@@ -8690,24 +8698,6 @@
       "published": "2026-11-26",
       "title": "WordPress Ultimate Member plugin <= 2.14.1 - PHP Object Injection vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in Ultimate Member Ultimate Member ultimate-member allows Object Injection.This issue affects Ultimate Member: from n/a through 2.14.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-7772",
-      "type": "plugin",
-      "slug": "jupiterx-core",
-      "class": "upload",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.6.5",
-      "affected_op": "le",
-      "fixed_version": "4.6.6",
-      "first_seen": "2026-12-21",
-      "published": "2024-09-26",
-      "title": "Jupiter X Core <= 4.6.5 - Unauthenticated Arbitrary File Upload",
-      "description": "The Jupiter X Core plugin for WordPress is vulnerable to arbitrary file uploads due to a mishandled file type validation in the 'validate' function in all versions up to, and including, 4.6.5. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",
       "state": "testing"
     },
     {
@@ -29312,6 +29302,27 @@
       "result": "Could not reproduce",
       "reason": "The TranslatePress 3.3.3 update contains no change that fixes a privilege escalation, so I could not reproduce one.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-12209",
+      "type": "plugin",
+      "slug": "wp-health",
+      "class": "lfi",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.17.0",
+      "affected_op": "le",
+      "fixed_version": "3.0.0",
+      "first_seen": "2026-12-07",
+      "published": "2024-12-08",
+      "title": "WP Umbrella: Update Backup Restore & Monitoring <= 2.17.0 - Unauthenticated Local File Inclusion",
+      "description": "The WP Umbrella: Update Backup Restore & Monitoring plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 2.17.0 via the 'filename' parameter of the 'umbrella-restore' action. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-27"
     },
     {
       "cve": "CVE-2024-9501",
