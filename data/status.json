@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T13:51:12Z",
-  "last_checked": "2026-12-28T13:51:12Z",
+  "generated": "2026-12-28T14:23:17Z",
+  "last_checked": "2026-12-28T14:23:17Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -1157,6 +1157,27 @@
       "id": "41002021",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2025-13516",
+      "type": "plugin",
+      "slug": "suremails",
+      "class": "upload",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.9.0",
+      "affected_op": "le",
+      "fixed_version": "1.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-02",
+      "title": "SureMail \u2013 SMTP and Email Logs Plugin with Amazon SES, Postmark, and Other Providers <= 1.9.0 - Unauthenticated Arbitrary File Upload",
+      "description": "The SureMail \u2013 SMTP and Email Logs Plugin for WordPress is vulnerable to Unrestricted Upload of File with Dangerous Type in versions up to and including 1.9.0. This is due to the plugin's save_file() function in inc/emails/handler/uploads.php which duplicates all email attachments to a web-accessible directory (wp-content/uploads/suremails/attachments/) without validating file extensions or content types. Files are saved with predictable names derived from MD5 hashes of their content. While the plugin attempts to protect this directory with an Apache .htaccess file to disable PHP execution, this protection is ineffective on nginx, IIS, and Lighttpd servers, or on misconfigured Apache installations. This makes it possible for unauthenticated attackers to achieve Remote Code Execution by uploading malicious PHP files through any public form that emails attachments, calculating the predictable filename, and directly accessing the file to execute arbitrary code granted they are exploiting a site running on an affected web server configuration.",
+      "state": "published",
+      "id": "41002400",
+      "mode": "deny",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2026-82228",
@@ -11516,24 +11537,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13516",
-      "type": "plugin",
-      "slug": "suremails",
-      "class": "upload",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.9.0",
-      "affected_op": "le",
-      "fixed_version": "1.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-02",
-      "title": "SureMail \u2013 SMTP and Email Logs Plugin with Amazon SES, Postmark, and Other Providers <= 1.9.0 - Unauthenticated Arbitrary File Upload",
-      "description": "The SureMail \u2013 SMTP and Email Logs Plugin for WordPress is vulnerable to Unrestricted Upload of File with Dangerous Type in versions up to and including 1.9.0. This is due to the plugin's save_file() function in inc/emails/handler/uploads.php which duplicates all email attachments to a web-accessible directory (wp-content/uploads/suremails/attachments/) without validating file extensions or content types. Files are saved with predictable names derived from MD5 hashes of their content. While the plugin attempts to protect this directory with an Apache .htaccess file to disable PHP execution, this protection is ineffective on nginx, IIS, and Lighttpd servers, or on misconfigured Apache installations. This makes it possible for unauthenticated attackers to achieve Remote Code Execution by uploading malicious PHP files through any public form that emails attachments, calculating the predictable filename, and directly accessing the file to execute arbitrary code granted they are exploiting a site running on an affected web server configuration.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-6691",
       "type": "plugin",
       "slug": "sureforms",
@@ -11657,24 +11660,6 @@
       "published": "2026-10-17",
       "title": "User Registration & Membership <= 5.2.8 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via Referer Header via 'referrer_url' Smart Tag",
       "description": "The User Registration & Membership plugin for WordPress is vulnerable to Arbitrary Shortcode Execution in versions up to, and including, 5.2.8 This is due to insufficient input sanitization in the 'referrer_url' branch of UR_Smart_Tags::process(), where the attacker-controlled HTTP_REFERER header is only passed through sanitize_text_field() \u2014 which does not strip WordPress shortcode delimiters \u2014 before being substituted into a Content Restriction message that is subsequently executed via apply_shortcodes()/do_shortcode(). This makes it possible for unauthenticated attackers to execute arbitrary registered shortcodes on any restricted page whose message uses the supported {{referrer_url}} smart tag.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-14800",
-      "type": "plugin",
-      "slug": "wpcf7-redirect",
-      "class": "upload",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.7",
-      "affected_op": "le",
-      "fixed_version": "3.2.8",
-      "first_seen": "2026-12-08",
-      "published": "2025-12-21",
-      "title": "Redirection for Contact Form 7 <= 3.2.7 - Unauthenticated Arbitrary File Copy via move_file_to_upload",
-      "description": "The Redirection for Contact Form 7 plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'move_file_to_upload' function in all versions up to, and including, 3.2.7. This makes it possible for unauthenticated attackers to copy arbitrary files on the affected site's server. If 'allow_url_fopen' is set to 'On', it is possible to upload a remote file to the server.",
       "state": "testing"
     },
     {
@@ -30920,6 +30905,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The record only says \"incorrect privilege assignment\" in User Registration up to 4.4.9, and the 5.0 release is mostly a large feature and branding update. I found no change that adds a payload-bearing parameter, so a WAF has nothing distinctive to match on.",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2025-14800",
+      "type": "plugin",
+      "slug": "wpcf7-redirect",
+      "class": "upload",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.7",
+      "affected_op": "le",
+      "fixed_version": "3.2.8",
+      "first_seen": "2026-12-08",
+      "published": "2025-12-21",
+      "title": "Redirection for Contact Form 7 <= 3.2.7 - Unauthenticated Arbitrary File Copy via move_file_to_upload",
+      "description": "The Redirection for Contact Form 7 plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'move_file_to_upload' function in all versions up to, and including, 3.2.7. This makes it possible for unauthenticated attackers to copy arbitrary files on the affected site's server. If 'allow_url_fopen' is set to 'On', it is possible to upload a remote file to the server.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is real. A visitor who is not logged in can make the plugin copy any readable server file into its uploads folder, but the test harness could not install the required Contact Form 7 plugin, so no rule could be verified automatically.",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2026-103886",
