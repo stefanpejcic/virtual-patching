@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T21:15:32Z",
-  "last_checked": "2026-12-28T21:15:32Z",
+  "generated": "2026-12-28T22:03:49Z",
+  "last_checked": "2026-12-28T22:03:49Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -2247,6 +2247,27 @@
       "description": "The Popup builder with Gamification, Multi-Step Popups, Page-Level Targeting, and WooCommerce Triggers plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 2.1.4. This is due to insufficient validation on the URLs supplied via the URL parameter. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services, as well as conduct network reconnaissance. The vulnerability was partially patched in version 2.1.4.",
       "state": "published",
       "id": "41002460",
+      "mode": "deny",
+      "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2024-11976",
+      "type": "plugin",
+      "slug": "buddypress",
+      "class": "rce",
+      "score": 7.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "14.3.3",
+      "affected_op": "le",
+      "fixed_version": "14.3.4",
+      "first_seen": "2026-12-07",
+      "published": "2026-01-23",
+      "title": "BuddyPress <= 14.3.3 - Unauthenticated Arbitrary Shortcode Execution",
+      "description": "The The BuddyPress plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 14.3.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
+      "state": "published",
+      "id": "41002500",
       "mode": "deny",
       "tested": "2026-12-28"
     },
@@ -13073,24 +13094,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-11976",
-      "type": "plugin",
-      "slug": "buddypress",
-      "class": "rce",
-      "score": 7.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "14.3.3",
-      "affected_op": "le",
-      "fixed_version": "14.3.4",
-      "first_seen": "2026-12-07",
-      "published": "2026-01-23",
-      "title": "BuddyPress <= 14.3.3 - Unauthenticated Arbitrary Shortcode Execution",
-      "description": "The The BuddyPress plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 14.3.3. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-11036",
       "type": "plugin",
       "slug": "gamipress",
@@ -13196,24 +13199,6 @@
       "published": "2024-11-10",
       "title": "WP Photo Album Plus <= 8.8.08.007 - Unauthenticated Arbitrary Shortcode Execution via getshortcodedrenderedfenodelay",
       "description": "The The WP Photo Album Plus plugin for WordPress is vulnerable to arbitrary shortcode execution via getshortcodedrenderedfenodelay AJAX action in all versions up to, and including, 8.8.08.007 . This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-0832",
-      "type": "plugin",
-      "slug": "new-user-approve",
-      "class": "authz",
-      "score": 7.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.2",
-      "affected_op": "le",
-      "fixed_version": "3.2.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-01-28",
-      "title": "New User Approve <= 3.2.2 - Missing Authorization to Unauthenticated Arbitrary User Approval, Denial, and Information Disclosure",
-      "description": "The New User Approve plugin for WordPress is vulnerable to unauthorized access of data and modification of data due to a missing capability check on multiple REST API endpoints in all versions up to, and including, 3.2.2. This makes it possible for unauthenticated attackers to approve or deny user accounts, retrieve sensitive user information including emails and roles, and force logout of privileged users.",
       "state": "testing"
     },
     {
@@ -32341,6 +32326,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw lets a booking registration link to an existing WordPress account whose username equals the victim's email. The attacker's request is identical to a normal customer booking-step registration, so a WAF cannot tell them apart.",
+      "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2026-0832",
+      "type": "plugin",
+      "slug": "new-user-approve",
+      "class": "authz",
+      "score": 7.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.2",
+      "affected_op": "le",
+      "fixed_version": "3.2.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-01-28",
+      "title": "New User Approve <= 3.2.2 - Missing Authorization to Unauthenticated Arbitrary User Approval, Denial, and Information Disclosure",
+      "description": "The New User Approve plugin for WordPress is vulnerable to unauthorized access of data and modification of data due to a missing capability check on multiple REST API endpoints in all versions up to, and including, 3.2.2. This makes it possible for unauthenticated attackers to approve or deny user accounts, retrieve sensitive user information including emails and roles, and force logout of privileged users.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "In the tested version 3.2.2 the app endpoints already reject callers who lack a device token, so the unauthenticated approval and data leak could not be shown.",
       "tested": "2026-12-28"
     },
     {
