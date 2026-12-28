@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T16:20:47Z",
-  "last_checked": "2026-12-28T16:20:47Z",
+  "generated": "2026-12-28T16:49:49Z",
+  "last_checked": "2026-12-28T16:49:49Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -1136,6 +1136,27 @@
       "id": "41002010",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2023-0714",
+      "type": "plugin",
+      "slug": "metform",
+      "class": "upload",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.4",
+      "affected_op": "le",
+      "fixed_version": "3.3.0",
+      "first_seen": "2026-12-07",
+      "published": "2024-08-17",
+      "title": "Metform Elementor Contact Form Builder <= 3.2.4 - Unauthenticated Double-Extension Arbitrary File Upload",
+      "description": "The Metform Elementor Contact Form Builder for WordPress is vulnerable to Arbitrary File Upload due to insufficient file type validation in versions up to, and including, 3.2.4. This allows unauthenticated visitors to perform a \"double extension\" attack and upload files containing a malicious extension but ending with a benign extension, which may make remote code execution possible in some configurations.",
+      "state": "published",
+      "id": "41002420",
+      "mode": "deny",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2024-10783",
@@ -11637,24 +11658,6 @@
       "published": "2026-07-02",
       "title": "Image Optimizer <= 1.7.4 - Authenticated (Author+) Arbitrary File Deletion via Post Meta Field Injection",
       "description": "The Image Optimizer plugin for WordPress is vulnerable to arbitrary file deletion in versions up to and including 1.7.4. This is due to insufficient path validation in the Image_Backup::remove() function where backup file paths stored in post meta are used directly in file deletion operations without verifying they are within the uploads directory. The plugin stores backup file paths in the image_optimizer_metadata post meta field and trusts these paths completely when deleting backups on the delete_attachment hook. An authenticated attacker with Author-level access can edit the image_optimizer_metadata post meta on their own attachments via WordPress's Custom Fields interface, injecting arbitrary absolute file paths into the backups array. When the attacker subsequently deletes the attachment, the plugin calls File_System::delete() on each path without validation. This makes it possible for authenticated attackers, with Author-level access and above, to delete arbitrary files on the server within the web server's filesystem permissions, potentially leading to denial of service, data loss, or security degradation.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2023-0714",
-      "type": "plugin",
-      "slug": "metform",
-      "class": "upload",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.4",
-      "affected_op": "le",
-      "fixed_version": "3.3.0",
-      "first_seen": "2026-12-07",
-      "published": "2024-08-17",
-      "title": "Metform Elementor Contact Form Builder <= 3.2.4 - Unauthenticated Double-Extension Arbitrary File Upload",
-      "description": "The Metform Elementor Contact Form Builder for WordPress is vulnerable to Arbitrary File Upload due to insufficient file type validation in versions up to, and including, 3.2.4. This allows unauthenticated visitors to perform a \"double extension\" attack and upload files containing a malicious extension but ending with a benign extension, which may make remote code execution possible in some configurations.",
       "state": "testing"
     },
     {
