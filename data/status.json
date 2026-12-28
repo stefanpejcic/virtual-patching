@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T12:49:15Z",
-  "last_checked": "2026-12-28T12:49:15Z",
+  "generated": "2026-12-28T13:08:46Z",
+  "last_checked": "2026-12-28T13:08:46Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -1178,6 +1178,27 @@
       "id": "41002000",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-92969",
+      "type": "plugin",
+      "slug": "woocommerce-products-filter",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.4.4",
+      "affected_op": "le",
+      "fixed_version": "1.4.5",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-22",
+      "title": "HUSKY <= 1.4.4 - Unauthenticated Local File Inclusion via 'custom_tpl' Shortcode Attribute via 'woof_draw_products' AJAX",
+      "description": "The HUSKY \u2013 Products Filter for WooCommerce Professional plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.4.4 via the 'shortcode' parameter parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. This vulnerability is exploitable by unauthenticated users because the only access control is a nonce check against woof_front_nonce, which is publicly emitted into inline JavaScript on every front-end page and is therefore obtainable by any site visitor without authentication.",
+      "state": "published",
+      "id": "41002370",
+      "mode": "deny",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2023-25800",
@@ -2566,6 +2587,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-95608",
+      "type": "plugin",
+      "slug": "woocommerce-products-filter",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.4.3.2",
+      "affected_op": "le",
+      "fixed_version": "1.4.5",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-09",
+      "title": "WordPress HUSKY plugin <= 1.4.3.2 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in PluginUs.Net HUSKY woocommerce-products-filter allows Reflected XSS.This issue affects HUSKY: from n/a through 1.4.3.2.",
+      "state": "published",
+      "id": "41002380",
+      "mode": "deny",
+      "tested": "2026-12-28"
+    },
+    {
       "cve": "CVE-2026-56071",
       "type": "plugin",
       "slug": "forminator",
@@ -3341,6 +3383,27 @@
       "id": "41001560",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-18562",
+      "type": "plugin",
+      "slug": "woocommerce-products-filter",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.4.3",
+      "affected_op": "le",
+      "fixed_version": "1.4.5",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-11",
+      "title": "HUSKY <= 1.4.3 - Reflected Cross-Site Scripting",
+      "description": "The HUSKY \u2013 Products Filter Professional for WooCommerce plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via SEO-friendly permalink filter URL segments in versions up to, and including, 1.4.3. This is due to insufficient input sanitization and output escaping in the wp_load_js() function, which reads filter values from the URL path via the url_request extension's parse_url_query() and embeds them into an inline JavaScript string using json_encode() without escaping single quotes. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a specially crafted link.",
+      "state": "published",
+      "id": "41002390",
+      "mode": "deny",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2026-3355",
@@ -11534,24 +11597,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-92969",
-      "type": "plugin",
-      "slug": "woocommerce-products-filter",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.4.4",
-      "affected_op": "le",
-      "fixed_version": "1.4.5",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-22",
-      "title": "HUSKY <= 1.4.4 - Unauthenticated Local File Inclusion via 'custom_tpl' Shortcode Attribute via 'woof_draw_products' AJAX",
-      "description": "The HUSKY \u2013 Products Filter for WooCommerce Professional plugin for WordPress is vulnerable to Local File Inclusion in all versions up to, and including, 1.4.4 via the 'shortcode' parameter parameter. This makes it possible for unauthenticated attackers to include and execute arbitrary .php files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where .php file types can be uploaded and included. This vulnerability is exploitable by unauthenticated users because the only access control is a nonce check against woof_front_nonce, which is publicly emitted into inline JavaScript on every front-end page and is therefore obtainable by any site visitor without authentication.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-73400",
       "type": "plugin",
       "slug": "mp-restaurant-menu",
@@ -18104,24 +18149,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-95608",
-      "type": "plugin",
-      "slug": "woocommerce-products-filter",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.4.3.2",
-      "affected_op": "le",
-      "fixed_version": "1.4.5",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-09",
-      "title": "WordPress HUSKY plugin <= 1.4.3.2 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in PluginUs.Net HUSKY woocommerce-products-filter allows Reflected XSS.This issue affects HUSKY: from n/a through 1.4.3.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-134489",
       "type": "plugin",
       "slug": "kirki",
@@ -22331,24 +22358,6 @@
       "published": "2026-08-16",
       "title": "Advanced File Manager <= 5.4.12 - Reflected Cross-Site Scripting via postMessage 'soundFile' Parameter",
       "description": "The Advanced File Manager \u2013 Ultimate File Manager for WordPress And Document Library Solution plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'soundFile' parameter in all versions up to, and including, 5.4.12 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. Exploitation requires the attacker to control a domain whose origin string is a leading prefix of the target site's backend URL (e.g. https://example.co against https://example.com), and the victim must be an authenticated WordPress administrator who visits the attacker-controlled page while the File Manager admin screen is open.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-18562",
-      "type": "plugin",
-      "slug": "woocommerce-products-filter",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.4.3",
-      "affected_op": "le",
-      "fixed_version": "1.4.5",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-11",
-      "title": "HUSKY <= 1.4.3 - Reflected Cross-Site Scripting",
-      "description": "The HUSKY \u2013 Products Filter Professional for WooCommerce plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via SEO-friendly permalink filter URL segments in versions up to, and including, 1.4.3. This is due to insufficient input sanitization and output escaping in the wp_load_js() function, which reads filter values from the URL path via the url_request extension's parse_url_query() and embeds them into an inline JavaScript string using json_encode() without escaping single quotes. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a specially crafted link.",
       "state": "testing"
     },
     {
