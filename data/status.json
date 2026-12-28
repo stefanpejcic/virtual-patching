@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T14:23:17Z",
-  "last_checked": "2026-12-28T14:23:17Z",
+  "generated": "2026-12-28T14:51:16Z",
+  "last_checked": "2026-12-28T14:51:16Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -1176,6 +1176,27 @@
       "description": "The SureMail \u2013 SMTP and Email Logs Plugin for WordPress is vulnerable to Unrestricted Upload of File with Dangerous Type in versions up to and including 1.9.0. This is due to the plugin's save_file() function in inc/emails/handler/uploads.php which duplicates all email attachments to a web-accessible directory (wp-content/uploads/suremails/attachments/) without validating file extensions or content types. Files are saved with predictable names derived from MD5 hashes of their content. While the plugin attempts to protect this directory with an Apache .htaccess file to disable PHP execution, this protection is ineffective on nginx, IIS, and Lighttpd servers, or on misconfigured Apache installations. This makes it possible for unauthenticated attackers to achieve Remote Code Execution by uploading malicious PHP files through any public form that emails attachments, calculating the predictable filename, and directly accessing the file to execute arbitrary code granted they are exploiting a site running on an affected web server configuration.",
       "state": "published",
       "id": "41002400",
+      "mode": "deny",
+      "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2025-6691",
+      "type": "plugin",
+      "slug": "sureforms",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.7.3",
+      "affected_op": "le",
+      "fixed_version": "1.7.4",
+      "first_seen": "2026-12-07",
+      "published": "2025-07-09",
+      "title": "SureForms \u2013 Drag and Drop Form Builder for WordPress <= 1.7.3 - Unauthenticated Arbitrary File Deletion Triggered via Administrator Submission Deletion",
+      "description": "The SureForms \u2013 Drag and Drop Form Builder for WordPress plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the delete_entry_files() function in all versions up to, and including, 1.7.3. This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php).",
+      "state": "published",
+      "id": "41002410",
       "mode": "deny",
       "tested": "2026-12-28"
     },
@@ -11537,24 +11558,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-6691",
-      "type": "plugin",
-      "slug": "sureforms",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.7.3",
-      "affected_op": "le",
-      "fixed_version": "1.7.4",
-      "first_seen": "2026-12-07",
-      "published": "2025-07-09",
-      "title": "SureForms \u2013 Drag and Drop Form Builder for WordPress <= 1.7.3 - Unauthenticated Arbitrary File Deletion Triggered via Administrator Submission Deletion",
-      "description": "The SureForms \u2013 Drag and Drop Form Builder for WordPress plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the delete_entry_files() function in all versions up to, and including, 1.7.3. This makes it possible for unauthenticated attackers to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php).",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-10828",
       "type": "plugin",
       "slug": "woo-order-export-lite",
@@ -12308,24 +12311,6 @@
       "published": "2024-10-23",
       "title": "WordPress Qi Blocks plugin <= 1.3.2 - Local File Inclusion vulnerability",
       "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Qode Qi Blocks qi-blocks.This issue affects Qi Blocks: from n/a through <= 1.3.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-6742",
-      "type": "plugin",
-      "slug": "sureforms",
-      "class": "deserialization",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.7.3",
-      "affected_op": "le",
-      "fixed_version": "1.7.4",
-      "first_seen": "2026-12-07",
-      "published": "2025-07-09",
-      "title": "SureForms \u2013 Drag and Drop Form Builder for WordPress <= 1.7.3 - Unauthenticated PHP Object Injection (PHAR) Triggered via Admin Submission Deletion",
-      "description": "The SureForms \u2013 Drag and Drop Form Builder for WordPress plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.7.3 via the use of file_exists() in the delete_entry_files() function without restriction on the path provided. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present.",
       "state": "testing"
     },
     {
@@ -31472,6 +31457,27 @@
       "result": "Could not reproduce",
       "reason": "The fix sanitises a template \"slug\" (for example a shortcode's behavior attribute) that the plugin puts into a file path before including it. In this environment that path could not be steered outside the plugin folder.",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2025-6742",
+      "type": "plugin",
+      "slug": "sureforms",
+      "class": "deserialization",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.7.3",
+      "affected_op": "le",
+      "fixed_version": "1.7.4",
+      "first_seen": "2026-12-07",
+      "published": "2025-07-09",
+      "title": "SureForms \u2013 Drag and Drop Form Builder for WordPress <= 1.7.3 - Unauthenticated PHP Object Injection (PHAR) Triggered via Admin Submission Deletion",
+      "description": "The SureForms \u2013 Drag and Drop Form Builder for WordPress plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.7.3 via the use of file_exists() in the delete_entry_files() function without restriction on the path provided. This makes it possible for unauthenticated attackers to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "cannot-reproduce",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2023-35916",
