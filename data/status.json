@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-28T18:51:38Z",
-  "last_checked": "2026-12-28T18:51:38Z",
-  "openpanel_version": "2.1.1",
+  "generated": "2026-12-28T19:31:56Z",
+  "last_checked": "2026-12-28T19:31:56Z",
+  "openpanel_version": "2.1.2",
   "rules": [
     {
       "cve": "CVE-2012-10025",
@@ -12498,24 +12498,6 @@
       "published": "2025-03-27",
       "title": "WordPress The Post Grid plugin <= 7.7.17 - Local File Inclusion vulnerability",
       "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in RadiusTheme The Post Grid the-post-grid allows PHP Local File Inclusion.This issue affects The Post Grid: from n/a through <= 7.7.17.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-60204",
-      "type": "plugin",
-      "slug": "woocommerce-store-toolkit",
-      "class": "lfi",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.4.3",
-      "affected_op": "le",
-      "fixed_version": "2.4.4",
-      "first_seen": "2026-12-07",
-      "published": "2025-11-06",
-      "title": "WordPress WooCommerce Store Toolkit plugin <= 2.4.3 - Local File Inclusion vulnerability",
-      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Josh Kohlbach WooCommerce Store Toolkit woocommerce-store-toolkit allows PHP Local File Inclusion.This issue affects WooCommerce Store Toolkit: from n/a through <= 2.4.3.",
       "state": "testing"
     },
     {
@@ -31554,6 +31536,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The record gives no specific flaw, and the plugin code shows nothing a firewall could tell apart from normal use. The only request a logged-out visitor can send is the PayPal payment notification endpoint, which looks the same whether it is legitimate or not.",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2025-60204",
+      "type": "plugin",
+      "slug": "woocommerce-store-toolkit",
+      "class": "lfi",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.4.3",
+      "affected_op": "le",
+      "fixed_version": "2.4.4",
+      "first_seen": "2026-12-07",
+      "published": "2025-11-06",
+      "title": "WordPress WooCommerce Store Toolkit plugin <= 2.4.3 - Local File Inclusion vulnerability",
+      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Josh Kohlbach WooCommerce Store Toolkit woocommerce-store-toolkit allows PHP Local File Inclusion.This issue affects WooCommerce Store Toolkit: from n/a through <= 2.4.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is a file include in an admin-only settings page of the plugin, driven by a \"tab\" parameter. In this environment the value is always prefixed with \"tabs-\", so it cannot be steered to an arbitrary file.",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2025-69313",
