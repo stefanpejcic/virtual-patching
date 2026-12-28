@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T00:06:36Z",
-  "last_checked": "2026-12-28T00:06:36Z",
+  "generated": "2026-12-28T09:45:57Z",
+  "last_checked": "2026-12-28T09:45:57Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -28033,6 +28033,24 @@
       "published": "2025-12-09",
       "title": "WordPress Yandex.Metrica plugin <= 1.2.2 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Yandex Metrika Yandex.Metrica wp-yandex-metrika allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Yandex.Metrica: from n/a through <= 1.2.2.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-157148",
+      "type": "plugin",
+      "slug": "sureforms",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.14.7",
+      "affected_op": "lt",
+      "fixed_version": "2.14.7",
+      "first_seen": "2026-12-28",
+      "published": "2026-12-28",
+      "title": "WordPress SureForms plugin < 2.14.7 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Brainstorm Force SureForms sureforms allows Code Injection.This issue affects SureForms: from n/a before 2.14.7.",
       "state": "testing"
     },
     {
