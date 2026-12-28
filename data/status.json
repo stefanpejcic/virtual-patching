@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T20:09:27Z",
-  "last_checked": "2026-12-28T20:09:27Z",
+  "generated": "2026-12-28T20:34:33Z",
+  "last_checked": "2026-12-28T20:34:33Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -1514,6 +1514,27 @@
       "id": "41002150",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2022-1442",
+      "type": "plugin",
+      "slug": "metform",
+      "class": "authz",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.3",
+      "affected_op": "le",
+      "fixed_version": "2.1.4",
+      "first_seen": "2026-12-07",
+      "published": "2022-05-10",
+      "title": "Metform Elementor Contact Form Builder <= 2.1.3 - Sensitive Information Disclosure",
+      "description": "The Metform WordPress plugin is vulnerable to sensitive information disclosure due to improper access control in the ~/core/forms/action.php file which can be exploited by an unauthenticated attacker to view all API keys and secrets of integrated third-party APIs like that of PayPal, Stripe, Mailchimp, Hubspot, HelpScout, reCAPTCHA and many more, in versions up to and including 2.1.3.",
+      "state": "published",
+      "id": "41002470",
+      "mode": "deny",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2026-107659",
@@ -12380,24 +12401,6 @@
       "published": "2026-09-30",
       "title": "WordPress Import and export users and customers plugin <= 2.5.2 - Privilege Escalation vulnerability",
       "description": "Subscriber Privilege Escalation in Import and export users and customers <= 2.5.2 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2022-1442",
-      "type": "plugin",
-      "slug": "metform",
-      "class": "authz",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.1.3",
-      "affected_op": "le",
-      "fixed_version": "2.1.4",
-      "first_seen": "2026-12-07",
-      "published": "2022-05-10",
-      "title": "Metform Elementor Contact Form Builder <= 2.1.3 - Sensitive Information Disclosure",
-      "description": "The Metform WordPress plugin is vulnerable to sensitive information disclosure due to improper access control in the ~/core/forms/action.php file which can be exploited by an unauthenticated attacker to view all API keys and secrets of integrated third-party APIs like that of PayPal, Stripe, Mailchimp, Hubspot, HelpScout, reCAPTCHA and many more, in versions up to and including 2.1.3.",
       "state": "testing"
     },
     {
