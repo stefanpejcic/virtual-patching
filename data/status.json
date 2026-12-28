@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T15:04:53Z",
-  "last_checked": "2026-12-28T15:04:53Z",
+  "generated": "2026-12-28T15:17:01Z",
+  "last_checked": "2026-12-28T15:17:01Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -5888,6 +5888,29 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2025-48125",
+      "type": "plugin",
+      "slug": "wp-event-manager",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.51",
+      "affected_op": "le",
+      "fixed_version": "3.2.0",
+      "first_seen": "2026-12-07",
+      "published": "2025-06-09",
+      "title": "WordPress WP Event Manager plugin <= 3.1.51 - Local File Inclusion Vulnerability",
+      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in WP Event Manager WP Event Manager wp-event-manager allows PHP Local File Inclusion.This issue affects WP Event Manager: from n/a through <= 3.1.51.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-28"
+    },
+    {
       "cve": "CVE-2026-73400",
       "type": "plugin",
       "slug": "mp-restaurant-menu",
@@ -11613,24 +11636,6 @@
       "published": "2026-11-27",
       "title": "W3 Total Cache <= 2.11.0 - Authenticated (Author+) File Deletion via 'w3tc_imageservice' Post Meta",
       "description": "The W3 Total Cache plugin for WordPress is vulnerable to unauthorized File Deletion in all versions up to, and including, 2.11.0 via the `ajax_revert()` AJAX handler. The vulnerability exists because the `remove_optimizations()` function reads attacker-controlled values from the unprotected `w3tc_imageservice` post meta key \u2014 which carries no underscore prefix and no registered authorization callback, making it writable by any user with `edit_post` capability via WordPress's built-in custom-fields AJAX endpoint \u2014 and passes those values directly to `wp_delete_attachment()` with no check that the referenced ID is a child of the caller's own post, is an actual attachment, or that the caller holds `delete_post` capability on it. This makes it possible for authenticated attackers with Author-level access or above to permanently delete any WordPress attachment in the media library, including media files owned by other users along with their associated files on disk, regardless of ownership \u2014 a capability not available through the normal WordPress interface. The revert nonce is exposed via `wp_localize_script` on `/wp-admin/upload.php` to any user with `upload_files` capability, ensuring the nonce check that is present does not serve as a meaningful barrier to Author-level exploitation.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-48125",
-      "type": "plugin",
-      "slug": "wp-event-manager",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.51",
-      "affected_op": "le",
-      "fixed_version": "3.2.0",
-      "first_seen": "2026-12-07",
-      "published": "2025-06-09",
-      "title": "WordPress WP Event Manager plugin <= 3.1.51 - Local File Inclusion Vulnerability",
-      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in WP Event Manager WP Event Manager wp-event-manager allows PHP Local File Inclusion.This issue affects WP Event Manager: from n/a through <= 3.1.51.",
       "state": "testing"
     },
     {
