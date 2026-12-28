@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T15:32:59Z",
-  "last_checked": "2026-12-28T15:32:59Z",
+  "generated": "2026-12-28T16:06:04Z",
+  "last_checked": "2026-12-28T16:06:04Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -5934,6 +5934,53 @@
       "tested": "2026-12-28"
     },
     {
+      "cve": "CVE-2025-30849",
+      "type": "plugin",
+      "slug": "essential-real-estate",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.2.0",
+      "affected_op": "le",
+      "fixed_version": "5.2.1",
+      "first_seen": "2026-12-13",
+      "published": "2025-04-01",
+      "title": "WordPress Essential Real Estate plugin <= 5.2.0 - Local File Inclusion Vulnerability",
+      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in g5theme Essential Real Estate essential-real-estate allows PHP Local File Inclusion.This issue affects Essential Real Estate: from n/a through <= 5.2.0.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2025-32672",
+      "type": "plugin",
+      "slug": "ultimate-bootstrap-elements-for-elementor",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.4.9",
+      "affected_op": "le",
+      "fixed_version": "1.5.0",
+      "first_seen": "2026-12-13",
+      "published": "2025-04-11",
+      "title": "WordPress Ultimate Bootstrap Elements for Elementor plugin <= 1.4.9 - Local File Inclusion Vulnerability",
+      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in g5theme Ultimate Bootstrap Elements for Elementor ultimate-bootstrap-elements-for-elementor allows PHP Local File Inclusion.This issue affects Ultimate Bootstrap Elements for Elementor: from n/a through <= 1.4.9.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110",
+        "932235"
+      ],
+      "tested": "2026-12-28"
+    },
+    {
       "cve": "CVE-2025-3515",
       "type": "plugin",
       "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
@@ -11762,42 +11809,6 @@
       "published": "2024-12-06",
       "title": "Swift Performance Lite <= 2.3.7.1 - Unauthenticated Local PHP File Inclusion via 'ajaxify'",
       "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 2.3.7.1 via the 'ajaxify' function. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-30849",
-      "type": "plugin",
-      "slug": "essential-real-estate",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.2.0",
-      "affected_op": "le",
-      "fixed_version": "5.2.1",
-      "first_seen": "2026-12-13",
-      "published": "2025-04-01",
-      "title": "WordPress Essential Real Estate plugin <= 5.2.0 - Local File Inclusion Vulnerability",
-      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in g5theme Essential Real Estate essential-real-estate allows PHP Local File Inclusion.This issue affects Essential Real Estate: from n/a through <= 5.2.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-32672",
-      "type": "plugin",
-      "slug": "ultimate-bootstrap-elements-for-elementor",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.4.9",
-      "affected_op": "le",
-      "fixed_version": "1.5.0",
-      "first_seen": "2026-12-13",
-      "published": "2025-04-11",
-      "title": "WordPress Ultimate Bootstrap Elements for Elementor plugin <= 1.4.9 - Local File Inclusion Vulnerability",
-      "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in g5theme Ultimate Bootstrap Elements for Elementor ultimate-bootstrap-elements-for-elementor allows PHP Local File Inclusion.This issue affects Ultimate Bootstrap Elements for Elementor: from n/a through <= 1.4.9.",
       "state": "testing"
     },
     {
