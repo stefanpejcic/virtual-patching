@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T16:06:04Z",
-  "last_checked": "2026-12-28T16:06:04Z",
+  "generated": "2026-12-28T16:20:47Z",
+  "last_checked": "2026-12-28T16:20:47Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -5750,6 +5750,28 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2024-7770",
+      "type": "plugin",
+      "slug": "file-manager",
+      "class": "upload",
+      "score": 8.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "6.5.5",
+      "affected_op": "le",
+      "fixed_version": "6.5.6",
+      "first_seen": "2026-12-08",
+      "published": "2024-09-10",
+      "title": "Bit File Manager \u2013 100% Free & Open Source File Manager and Code Editor for WordPress <= 6.5.5 - Authenticated (Subscriber+) Arbitrary File Upload",
+      "description": "The Bit File Manager \u2013 100% Free & Open Source File Manager and Code Editor for WordPress plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'upload' function in all versions up to, and including, 6.5.5. This makes it possible for authenticated attackers, with Subscriber-level access and above, and granted upload permissions by an administrator, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933110"
+      ],
+      "tested": "2026-12-28"
+    },
+    {
       "cve": "CVE-2025-2328",
       "type": "plugin",
       "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
@@ -5930,6 +5952,28 @@
       "crs_rules": [
         "930100",
         "930110"
+      ],
+      "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2024-7627",
+      "type": "plugin",
+      "slug": "file-manager",
+      "class": "rce",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.5.5",
+      "affected_op": "le",
+      "fixed_version": "6.5.6",
+      "first_seen": "2026-12-08",
+      "published": "2024-09-05",
+      "title": "Bit File Manager 6.0 - 6.5.5 - Unauthenticated Remote Code Execution via Race Condition",
+      "description": "The Bit File Manager plugin for WordPress is vulnerable to Remote Code Execution in versions 6.0 to 6.5.5 via the 'checkSyntax' function. This is due to writing a temporary file to a publicly accessible directory before performing file validation. This makes it possible for unauthenticated attackers to execute code on the server if an administrator has allowed Guest User read permissions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933100"
       ],
       "tested": "2026-12-28"
     },
@@ -10750,24 +10794,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-7770",
-      "type": "plugin",
-      "slug": "file-manager",
-      "class": "upload",
-      "score": 8.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "6.5.5",
-      "affected_op": "le",
-      "fixed_version": "6.5.6",
-      "first_seen": "2026-12-08",
-      "published": "2024-09-10",
-      "title": "Bit File Manager \u2013 100% Free & Open Source File Manager and Code Editor for WordPress <= 6.5.5 - Authenticated (Subscriber+) Arbitrary File Upload",
-      "description": "The Bit File Manager \u2013 100% Free & Open Source File Manager and Code Editor for WordPress plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'upload' function in all versions up to, and including, 6.5.5. This makes it possible for authenticated attackers, with Subscriber-level access and above, and granted upload permissions by an administrator, to upload arbitrary files on the affected site's server which may make remote code execution possible.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-7656",
       "type": "plugin",
       "slug": "devvn-image-hotspot",
@@ -11740,24 +11766,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-7627",
-      "type": "plugin",
-      "slug": "file-manager",
-      "class": "rce",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.5.5",
-      "affected_op": "le",
-      "fixed_version": "6.5.6",
-      "first_seen": "2026-12-08",
-      "published": "2024-09-05",
-      "title": "Bit File Manager 6.0 - 6.5.5 - Unauthenticated Remote Code Execution via Race Condition",
-      "description": "The Bit File Manager plugin for WordPress is vulnerable to Remote Code Execution in versions 6.0 to 6.5.5 via the 'checkSyntax' function. This is due to writing a temporary file to a publicly accessible directory before performing file validation. This makes it possible for unauthenticated attackers to execute code on the server if an administrator has allowed Guest User read permissions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-120577",
       "type": "plugin",
       "slug": "fluent-cart",
@@ -11791,24 +11799,6 @@
       "published": "2026-12-09",
       "title": "WP STAGING < 4.22.0 - Unauthenticated RCE via Reopened Installer on Deleted Staging Site",
       "description": "The WP STAGING  WordPress plugin before 4.22.0 does not make a staging copy non-bootable when it deletes the copy's database tables, so WordPress core's installer becomes reachable again on the still web-served copy, allowing unauthenticated visitors to reinstall the copy with credentials of their choosing and, since the copy shares the live site's database credentials and sits inside the live web root, execute arbitrary PHP on the server hosting the live site. The exposed state persists when an administrator deletes a staging site while keeping its folder, and exists transiently during a full delete between the table removal and the file removal.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-10516",
-      "type": "plugin",
-      "slug": "swift-performance-lite",
-      "class": "lfi",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.3.7.1",
-      "affected_op": "le",
-      "fixed_version": "2.3.7.7",
-      "first_seen": "2026-12-12",
-      "published": "2024-12-06",
-      "title": "Swift Performance Lite <= 2.3.7.1 - Unauthenticated Local PHP File Inclusion via 'ajaxify'",
-      "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 2.3.7.1 via the 'ajaxify' function. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
       "state": "testing"
     },
     {
@@ -30976,6 +30966,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2024-10516",
+      "type": "plugin",
+      "slug": "swift-performance-lite",
+      "class": "lfi",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.3.7.1",
+      "affected_op": "le",
+      "fixed_version": "2.3.7.7",
+      "first_seen": "2026-12-12",
+      "published": "2024-12-06",
+      "title": "Swift Performance Lite <= 2.3.7.1 - Unauthenticated Local PHP File Inclusion via 'ajaxify'",
+      "description": "The Swift Performance Lite plugin for WordPress is vulnerable to Local PHP File Inclusion in all versions up to, and including, 2.3.7.1 via the 'ajaxify' function. This makes it possible for unauthenticated attackers to include and execute arbitrary files on the server, allowing the execution of any PHP code in those files. This can be used to bypass access controls, obtain sensitive data, or achieve code execution in cases where images and other \u201csafe\u201d file types can be uploaded and included.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2025-48126",
