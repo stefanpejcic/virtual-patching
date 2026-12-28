@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T17:28:32Z",
-  "last_checked": "2026-12-28T17:28:32Z",
+  "generated": "2026-12-28T17:49:01Z",
+  "last_checked": "2026-12-28T17:49:01Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -1619,6 +1619,27 @@
       "id": "41000540",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-9282",
+      "type": "plugin",
+      "slug": "w3-total-cache",
+      "class": "lfi",
+      "score": 7.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.9.4",
+      "affected_op": "le",
+      "fixed_version": "2.9.4-beta.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-11",
+      "title": "W3 Total Cache <= 2.9.4 - Unauthenticated Arbitrary File Read via 'f_array[]' Parameter",
+      "description": "The W3 Total Cache plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 2.9.4 via the setupSources function. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information. Exploitation requires enabling manual minify mode and supplying a manual-format minify filename so that the hash is empty and the f_array[] entries are not overwritten before reaching setupSources().",
+      "state": "published",
+      "id": "41002440",
+      "mode": "deny",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2025-47636",
@@ -12499,24 +12520,6 @@
       "published": "2026-04-17",
       "title": "Unlimited Elements For Elementor <= 2.0.6 - Authenticated (Contributor+) Arbitrary File Read via Path Traversal in Repeater JSON/CSV URL with Path Traversal",
       "description": "The Unlimited Elements for Elementor plugin for WordPress is vulnerable to Arbitrary File Read via the Repeater JSON/CSV URL parameter in versions up to, and including, 2.0.6. This is due to insufficient path traversal sanitization in the URLtoRelative() and urlToPath() functions, combined with the ability to enable debug output in widget settings. The URLtoRelative() function only performs a simple string replacement to remove the site's base URL without sanitizing path traversal sequences (../), and the cleanPath() function only normalizes directory separators without removing traversal components. This allows an attacker to provide a URL like http://site.com/../../../../etc/passwd which, after URLtoRelative() strips the domain, results in /../../../../etc/passwd being concatenated with the base path and ultimately resolved to /etc/passwd. This makes it possible for authenticated attackers with Author-level access and above to read arbitrary local files from the WordPress host, including sensitive files such as wp-config.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-9282",
-      "type": "plugin",
-      "slug": "w3-total-cache",
-      "class": "lfi",
-      "score": 7.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.9.4",
-      "affected_op": "le",
-      "fixed_version": "2.9.4-beta.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-11",
-      "title": "W3 Total Cache <= 2.9.4 - Unauthenticated Arbitrary File Read via 'f_array[]' Parameter",
-      "description": "The W3 Total Cache plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 2.9.4 via the setupSources function. This makes it possible for unauthenticated attackers to read the contents of arbitrary files on the server, which can contain sensitive information. Exploitation requires enabling manual minify mode and supplying a manual-format minify filename so that the hash is empty and the f_array[] entries are not overwritten before reaching setupSources().",
       "state": "testing"
     },
     {
