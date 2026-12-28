@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T13:34:19Z",
-  "last_checked": "2026-12-28T13:34:19Z",
+  "generated": "2026-12-28T13:51:12Z",
+  "last_checked": "2026-12-28T13:51:12Z",
   "openpanel_version": "2.1.1",
   "rules": [
     {
@@ -5865,6 +5865,28 @@
       "crs_rules": [
         "930100",
         "930110"
+      ],
+      "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2026-3459",
+      "type": "plugin",
+      "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
+      "class": "upload",
+      "score": 8.1,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.3.9.5",
+      "affected_op": "le",
+      "fixed_version": "1.3.9.6",
+      "first_seen": "2026-12-14",
+      "published": "2026-03-05",
+      "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.3.9.5 - Unauthenticated Arbitrary File Upload",
+      "description": "The Drag and Drop Multiple File Upload - Contact Form 7 plugin for WordPress is vulnerable to arbitrary file uploads due to insufficient file type validation in the 'dnd_upload_cf7_upload' function in versions up to, and including, 1.3.7.3. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible. This can be exploited if the form includes a multiple file upload field with \u2018*\u2019 as the accepted file type.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "933110"
       ],
       "tested": "2026-12-28"
     },
@@ -11815,24 +11837,6 @@
       "published": "2025-06-17",
       "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.3.8.9 - Unauthenticated Arbitrary File Upload via Insufficient Blacklist Checks",
       "description": "The Drag and Drop Multiple File Upload for Contact Form 7 plugin for WordPress is vulnerable to arbitrary file uploads due to insufficient file type validation in all versions up to, and including, 1.3.8.9. This makes it possible for unauthenticated attackers to bypass the plugin's blacklist and upload .phar or other dangerous file types on the affected site's server, which may make remote code execution possible on the servers that are configured to handle .phar files as executable PHP scripts, particularly in default Apache+mod_php configurations where the file extension is not strictly validated before being passed to the PHP interpreter.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-3459",
-      "type": "plugin",
-      "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
-      "class": "upload",
-      "score": 8.1,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.3.9.5",
-      "affected_op": "le",
-      "fixed_version": "1.3.9.6",
-      "first_seen": "2026-12-14",
-      "published": "2026-03-05",
-      "title": "Drag and Drop Multiple File Upload for Contact Form 7 <= 1.3.9.5 - Unauthenticated Arbitrary File Upload",
-      "description": "The Drag and Drop Multiple File Upload - Contact Form 7 plugin for WordPress is vulnerable to arbitrary file uploads due to insufficient file type validation in the 'dnd_upload_cf7_upload' function in versions up to, and including, 1.3.7.3. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible. This can be exploited if the form includes a multiple file upload field with \u2018*\u2019 as the accepted file type.",
       "state": "testing"
     },
     {
