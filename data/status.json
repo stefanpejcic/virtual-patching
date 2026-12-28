@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T22:18:26Z",
-  "last_checked": "2026-12-28T22:18:26Z",
+  "generated": "2026-12-28T23:31:12Z",
+  "last_checked": "2026-12-28T23:31:12Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -2314,6 +2314,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-10586",
+      "type": "plugin",
+      "slug": "essential-blocks",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.1.3",
+      "affected_op": "le",
+      "fixed_version": "6.1.4",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-04",
+      "title": "Gutenberg Essential Blocks \u2013 Page Builder for Gutenberg Blocks & Patterns <= 6.1.3 - Authenticated (Author+) Server-Side Request Forgery",
+      "description": "The Gutenberg Essential Blocks \u2013 Page Builder for Gutenberg Blocks & Patterns plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 6.1.3 via the `save_ai_generated_image()` function. This makes it possible for authenticated attackers, with Author-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
+      "state": "published",
+      "id": "41002550",
+      "mode": "deny",
+      "tested": "2026-12-28"
+    },
+    {
       "cve": "CVE-2026-18405",
       "type": "plugin",
       "slug": "jeg-elementor-kit",
@@ -2564,6 +2585,27 @@
       "id": "41001500",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-103082",
+      "type": "plugin",
+      "slug": "lastudio-element-kit",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.6.2",
+      "affected_op": "le",
+      "fixed_version": "1.6.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-01",
+      "title": "WordPress LA-Studio Element Kit for Elementor plugin <= 1.6.2 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in LA-Studio LA-Studio Element Kit for Elementor lastudio-element-kit allows Server Side Request Forgery.This issue affects LA-Studio Element Kit for Elementor: from n/a through 1.6.2.",
+      "state": "published",
+      "id": "41002520",
+      "mode": "deny",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2026-11395",
@@ -5023,6 +5065,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-76579",
+      "type": "plugin",
+      "slug": "litespeed-cache",
+      "class": "xss",
+      "score": 4.7,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "7.9",
+      "affected_op": "le",
+      "fixed_version": "7.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-19",
+      "title": "LiteSpeed Cache <= 7.9 - Reflected Cross-Site Scripting via ESI 'esi' Parameter",
+      "description": "The LiteSpeed Cache plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'esi' parameter in all versions up to, and including, 7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. Exploitation requires that the attacker supply a validly signed 'esi' value in the GET query string while submitting a separate attacker-controlled 'esi' payload as a POST body field, relying on PHP's default $_REQUEST merge order to have the POST value take precedence at the point of execution.",
+      "state": "published",
+      "id": "41002540",
+      "mode": "deny",
+      "tested": "2026-12-28"
+    },
+    {
       "cve": "CVE-2026-130150",
       "type": "plugin",
       "slug": "product-import-export-for-woo",
@@ -6729,6 +6792,52 @@
         "941390"
       ],
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-32473",
+      "type": "plugin",
+      "slug": "pdf-smart-viewer-for-elementor",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.4",
+      "affected_op": "le",
+      "fixed_version": "1.0.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-18",
+      "title": "WordPress PDF Smart Viewer for Elementor plugin <= 1.0.4 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Unauthenticated Server Side Request Forgery (SSRF) in PDF Smart Viewer for Elementor <= 1.0.4 versions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "931100",
+        "934110"
+      ],
+      "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2026-39719",
+      "type": "plugin",
+      "slug": "pdf-smart-viewer-for-elementor",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.4",
+      "affected_op": "le",
+      "fixed_version": "1.0.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-06",
+      "title": "WordPress PDF Smart Viewer for Elementor plugin <= 1.0.4 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Unauthenticated Server Side Request Forgery (SSRF) in PDF Smart Viewer for Elementor <= 1.0.4 versions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "931100",
+        "934110"
+      ],
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2025-1319",
@@ -13529,24 +13638,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-10586",
-      "type": "plugin",
-      "slug": "essential-blocks",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.1.3",
-      "affected_op": "le",
-      "fixed_version": "6.1.4",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-04",
-      "title": "Gutenberg Essential Blocks \u2013 Page Builder for Gutenberg Blocks & Patterns <= 6.1.3 - Authenticated (Author+) Server-Side Request Forgery",
-      "description": "The Gutenberg Essential Blocks \u2013 Page Builder for Gutenberg Blocks & Patterns plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 6.1.3 via the `save_ai_generated_image()` function. This makes it possible for authenticated attackers, with Author-level access and above, to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-116536",
       "type": "plugin",
       "slug": "custom-twitter-feeds",
@@ -14087,24 +14178,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-32473",
-      "type": "plugin",
-      "slug": "pdf-smart-viewer-for-elementor",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.4",
-      "affected_op": "le",
-      "fixed_version": "1.0.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-18",
-      "title": "WordPress PDF Smart Viewer for Elementor plugin <= 1.0.4 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Unauthenticated Server Side Request Forgery (SSRF) in PDF Smart Viewer for Elementor <= 1.0.4 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-3375",
       "type": "plugin",
       "slug": "litespeed-cache",
@@ -14120,24 +14193,6 @@
       "published": "2026-05-27",
       "title": "LiteSpeed Cache <= 7.7 - Unauthenticated Stored Cross-Site Scripting via QUIC.cloud CCSS/UCSS REST API Endpoints",
       "description": "The LiteSpeed Cache plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the /wp-json/litespeed/v1/notify_ccss and /wp-json/litespeed/v1/notify_ucss REST API endpoints in all versions up to, and including, 7.7. These endpoints accept CSS content from QUIC.cloud callback notifications and store it to disk without sanitization. The stored content is later rendered inline frontend page loads without output escaping. The access control protecting these endpoints is IP-based validation that can potentially be bypassed when the WordPress site is deployed behind a reverse proxy, load balancer, or CDN with certain configurations. This makes it possible for unauthenticated attackers, under certain conditions, to inject arbitrary JavaScript into CCSS/UCSS content.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-39719",
-      "type": "plugin",
-      "slug": "pdf-smart-viewer-for-elementor",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.4",
-      "affected_op": "le",
-      "fixed_version": "1.0.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-06",
-      "title": "WordPress PDF Smart Viewer for Elementor plugin <= 1.0.4 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Unauthenticated Server Side Request Forgery (SSRF) in PDF Smart Viewer for Elementor <= 1.0.4 versions.",
       "state": "testing"
     },
     {
@@ -14174,24 +14229,6 @@
       "published": "2026-08-28",
       "title": "Optimole <= 4.2.10 - Unauthenticated Stored Cross-Site Scripting via 'a' (above_fold_images) Parameter",
       "description": "The Optimole \u2013 Optimize Images | Convert WebP & AVIF | CDN & Lazy Load | Image Optimization plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'a' (above_fold_images) parameter in all versions up to, and including, 4.2.10 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-84761",
-      "type": "plugin",
-      "slug": "litespeed-cache",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.9",
-      "affected_op": "le",
-      "fixed_version": "7.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-03",
-      "title": "WordPress LiteSpeed Cache plugin <= 7.9 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in Hai Zheng / Lite Speed Cache LiteSpeed Cache litespeed-cache allows Server Side Request Forgery.This issue affects LiteSpeed Cache: from n/a through 7.9.",
       "state": "testing"
     },
     {
@@ -15110,24 +15147,6 @@
       "published": "2026-10-10",
       "title": "LazyLoad Plugin <= 2.4.0 - Unauthenticated Stored Cross-Site Scripting via Comment Content",
       "description": "The LazyLoad Plugin \u2013 Lazy Load Images, Videos, and Iframes plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'comment_content (rendered inline into the page HTML)' parameter in all versions up to, and including, 2.4.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. WordPress core's wp_kses_data allow-list does not strip the crafted payload on save because it uses only permitted tags and attributes; the event handler is concealed inside a broken attribute region and is only promoted to a real DOM attribute by the plugin's render-time str_replace transformation. Additionally, a site administrator must approve the crafted comment before the payload is served to other visitors.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-103082",
-      "type": "plugin",
-      "slug": "lastudio-element-kit",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.6.2",
-      "affected_op": "le",
-      "fixed_version": "1.6.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-01",
-      "title": "WordPress LA-Studio Element Kit for Elementor plugin <= 1.6.2 - Server Side Request Forgery (SSRF) vulnerability",
-      "description": "Server-Side Request Forgery (SSRF) vulnerability in LA-Studio LA-Studio Element Kit for Elementor lastudio-element-kit allows Server Side Request Forgery.This issue affects LA-Studio Element Kit for Elementor: from n/a through 1.6.2.",
       "state": "testing"
     },
     {
@@ -26939,24 +26958,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-65489",
-      "type": "plugin",
-      "slug": "lastudio-element-kit",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.6.2",
-      "affected_op": "le",
-      "fixed_version": "1.6.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-07-23",
-      "title": "WordPress LA-Studio Element Kit for Elementor plugin <= 1.6.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in LA-Studio LA-Studio Element Kit for Elementor lastudio-element-kit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects LA-Studio Element Kit for Elementor: from n/a through 1.6.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-4645",
       "type": "plugin",
       "slug": "ad-inserter",
@@ -28106,24 +28107,6 @@
       "published": "2024-09-25",
       "title": "Ninja Forms Contact Form <= 3.8.15 - Reflected Self-Based Cross-Site Scripting via Referer",
       "description": "The Ninja Forms Contact Form plugin for WordPress is vulnerable to Reflected Self-Based Cross-Site Scripting via the 'Referer' header in all versions up to, and including, 3.8.15 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. Successful exploitation of this vulnerability requires \"maintenance mode\" for a targeted form to be enabled. However, there is no setting available to the attacker or even an administrator-level user to enable this mode. The mode is only enabled during a required update, which is a very short window of time. Additionally, because of the self-based nature of this vulnerability, attackers would have to rely on additional techniques to execute a supplied payload in the context of targeted user.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-76579",
-      "type": "plugin",
-      "slug": "litespeed-cache",
-      "class": "xss",
-      "score": 4.7,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "7.9",
-      "affected_op": "le",
-      "fixed_version": "7.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-19",
-      "title": "LiteSpeed Cache <= 7.9 - Reflected Cross-Site Scripting via ESI 'esi' Parameter",
-      "description": "The LiteSpeed Cache plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'esi' parameter in all versions up to, and including, 7.9 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. Exploitation requires that the attacker supply a validly signed 'esi' value in the GET query string while submitting a separate attacker-controlled 'esi' payload as a POST body field, relying on PHP's default $_REQUEST merge order to have the POST value take precedence at the point of execution.",
       "state": "testing"
     },
     {
@@ -32515,6 +32498,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-84761",
+      "type": "plugin",
+      "slug": "litespeed-cache",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.9",
+      "affected_op": "le",
+      "fixed_version": "7.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-03",
+      "title": "WordPress LiteSpeed Cache plugin <= 7.9 - Server Side Request Forgery (SSRF) vulnerability",
+      "description": "Server-Side Request Forgery (SSRF) vulnerability in Hai Zheng / Lite Speed Cache LiteSpeed Cache litespeed-cache allows Server Side Request Forgery.This issue affects LiteSpeed Cache: from n/a through 7.9.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw sits in LiteSpeed Cache's callback endpoints that are only meant to be called by QUIC.cloud servers. Here they refused every outside caller (HTTP 401), so no server-side request could be triggered.",
+      "tested": "2026-12-28"
+    },
+    {
       "cve": "CVE-2026-129029",
       "type": "plugin",
       "slug": "suretriggers",
@@ -36797,6 +36801,27 @@
       "result": "Could not reproduce",
       "reason": "The 2.3.9 release contains no security change (only a version bump, a CSS tweak and a readme note), so the vulnerable endpoint could not be identified or triggered.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-65489",
+      "type": "plugin",
+      "slug": "lastudio-element-kit",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.6.2",
+      "affected_op": "le",
+      "fixed_version": "1.6.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-07-23",
+      "title": "WordPress LA-Studio Element Kit for Elementor plugin <= 1.6.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in LA-Studio LA-Studio Element Kit for Elementor lastudio-element-kit allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects LA-Studio Element Kit for Elementor: from n/a through 1.6.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's public template endpoint returned the content of password-protected templates and posts to anyone, because the fix only adds a password check. The malicious request is identical to a normal visitor request for a public template, so a WAF cannot tell them apart.",
+      "tested": "2026-12-28"
     },
     {
       "cve": "CVE-2025-58247",
