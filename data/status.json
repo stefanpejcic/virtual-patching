@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T15:12:46Z",
-  "last_checked": "2026-12-29T15:12:46Z",
+  "generated": "2026-12-29T16:00:01Z",
+  "last_checked": "2026-12-29T16:00:01Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3343,6 +3343,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-100155",
+      "type": "plugin",
+      "slug": "ninja-forms",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.15.5",
+      "affected_op": "le",
+      "fixed_version": "3.15.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-31",
+      "title": "Ninja Forms <= 3.15.5 - Unauthenticated Arbitrary Shortcode Execution via 'formData' Field Value via Success Message Merge Tag",
+      "description": "The The Ninja Forms \u2013 Contact Form Builder with Calculators, Quizzes, Signatures & AI Form Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 3.15.5 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
+      "state": "published",
+      "id": "41002630",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2024-9161",
       "type": "plugin",
       "slug": "seo-by-rank-math",
@@ -4034,6 +4055,27 @@
       "id": "41001850",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-101326",
+      "type": "plugin",
+      "slug": "ninja-forms",
+      "class": "rce",
+      "score": 5.4,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.15.5",
+      "affected_op": "le",
+      "fixed_version": "3.15.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-31",
+      "title": "Ninja Forms <= 3.15.5 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via '{wp:user_display_name}' Merge Tag via display_name",
+      "description": "The The Ninja Forms \u2013 Contact Form Builder with Calculators, Quizzes, Signatures & AI Form Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 3.15.5 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute arbitrary shortcodes. Exploitation requires that an administrator has configured at least one Ninja Forms field with its Default Value set to the {wp:user_display_name} merge tag on a publicly accessible page; a Subscriber need only set their display_name to a shortcode string via their profile and then visit that page.",
+      "state": "published",
+      "id": "41002640",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2024-13426",
@@ -14060,24 +14102,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-109997",
-      "type": "plugin",
-      "slug": "ninja-forms",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.15.5",
-      "affected_op": "le",
-      "fixed_version": "3.15.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-31",
-      "title": "Ninja Forms <= 3.15.5 - Unauthenticated Stored Cross-Site Scripting via 'extra' Parameter via Metadata Key Normalization",
-      "description": "The Ninja Forms \u2013 Contact Form Builder with Calculators, Quizzes, Signatures & AI Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'formData.extra' parameter in all versions up to, and including, 3.15.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nf_ajax_submit endpoint issues a valid nonce to any requester on failure, effectively neutralizing the nonce check and making exploitation trivially achievable in a single unauthenticated request.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-116550",
       "type": "plugin",
       "slug": "nextgen-gallery",
@@ -19838,24 +19862,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-100155",
-      "type": "plugin",
-      "slug": "ninja-forms",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.15.5",
-      "affected_op": "le",
-      "fixed_version": "3.15.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-31",
-      "title": "Ninja Forms <= 3.15.5 - Unauthenticated Arbitrary Shortcode Execution via 'formData' Field Value via Success Message Merge Tag",
-      "description": "The The Ninja Forms \u2013 Contact Form Builder with Calculators, Quizzes, Signatures & AI Form Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 3.15.5 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-86803",
       "type": "plugin",
       "slug": "ocean-extra",
@@ -20609,24 +20615,6 @@
       "published": "2026-06-26",
       "title": "WordPress User Registration plugin <= 5.2.2 - Broken Access Control vulnerability",
       "description": "Unauthenticated Broken Access Control in User Registration <= 5.2.2 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-92294",
-      "type": "plugin",
-      "slug": "ultimate-addons-for-gutenberg",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.20.4",
-      "affected_op": "le",
-      "fixed_version": "2.20.5",
-      "first_seen": "2026-12-08",
-      "published": "2026-10-31",
-      "title": "Spectra Gutenberg Blocks <= 2.20.4 - Missing Authorization to Unauthenticated Limited Theme File Deletion and Modification via 'page', 'path', and 'settings' GET Parameters",
-      "description": "The Spectra Gutenberg Blocks \u2013 Website Builder for the Block Editor plugin for WordPress is vulnerable to limited file deletion due to insufficient file path validation in the '__construct' function in all versions up to, and including, 2.20.4 This makes it possible for unauthenticated attackers to delete theme files on the server.",
       "state": "testing"
     },
     {
@@ -22895,24 +22883,6 @@
       "published": "2024-07-09",
       "title": "WordPress Ninja Forms plugin <= 3.8.4 - Subscriber+ Arbitrary Shortcode Execution vulnerability",
       "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Saturday Drive Ninja Forms allows Code Injection.This issue affects Ninja Forms: from n/a through 3.8.4.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-101326",
-      "type": "plugin",
-      "slug": "ninja-forms",
-      "class": "rce",
-      "score": 5.4,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.15.5",
-      "affected_op": "le",
-      "fixed_version": "3.15.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-31",
-      "title": "Ninja Forms <= 3.15.5 - Authenticated (Subscriber+) Arbitrary Shortcode Execution via '{wp:user_display_name}' Merge Tag via display_name",
-      "description": "The The Ninja Forms \u2013 Contact Form Builder with Calculators, Quizzes, Signatures & AI Form Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 3.15.5 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for authenticated attackers, with subscriber-level access and above, to execute arbitrary shortcodes. Exploitation requires that an administrator has configured at least one Ninja Forms field with its Default Value set to the {wp:user_display_name} merge tag on a publicly accessible page; a Subscriber need only set their display_name to a shortcode string via their profile and then visit that page.",
       "state": "testing"
     },
     {
@@ -32434,6 +32404,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-109997",
+      "type": "plugin",
+      "slug": "ninja-forms",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.15.5",
+      "affected_op": "le",
+      "fixed_version": "3.15.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-31",
+      "title": "Ninja Forms <= 3.15.5 - Unauthenticated Stored Cross-Site Scripting via 'extra' Parameter via Metadata Key Normalization",
+      "description": "The Ninja Forms \u2013 Contact Form Builder with Calculators, Quizzes, Signatures & AI Form Builder plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'formData.extra' parameter in all versions up to, and including, 3.15.5 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page. The nf_ajax_submit endpoint issues a valid nonce to any requester on failure, effectively neutralizing the nonce check and making exploitation trivially achievable in a single unauthenticated request.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The stored script injection needs a specially crafted submission key that is saved under the plugin's reserved calculations name and later shown on the admin submission screen. I could not get that key stored in this test setup, so I could not show the flaw working.",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2026-84761",
       "type": "plugin",
       "slug": "litespeed-cache",
@@ -34700,6 +34691,27 @@
       "result": "Could not reproduce",
       "reason": "The flaw is the same unsafe database query as CVE-2026-81756, reached when a logged-in subscriber updates their profile and sends a specially named form field. I could not run the logged-in exploit end to end in the test site, so no rule or verified verdict is given.",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-92294",
+      "type": "plugin",
+      "slug": "ultimate-addons-for-gutenberg",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.20.4",
+      "affected_op": "le",
+      "fixed_version": "2.20.5",
+      "first_seen": "2026-12-08",
+      "published": "2026-10-31",
+      "title": "Spectra Gutenberg Blocks <= 2.20.4 - Missing Authorization to Unauthenticated Limited Theme File Deletion and Modification via 'page', 'path', and 'settings' GET Parameters",
+      "description": "The Spectra Gutenberg Blocks \u2013 Website Builder for the Block Editor plugin for WordPress is vulnerable to limited file deletion due to insufficient file path validation in the '__construct' function in all versions up to, and including, 2.20.4 This makes it possible for unauthenticated attackers to delete theme files on the server.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "In the tested version the theme-font cleanup only runs for a logged-in administrator, so logged-out visitors cannot trigger it. The only remaining problem is that an admin could be tricked into opening a link without a security token (CSRF), and a WAF cannot tell that request apart from the admin's own legitimate use.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2025-1768",
