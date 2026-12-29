@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T16:19:09Z",
-  "last_checked": "2026-12-29T16:19:09Z",
+  "generated": "2026-12-29T17:02:44Z",
+  "last_checked": "2026-12-29T17:02:44Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -19613,24 +19613,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-114705",
-      "type": "plugin",
-      "slug": "insta-gallery",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.0.16",
-      "affected_op": "le",
-      "fixed_version": "5.0.17",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-24",
-      "title": "WordPress WP Social Feed Gallery plugin <= 5.0.13 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in quadlayers WP Social Feed Gallery insta-gallery allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Social Feed Gallery: from n/a through 5.0.13.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-121792",
       "type": "plugin",
       "slug": "gamipress",
@@ -20312,24 +20294,6 @@
       "published": "2024-05-03",
       "title": "WordPress RomethemeKit For Elementor plugin <= 1.4.1 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Rometheme RomethemeKit For Elementor.This issue affects RomethemeKit For Elementor: from n/a through 1.4.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-110365",
-      "type": "plugin",
-      "slug": "file-manager-advanced",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.4.14",
-      "affected_op": "le",
-      "fixed_version": "6.0.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-18",
-      "title": "WordPress Advanced File Manager plugin <= 5.4.14 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WPExperts Advanced File Manager file-manager-advanced allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Advanced File Manager: from n/a through 5.4.14.",
       "state": "testing"
     },
     {
@@ -34558,6 +34522,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-114705",
+      "type": "plugin",
+      "slug": "insta-gallery",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.0.16",
+      "affected_op": "le",
+      "fixed_version": "5.0.17",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-24",
+      "title": "WordPress WP Social Feed Gallery plugin <= 5.0.13 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in quadlayers WP Social Feed Gallery insta-gallery allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Social Feed Gallery: from n/a through 5.0.13.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The access-control flaw (public feed endpoints serving data for any account) was already fixed in 5.0.14; the \"vulnerable\" 5.0.16 already refuses unsigned requests, and the 5.0.17 release has no security change.",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2026-116853",
       "type": "plugin",
       "slug": "give",
@@ -34598,6 +34583,27 @@
       "result": "Vulnerable version unavailable",
       "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-110365",
+      "type": "plugin",
+      "slug": "file-manager-advanced",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.4.14",
+      "affected_op": "le",
+      "fixed_version": "6.0.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-18",
+      "title": "WordPress Advanced File Manager plugin <= 5.4.14 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WPExperts Advanced File Manager file-manager-advanced allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Advanced File Manager: from n/a through 5.4.14.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The CVE record only says \"missing authorization\" and gives no route or action. The 5.4.14 code that a logged-out visitor can reach could not be abused in this test environment.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-101335",
