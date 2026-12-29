@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T13:31:57Z",
-  "last_checked": "2026-12-29T13:31:57Z",
+  "generated": "2026-12-29T14:39:08Z",
+  "last_checked": "2026-12-29T14:39:08Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -191,6 +191,27 @@
       "id": "41000390",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-119516",
+      "type": "plugin",
+      "slug": "radius-booking",
+      "class": "deserialization",
+      "score": 9.8,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.20",
+      "affected_op": "le",
+      "fixed_version": "1.0.21",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-06",
+      "title": "WordPress Radius Booking \u2014 Booking Calendar for Appointments & Services plugin <= 1.0.20 - PHP Object Injection vulnerability",
+      "description": "Deserialization of Untrusted Data vulnerability in Mamunur Rashid Radius Booking \u2014 Booking Calendar for Appointments &amp; Services radius-booking allows Object Injection.This issue affects Radius Booking \u2014 Booking Calendar for Appointments &amp; Services: from n/a through 1.0.20.",
+      "state": "published",
+      "id": "41002600",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-116512",
@@ -3343,6 +3364,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-119515",
+      "type": "plugin",
+      "slug": "radius-booking",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.20",
+      "affected_op": "le",
+      "fixed_version": "1.0.21",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-09",
+      "title": "WordPress Radius Booking \u2014 Booking Calendar for Appointments & Services plugin <= 1.0.20 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Mamunur Rashid Radius Booking \u2014 Booking Calendar for Appointments &amp; Services radius-booking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Radius Booking \u2014 Booking Calendar for Appointments &amp; Services: from n/a through 1.0.20.",
+      "state": "published",
+      "id": "41002580",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2026-103911",
       "type": "plugin",
       "slug": "forminator",
@@ -4370,6 +4412,27 @@
       "id": "41000670",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-119508",
+      "type": "plugin",
+      "slug": "radius-booking",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.20",
+      "affected_op": "le",
+      "fixed_version": "1.0.21",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-07",
+      "title": "WordPress Radius Booking \u2014 Booking Calendar for Appointments &amp; Services plugin <= 1.0.20 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Mamunur Rashid Radius Booking \u2014 Booking Calendar for Appointments &amp; Services radius-booking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Radius Booking \u2014 Booking Calendar for Appointments &amp; Services: from n/a through 1.0.20.",
+      "state": "published",
+      "id": "41002590",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-135931",
@@ -9537,24 +9600,6 @@
       "published": "2025-02-22",
       "title": "WordPress Slider, Gallery, and Carousel by MetaSlider \u2013 Image Slider, Video Slider Plugin <= 3.94.0 - PHP Object Injection vulnerability",
       "description": "Deserialization of Untrusted Data vulnerability in MetaSlider Responsive Slider by MetaSlider ml-slider allows Object Injection.This issue affects Responsive Slider by MetaSlider: from n/a through <= 3.94.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-119516",
-      "type": "plugin",
-      "slug": "radius-booking",
-      "class": "deserialization",
-      "score": 9.8,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.20",
-      "affected_op": "le",
-      "fixed_version": "1.0.21",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-06",
-      "title": "WordPress Radius Booking \u2014 Booking Calendar for Appointments & Services plugin <= 1.0.20 - PHP Object Injection vulnerability",
-      "description": "Deserialization of Untrusted Data vulnerability in Mamunur Rashid Radius Booking \u2014 Booking Calendar for Appointments &amp; Services radius-booking allows Object Injection.This issue affects Radius Booking \u2014 Booking Calendar for Appointments &amp; Services: from n/a through 1.0.20.",
       "state": "testing"
     },
     {
@@ -19836,24 +19881,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-119515",
-      "type": "plugin",
-      "slug": "radius-booking",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.20",
-      "affected_op": "le",
-      "fixed_version": "1.0.21",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-09",
-      "title": "WordPress Radius Booking \u2014 Booking Calendar for Appointments & Services plugin <= 1.0.20 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Mamunur Rashid Radius Booking \u2014 Booking Calendar for Appointments &amp; Services radius-booking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Radius Booking \u2014 Booking Calendar for Appointments &amp; Services: from n/a through 1.0.20.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-66632",
       "type": "plugin",
       "slug": "simple-cloudflare-turnstile",
@@ -20877,24 +20904,6 @@
       "published": "2026-08-25",
       "title": "Events Manager <= 7.4.0 - Authenticated (Contributor+) SQL Injection via 'meta_key' Parameter in Event/Location Duplicate Action",
       "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to generic SQL Injection via Stored 'meta_key' via Event/Location Duplicate Action in all versions up to, and including, 7.4.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with contributor-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. This is a second-order SQL injection: an attacker first plants SQL metacharacters in a custom meta key via the standard add-meta flow (WordPress stores these verbatim in wp_postmeta), then triggers the injection by invoking the event_duplicate or location_duplicate action, which reads the stored meta keys via get_post_meta() and concatenates them unsafely into the INSERT query.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-104904",
-      "type": "plugin",
-      "slug": "shortcodes-ultimate",
-      "class": "lfi",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.9.1",
-      "affected_op": "le",
-      "fixed_version": "7.9.2",
-      "first_seen": "2026-12-19",
-      "published": "2026-11-21",
-      "title": "Shortcodes Ultimate <= 7.9.1 - Unauthenticated Local File Inclusion via 'Host' Header via %CURRENT_URL% in [su_qrcode]",
-      "description": "The Shortcodes Ultimate plugin for WordPress is vulnerable to Local File Inclusion in versions up to, and including, 7.9.1 This is due to su_get_current_url() interpolating the raw Host request header into the authority portion of a URL that is then passed to esc_url() \u2014 which by design preserves '[' and ']' inside the authority so IPv6 literal hosts remain valid \u2014 and the [su_qrcode] shortcode substituting that value into its data attribute (the documented %CURRENT_URL% token) before feeding it to do_shortcode(). This makes it possible for unauthenticated attackers to include arbitrary PHP files that reside within the active theme's root directory (bounded because '/' inside an attribute value terminates parse_url()'s host and is then percent-encoded and stripped), and \u2014 when the shipped-default 'Unsafe features' option remains on \u2014 to read arbitrary post meta of any post, on any front-end page that renders [su_qrcode data=\"%CURRENT_URL%\"].",
       "state": "testing"
     },
     {
@@ -24891,24 +24900,6 @@
       "published": "2026-11-07",
       "title": "WordPress Simple Cloudflare Turnstile plugin <= 1.44.4 - Broken Authentication vulnerability",
       "description": "Authentication Bypass Using an Alternate Path or Channel vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Authentication Abuse.This issue affects Simple Cloudflare Turnstile: from n/a through 1.44.4.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-119508",
-      "type": "plugin",
-      "slug": "radius-booking",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.20",
-      "affected_op": "le",
-      "fixed_version": "1.0.21",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-07",
-      "title": "WordPress Radius Booking \u2014 Booking Calendar for Appointments &amp; Services plugin <= 1.0.20 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Mamunur Rashid Radius Booking \u2014 Booking Calendar for Appointments &amp; Services radius-booking allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Radius Booking \u2014 Booking Calendar for Appointments &amp; Services: from n/a through 1.0.20.",
       "state": "testing"
     },
     {
@@ -34821,6 +34812,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-16"
+    },
+    {
+      "cve": "CVE-2026-104904",
+      "type": "plugin",
+      "slug": "shortcodes-ultimate",
+      "class": "lfi",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.9.1",
+      "affected_op": "le",
+      "fixed_version": "7.9.2",
+      "first_seen": "2026-12-19",
+      "published": "2026-11-21",
+      "title": "Shortcodes Ultimate <= 7.9.1 - Unauthenticated Local File Inclusion via 'Host' Header via %CURRENT_URL% in [su_qrcode]",
+      "description": "The Shortcodes Ultimate plugin for WordPress is vulnerable to Local File Inclusion in versions up to, and including, 7.9.1 This is due to su_get_current_url() interpolating the raw Host request header into the authority portion of a URL that is then passed to esc_url() \u2014 which by design preserves '[' and ']' inside the authority so IPv6 literal hosts remain valid \u2014 and the [su_qrcode] shortcode substituting that value into its data attribute (the documented %CURRENT_URL% token) before feeding it to do_shortcode(). This makes it possible for unauthenticated attackers to include arbitrary PHP files that reside within the active theme's root directory (bounded because '/' inside an attribute value terminates parse_url()'s host and is then percent-encoded and stripped), and \u2014 when the shipped-default 'Unsafe features' option remains on \u2014 to read arbitrary post meta of any post, on any front-end page that renders [su_qrcode data=\"%CURRENT_URL%\"].",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw needs a crafted Host header (with shortcode text in square brackets) on a page that uses the QR code shortcode; the test environment fixes the Host header, so the exploit could not be demonstrated.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-157138",
