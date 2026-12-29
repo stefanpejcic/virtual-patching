@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T19:47:51Z",
-  "last_checked": "2026-12-29T19:47:51Z",
+  "generated": "2026-12-29T20:03:05Z",
+  "last_checked": "2026-12-29T20:03:05Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -8104,6 +8104,29 @@
         "941180"
       ],
       "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2026-66695",
+      "type": "plugin",
+      "slug": "w3-total-cache",
+      "class": "lfi",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.10.2",
+      "affected_op": "le",
+      "fixed_version": "2.10.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-06",
+      "title": "WordPress W3 Total Cache plugin <= 2.10.2 - Path Traversal vulnerability",
+      "description": "Unauthenticated Path Traversal in W3 Total Cache <= 2.10.2 versions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "930100",
+        "930110"
+      ],
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-95865",
@@ -20235,24 +20258,6 @@
       "published": "2026-10-30",
       "title": "WordPress Unlimited Elements For Elementor (Free Widgets, Addons, Templates) plugin <= 2.0.26 - Local File Inclusion vulnerability",
       "description": "Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Unlimited Elements Unlimited Elements For Elementor (Free Widgets, Addons, Templates) unlimited-elements-for-elementor allows PHP Local File Inclusion.This issue affects Unlimited Elements For Elementor (Free Widgets, Addons, Templates): from n/a through 2.0.26.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-66695",
-      "type": "plugin",
-      "slug": "w3-total-cache",
-      "class": "lfi",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.10.2",
-      "affected_op": "le",
-      "fixed_version": "2.10.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-06",
-      "title": "WordPress W3 Total Cache plugin <= 2.10.2 - Path Traversal vulnerability",
-      "description": "Unauthenticated Path Traversal in W3 Total Cache <= 2.10.2 versions.",
       "state": "testing"
     },
     {
