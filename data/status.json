@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T18:54:25Z",
-  "last_checked": "2026-12-29T18:54:25Z",
+  "generated": "2026-12-29T19:22:09Z",
+  "last_checked": "2026-12-29T19:22:09Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3528,6 +3528,27 @@
       "description": "Unauthenticated Content Injection in Simple Cloudflare Turnstile <= 1.42.1 versions.",
       "state": "published",
       "id": "41002710",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-18021",
+      "type": "plugin",
+      "slug": "beaver-builder-lite-version",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.10.3.1",
+      "affected_op": "le",
+      "fixed_version": "2.10.3.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-08",
+      "title": "Beaver Builder Page Builder <= 2.10.3.1 - Unauthenticated Arbitrary Shortcode Execution",
+      "description": "The The Beaver Builder Page Builder \u2013 Drag and Drop Website Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.10.3.1. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
+      "state": "published",
+      "id": "41002730",
       "mode": "deny",
       "tested": "2026-12-29"
     },
@@ -20307,24 +20328,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-18021",
-      "type": "plugin",
-      "slug": "beaver-builder-lite-version",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.10.3.1",
-      "affected_op": "le",
-      "fixed_version": "2.10.3.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-08",
-      "title": "Beaver Builder Page Builder <= 2.10.3.1 - Unauthenticated Arbitrary Shortcode Execution",
-      "description": "The The Beaver Builder Page Builder \u2013 Drag and Drop Website Builder plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.10.3.1. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-33919",
       "type": "plugin",
       "slug": "rometheme-for-elementor",
@@ -20718,24 +20721,6 @@
       "published": "2026-08-05",
       "title": "Relevanssi <= 4.27.1 and Relevanssi Premium <= 2.30.2 - Authenticated (Contributor+) SQL Injection",
       "description": "The plugin provides an Admin Search page that allows users with the `edit_posts` capability to run Relevanssi searches from the WordPress dashboard. The AJAX handler accepts a URL-encoded `args` parameter, parses it into a `WP_Query`, and then passes user-controlled taxonomy query data into Relevanssi's taxonomy restriction builder. The taxonomy value is sanitized as text but is not parameterized for SQL before being interpolated into a term taxonomy lookup query. This allows an authenticated contributor-level attacker to inject SQL through the Admin Search AJAX request and execute time-based blind SQL injection against the WordPress database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-73399",
-      "type": "plugin",
-      "slug": "rave-woocommerce-payment-gateway",
-      "class": "auth-bypass",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.0",
-      "affected_op": "le",
-      "fixed_version": "3.3.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-08-18",
-      "title": "WordPress Flutterwave WooCommerce plugin <= 3.3.0 - Broken Authentication vulnerability",
-      "description": "Unauthenticated Broken Authentication in Flutterwave WooCommerce <= 3.3.0 versions.",
       "state": "testing"
     },
     {
@@ -34782,6 +34767,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin's pay-page ajax call lets anyone change the payment method and fees of any order if they know its number, because it never checks who owns the order. A WAF cannot block this safely, because guests and customers send the same request on the order-pay page.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-73399",
+      "type": "plugin",
+      "slug": "rave-woocommerce-payment-gateway",
+      "class": "auth-bypass",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.0",
+      "affected_op": "le",
+      "fixed_version": "3.3.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-08-18",
+      "title": "WordPress Flutterwave WooCommerce plugin <= 3.3.0 - Broken Authentication vulnerability",
+      "description": "Unauthenticated Broken Authentication in Flutterwave WooCommerce <= 3.3.0 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's payment return page can be called by anyone, and it let a visitor cancel or fail another customer's order just by naming it. A firewall cannot tell this request from the one a real customer sends when they cancel or come back from paying.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2024-3734",
