@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T18:35:34Z",
-  "last_checked": "2026-12-29T18:35:34Z",
+  "generated": "2026-12-29T18:36:38Z",
+  "last_checked": "2026-12-29T18:36:38Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -19365,24 +19365,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-97247",
-      "type": "plugin",
-      "slug": "blocksy-companion",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.1.55",
-      "affected_op": "le",
-      "fixed_version": "2.1.56",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-30",
-      "title": "WordPress Blocksy Companion plugin <= 2.1.55 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Blocksy Companion <= 2.1.55 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2022-47594",
       "type": "plugin",
       "slug": "essential-blocks",
@@ -34479,6 +34461,27 @@
       "result": "Could not reproduce",
       "reason": "The flaw can only be triggered through Elementor Pro's form submission, which is a premium plugin that cannot be installed in the test environment. Without it the vulnerable code never receives a request, so the exploit could not be shown.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-97247",
+      "type": "plugin",
+      "slug": "blocksy-companion",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.1.55",
+      "affected_op": "le",
+      "fixed_version": "2.1.56",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-30",
+      "title": "WordPress Blocksy Companion plugin <= 2.1.55 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Blocksy Companion <= 2.1.55 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The unauthenticated flaw is in the public newsletter subscribe form, which sends the list ID to an external email service without checking it. A WAF cannot tell the attack from a normal sign-up, and the effect only appears at the third-party service.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-120858",
