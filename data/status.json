@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T18:36:38Z",
-  "last_checked": "2026-12-29T18:36:38Z",
+  "generated": "2026-12-29T18:54:25Z",
+  "last_checked": "2026-12-29T18:54:25Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3511,6 +3511,27 @@
       "tested": "2026-12-29"
     },
     {
+      "cve": "CVE-2026-66632",
+      "type": "plugin",
+      "slug": "simple-cloudflare-turnstile",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.42.1",
+      "affected_op": "le",
+      "fixed_version": "1.42.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-10",
+      "title": "WordPress Simple Cloudflare Turnstile plugin <= 1.42.1 - Content Injection vulnerability",
+      "description": "Unauthenticated Content Injection in Simple Cloudflare Turnstile <= 1.42.1 versions.",
+      "state": "published",
+      "id": "41002710",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2026-103911",
       "type": "plugin",
       "slug": "forminator",
@@ -4118,6 +4139,27 @@
       "id": "41001110",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-66674",
+      "type": "plugin",
+      "slug": "simple-cloudflare-turnstile",
+      "class": "auth-bypass",
+      "score": 5.6,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.42.1",
+      "affected_op": "le",
+      "fixed_version": "1.42.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-10",
+      "title": "WordPress Simple Cloudflare Turnstile plugin <= 1.42.1 - Captcha Bypass vulnerability",
+      "description": "Unauthenticated Bypass Vulnerability in Simple Cloudflare Turnstile <= 1.42.1 versions.",
+      "state": "published",
+      "id": "41002720",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2024-8254",
@@ -19887,24 +19929,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-66632",
-      "type": "plugin",
-      "slug": "simple-cloudflare-turnstile",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.42.1",
-      "affected_op": "le",
-      "fixed_version": "1.42.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-10",
-      "title": "WordPress Simple Cloudflare Turnstile plugin <= 1.42.1 - Content Injection vulnerability",
-      "description": "Unauthenticated Content Injection in Simple Cloudflare Turnstile <= 1.42.1 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-8118",
       "type": "plugin",
       "slug": "royal-elementor-addons",
@@ -22692,24 +22716,6 @@
       "published": "2025-12-11",
       "title": "RSS Aggregator by Feedzy \u2013 Feed to Post, Autoblogging, News & YouTube Video Feeds Aggregator <= 5.1.1 - Unauthenticated Blind Server-Side Request Forgery",
       "description": "The RSS Aggregator by Feedzy \u2013 Feed to Post, Autoblogging, News & YouTube Video Feeds Aggregator plugin for WordPress is vulnerable to Blind Server-Side Request Forgery in all versions up to, and including, 5.1.1 via the feedzy_lazy_load function. This makes it possible for unauthenticated attackers to make web requests to arbitrary locations originating from the web application and can be used to query and modify information from internal services.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-66674",
-      "type": "plugin",
-      "slug": "simple-cloudflare-turnstile",
-      "class": "auth-bypass",
-      "score": 5.6,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.42.1",
-      "affected_op": "le",
-      "fixed_version": "1.42.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-10",
-      "title": "WordPress Simple Cloudflare Turnstile plugin <= 1.42.1 - Captcha Bypass vulnerability",
-      "description": "Unauthenticated Bypass Vulnerability in Simple Cloudflare Turnstile <= 1.42.1 versions.",
       "state": "testing"
     },
     {
