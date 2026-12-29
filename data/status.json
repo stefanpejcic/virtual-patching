@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T13:20:54Z",
-  "last_checked": "2026-12-29T13:20:54Z",
+  "generated": "2026-12-29T13:31:57Z",
+  "last_checked": "2026-12-29T13:31:57Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -19026,24 +19026,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-126712",
-      "type": "plugin",
-      "slug": "username-changer",
-      "class": "privesc",
-      "score": 6.8,
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.3.1",
-      "affected_op": "le",
-      "fixed_version": "3.3.2",
-      "first_seen": "2026-12-08",
-      "published": "2026-12-02",
-      "title": "Username Changer <= 3.3.1 - Unauthenticated Privilege Escalation to Stale site_admins Entry After Super Admin Rename",
-      "description": "The Username Changer plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 3.3.1 The vulnerability exists because `username_changer_process()` overwrites the `user_login` column via a direct SQL `UPDATE` without first calling `revoke_super_admin()` on the old login, leaving the prior login name as a stale, unclaimed entry in the `site_admins` network option. Because WordPress core's `is_super_admin()` resolves Super Admin status by matching `user_login` against the `site_admins` array, any user whose login matches that orphaned entry is immediately granted full network administrator privileges. This makes it possible for unauthenticated attackers \u2014 on a WordPress multisite network with public user registration enabled \u2014 to register the released login name through the standard `/wp-signup.php` endpoint and inherit complete Super Admin access over the entire network, provided a Super Admin has voluntarily renamed their own account through the plugin.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-3488",
       "type": "plugin",
       "slug": "wp-statistics",
@@ -34482,6 +34464,27 @@
       "result": "Vulnerable version unavailable",
       "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-126712",
+      "type": "plugin",
+      "slug": "username-changer",
+      "class": "privesc",
+      "score": 6.8,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.3.1",
+      "affected_op": "le",
+      "fixed_version": "3.3.2",
+      "first_seen": "2026-12-08",
+      "published": "2026-12-02",
+      "title": "Username Changer <= 3.3.1 - Unauthenticated Privilege Escalation to Stale site_admins Entry After Super Admin Rename",
+      "description": "The Username Changer plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 3.3.1 The vulnerability exists because `username_changer_process()` overwrites the `user_login` column via a direct SQL `UPDATE` without first calling `revoke_super_admin()` on the old login, leaving the prior login name as a stale, unclaimed entry in the `site_admins` network option. Because WordPress core's `is_super_admin()` resolves Super Admin status by matching `user_login` against the `site_admins` array, any user whose login matches that orphaned entry is immediately granted full network administrator privileges. This makes it possible for unauthenticated attackers \u2014 on a WordPress multisite network with public user registration enabled \u2014 to register the released login name through the standard `/wp-signup.php` endpoint and inherit complete Super Admin access over the entire network, provided a Super Admin has voluntarily renamed their own account through the plugin.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "After a Super Admin renames their account, the old login name stays in the network's Super Admin list, and anyone who later registers that name through the normal public signup becomes a network administrator. The attacker's request is an ordinary signup identical to a legitimate one, so a WAF has nothing to match on.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2025-15463",
