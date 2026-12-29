@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T00:39:11Z",
-  "last_checked": "2026-12-29T00:39:11Z",
+  "generated": "2026-12-29T10:16:31Z",
+  "last_checked": "2026-12-29T10:16:31Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -27786,6 +27786,24 @@
       "published": "2025-12-09",
       "title": "WordPress Yandex.Metrica plugin <= 1.2.2 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Yandex Metrika Yandex.Metrica wp-yandex-metrika allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Yandex.Metrica: from n/a through <= 1.2.2.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-159930",
+      "type": "plugin",
+      "slug": "profile-builder",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.1.1",
+      "affected_op": "lt",
+      "fixed_version": "4.1.1",
+      "first_seen": "2026-12-29",
+      "published": "2026-12-29",
+      "title": "WordPress Profile Builder plugin < 4.1.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Cozmoslabs Profile Builder profile-builder allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Profile Builder: from n/a before 4.1.1.",
       "state": "testing"
     },
     {
