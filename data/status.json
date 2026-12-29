@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T14:39:08Z",
-  "last_checked": "2026-12-29T14:39:08Z",
+  "generated": "2026-12-29T15:12:46Z",
+  "last_checked": "2026-12-29T15:12:46Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3280,6 +3280,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-102564",
+      "type": "plugin",
+      "slug": "anywhere-elementor",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.3.0",
+      "affected_op": "le",
+      "fixed_version": "1.3.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-07",
+      "title": "Dynific Addons for Elementor (formerly Anywhere Elementor) <= 1.3.0 - Unauthenticated Arbitrary Shortcode Execution via Comment Content via do_shortcode() over rendered template buffer",
+      "description": "The The Dynific Addons for Elementor (formerly Anywhere Elementor) plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 1.3.0 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. Exploitation requires the target site to have a public post rendered through an AE template that includes the AE Post Comments widget, and for the attacker's comment to be visible on that page \u2014 a barrier removed once the attacker has a previously approved comment or when comment moderation is relaxed.",
+      "state": "published",
+      "id": "41002610",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2026-12757",
       "type": "plugin",
       "slug": "email-subscribers",
@@ -4223,6 +4244,27 @@
       "id": "41000780",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-114187",
+      "type": "plugin",
+      "slug": "anywhere-elementor",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.3.0",
+      "affected_op": "le",
+      "fixed_version": "1.3.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-03",
+      "title": "WordPress AnyWhere Elementor plugin <= 1.3.0 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WPVibes AnyWhere Elementor anywhere-elementor allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects AnyWhere Elementor: from n/a through 1.3.0.",
+      "state": "published",
+      "id": "41002620",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-24525",
@@ -6173,6 +6215,29 @@
         "942320"
       ],
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-114189",
+      "type": "plugin",
+      "slug": "anywhere-elementor",
+      "class": "sqli",
+      "score": 8.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "1.3.0",
+      "affected_op": "le",
+      "fixed_version": "1.3.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-08",
+      "title": "WordPress AnyWhere Elementor plugin <= 1.3.0 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPVibes AnyWhere Elementor anywhere-elementor allows Blind SQL Injection.This issue affects AnyWhere Elementor: from n/a through 1.3.0.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160"
+      ],
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-150902",
@@ -11562,24 +11627,6 @@
       "published": "2026-10-28",
       "title": "WordPress BuddyPress plugin <= 14.5.2 - SQL Injection vulnerability",
       "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in BuddyPress BuddyPress buddypress allows SQL Injection.This issue affects BuddyPress: from n/a through 14.5.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-114189",
-      "type": "plugin",
-      "slug": "anywhere-elementor",
-      "class": "sqli",
-      "score": 8.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "1.3.0",
-      "affected_op": "le",
-      "fixed_version": "1.3.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-08",
-      "title": "WordPress AnyWhere Elementor plugin <= 1.3.0 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPVibes AnyWhere Elementor anywhere-elementor allows Blind SQL Injection.This issue affects AnyWhere Elementor: from n/a through 1.3.0.",
       "state": "testing"
     },
     {
@@ -19161,24 +19208,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-102564",
-      "type": "plugin",
-      "slug": "anywhere-elementor",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.3.0",
-      "affected_op": "le",
-      "fixed_version": "1.3.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-07",
-      "title": "Dynific Addons for Elementor (formerly Anywhere Elementor) <= 1.3.0 - Unauthenticated Arbitrary Shortcode Execution via Comment Content via do_shortcode() over rendered template buffer",
-      "description": "The The Dynific Addons for Elementor (formerly Anywhere Elementor) plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 1.3.0 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. Exploitation requires the target site to have a public post rendered through an AE template that includes the AE Post Comments widget, and for the attacker's comment to be visible on that page \u2014 a barrier removed once the attacker has a previously approved comment or when comment moderation is relaxed.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-103914",
       "type": "plugin",
       "slug": "anywhere-elementor",
@@ -19374,24 +19403,6 @@
       "published": "2026-08-05",
       "title": "ERP: Complete HR, Accounting & CRM Suite with WooCommerce CRM Support <= 1.17.4 - Authenticated (Custom+) SQL Injection via 'erpadvancefilter' Parameter",
       "description": "The ERP: Complete HR, Accounting & CRM Suite with WooCommerce CRM Support plugin for WordPress is vulnerable to SQL Injection via the 'erpadvancefilter' parameter in all versions up to, and including, 1.17.4 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. The handler runs the value through sanitize_text_field, which preserves single quotes, and the downstream erp_crm_contact_advance_filter() function interpolates it directly into a single-quoted SQL WHERE clause before execution via $wpdb->get_results(). This makes it possible for authenticated attackers, with the plugin-supplied CRM Agent role (or higher CRM Manager / WordPress admin) and the erp_crm_list_contact capability, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-120858",
-      "type": "plugin",
-      "slug": "fluentform",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.2.16",
-      "affected_op": "le",
-      "fixed_version": "6.2.17",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-08",
-      "title": "WordPress FluentForm plugin <= 6.2.16 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WP ManageNinja LLC FluentForm fluentform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FluentForm: from n/a through 6.2.16.",
       "state": "testing"
     },
     {
@@ -23514,24 +23525,6 @@
       "published": "2026-10-15",
       "title": "WordPress Ajax Search Lite plugin <= 4.14.5 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in WPdreams Ajax Search Lite ajax-search-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Ajax Search Lite: from n/a through 4.14.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-114187",
-      "type": "plugin",
-      "slug": "anywhere-elementor",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.3.0",
-      "affected_op": "le",
-      "fixed_version": "1.3.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-03",
-      "title": "WordPress AnyWhere Elementor plugin <= 1.3.0 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WPVibes AnyWhere Elementor anywhere-elementor allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects AnyWhere Elementor: from n/a through 1.3.0.",
       "state": "testing"
     },
     {
@@ -34539,6 +34532,27 @@
       "result": "Could not reproduce",
       "reason": "The flaw can only be triggered through Elementor Pro's form submission, which is a premium plugin that cannot be installed in the test environment. Without it the vulnerable code never receives a request, so the exploit could not be shown.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-120858",
+      "type": "plugin",
+      "slug": "fluentform",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.2.16",
+      "affected_op": "le",
+      "fixed_version": "6.2.17",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-08",
+      "title": "WordPress FluentForm plugin <= 6.2.16 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WP ManageNinja LLC FluentForm fluentform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects FluentForm: from n/a through 6.2.16.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The fix tightens permission checks for logged-in Fluent Forms managers (form-scoped managers, settings keys, dashboard widget). A WAF cannot tell these role differences apart, and the one logged-out path in the diff goes through the public form submit.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-5193",
