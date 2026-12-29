@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T21:32:12Z",
-  "last_checked": "2026-12-29T21:32:12Z",
+  "generated": "2026-12-29T21:47:03Z",
+  "last_checked": "2026-12-29T21:47:03Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -20375,24 +20375,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-2381",
-      "type": "plugin",
-      "slug": "woocommerce-gateway-stripe",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.7.0",
-      "affected_op": "le",
-      "fixed_version": "10.7.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-16",
-      "title": "WooCommerce Stripe Payment Gateway <= 10.7.0 - Missing Authorization to Unauthenticated Order Status Manipulation via 'order' Parameter",
-      "description": "The WooCommerce Stripe Payment Gateway plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the `ajax_pay_for_order()` function in all versions up to, and including, 10.7.0 This is due to a missing order ownership or order_key verification when processing payment for an order via the `wc_stripe_pay_for_order` WC-AJAX endpoint. The function only validates a nonce (which is publicly available on any WooCommerce page where Express Checkout is enabled), but does not verify that the requesting user owns the target order and is allowed to modify it. This makes it possible for unauthenticated attackers to force any pending order into a failed status by providing a fake payment method, causing a payment exception that updates the order status to \"failed\" via sequential order ID enumeration.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-3295",
       "type": "plugin",
       "slug": "user-registration",
@@ -34595,6 +34577,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The CVE record only says \"missing authorization\" in Forminator 1.58.4, and the 1.58.5 fix covers several separate weaknesses in public form handling. These are logic and anti-abuse checks (2FA captcha bypass, poll cookie tampering, reusable payment captcha, Mailchimp member overwrite, quiz answers), and the attack requests look the same as normal visitor submissions. A WAF cannot tell them apart, so no rule was written.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-2381",
+      "type": "plugin",
+      "slug": "woocommerce-gateway-stripe",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.7.0",
+      "affected_op": "le",
+      "fixed_version": "10.7.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-16",
+      "title": "WooCommerce Stripe Payment Gateway <= 10.7.0 - Missing Authorization to Unauthenticated Order Status Manipulation via 'order' Parameter",
+      "description": "The WooCommerce Stripe Payment Gateway plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the `ajax_pay_for_order()` function in all versions up to, and including, 10.7.0 This is due to a missing order ownership or order_key verification when processing payment for an order via the `wc_stripe_pay_for_order` WC-AJAX endpoint. The function only validates a nonce (which is publicly available on any WooCommerce page where Express Checkout is enabled), but does not verify that the requesting user owns the target order and is allowed to modify it. This makes it possible for unauthenticated attackers to force any pending order into a failed status by providing a fake payment method, causing a payment exception that updates the order status to \"failed\" via sequential order ID enumeration.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "The automated test did not reach a verified result.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-5461",
