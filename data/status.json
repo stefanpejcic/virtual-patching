@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T21:19:42Z",
-  "last_checked": "2026-12-29T21:19:42Z",
+  "generated": "2026-12-29T21:32:12Z",
+  "last_checked": "2026-12-29T21:32:12Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -20483,24 +20483,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-1869",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.2.0",
-      "affected_op": "le",
-      "fixed_version": "5.2.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-06-26",
-      "title": "User Registration & Membership <= 5.2.0 - Missing Authorization to Unauthenticated Payment Bypass",
-      "description": "The User Registration & Membership \u2013 Free & Paid Memberships, Subscriptions, Content Restriction, User Profile, Custom User Registration & Login Builder plugin for WordPress is vulnerable to unauthorized modification of data due to missing validation checks in the confirm_payment() function in all versions up to, and including, 5.2.0. This makes it possible for unauthenticated attackers to bypass payment processing and activate paid memberships.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-2893",
       "type": "plugin",
       "slug": "page-or-post-clone",
@@ -34634,6 +34616,27 @@
       "result": "Could not reproduce",
       "reason": "a poisoned draft submission could not be made to store attacker-chosen upload file paths, so the described file deletion could not be triggered on this version.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-1869",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.2.0",
+      "affected_op": "le",
+      "fixed_version": "5.2.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-06-26",
+      "title": "User Registration & Membership <= 5.2.0 - Missing Authorization to Unauthenticated Payment Bypass",
+      "description": "The User Registration & Membership \u2013 Free & Paid Memberships, Subscriptions, Content Restriction, User Profile, Custom User Registration & Login Builder plugin for WordPress is vulnerable to unauthorized modification of data due to missing validation checks in the confirm_payment() function in all versions up to, and including, 5.2.0. This makes it possible for unauthenticated attackers to bypass payment processing and activate paid memberships.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The payment confirmation step of the membership signup can be completed with a real Stripe payment that belongs to a different order, which activates a paid membership without paying for it. The attack request has the same shape as the one every genuine visitor's checkout sends, so a WAF cannot tell them apart.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-52701",
