@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T17:44:55Z",
-  "last_checked": "2026-12-29T17:44:55Z",
+  "generated": "2026-12-29T18:35:34Z",
+  "last_checked": "2026-12-29T18:35:34Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3280,6 +3280,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-100152",
+      "type": "plugin",
+      "slug": "all-in-one-seo-pack",
+      "class": "rce",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.0.2",
+      "affected_op": "le",
+      "fixed_version": "5.0.2.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-03",
+      "title": "All in One SEO <= 5.0.2 - Unauthenticated Arbitrary Shortcode Execution via 's' Search Query Parameter",
+      "description": "The The All in One SEO \u2013 AI SEO Plugin to Boost SEO Rankings & Traffic (Schema, Local SEO, Sitemap & SEO Insights) plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 5.0.2 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. This requires the AIOSEO breadcrumb to be rendered on the search results page via the block, widget, shortcode, or template tag.",
+      "state": "published",
+      "id": "41002690",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2026-102389",
       "type": "plugin",
       "slug": "broken-link-checker",
@@ -3551,6 +3572,27 @@
       "id": "41000620",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-102397",
+      "type": "plugin",
+      "slug": "ultimate-maps-by-supsystic",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.5",
+      "affected_op": "le",
+      "fixed_version": "1.6.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-30",
+      "title": "WordPress Ultimate Maps by Supsystic plugin <= 1.5.5 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Ultimate Maps by Supsystic <= 1.5.5 versions.",
+      "state": "published",
+      "id": "41002700",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-15022",
@@ -7901,6 +7943,31 @@
         "941390"
       ],
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-102396",
+      "type": "plugin",
+      "slug": "ultimate-maps-by-supsystic",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.5.5",
+      "affected_op": "le",
+      "fixed_version": "1.6.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-09-30",
+      "title": "WordPress Ultimate Maps by Supsystic plugin <= 1.5.5 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in Ultimate Maps by Supsystic <= 1.5.5 versions.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-148599",
@@ -18416,24 +18483,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-102396",
-      "type": "plugin",
-      "slug": "ultimate-maps-by-supsystic",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.5.5",
-      "affected_op": "le",
-      "fixed_version": "1.6.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-30",
-      "title": "WordPress Ultimate Maps by Supsystic plugin <= 1.5.5 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in Ultimate Maps by Supsystic <= 1.5.5 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-123482",
       "type": "plugin",
       "slug": "jetformbuilder",
@@ -19259,24 +19308,6 @@
       "published": "2025-09-03",
       "title": "Ai Engine <= 2.9.5 - Missing Authorization to Unauthenticated Uploaded Files Disclosure And Deletion",
       "description": "The AI Engine plugin for WordPress is vulnerable to unauthorized access and loss of data due to a missing capability check on the rest_list and delete_files functions in all versions up to, and including, 2.9.5. This makes it possible for unauthenticated attackers to list and delete files uploaded by other users.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-100152",
-      "type": "plugin",
-      "slug": "all-in-one-seo-pack",
-      "class": "rce",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.0.2",
-      "affected_op": "le",
-      "fixed_version": "5.0.2.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-03",
-      "title": "All in One SEO <= 5.0.2 - Unauthenticated Arbitrary Shortcode Execution via 's' Search Query Parameter",
-      "description": "The The All in One SEO \u2013 AI SEO Plugin to Boost SEO Rankings & Traffic (Schema, Local SEO, Sitemap & SEO Insights) plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 5.0.2 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. This requires the AIOSEO breadcrumb to be rendered on the search results page via the block, widget, shortcode, or template tag.",
       "state": "testing"
     },
     {
@@ -20447,24 +20478,6 @@
       "published": "2025-09-26",
       "title": "WordPress Theme My Login Plugin <= 7.1.12 - Broken Access Control Vulnerability",
       "description": "Missing Authorization vulnerability in Jeff Farthing Theme My Login theme-my-login allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Theme My Login: from n/a through <= 7.1.12.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-102397",
-      "type": "plugin",
-      "slug": "ultimate-maps-by-supsystic",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.5",
-      "affected_op": "le",
-      "fixed_version": "1.6.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-09-30",
-      "title": "WordPress Ultimate Maps by Supsystic plugin <= 1.5.5 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Ultimate Maps by Supsystic <= 1.5.5 versions.",
       "state": "testing"
     },
     {
