@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T22:50:54Z",
-  "last_checked": "2026-12-29T22:50:54Z",
+  "generated": "2026-12-29T23:38:56Z",
+  "last_checked": "2026-12-29T23:38:56Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -2335,6 +2335,27 @@
       "tested": "2026-12-25"
     },
     {
+      "cve": "CVE-2026-5231",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "xss",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "14.16.4",
+      "affected_op": "le",
+      "fixed_version": "14.16.5",
+      "first_seen": "2026-12-04",
+      "published": "2026-04-17",
+      "title": "WP Statistics <= 14.16.4 - Unauthenticated Stored Cross-Site Scripting via 'utm_source' Parameter",
+      "description": "The WP Statistics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'utm_source' parameter in all versions up to, and including, 14.16.4. This is due to insufficient input sanitization and output escaping. The plugin's referral parser copies the raw utm_source value into the source_name field when a wildcard channel domain matches, and the chart renderer later inserts this value into legend markup via innerHTML without escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in admin pages that will execute whenever an administrator accesses the Referrals Overview or Social Media analytics pages.",
+      "state": "published",
+      "id": "41002800",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
       "cve": "CVE-2026-10586",
       "type": "plugin",
       "slug": "essential-blocks",
@@ -3404,6 +3425,27 @@
       "id": "41001290",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-4362",
+      "type": "plugin",
+      "slug": "elementskit-lite",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.8.2",
+      "affected_op": "le",
+      "fixed_version": "3.9.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-05-05",
+      "title": "ElementsKit Elementor Addons <= 3.8.2 - Missing Authorization to Unauthenticated Widget Content Overwrite",
+      "description": "The ElementsKit Elementor Addons plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the `Live_Action::reset()` function in all versions up to, and including, 3.8.2 The function is hooked to the WordPress `init` action and triggers when both `post` and `action=elementor` GET parameters are present, with no authentication or nonce verification. This makes it possible for unauthenticated attackers to overwrite the Elementor content (`_elementor_data`) of any `elementskit_widget` custom post type by visiting a specially crafted URL. The widget's custom designs, text, and configurations are permanently replaced with a blank template.",
+      "state": "published",
+      "id": "41002780",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-54190",
@@ -13703,24 +13745,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-5231",
-      "type": "plugin",
-      "slug": "wp-statistics",
-      "class": "xss",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "14.16.4",
-      "affected_op": "le",
-      "fixed_version": "14.16.5",
-      "first_seen": "2026-12-04",
-      "published": "2026-04-17",
-      "title": "WP Statistics <= 14.16.4 - Unauthenticated Stored Cross-Site Scripting via 'utm_source' Parameter",
-      "description": "The WP Statistics plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'utm_source' parameter in all versions up to, and including, 14.16.4. This is due to insufficient input sanitization and output escaping. The plugin's referral parser copies the raw utm_source value into the source_name field when a wildcard channel domain matches, and the chart renderer later inserts this value into legend markup via innerHTML without escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in admin pages that will execute whenever an administrator accesses the Referrals Overview or Social Media analytics pages.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-10788",
       "type": "plugin",
       "slug": "aryo-activity-log",
@@ -19373,24 +19397,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-3488",
-      "type": "plugin",
-      "slug": "wp-statistics",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "14.16.4",
-      "affected_op": "le",
-      "fixed_version": "14.16.5",
-      "first_seen": "2026-12-04",
-      "published": "2026-04-17",
-      "title": "WP Statistics <= 14.16.4 - Missing Authorization to Authenticated (Subscriber+) Sensitive Information Exposure and Privacy Audit Manipulation",
-      "description": "The WP Statistics plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 14.16.4. This is due to missing capability checks on multiple AJAX handlers including `wp_statistics_get_filters`, `wp_statistics_getPrivacyStatus`, `wp_statistics_updatePrivacyStatus`, and `wp_statistics_dismiss_notices`. These endpoints only verify a `wp_rest` nonce via `check_ajax_referer()` but do not enforce any capability checks such as `current_user_can()` or the plugin's own `User::Access()` method. Since the `wp_rest` nonce is available to all authenticated WordPress users, this makes it possible for authenticated attackers, with Subscriber-level access and above, to access sensitive analytics data (user IDs, usernames, emails, visitor tracking data), retrieve and modify privacy audit compliance status, and dismiss administrative notices.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-4359",
       "type": "plugin",
       "slug": "bdthemes-element-pack-lite",
@@ -19586,24 +19592,6 @@
       "published": "2026-07-09",
       "title": "ERP: Complete HR, Accounting & CRM Suite with Recruitment and WooCommerce CRM Support <= 1.17.5 - Authenticated (HR Manager+) SQL Injection via 'orderby' Parameter",
       "description": "The ERP: Complete HR, Accounting & CRM Suite with Recruitment and WooCommerce CRM Support plugin for WordPress is vulnerable to generic SQL Injection via the 'orderby' parameter in all versions up to, and including, 1.17.5 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with custom-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Exploitation requires the erp_list_employee capability, which is granted to HR Manager-level users and above within the WP ERP plugin.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-4362",
-      "type": "plugin",
-      "slug": "elementskit-lite",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.8.2",
-      "affected_op": "le",
-      "fixed_version": "3.9.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-05-05",
-      "title": "ElementsKit Elementor Addons <= 3.8.2 - Missing Authorization to Unauthenticated Widget Content Overwrite",
-      "description": "The ElementsKit Elementor Addons plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the `Live_Action::reset()` function in all versions up to, and including, 3.8.2 The function is hooked to the WordPress `init` action and triggers when both `post` and `action=elementor` GET parameters are present, with no authentication or nonce verification. This makes it possible for unauthenticated attackers to overwrite the Elementor content (`_elementor_data`) of any `elementskit_widget` custom post type by visiting a specially crafted URL. The widget's custom designs, text, and configurations are permanently replaced with a blank template.",
       "state": "testing"
     },
     {
@@ -34274,6 +34262,27 @@
       "result": "Could not reproduce",
       "reason": "This plugin only runs on top of the paid ACF Pro plugin, which cannot be installed in the test environment, so the flaw could not be demonstrated.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-3488",
+      "type": "plugin",
+      "slug": "wp-statistics",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "14.16.4",
+      "affected_op": "le",
+      "fixed_version": "14.16.5",
+      "first_seen": "2026-12-04",
+      "published": "2026-04-17",
+      "title": "WP Statistics <= 14.16.4 - Missing Authorization to Authenticated (Subscriber+) Sensitive Information Exposure and Privacy Audit Manipulation",
+      "description": "The WP Statistics plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 14.16.4. This is due to missing capability checks on multiple AJAX handlers including `wp_statistics_get_filters`, `wp_statistics_getPrivacyStatus`, `wp_statistics_updatePrivacyStatus`, and `wp_statistics_dismiss_notices`. These endpoints only verify a `wp_rest` nonce via `check_ajax_referer()` but do not enforce any capability checks such as `current_user_can()` or the plugin's own `User::Access()` method. Since the `wp_rest` nonce is available to all authenticated WordPress users, this makes it possible for authenticated attackers, with Subscriber-level access and above, to access sensitive analytics data (user IDs, usernames, emails, visitor tracking data), retrieve and modify privacy audit compliance status, and dismiss administrative notices.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's admin AJAX handlers only check a nonce that every logged-in user (including subscribers) has, not the user's role. A WAF cannot tell a subscriber's request from an administrator's, because they are identical.",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-9145",
