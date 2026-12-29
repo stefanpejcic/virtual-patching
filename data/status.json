@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T21:47:03Z",
-  "last_checked": "2026-12-29T21:47:03Z",
+  "generated": "2026-12-29T22:18:48Z",
+  "last_checked": "2026-12-29T22:18:48Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3383,6 +3383,27 @@
       "id": "41001290",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2026-54190",
+      "type": "plugin",
+      "slug": "envira-gallery-lite",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.12.5",
+      "affected_op": "le",
+      "fixed_version": "1.12.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-16",
+      "title": "WordPress Envira Photo Gallery plugin <= 1.12.5 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Envira Photo Gallery <= 1.12.5 versions.",
+      "state": "published",
+      "id": "41002760",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2025-13891",
@@ -19565,24 +19586,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-42662",
-      "type": "plugin",
-      "slug": "event-tickets",
-      "class": "auth-bypass",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.27.5",
-      "affected_op": "le",
-      "fixed_version": "5.27.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-15",
-      "title": "WordPress Event Tickets plugin <= 5.27.5 - Bypass Vulnerability vulnerability",
-      "description": "Unauthenticated Bypass Vulnerability in Event Tickets <= 5.27.5 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-4362",
       "type": "plugin",
       "slug": "elementskit-lite",
@@ -19598,24 +19601,6 @@
       "published": "2026-05-05",
       "title": "ElementsKit Elementor Addons <= 3.8.2 - Missing Authorization to Unauthenticated Widget Content Overwrite",
       "description": "The ElementsKit Elementor Addons plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the `Live_Action::reset()` function in all versions up to, and including, 3.8.2 The function is hooked to the WordPress `init` action and triggers when both `post` and `action=elementor` GET parameters are present, with no authentication or nonce verification. This makes it possible for unauthenticated attackers to overwrite the Elementor content (`_elementor_data`) of any `elementskit_widget` custom post type by visiting a specially crafted URL. The widget's custom designs, text, and configurations are permanently replaced with a blank template.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-54190",
-      "type": "plugin",
-      "slug": "envira-gallery-lite",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.12.5",
-      "affected_op": "le",
-      "fixed_version": "1.12.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-16",
-      "title": "WordPress Envira Photo Gallery plugin <= 1.12.5 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Envira Photo Gallery <= 1.12.5 versions.",
       "state": "testing"
     },
     {
@@ -34366,6 +34351,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The fix tightens permission checks for logged-in Fluent Forms managers (form-scoped managers, settings keys, dashboard widget). A WAF cannot tell these role differences apart, and the one logged-out path in the diff goes through the public form submit.",
+      "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-42662",
+      "type": "plugin",
+      "slug": "event-tickets",
+      "class": "auth-bypass",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.27.5",
+      "affected_op": "le",
+      "fixed_version": "5.27.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-15",
+      "title": "WordPress Event Tickets plugin <= 5.27.5 - Bypass Vulnerability vulnerability",
+      "description": "Unauthenticated Bypass Vulnerability in Event Tickets <= 5.27.5 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's REST endpoint for reading a single attendee did not check whether the attendee's event was private, password-protected or set to hide its attendee list. The request that exploits this is identical to a normal public request for a public event. Only the event's state differs, so a WAF cannot tell them apart.",
       "tested": "2026-12-29"
     },
     {
