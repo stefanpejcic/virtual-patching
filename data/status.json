@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-28T23:31:12Z",
-  "last_checked": "2026-12-28T23:31:12Z",
+  "generated": "2026-12-29T00:39:11Z",
+  "last_checked": "2026-12-29T00:39:11Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -2375,6 +2375,27 @@
       "id": "41001060",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-6229",
+      "type": "plugin",
+      "slug": "royal-elementor-addons",
+      "class": "ssrf",
+      "score": 7.2,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.7.1057",
+      "affected_op": "le",
+      "fixed_version": "1.7.1058",
+      "first_seen": "2026-12-07",
+      "published": "2026-05-02",
+      "title": "Royal Addons for Elementor <= 1.7.1057 - Authenticated (Contributor+) Server-Side Request Forgery via CSV URL Parameter",
+      "description": "The Royal Elementor Addons plugin for WordPress is vulnerable to Server-Side Request Forgery in versions up to, and including, 1.7.1057. This is due to insufficient validation of user-supplied URLs in the render_csv_data() function, which can be bypassed by including 'docs.google.com/spreadsheets' in a query parameter, and the subsequent use of these URLs in fopen() calls without blocking internal or private network addresses. This makes it possible for authenticated attackers, with Contributor-level access and above, to make requests to arbitrary URLs and retrieve sensitive information from internal services.",
+      "state": "published",
+      "id": "41002560",
+      "mode": "deny",
+      "tested": "2026-12-29"
     },
     {
       "cve": "CVE-2026-75981",
@@ -14373,24 +14394,6 @@
       "published": "2026-05-05",
       "title": "Royal Addons for Elementor <= 1.7.1056 - Unauthenticated Stored Cross-Site Scripting via 'status' Parameter in wpr_update_form_action_meta",
       "description": "The Royal Elementor Addons plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'status' parameter in the wpr_update_form_action_meta AJAX action in all versions up to, and including, 1.7.1056. This is due to insufficient input sanitization and output escaping, combined with a publicly leaked nonce that allows unauthenticated access to the AJAX handler. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-6229",
-      "type": "plugin",
-      "slug": "royal-elementor-addons",
-      "class": "ssrf",
-      "score": 7.2,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.7.1057",
-      "affected_op": "le",
-      "fixed_version": "1.7.1058",
-      "first_seen": "2026-12-07",
-      "published": "2026-05-02",
-      "title": "Royal Addons for Elementor <= 1.7.1057 - Authenticated (Contributor+) Server-Side Request Forgery via CSV URL Parameter",
-      "description": "The Royal Elementor Addons plugin for WordPress is vulnerable to Server-Side Request Forgery in versions up to, and including, 1.7.1057. This is due to insufficient validation of user-supplied URLs in the render_csv_data() function, which can be bypassed by including 'docs.google.com/spreadsheets' in a query parameter, and the subsequent use of these URLs in fopen() calls without blocking internal or private network addresses. This makes it possible for authenticated attackers, with Contributor-level access and above, to make requests to arbitrary URLs and retrieve sensitive information from internal services.",
       "state": "testing"
     },
     {
