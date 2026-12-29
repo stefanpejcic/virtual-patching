@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T22:18:48Z",
-  "last_checked": "2026-12-29T22:18:48Z",
+  "generated": "2026-12-29T22:50:54Z",
+  "last_checked": "2026-12-29T22:50:54Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3339,6 +3339,27 @@
       "description": "The The Dynific Addons for Elementor (formerly Anywhere Elementor) plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 1.3.0 This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes. Exploitation requires the target site to have a public post rendered through an AE template that includes the AE Post Comments widget, and for the attacker's comment to be visible on that page \u2014 a barrier removed once the attacker has a previously approved comment or when comment moderation is relaxed.",
       "state": "published",
       "id": "41002610",
+      "mode": "deny",
+      "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-42725",
+      "type": "plugin",
+      "slug": "checkout-files-upload-woocommerce",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.2.5",
+      "affected_op": "le",
+      "fixed_version": "2.2.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-05-27",
+      "title": "WordPress Checkout Files Upload for WooCommerce plugin <= 2.2.5 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in WP Wham Checkout Files Upload for WooCommerce checkout-files-upload-woocommerce allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Checkout Files Upload for WooCommerce: from n/a through <= 2.2.5.",
+      "state": "published",
+      "id": "41002770",
       "mode": "deny",
       "tested": "2026-12-29"
     },
@@ -19442,24 +19463,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-42725",
-      "type": "plugin",
-      "slug": "checkout-files-upload-woocommerce",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.2.5",
-      "affected_op": "le",
-      "fixed_version": "2.2.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-05-27",
-      "title": "WordPress Checkout Files Upload for WooCommerce plugin <= 2.2.5 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in WP Wham Checkout Files Upload for WooCommerce checkout-files-upload-woocommerce allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Checkout Files Upload for WooCommerce: from n/a through <= 2.2.5.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2022-47594",
       "type": "plugin",
       "slug": "essential-blocks",
@@ -19763,24 +19766,6 @@
       "published": "2026-09-11",
       "title": "GamiPress <= 7.9.7 - Authenticated (Subscriber+) SQL Injection",
       "description": "The GamiPress plugin for WordPress is vulnerable to authenticated (Subscriber+) SQL Injection via the 'q' parameter of the wpForo integration AJAX selector (action gamipress_wpforo_get_posts) in versions up to, and including, 7.9.7. The value is passed only through $wpdb->esc_like() and interpolated directly into a single-quoted LIKE clause with no %s placeholder. Because esc_like() runs after WordPress core magic quotes, it doubles the injected backslash (\\' -> \\\\'), which MySQL reads as one literal backslash followed by a live closing quote, allowing the attacker to break out of the string and inject boolean-based SQL. The wpForo plugin only needs to be active to register the callback; no wpForo vulnerability is used. Requires a Subscriber account, which can read the gamipress_admin nonce (exposed on every admin page, e.g. /wp-admin/profile.php). Note: the researcher's Simple:Press vectors (PoC 2 & 3) do not reproduce in current code, which uses $wpdb->prepare() with %s placeholders; only the wpForo selector is confirmed.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-5737",
-      "type": "plugin",
-      "slug": "independent-analytics",
-      "class": "ssrf",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.14.9",
-      "affected_op": "le",
-      "fixed_version": "2.14.10",
-      "first_seen": "2026-12-07",
-      "published": "2026-05-28",
-      "title": "Independent Analytics <= 2.14.9 - Unauthenticated Server-Side Request Forgery via Tracking Route",
-      "description": "The Independent Analytics plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 2.14.9. This is due to a public tracking route at /wp-json/iawp/search that accepts attacker-controlled referrer_url values when the signature matches, combined with a scheduled favicon fetcher that performs unrestricted cURL requests to stored domains. The signature validation is insufficient because the signature is embedded in publicly-accessible JavaScript and the salt is static per site, allowing attackers to extract valid signatures. The favicon downloader uses raw cURL functions without any SSRF protection mechanisms (no localhost blocking, no private network filtering, and does not use WordPress's wp_safe_remote_* functions). This makes it possible for unauthenticated attackers to inject malicious referrer domains into the database and trigger server-side requests to arbitrary hosts including internal services.",
       "state": "testing"
     },
     {
@@ -34456,6 +34441,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "GiveWP lets a logged-out visitor register a new account during a donation using the email of an existing donor, and so take over that donor's record. The attack request is an ordinary donation form submission, and the only difference is whose email address is typed in, so a WAF cannot tell it from normal use.",
+      "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-5737",
+      "type": "plugin",
+      "slug": "independent-analytics",
+      "class": "ssrf",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.14.9",
+      "affected_op": "le",
+      "fixed_version": "2.14.10",
+      "first_seen": "2026-12-07",
+      "published": "2026-05-28",
+      "title": "Independent Analytics <= 2.14.9 - Unauthenticated Server-Side Request Forgery via Tracking Route",
+      "description": "The Independent Analytics plugin for WordPress is vulnerable to Server-Side Request Forgery in all versions up to, and including, 2.14.9. This is due to a public tracking route at /wp-json/iawp/search that accepts attacker-controlled referrer_url values when the signature matches, combined with a scheduled favicon fetcher that performs unrestricted cURL requests to stored domains. The signature validation is insufficient because the signature is embedded in publicly-accessible JavaScript and the salt is static per site, allowing attackers to extract valid signatures. The favicon downloader uses raw cURL functions without any SSRF protection mechanisms (no localhost blocking, no private network filtering, and does not use WordPress's wp_safe_remote_* functions). This makes it possible for unauthenticated attackers to inject malicious referrer domains into the database and trigger server-side requests to arbitrary hosts including internal services.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "cannot-reproduce",
       "tested": "2026-12-29"
     },
     {
