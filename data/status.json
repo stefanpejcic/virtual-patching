@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T08:15:33Z",
-  "last_checked": "2026-12-30T08:15:33Z",
+  "generated": "2026-12-30T09:31:31Z",
+  "last_checked": "2026-12-30T09:31:31Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -9939,6 +9939,24 @@
       "published": "2026-10-19",
       "title": "WordPress HivePress plugin <= 1.7.32 - Remote Code Execution (RCE) vulnerability",
       "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in HivePress HivePress hivepress allows Remote Code Inclusion.This issue affects HivePress: from n/a through 1.7.32.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-159389",
+      "type": "plugin",
+      "slug": "shortpixel-image-optimiser",
+      "class": "rce",
+      "score": 9.9,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "6.6.3",
+      "affected_op": "le",
+      "fixed_version": "6.6.4",
+      "first_seen": "2026-12-30",
+      "published": "2026-12-30",
+      "title": "WordPress ShortPixel Image Optimizer plugin <= 6.6.3 - Remote Code Execution (RCE) vulnerability",
+      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in ShortPixel ShortPixel Image Optimizer shortpixel-image-optimiser allows Remote Code Inclusion.This issue affects ShortPixel Image Optimizer: from n/a through 6.6.3.",
       "state": "testing"
     },
     {
