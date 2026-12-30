@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T19:26:47Z",
-  "last_checked": "2026-12-30T19:26:47Z",
+  "generated": "2026-12-30T19:30:33Z",
+  "last_checked": "2026-12-30T19:30:33Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -20684,24 +20684,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-33919",
-      "type": "plugin",
-      "slug": "rometheme-for-elementor",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.4.1",
-      "affected_op": "le",
-      "fixed_version": "1.4.2",
-      "first_seen": "2026-12-07",
-      "published": "2024-05-03",
-      "title": "WordPress RomethemeKit For Elementor plugin <= 1.4.1 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Rometheme RomethemeKit For Elementor.This issue affects RomethemeKit For Elementor: from n/a through 1.4.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-120119",
       "type": "plugin",
       "slug": "woocommerce-products-filter",
@@ -35074,6 +35056,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw lets anyone store checkout appearance styling values, which are only cached display settings. This is the same request the public checkout page sends for every logged-out shopper, so a WAF cannot tell the attack from normal use.",
+      "tested": "2026-12-30"
+    },
+    {
+      "cve": "CVE-2024-33919",
+      "type": "plugin",
+      "slug": "rometheme-for-elementor",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.4.1",
+      "affected_op": "le",
+      "fixed_version": "1.4.2",
+      "first_seen": "2026-12-07",
+      "published": "2024-05-03",
+      "title": "WordPress RomethemeKit For Elementor plugin <= 1.4.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Rometheme RomethemeKit For Elementor.This issue affects RomethemeKit For Elementor: from n/a through 1.4.1.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "/home/wafbot/vp/testenv/testenv.sh plugin rometheme-for-elementor 1.4.1",
       "tested": "2026-12-30"
     },
     {
