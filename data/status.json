@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T16:08:19Z",
-  "last_checked": "2026-12-30T16:08:19Z",
+  "generated": "2026-12-30T17:05:36Z",
+  "last_checked": "2026-12-30T17:05:36Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3572,6 +3572,27 @@
       "id": "41002760",
       "mode": "deny",
       "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2024-39640",
+      "type": "plugin",
+      "slug": "insta-gallery",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.3.9",
+      "affected_op": "le",
+      "fixed_version": "4.4.0",
+      "first_seen": "2026-12-07",
+      "published": "2024-11-01",
+      "title": "WordPress Social Feed Gallery plugin <= 4.3.9 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in QuadLayers WP Social Feed Gallery allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Social Feed Gallery: from n/a through 4.3.9.",
+      "state": "published",
+      "id": "41003020",
+      "mode": "deny",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2025-11227",
@@ -20079,24 +20100,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2024-39640",
-      "type": "plugin",
-      "slug": "insta-gallery",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.3.9",
-      "affected_op": "le",
-      "fixed_version": "4.4.0",
-      "first_seen": "2026-12-07",
-      "published": "2024-11-01",
-      "title": "WordPress Social Feed Gallery plugin <= 4.3.9 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in QuadLayers WP Social Feed Gallery allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Social Feed Gallery: from n/a through 4.3.9.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-5940",
       "type": "plugin",
       "slug": "give",
@@ -20382,24 +20385,6 @@
       "published": "2024-07-20",
       "title": "Mercado Pago payments for WooCommerce 7.3.0 - 7.6.1 - Authenticated (Subscriber+) Arbitrary File Download",
       "description": "The Mercado Pago payments for WooCommerce plugin for WordPress is vulnerable to Path Traversal in versions 7.3.0 to 7.5.1 via the mercadopagoDownloadLog function. This makes it possible for authenticated attackers, with subscriber-level access and above, to download and read the contents of arbitrary files on the server, which can contain sensitive information. The arbitrary file download was patched in 7.5.1, while the missing authorization was corrected in version 7.6.2.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-47308",
-      "type": "plugin",
-      "slug": "templately",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.2",
-      "affected_op": "le",
-      "fixed_version": "3.1.3",
-      "first_seen": "2026-12-07",
-      "published": "2024-11-01",
-      "title": "WordPress Templately plugin <= 3.1.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WPDeveloper Templately templately.This issue affects Templately: from n/a through <= 3.1.2.",
       "state": "testing"
     },
     {
@@ -34745,6 +34730,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The plugin let any logged-in user, even one with a low-privilege account, create users and change project roles, because the permission check was too weak. A WAF cannot tell a low-privilege account from a project manager, so the attack request looks the same as a legitimate one.",
+      "tested": "2026-12-30"
+    },
+    {
+      "cve": "CVE-2024-47308",
+      "type": "plugin",
+      "slug": "templately",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.2",
+      "affected_op": "le",
+      "fixed_version": "3.1.3",
+      "first_seen": "2026-12-07",
+      "published": "2024-11-01",
+      "title": "WordPress Templately plugin <= 3.1.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WPDeveloper Templately templately.This issue affects Templately: from n/a through <= 3.1.2.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The vulnerable access-control flaw could not be demonstrated in the test site; the routes I tried properly refused logged-out requests.",
       "tested": "2026-12-30"
     },
     {
