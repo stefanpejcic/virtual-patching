@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T17:05:36Z",
-  "last_checked": "2026-12-30T17:05:36Z",
+  "generated": "2026-12-30T17:17:01Z",
+  "last_checked": "2026-12-30T17:17:01Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -8717,6 +8717,29 @@
         "941180"
       ],
       "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2024-7870",
+      "type": "plugin",
+      "slug": "pixelyoursite",
+      "class": "auth-bypass",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.4.2",
+      "affected_op": "le",
+      "fixed_version": "11.0.0",
+      "first_seen": "2026-12-07",
+      "published": "2024-09-04",
+      "title": "PixelYourSite \u2013 Your smart PIXEL (TAG) & API Manager <= 9.7.1 and PixelYourSite PRO <= 10.4.2 - Unauthenticated Information Exposure and Log Deletion",
+      "description": "The PixelYourSite \u2013 Your smart PIXEL (TAG) & API Manager and the PixelYourSite PRO plugins for WordPress are vulnerable to Sensitive Information Exposure in all versions up to, and including, 9.7.1 and 10.4.2, respectively, through publicly exposed log files. This makes it possible for unauthenticated attackers to view potentially sensitive information contained in the exposed log files, and to delete log files.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "920440",
+        "930130"
+      ],
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-66695",
@@ -20223,24 +20246,6 @@
       "published": "2024-06-07",
       "title": "Master Addons \u2013 Free Widgets, Hover Effects, Toggle, Conditions, Animations for Elementor <= 2.0.6.1 - Missing Authorization to MA Template Creation or Modification",
       "description": "The Master Addons \u2013 Free Widgets, Hover Effects, Toggle, Conditions, Animations for Elementor plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the 'ma-template' REST API route in all versions up to, and including, 2.0.6.1. This makes it possible for unauthenticated attackers to create or modify existing Master Addons templates or make settings modifications related to these templates.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-7870",
-      "type": "plugin",
-      "slug": "pixelyoursite",
-      "class": "auth-bypass",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.4.2",
-      "affected_op": "le",
-      "fixed_version": "11.0.0",
-      "first_seen": "2026-12-07",
-      "published": "2024-09-04",
-      "title": "PixelYourSite \u2013 Your smart PIXEL (TAG) & API Manager <= 9.7.1 and PixelYourSite PRO <= 10.4.2 - Unauthenticated Information Exposure and Log Deletion",
-      "description": "The PixelYourSite \u2013 Your smart PIXEL (TAG) & API Manager and the PixelYourSite PRO plugins for WordPress are vulnerable to Sensitive Information Exposure in all versions up to, and including, 9.7.1 and 10.4.2, respectively, through publicly exposed log files. This makes it possible for unauthenticated attackers to view potentially sensitive information contained in the exposed log files, and to delete log files.",
       "state": "testing"
     },
     {
