@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T00:49:53Z",
-  "last_checked": "2026-12-30T00:49:53Z",
+  "generated": "2026-12-30T07:15:31Z",
+  "last_checked": "2026-12-30T07:15:31Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -19389,6 +19389,24 @@
       "published": "2026-07-27",
       "title": "WordPress GetGenie plugin <= 4.4.3 - Cross Site Scripting (XSS) vulnerability",
       "description": "Unauthenticated Cross Site Scripting (XSS) in GetGenie <= 4.4.3 versions.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-159091",
+      "type": "plugin",
+      "slug": "shortpixel-image-optimiser",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.6.3",
+      "affected_op": "le",
+      "fixed_version": "6.6.4",
+      "first_seen": "2026-12-30",
+      "published": "2026-12-30",
+      "title": "WordPress ShortPixel Image Optimizer plugin <= 6.6.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ShortPixel ShortPixel Image Optimizer shortpixel-image-optimiser allows Reflected XSS.This issue affects ShortPixel Image Optimizer: from n/a through 6.6.3.",
       "state": "testing"
     },
     {
