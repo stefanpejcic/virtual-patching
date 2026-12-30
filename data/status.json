@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T00:07:11Z",
-  "last_checked": "2026-12-30T00:07:11Z",
+  "generated": "2026-12-30T00:49:53Z",
+  "last_checked": "2026-12-30T00:49:53Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3866,6 +3866,27 @@
       "id": "41002650",
       "mode": "deny",
       "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-2375",
+      "type": "plugin",
+      "slug": "app-builder",
+      "class": "privesc",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.5.10",
+      "affected_op": "le",
+      "fixed_version": "5.6.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-03-21",
+      "title": "App Builder \u2013 Create Native Android & iOS Apps On The Flight <= 5.5.10 - Unauthenticated Privilege Escalation via 'role' Parameter",
+      "description": "The App Builder \u2013 Create Native Android & iOS Apps On The Flight plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 5.5.10. This is due to the `verify_role()` function in `AuthTrails.php` explicitly whitelisting the `wcfm_vendor` role alongside `subscriber` and `customer`, and assigning it directly via `wp_insert_user()` without integrating with WCFM Marketplace's vendor approval workflow. This makes it possible for unauthenticated attackers to register an account with the `wcfm_vendor` role by supplying the `role` parameter in the `/wp-json/app-builder/v1/register` REST API endpoint, bypassing the standard WCFM vendor approval process and immediately gaining vendor-level privileges (product management, order access, store management) on sites where WCFM Marketplace is active.",
+      "state": "published",
+      "id": "41002820",
+      "mode": "deny",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-56050",
@@ -20520,24 +20541,6 @@
       "published": "2026-08-22",
       "title": "WebToffee WooCommerce PDF Invoices, Packing Slips, Delivery Notes & Shipping Labels <= 4.9.8 - Authenticated (Subscriber+) Arbitrary File Read via 'customer_note' Parameter",
       "description": "The WebToffee WooCommerce PDF Invoices, Packing Slips, Delivery Notes & Shipping Labels plugin for WordPress is vulnerable to Directory Traversal in all versions up to, and including, 4.9.8 via the get_image_src_in_base64 function. This makes it possible for authenticated attackers, with subscriber-level access and above, to read the contents of arbitrary files on the server, which can contain sensitive information. The base64-encoded file contents are embedded into the cached invoice HTML and served directly to the attacker via the plugin's own Print/Download invoice endpoints, which require only a valid nonce and access key.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-2375",
-      "type": "plugin",
-      "slug": "app-builder",
-      "class": "privesc",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.5.10",
-      "affected_op": "le",
-      "fixed_version": "5.6.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-03-21",
-      "title": "App Builder \u2013 Create Native Android & iOS Apps On The Flight <= 5.5.10 - Unauthenticated Privilege Escalation via 'role' Parameter",
-      "description": "The App Builder \u2013 Create Native Android & iOS Apps On The Flight plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 5.5.10. This is due to the `verify_role()` function in `AuthTrails.php` explicitly whitelisting the `wcfm_vendor` role alongside `subscriber` and `customer`, and assigning it directly via `wp_insert_user()` without integrating with WCFM Marketplace's vendor approval workflow. This makes it possible for unauthenticated attackers to register an account with the `wcfm_vendor` role by supplying the `role` parameter in the `/wp-json/app-builder/v1/register` REST API endpoint, bypassing the standard WCFM vendor approval process and immediately gaining vendor-level privileges (product management, order access, store management) on sites where WCFM Marketplace is active.",
       "state": "testing"
     },
     {
