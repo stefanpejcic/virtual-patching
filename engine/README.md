@@ -13,7 +13,8 @@ One cycle (`pipeline/cycle.sh`):
    (`vp/testenv/testenv.sh`). The AI reproduces the exploit (logged in as any role with `vp/bin/auth` and
    `vp/bin/probe` when needed), checks whether CRS already blocks it, and otherwise writes a rule.
 3. **independent check** (`vp/runner.py`): replays the AI's case file: exploit works without the WAF, CRS gate,
-   the rule blocks the attack and lets the legitimate request through, the fixed version is no longer
+   the rule blocks the attack and lets the legitimate request and everyday WordPress/WooCommerce requests
+   (`NORMAL` in runner.py) through, the fixed version is no longer
    exploitable. Only runner-confirmed verdicts are published; `pipeline/queue.py finish` records the result.
 4. **publish** (`pipeline/publish.sh`, `assemble.py`, `build_status.py`): rebuilds `data/status.json`,
    `rules/` and `evidence/` on top of `main` and pushes straight to `main` (the server's deploy key bypasses

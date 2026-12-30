@@ -6,13 +6,16 @@ Flow for each case:
   2. prove the exploit works with no WAF (direct port)      -> else: cannot-reproduce
   3. CRS-gate: send the attack through CRS only (no candidate rule)
        blocked  -> verdict "crs-covered", record the CRS rule ids, stop
-  4. load the candidate rule, require attack blocked + legit passed
+  4. load the candidate rule, require attack blocked + legit passed, and the everyday WordPress and WooCommerce
+     requests in NORMAL passed (a rule must not touch anything but its own plugin)
   5. install the fixed version, require the exploit no longer works
   -> verdict "rule-verified" (write the rule) or a reason it was skipped
 
 Reads a case JSON (see cases/*.json); never scans or contacts customer sites.
+`runner.py --normal <rules.conf>` only checks a rule file (e.g. rules/wordpress.conf) against NORMAL on the clean site.
 """
 import json, os, re, shlex, subprocess, sys, time, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 
 HOME = os.path.expanduser('~')
 T = os.path.join(HOME, 'vp', 'testenv', 'testenv.sh')
@@ -88,7 +91,7 @@ def request_args(base, case, which, payload):
         url += ('&' if '?' in url else '?') + urllib.parse.urlencode(query)
     args = ['curl', '-s', '-A', UA, '-H', f'Host: {HOST}', '--max-time', '60', '-X', method]
     for k, v in req.get('headers', {}).items():
-        if k.lower() != 'host':
+        if k.lower() not in ('host', 'cookie'):   # the cookie is added below, together with the login
             args += ['-H', f'{k}: {v}']
     cookie = '; '.join(c for c in [sess.get('cookie', ''), req.get('headers', {}).get('Cookie', '')] if c)
     if cookie:
@@ -211,6 +214,114 @@ def shape_variants(case):
         yield 'POST with params in body', variant(method='POST', params=allp, query={})
 
 
+# Requests every WordPress / WooCommerce site gets, in the same shape as "legit". No rule may block them, whatever its
+# plugin is. They must not get a 403 from WordPress itself, or they would prove nothing (--normal prints the codes).
+# Added after a rule for [word] in any argument stopped WooCommerce checkouts (stefanpejcic/OpenPanel#1538).
+ADDRESS = {'first_name': 'Ana', 'last_name': "O'Neil", 'company': 'Smith & Sons (UK)', 'country': 'US', 'address_1': '12 Main St. #4',
+           'address_2': '', 'city': 'San Francisco', 'state': 'CA', 'postcode': '94103', 'phone': '+1 (415) 555-0100',
+           'email': 'ana@example.com'}
+CHECKOUT = {**{'billing_' + k: x for k, x in ADDRESS.items()}, 'payment_method': 'cod', 'terms': 'on',
+            'order_comments': "Please call before delivery (after 5pm); it's a gift",
+            'cart[9bf31c7ff062936a96d3c8bd1f8f2ff3][qty]': '1', 'shipping_method[0]': 'flat_rate:1',
+            '_wp_http_referer': '/checkout/?utm_campaign=[Search] Brand'}
+POST_CONTENT = '<!-- wp:paragraph --><p>Our work: [gallery ids="1,2" columns="2"] and [contact-form-7 id="5" title="Contact"]</p><!-- /wp:paragraph -->'
+NORMAL = {
+    'checkout refresh': {'method': 'POST', 'path': '/', 'query': {'wc-ajax': 'update_order_review'},
+                         'params': {'security': '{NONCE:update-order-review}', 'payment_method': 'cod', 'country': 'US', 'state': 'CA',
+                                    'postcode': '94103', 'city': 'San Francisco', 'has_full_address': 'true',
+                                    'post_data': urllib.parse.urlencode(CHECKOUT)}},
+    # some checkouts send post_data with the brackets not encoded
+    'checkout refresh, plain brackets': {'method': 'POST', 'path': '/', 'query': {'wc-ajax': 'update_order_review'},
+                                         'params': {'security': '{NONCE:update-order-review}',
+                                                    'post_data': 'billing_city=Paris&cart[9bf31c7f][qty]=1&shipping_method[0]=flat_rate:1'}},
+    'place order': {'method': 'POST', 'path': '/', 'query': {'wc-ajax': 'checkout'},
+                    'params': {**CHECKOUT, 'woocommerce-process-checkout-nonce': '{NONCE:woocommerce-process_checkout}'}},
+    'add to cart': {'method': 'POST', 'path': '/', 'query': {'wc-ajax': 'add_to_cart'}, 'params': {'product_sku': 'VP-SIMPLE', 'quantity': '1'}},
+    'update cart': {'method': 'POST', 'path': '/cart/',
+                    'params': {'cart[9bf31c7ff062936a96d3c8bd1f8f2ff3][qty]': '2', 'coupon_code': '', 'update_cart': 'Update cart',
+                               'woocommerce-cart-nonce': '{NONCE:woocommerce-cart}'}},
+    'block cart': {'method': 'POST', 'path': '/wp-json/wc/store/v1/batch', 'query': {'_locale': 'site'},
+                   'json': {'requests': [{'path': '/wc/store/v1/cart/update-customer', 'method': 'POST', 'cache': 'no-store',
+                                          'headers': {'Nonce': '{NONCE:wc_store_api}'}, 'body': {'billing_address': ADDRESS}}]}},
+    'shop filter': {'path': '/shop/', 'query': {'orderby': 'price', 'min_price': '5', 'max_price': '50', 'filter_color': 'red,blue'}},
+    'save post, block editor': {'method': 'POST', 'path': '/wp-json/wp/v2/posts', 'query': {'_locale': 'user'}, 'auth': 'editor',
+                                'headers': {'X-WP-Nonce': '{NONCE}'},
+                                'json': {'title': 'Our work [2026]', 'status': 'draft', 'content': POST_CONTENT}},
+    'save post, classic editor': {'method': 'POST', 'path': '/wp-admin/post.php', 'auth': 'editor',
+                                  'params': {'action': 'editpost', 'post_ID': '1', 'post_type': 'post', '_wpnonce': '{NONCE:update-post_1}',
+                                             'post_title': 'Hello world!', 'content': POST_CONTENT, 'post_status': 'publish', 'comment_status': 'open', 'save': 'Update'}},
+    'editor heartbeat': {'method': 'POST', 'path': '/wp-admin/admin-ajax.php', 'auth': 'editor',
+                         'params': {'action': 'heartbeat', '_nonce': '{NONCE:heartbeat-nonce}', 'interval': '60', 'screen_id': 'post',
+                                    'has_focus': 'true', 'data[wp-refresh-post-lock][post_id]': '1'}},
+    'comment': {'method': 'POST', 'path': '/wp-comments-post.php',
+                'params': {'comment_post_ID': '1', 'comment_parent': '0', 'author': "Ana O'Neil", 'email': 'ana@example.com',
+                           'url': 'https://example.com/', 'comment': "Thanks, it's great! Does it work with 2 & 3?", 'submit': 'Post Comment'}},
+    'login': {'method': 'POST', 'path': '/wp-login.php',
+              'params': {'log': 'ana@example.com', 'pwd': 'not-the-password', 'rememberme': 'forever', 'wp-submit': 'Log In',
+                         'redirect_to': 'http://wp.test/wp-admin/edit.php?post_type=page&paged=2', 'testcookie': '1'}},
+    'contact form': {'method': 'POST', 'path': '/',
+                     'params': {'your-name': "Ana O'Neil", 'your-email': 'ana@example.com', 'your-subject': 'Price for 10+ items?',
+                                'your-message': 'Hi,\nis https://example.com/shop/?color=red&size=42 in stock?\nThanks (Ana)'}},
+    'ad click': {'path': '/', 'query': {'utm_source': 'google', 'utm_medium': 'cpc', 'utm_campaign': '[Search] Brand - US',
+                                        'utm_term': 'running shoes', 'gclid': 'EAIaIQobChMI-example_BwE'}},
+    'search': {'path': '/', 'query': {'s': "men's shoes (size 42)"}},
+}
+
+
+def send_normal():
+    """-> {name: http code} for all NORMAL requests through the WAF. Logins and nonces come from wp-cli, one call per role."""
+    actions = {}
+    for req in NORMAL.values():
+        role = actions.setdefault(req.get('auth', 'anon'), set())
+        walk(req, lambda s: role.update(m.group(1) or 'wp_rest' for m in NONCE_RE.finditer(s)) or s)
+    sessions = {role: session(role, a) for role, a in actions.items()}
+
+    def one(req):
+        s = sessions[req.get('auth', 'anon')]
+        req = walk(req, lambda x: NONCE_RE.sub(lambda m: s['nonces'][m.group(1) or 'wp_rest'], x))
+        req.pop('auth', None)
+        if s['cookie']:
+            req['headers'] = {**req.get('headers', {}), 'Cookie': s['cookie']}
+        return send(WAF, {'normal': req}, 'normal')[0]
+    with ThreadPoolExecutor(4) as pool:
+        return dict(zip(NORMAL, pool.map(one, NORMAL.values())))
+
+
+# CRS alone refuses some of them (saving a post with shortcodes), which would hide what the tested rule does: in this check
+# its anomaly threshold is out of reach, so only the tested rules can block
+NO_CRS = "SecAction \"id:41099999,phase:1,pass,nolog,setvar:tx.inbound_anomaly_score_threshold=100000\"\n"
+
+
+def normal_blocked(rules):
+    """-> (names of the NORMAL requests the rules in this file block, {name: http code}, ids of the blocking rules).
+    A request WordPress refuses without the rules too is not the rule's fault. Leaves no rules loaded."""
+    tmp = os.path.join(HOME, 'vp', 'work', f'normal-{os.getpid()}.conf')
+
+    def codes_with(text):
+        open(tmp, 'w').write(NO_CRS + text)
+        tool('rules', tmp)
+        return send_normal()
+    try:
+        start = os.path.getsize(AUDIT) if os.path.exists(AUDIT) else 0
+        codes = codes_with(open(rules).read())
+        dead = [n for n, c in codes.items() if c == 0]
+        if dead:
+            raise RuntimeError('no answer to normal requests: ' + ', '.join(dead))
+        refused = [n for n, c in codes.items() if c == 403]
+        ids = []
+        if refused:
+            with open(AUDIT) as f:
+                f.seek(start)
+                ids = sorted(set(re.findall(r'id \\?"(41\d{6})\\?"', f.read())))
+            without = codes_with('')
+            refused = [n for n in refused if without[n] != 403]
+        return refused, codes, ids
+    finally:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        set_rules(None)
+
+
 def crs_rule_ids():
     """CRS rule ids from the last audit log transaction (excluding our 410xxxxx)."""
     if not os.path.exists(AUDIT):
@@ -284,6 +395,15 @@ def run(case_path):
         v['reason'] = 'rule bypassed: ' + ', '.join(k for k, s in v['shapes'].items() if s.startswith('BYPASS'))
         return v
 
+    # 4c. everyday requests that have nothing to do with the plugin
+    blocked, _, _ = normal_blocked(cand)
+    v['normal_requests'] = {n: 'BLOCKED' if n in blocked else 'passed' for n in NORMAL}
+    if blocked:
+        v['verdict'] = 'rule-failed'
+        v['reason'] = ('rule is too broad, it blocks normal requests of any site: ' + ', '.join(blocked)
+                       + '. Limit it to the path or parameters of the plugin. First one: ' + json.dumps(NORMAL[blocked[0]])[:600])
+        return v
+
     # 5. fixed version no longer exploitable
     wp('plugin', 'install', slug, f'--version={fixed}', '--force')
     set_rules(None)
@@ -318,7 +438,8 @@ def evidence(case, v):
         'reproduce': v.get('reproduce'),
         'crs_gate': {'covered': v['verdict'] == 'crs-covered', 'crs_rules': v.get('crs_rules', [])},
         'rule': {'attack_blocked': v.get('attack_blocked'), 'legit_ok': v.get('legit_ok'),
-                 'other_request_shapes': v.get('shapes'), 'fixed_safe': v.get('fixed_safe')},
+                 'other_request_shapes': v.get('shapes'), 'fixed_safe': v.get('fixed_safe'),
+                 'normal_requests': v.get('normal_requests')},
         'request': {'method': case['attack'].get('method', 'GET').upper(), 'path': case['attack']['path'],
                     'auth': case['attack'].get('auth', case.get('auth')) or 'anonymous',
                     'param': sorted(set(case['attack'].get('params', {})) | set(case['attack'].get('query', {}))
@@ -334,6 +455,13 @@ def evidence(case, v):
 
 
 if __name__ == '__main__':
+    if sys.argv[1:2] == ['--normal']:
+        tool('fresh')
+        blocked, codes, ids = normal_blocked(sys.argv[2])
+        for n, c in codes.items():
+            print(c, 'BLOCKED' if n in blocked else 'refused without the rules too' if c == 403 else 'passed', n)
+        print('blocking rules:', ' '.join(ids) or 'none')
+        sys.exit(1 if blocked else 0)
     outdir = os.path.join(HOME, 'vp', 'out')
     os.makedirs(os.path.join(outdir, 'evidence'), exist_ok=True)
     out = []

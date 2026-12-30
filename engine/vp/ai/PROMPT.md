@@ -156,6 +156,10 @@ Write exactly two files, then run the runner and iterate until it is happy:
    Any other logic/state flaw with no attacker payload a WAF can match on (the malicious request is byte-for-byte
    a legitimate one): stop and write CONCLUSION.txt starting with `not-waf:` and why.
 5. Otherwise write ~/vp/cases/{{CVE}}.conf. The runner checks that it blocks the attack and lets the legitimate request pass.
+   It also sends everyday requests of any site (WooCommerce checkout with `cart[key][qty]` inside `post_data`, saving a post with
+   shortcodes, comments, `utm_campaign=[Search] Brand`) and fails a rule that blocks one. Never match a payload in all of ARGS on
+   its own: chain it to the plugin's path, action or a parameter only its requests have. If it then fails as too broad, narrow the
+   rule to the plugin, do not just exempt the request that was reported.
 6. Run `python3 ~/vp/runner.py ~/vp/cases/{{CVE}}.json`. Iterate on the rule/case until verdict is `rule-verified`. Then write CONCLUSION.txt starting with `rule-verified:` and a one-paragraph explanation of the rule and why it is safe.
 
 CONCLUSION.txt format: the first paragraph (up to the first blank line) is published on the public site next to
