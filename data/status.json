@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-30T19:30:33Z",
-  "last_checked": "2026-12-30T19:30:33Z",
-  "openpanel_version": "2.1.2",
+  "generated": "2026-12-30T20:43:58Z",
+  "last_checked": "2026-12-30T20:43:58Z",
+  "openpanel_version": "2.1.3",
   "rules": [
     {
       "cve": "CVE-2012-10025",
@@ -3721,6 +3721,27 @@
       "tested": "2026-12-30"
     },
     {
+      "cve": "CVE-2023-1843",
+      "type": "plugin",
+      "slug": "metform",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.0",
+      "affected_op": "le",
+      "fixed_version": "3.3.1",
+      "first_seen": "2026-12-07",
+      "published": "2023-06-09",
+      "title": "Metform Elementor Contact Form Builder <= 3.3.0 - Missing Authorization",
+      "description": "The Metform Elementor Contact Form Builder plugin for WordPress is vulnerable to unauthorized permalink structure update due to a missing capability check on the permalink_setup function in versions up to, and including, 3.3.0. This makes it possible for unauthenticated attackers to change the permalink structure.",
+      "state": "published",
+      "id": "41003110",
+      "mode": "deny",
+      "tested": "2026-12-30"
+    },
+    {
       "cve": "CVE-2023-40679",
       "type": "plugin",
       "slug": "master-addons",
@@ -4118,6 +4139,27 @@
       "id": "41000560",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2024-3295",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.5",
+      "affected_op": "le",
+      "fixed_version": "3.2.0",
+      "first_seen": "2026-12-08",
+      "published": "2024-05-02",
+      "title": "User Registration \u2013 Custom Registration Form, Login Form, and User Profile WordPress Plugin <= 3.1.5 - Missing Authorization to Unauthenticated Media Deletion",
+      "description": "The User Registration \u2013 Custom Registration Form, Login Form, and User Profile WordPress Plugin plugin for WordPress is vulnerable to unauthorized loss of data due to a missing capability check on the profile_pic_remove function in versions up to, and including, 3.1.5. This makes it possible for unauthenticated attackers to delete any media file.",
+      "state": "published",
+      "id": "41003100",
+      "mode": "deny",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2024-3553",
@@ -4748,6 +4790,27 @@
       "id": "41000100",
       "mode": "deny",
       "tested": "2026-12-17"
+    },
+    {
+      "cve": "CVE-2025-14842",
+      "type": "plugin",
+      "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
+      "class": "upload",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.3.9.2",
+      "affected_op": "le",
+      "fixed_version": "1.3.9.3",
+      "first_seen": "2026-12-14",
+      "published": "2026-01-07",
+      "title": "Drag and Drop Multiple File Upload \u2013 Contact Form 7 <= 1.3.9.2 - Unauthenticated Limited Arbitrary File Upload",
+      "description": "The Drag and Drop Multiple File Upload \u2013 Contact Form 7 plugin for WordPress is vulnerable to limited upload of files with a dangerous type in all versions up to, and including, 1.3.9.2. This is due to the plugin not blocking .phar and .svg files. This makes it possible for unauthenticated attackers to upload arbitrary .phar or .svg files containing malicious PHP or JavaScript code. Malicious PHP code can be used to achieve remote code execution on the server via direct file access, if the server is configured to execute .phar files as PHP. The upload of .svg files allows for Stored Cross-Site Scripting under certain circumstances.",
+      "state": "published",
+      "id": "41003120",
+      "mode": "deny",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-39670",
@@ -9051,6 +9114,31 @@
         "941390"
       ],
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-2830",
+      "type": "plugin",
+      "slug": "wp-all-import",
+      "class": "rce",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.0.0",
+      "affected_op": "le",
+      "fixed_version": "4.0.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-06",
+      "title": "WP All Import <= 4.0.0 - Reflected Cross-Site Scripting via 'filepath'",
+      "description": "The WP All Import \u2013 Drag & Drop Import for CSV, XML, Excel & Google Sheets plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the \u2018filepath\u2019 parameter in all versions up to, and including, 4.0.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941100",
+        "941120",
+        "941160",
+        "941390"
+      ],
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2024-3731",
@@ -20414,24 +20502,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2023-1843",
-      "type": "plugin",
-      "slug": "metform",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.0",
-      "affected_op": "le",
-      "fixed_version": "3.3.1",
-      "first_seen": "2026-12-07",
-      "published": "2023-06-09",
-      "title": "Metform Elementor Contact Form Builder <= 3.3.0 - Missing Authorization",
-      "description": "The Metform Elementor Contact Form Builder plugin for WordPress is vulnerable to unauthorized permalink structure update due to a missing capability check on the permalink_setup function in versions up to, and including, 3.3.0. This makes it possible for unauthenticated attackers to change the permalink structure.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-0683",
       "type": "plugin",
       "slug": "supportcandy",
@@ -20717,24 +20787,6 @@
       "published": "2026-06-15",
       "title": "WordPress WP SMS plugin <= 7.2.1 - Sensitive Data Exposure vulnerability",
       "description": "Subscriber Sensitive Data Exposure in WP SMS <= 7.2.1 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2024-3295",
-      "type": "plugin",
-      "slug": "user-registration",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.5",
-      "affected_op": "le",
-      "fixed_version": "3.2.0",
-      "first_seen": "2026-12-08",
-      "published": "2024-05-02",
-      "title": "User Registration \u2013 Custom Registration Form, Login Form, and User Profile WordPress Plugin <= 3.1.5 - Missing Authorization to Unauthenticated Media Deletion",
-      "description": "The User Registration \u2013 Custom Registration Form, Login Form, and User Profile WordPress Plugin plugin for WordPress is vulnerable to unauthorized loss of data due to a missing capability check on the profile_pic_remove function in versions up to, and including, 3.1.5. This makes it possible for unauthenticated attackers to delete any media file.",
       "state": "testing"
     },
     {
@@ -22034,24 +22086,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-2830",
-      "type": "plugin",
-      "slug": "wp-all-import",
-      "class": "rce",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.0.0",
-      "affected_op": "le",
-      "fixed_version": "4.0.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-06",
-      "title": "WP All Import <= 4.0.0 - Reflected Cross-Site Scripting via 'filepath'",
-      "description": "The WP All Import \u2013 Drag & Drop Import for CSV, XML, Excel & Google Sheets plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the \u2018filepath\u2019 parameter in all versions up to, and including, 4.0.0 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-5613",
       "type": "theme",
       "slug": "formula",
@@ -22589,24 +22623,6 @@
       "published": "2026-08-25",
       "title": "Events Manager <= 7.4.0.1 - Reflected Cross-Site Scripting via 'header_format' Parameter",
       "description": "The Events Manager \u2013 Calendar, Bookings, Tickets, and more! plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'header_format' parameter in all versions up to, and including, 7.4.0.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. The shortcode entry point sanitizes 'header_format' via wp_kses(), but the unauthenticated 'search_events_grouped' AJAX action bypasses this sanitization entirely, leaving the parameter unsanitized before it is echoed into the HTML body in output_grouped().",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-14842",
-      "type": "plugin",
-      "slug": "drag-and-drop-multiple-file-upload-contact-form-7",
-      "class": "upload",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.3.9.2",
-      "affected_op": "le",
-      "fixed_version": "1.3.9.3",
-      "first_seen": "2026-12-14",
-      "published": "2026-01-07",
-      "title": "Drag and Drop Multiple File Upload \u2013 Contact Form 7 <= 1.3.9.2 - Unauthenticated Limited Arbitrary File Upload",
-      "description": "The Drag and Drop Multiple File Upload \u2013 Contact Form 7 plugin for WordPress is vulnerable to limited upload of files with a dangerous type in all versions up to, and including, 1.3.9.2. This is due to the plugin not blocking .phar and .svg files. This makes it possible for unauthenticated attackers to upload arbitrary .phar or .svg files containing malicious PHP or JavaScript code. Malicious PHP code can be used to achieve remote code execution on the server via direct file access, if the server is configured to execute .phar files as PHP. The upload of .svg files allows for Stored Cross-Site Scripting under certain circumstances.",
       "state": "testing"
     },
     {
