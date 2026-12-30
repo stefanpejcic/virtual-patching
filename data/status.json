@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-29T23:38:56Z",
-  "last_checked": "2026-12-29T23:38:56Z",
+  "generated": "2026-12-30T00:07:11Z",
+  "last_checked": "2026-12-30T00:07:11Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3616,6 +3616,27 @@
       "tested": "2026-12-29"
     },
     {
+      "cve": "CVE-2026-3138",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.2",
+      "affected_op": "le",
+      "fixed_version": "3.1.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-24",
+      "title": "Product Filter for WooCommerce by WBW <= 3.1.2 - Missing Authorization to Unauthenticated Filter Data Deletion via TRUNCATE TABLE",
+      "description": "The Product Filter for WooCommerce by WBW plugin for WordPress is vulnerable to unauthorized data loss due to a missing capability check in all versions up to, and including, 3.1.2. This is due to the plugin's MVC framework dynamically registering unauthenticated AJAX handlers via `wp_ajax_nopriv_` hooks without verifying user capabilities, combined with the base controller's `__call()` magic method forwarding undefined method calls to the model layer, and the `havePermissions()` method defaulting to `true` when no permissions are explicitly defined. This makes it possible for unauthenticated attackers to truncate the plugin's `wp_wpf_filters` database table via a crafted AJAX request with `action=delete`, permanently destroying all filter configurations.",
+      "state": "published",
+      "id": "41002810",
+      "mode": "deny",
+      "tested": "2026-12-30"
+    },
+    {
       "cve": "CVE-2026-18021",
       "type": "plugin",
       "slug": "beaver-builder-lite-version",
@@ -6232,6 +6253,31 @@
         "941390"
       ],
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-39494",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "sqli",
+      "score": 9.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.1.2",
+      "affected_op": "le",
+      "fixed_version": "3.1.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-11",
+      "title": "WordPress Product Filter by WBW plugin <= 3.1.2 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WBW Plugins Product Filter by WBW allows Blind SQL Injection.\n\nThis issue affects Product Filter by WBW: from n/a through 3.1.2.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "942100",
+        "942160",
+        "942170",
+        "942190"
+      ],
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-81756",
@@ -10322,24 +10368,6 @@
       "published": "2026-10-24",
       "title": "WordPress Product Filter by WBW plugin <= 3.4.6 - SQL Injection vulnerability",
       "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Blind SQL Injection.This issue affects Product Filter by WBW: from n/a through 3.4.6.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-39494",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "sqli",
-      "score": 9.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.2",
-      "affected_op": "le",
-      "fixed_version": "3.1.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-11",
-      "title": "WordPress Product Filter by WBW plugin <= 3.1.2 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WBW Plugins Product Filter by WBW allows Blind SQL Injection.\n\nThis issue affects Product Filter by WBW: from n/a through 3.1.2.",
       "state": "testing"
     },
     {
@@ -20117,24 +20145,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-1710",
-      "type": "plugin",
-      "slug": "woocommerce-payments",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.5.1",
-      "affected_op": "le",
-      "fixed_version": "10.5.2",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-31",
-      "title": "WooPayments <= 10.5.1 - Missing Authorization to Unauthenticated Plugin Settings Update via save_upe_appearance_ajax",
-      "description": "The WooPayments: Integrated WooCommerce Payments plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the 'save_upe_appearance_ajax' function in all versions up to, and including, 10.5.1. This makes it possible for unauthenticated attackers to update plugin settings.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-28146",
       "type": "plugin",
       "slug": "unlimited-elements-for-elementor",
@@ -20150,24 +20160,6 @@
       "published": "2026-08-06",
       "title": "WordPress Unlimited Elements For Elementor (Free Widgets, Addons, Templates) plugin <= 2.0.14 - Arbitrary File Download vulnerability",
       "description": "Contributor Arbitrary File Download in Unlimited Elements For Elementor (Free Widgets, Addons, Templates) <= 2.0.14 versions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-3138",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.1.2",
-      "affected_op": "le",
-      "fixed_version": "3.1.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-24",
-      "title": "Product Filter for WooCommerce by WBW <= 3.1.2 - Missing Authorization to Unauthenticated Filter Data Deletion via TRUNCATE TABLE",
-      "description": "The Product Filter for WooCommerce by WBW plugin for WordPress is vulnerable to unauthorized data loss due to a missing capability check in all versions up to, and including, 3.1.2. This is due to the plugin's MVC framework dynamically registering unauthenticated AJAX handlers via `wp_ajax_nopriv_` hooks without verifying user capabilities, combined with the base controller's `__call()` magic method forwarding undefined method calls to the model layer, and the `havePermissions()` method defaulting to `true` when no permissions are explicitly defined. This makes it possible for unauthenticated attackers to truncate the plugin's `wp_wpf_filters` database table via a crafted AJAX request with `action=delete`, permanently destroying all filter configurations.",
       "state": "testing"
     },
     {
@@ -34535,6 +34527,27 @@
       "result": "Vulnerable version unavailable",
       "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-1710",
+      "type": "plugin",
+      "slug": "woocommerce-payments",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.5.1",
+      "affected_op": "le",
+      "fixed_version": "10.5.2",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-31",
+      "title": "WooPayments <= 10.5.1 - Missing Authorization to Unauthenticated Plugin Settings Update via save_upe_appearance_ajax",
+      "description": "The WooPayments: Integrated WooCommerce Payments plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the 'save_upe_appearance_ajax' function in all versions up to, and including, 10.5.1. This makes it possible for unauthenticated attackers to update plugin settings.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets anyone store checkout appearance styling values, which are only cached display settings. This is the same request the public checkout page sends for every logged-out shopper, so a WAF cannot tell the attack from normal use.",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-110365",
