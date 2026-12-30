@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T13:21:15Z",
-  "last_checked": "2026-12-30T13:21:15Z",
+  "generated": "2026-12-30T13:51:48Z",
+  "last_checked": "2026-12-30T13:51:48Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -2899,7 +2899,7 @@
       "state": "published",
       "id": "41001710",
       "mode": "deny",
-      "tested": "2026-12-26"
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-103062",
@@ -3362,6 +3362,27 @@
       "id": "41001250",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2025-8268",
+      "type": "plugin",
+      "slug": "ai-engine",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.9.5",
+      "affected_op": "le",
+      "fixed_version": "2.9.6",
+      "first_seen": "2026-12-07",
+      "published": "2025-09-03",
+      "title": "Ai Engine <= 2.9.5 - Missing Authorization to Unauthenticated Uploaded Files Disclosure And Deletion",
+      "description": "The AI Engine plugin for WordPress is vulnerable to unauthorized access and loss of data due to a missing capability check on the rest_list and delete_files functions in all versions up to, and including, 2.9.5. This makes it possible for unauthenticated attackers to list and delete files uploaded by other users.",
+      "state": "published",
+      "id": "41002930",
+      "mode": "deny",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-100152",
@@ -4013,6 +4034,27 @@
       "id": "41001270",
       "mode": "deny",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2025-48127",
+      "type": "plugin",
+      "slug": "push-notification-mobile-and-web-app",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.0.3",
+      "affected_op": "le",
+      "fixed_version": "2.0.4",
+      "first_seen": "2026-12-08",
+      "published": "2025-05-16",
+      "title": "WordPress Push notification for Mobile and Web app plugin <= 2.0.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in App Cheap Push notification for Mobile and Web app push-notification-mobile-and-web-app allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Push notification for Mobile and Web app: from n/a through <= 2.0.3.",
+      "state": "published",
+      "id": "41002940",
+      "mode": "deny",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-102905",
@@ -19710,24 +19752,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-8268",
-      "type": "plugin",
-      "slug": "ai-engine",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.9.5",
-      "affected_op": "le",
-      "fixed_version": "2.9.6",
-      "first_seen": "2026-12-07",
-      "published": "2025-09-03",
-      "title": "Ai Engine <= 2.9.5 - Missing Authorization to Unauthenticated Uploaded Files Disclosure And Deletion",
-      "description": "The AI Engine plugin for WordPress is vulnerable to unauthorized access and loss of data due to a missing capability check on the rest_list and delete_files functions in all versions up to, and including, 2.9.5. This makes it possible for unauthenticated attackers to list and delete files uploaded by other users.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-103914",
       "type": "plugin",
       "slug": "anywhere-elementor",
@@ -20538,24 +20562,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-60098",
-      "type": "plugin",
-      "slug": "theme-my-login",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.1.12",
-      "affected_op": "le",
-      "fixed_version": "7.1.13",
-      "first_seen": "2026-12-08",
-      "published": "2025-09-26",
-      "title": "WordPress Theme My Login Plugin <= 7.1.12 - Broken Access Control Vulnerability",
-      "description": "Missing Authorization vulnerability in Jeff Farthing Theme My Login theme-my-login allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Theme My Login: from n/a through <= 7.1.12.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-119480",
       "type": "plugin",
       "slug": "jetformbuilder",
@@ -20664,24 +20670,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-48127",
-      "type": "plugin",
-      "slug": "push-notification-mobile-and-web-app",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.0.3",
-      "affected_op": "le",
-      "fixed_version": "2.0.4",
-      "first_seen": "2026-12-08",
-      "published": "2025-05-16",
-      "title": "WordPress Push notification for Mobile and Web app plugin <= 2.0.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in App Cheap Push notification for Mobile and Web app push-notification-mobile-and-web-app allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Push notification for Mobile and Web app: from n/a through <= 2.0.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-18027",
       "type": "plugin",
       "slug": "print-invoices-packing-slip-labels-for-woocommerce",
@@ -20769,24 +20757,6 @@
       "published": "2026-07-10",
       "title": "BetterDocs <= 4.6.0 - Authenticated (Custom+) SQL Injection via 'lang' Parameter",
       "description": "The BetterDocs \u2013 AI Documentation, Knowledge Base, Docs, Wikis, FAQ with Chatbot plugin for WordPress is vulnerable to generic SQL Injection via the 'lang' parameter in all versions up to, and including, 4.6.0 due to insufficient escaping on the user supplied parameter and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with custom-level access and above, to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database. Exploitation requires a supported multilingual plugin (WPML, Polylang, qTranslate, Weglot, or TranslatePress) to be active on the site, as the vulnerable code path is gated by Helper::is_multilingual_active().",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-39362",
-      "type": "plugin",
-      "slug": "mollie-payments-for-woocommerce",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.0.2",
-      "affected_op": "le",
-      "fixed_version": "8.0.3",
-      "first_seen": "2026-12-10",
-      "published": "2025-07-02",
-      "title": "WordPress Mollie Payments for WooCommerce plugin <= 8.0.2 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Missing Authorization vulnerability in Mollie Mollie Payments for WooCommerce mollie-payments-for-woocommerce.This issue affects Mollie Payments for WooCommerce: from n/a through <= 8.0.2.",
       "state": "testing"
     },
     {
@@ -34880,6 +34850,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2025-60098",
+      "type": "plugin",
+      "slug": "theme-my-login",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.1.12",
+      "affected_op": "le",
+      "fixed_version": "7.1.13",
+      "first_seen": "2026-12-08",
+      "published": "2025-09-26",
+      "title": "WordPress Theme My Login Plugin <= 7.1.12 - Broken Access Control Vulnerability",
+      "description": "Missing Authorization vulnerability in Jeff Farthing Theme My Login theme-my-login allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Theme My Login: from n/a through <= 7.1.12.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin let any logged-in user (not only administrators) manage license keys of its paid extensions, because a permission check was missing. A WAF cannot tell a subscriber from an administrator, so it cannot block this without also blocking legitimate administrators.",
+      "tested": "2026-12-30"
+    },
+    {
       "cve": "CVE-2026-1869",
       "type": "plugin",
       "slug": "user-registration",
@@ -35046,6 +35037,27 @@
       "result": "Vulnerable version unavailable",
       "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2025-39362",
+      "type": "plugin",
+      "slug": "mollie-payments-for-woocommerce",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.0.2",
+      "affected_op": "le",
+      "fixed_version": "8.0.3",
+      "first_seen": "2026-12-10",
+      "published": "2025-07-02",
+      "title": "WordPress Mollie Payments for WooCommerce plugin <= 8.0.2 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Missing Authorization vulnerability in Mollie Mollie Payments for WooCommerce mollie-payments-for-woocommerce.This issue affects Mollie Payments for WooCommerce: from n/a through <= 8.0.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's \"update payment surcharge\" request on the order-pay page could be sent for any order number without proof that the visitor owns that order. A WAF cannot tell the attack from normal use, because customers paying for an order, including guests, send the same request.",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2026-141007",
