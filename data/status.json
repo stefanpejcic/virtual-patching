@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T10:13:09Z",
-  "last_checked": "2026-12-30T10:13:09Z",
+  "generated": "2026-12-30T11:29:15Z",
+  "last_checked": "2026-12-30T11:29:15Z",
   "openpanel_version": "2.1.2",
   "rules": [
     {
@@ -3847,6 +3847,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-1781",
+      "type": "plugin",
+      "slug": "mailchimp-for-wp",
+      "class": "authz",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.11.1",
+      "affected_op": "le",
+      "fixed_version": "4.12.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-03-11",
+      "title": "MC4WP: Mailchimp for WordPress <= 4.11.1 - Missing Authorization to Unauthenticated Arbitrary Subscription Deletion",
+      "description": "The MC4WP: Mailchimp for WordPress plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 4.11.1. This is due to the plugin trusting the `_mc4wp_action` POST parameter without validation, allowing unauthenticated attackers to force the form to process unsubscribe actions instead of subscribe actions. This makes it possible for unauthenticated attackers to arbitrarily unsubscribe any email address from the connected Mailchimp audience via the `_mc4wp_action` parameter, granted they can obtain the form ID (which is publicly exposed in the HTML source).",
+      "state": "published",
+      "id": "41002870",
+      "mode": "deny",
+      "tested": "2026-12-30"
+    },
+    {
       "cve": "CVE-2026-40743",
       "type": "plugin",
       "slug": "tutor",
@@ -5609,6 +5630,27 @@
       "id": "41002350",
       "mode": "deny",
       "tested": "2026-12-27"
+    },
+    {
+      "cve": "CVE-2026-156998",
+      "type": "plugin",
+      "slug": "sellkit",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.9.2",
+      "affected_op": "lt",
+      "fixed_version": "2.9.2",
+      "first_seen": "2026-12-30",
+      "published": "2026-12-30",
+      "title": "WordPress SellKit plugin < 2.9.2 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Artbees SellKit sellkit allows Code Injection.This issue affects SellKit: from n/a before 2.9.2.",
+      "state": "published",
+      "id": "41002860",
+      "mode": "deny",
+      "tested": "2026-12-30"
     },
     {
       "cve": "CVE-2025-68500",
@@ -19491,24 +19533,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-158655",
-      "type": "plugin",
-      "slug": "breeze",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "2.6.8",
-      "affected_op": "le",
-      "fixed_version": "2.6.9",
-      "first_seen": "2026-12-30",
-      "published": "2026-12-30",
-      "title": "WordPress Breeze plugin <= 2.6.8 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Cloudways Breeze breeze allows Stored XSS.This issue affects Breeze: from n/a through 2.6.8.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-8725",
       "type": "plugin",
       "slug": "file-manager-advanced",
@@ -20514,24 +20538,6 @@
       "published": "2026-11-01",
       "title": "WordPress JetFormBuilder plugin <= 3.6.7.1 - Attachment Deletion Via Media-Field Preset vulnerability",
       "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Crocoblock JetFormBuilder jetformbuilder allows Path Traversal.This issue affects JetFormBuilder: from n/a through 3.6.7.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-1781",
-      "type": "plugin",
-      "slug": "mailchimp-for-wp",
-      "class": "authz",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.11.1",
-      "affected_op": "le",
-      "fixed_version": "4.12.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-03-11",
-      "title": "MC4WP: Mailchimp for WordPress <= 4.11.1 - Missing Authorization to Unauthenticated Arbitrary Subscription Deletion",
-      "description": "The MC4WP: Mailchimp for WordPress plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 4.11.1. This is due to the plugin trusting the `_mc4wp_action` POST parameter without validation, allowing unauthenticated attackers to force the form to process unsubscribe actions instead of subscribe actions. This makes it possible for unauthenticated attackers to arbitrarily unsubscribe any email address from the connected Mailchimp audience via the `_mc4wp_action` parameter, granted they can obtain the form ID (which is publicly exposed in the HTML source).",
       "state": "testing"
     },
     {
@@ -27501,24 +27507,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-156998",
-      "type": "plugin",
-      "slug": "sellkit",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.9.2",
-      "affected_op": "lt",
-      "fixed_version": "2.9.2",
-      "first_seen": "2026-12-30",
-      "published": "2026-12-30",
-      "title": "WordPress SellKit plugin < 2.9.2 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Artbees SellKit sellkit allows Code Injection.This issue affects SellKit: from n/a before 2.9.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -34286,6 +34274,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The fix adds output escaping in several admin screens, but I could not find a request that injects script on the vulnerable version. The values that reach those screens are plugin-internal, or are already HTML-encoded when printed.",
+      "tested": "2026-12-30"
+    },
+    {
+      "cve": "CVE-2026-158655",
+      "type": "plugin",
+      "slug": "breeze",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "2.6.8",
+      "affected_op": "le",
+      "fixed_version": "2.6.9",
+      "first_seen": "2026-12-30",
+      "published": "2026-12-30",
+      "title": "WordPress Breeze plugin <= 2.6.8 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Cloudways Breeze breeze allows Stored XSS.This issue affects Breeze: from n/a through 2.6.8.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix changes how Breeze's CDN rewriting treats page content. I could not find a request an attacker can send that turns this into script injection.",
       "tested": "2026-12-30"
     },
     {
