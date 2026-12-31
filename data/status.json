@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T13:17:17Z",
-  "last_checked": "2026-12-31T13:17:17Z",
+  "generated": "2026-12-31T14:04:35Z",
+  "last_checked": "2026-12-31T14:04:35Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -28153,24 +28153,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-159100",
-      "type": "plugin",
-      "slug": "ultimate-addons-for-gutenberg",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.20.11",
-      "affected_op": "lt",
-      "fixed_version": "2.20.11",
-      "first_seen": "2026-12-31",
-      "published": "2026-12-31",
-      "title": "WordPress Spectra plugin < 2.20.11 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Brainstorm Force Spectra ultimate-addons-for-gutenberg allows Code Injection.This issue affects Spectra: from n/a before 2.20.11.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-159320",
       "type": "plugin",
       "slug": "qi-addons-for-elementor",
@@ -28222,24 +28204,6 @@
       "published": "2026-12-31",
       "title": "WordPress LiteSpeed Cache plugin < 7.9.6 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Hai Zheng / Lite Speed Cache LiteSpeed Cache litespeed-cache allows Code Injection.This issue affects LiteSpeed Cache: from n/a before 7.9.6.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-159868",
-      "type": "plugin",
-      "slug": "woocommerce-products-filter",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.5.3",
-      "affected_op": "lt",
-      "fixed_version": "1.5.3",
-      "first_seen": "2026-12-31",
-      "published": "2026-12-31",
-      "title": "WordPress HUSKY plugin < 1.5.3 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in PluginUs.Net HUSKY woocommerce-products-filter allows Code Injection.This issue affects HUSKY: from n/a before 1.5.3.",
       "state": "testing"
     },
     {
@@ -40500,6 +40464,48 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The flaw is in MetForm's public payment form. Anyone who knew the number of another visitor's unfinished payment entry could finish or overwrite it. A firewall cannot block this, because the attacker's request looks exactly like a real visitor's final form submission.",
+      "tested": "2026-12-31"
+    },
+    {
+      "cve": "CVE-2026-159100",
+      "type": "plugin",
+      "slug": "ultimate-addons-for-gutenberg",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.20.11",
+      "affected_op": "lt",
+      "fixed_version": "2.20.11",
+      "first_seen": "2026-12-31",
+      "published": "2026-12-31",
+      "title": "WordPress Spectra plugin < 2.20.11 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Brainstorm Force Spectra ultimate-addons-for-gutenberg allows Code Injection.This issue affects Spectra: from n/a before 2.20.11.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The unauthenticated content-injection flaw (shortcodes written into a Post Grid pagination URL) could not be reproduced on the current WordPress version used for testing.",
+      "tested": "2026-12-31"
+    },
+    {
+      "cve": "CVE-2026-159868",
+      "type": "plugin",
+      "slug": "woocommerce-products-filter",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.5.3",
+      "affected_op": "lt",
+      "fixed_version": "1.5.3",
+      "first_seen": "2026-12-31",
+      "published": "2026-12-31",
+      "title": "WordPress HUSKY plugin < 1.5.3 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in PluginUs.Net HUSKY woocommerce-products-filter allows Code Injection.This issue affects HUSKY: from n/a before 1.5.3.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix hardens how search text and URL values are shown on filter pages so they cannot be read as shortcodes by a later page-processing pass. I could not make a visitor's value execute a shortcode on a clean site.",
       "tested": "2026-12-31"
     },
     {
