@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T23:33:50Z",
-  "last_checked": "2026-12-31T23:33:50Z",
+  "generated": "2026-12-31T23:45:56Z",
+  "last_checked": "2026-12-31T23:45:56Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -25371,24 +25371,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-39741",
-      "type": "plugin",
-      "slug": "simple-cloudflare-turnstile",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.44.0",
-      "affected_op": "le",
-      "fixed_version": "1.44.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-29",
-      "title": "WordPress Simple Cloudflare Turnstile plugin <= 1.44.0 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Cloudflare Turnstile: from n/a through 1.44.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-4024",
       "type": "plugin",
       "slug": "royal-elementor-addons",
@@ -37677,6 +37659,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The public booking, meeting and event forms accepted client-supplied totals and payment methods, such as \"offline\", without checking them on the server. A WAF cannot tell these requests from normal bookings, because they differ only in values that depend on the site's prices and enabled payment gateways.",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-39741",
+      "type": "plugin",
+      "slug": "simple-cloudflare-turnstile",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.44.0",
+      "affected_op": "le",
+      "fixed_version": "1.44.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-29",
+      "title": "WordPress Simple Cloudflare Turnstile plugin <= 1.44.0 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in RelyWP Simple Cloudflare Turnstile simple-cloudflare-turnstile allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Simple Cloudflare Turnstile: from n/a through 1.44.0.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets a visitor skip the Turnstile CAPTCHA check on Contact Form 7 forms. The plugin trusted a form-ID field that the visitor controls. A WAF cannot fix this, because the CAPTCHA bypass is a logic flaw in an anti-abuse check and the bypassing request looks like a normal form submission.",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2026-57775",
