@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-30T23:09:10Z",
-  "last_checked": "2026-12-30T23:09:10Z",
+  "generated": "2026-12-31T00:04:23Z",
+  "last_checked": "2026-12-31T00:04:23Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -5546,6 +5546,27 @@
       "id": "41000700",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-90962",
+      "type": "plugin",
+      "slug": "webp-express",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "0.25.15",
+      "affected_op": "le",
+      "fixed_version": "0.25.16",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-26",
+      "title": "WebP Express <= 0.25.15 - Unauthenticated Authorization Bypass via Malformed Bcrypt Salt via 'salt' and 'api-key-crypted' Parameters",
+      "description": "The WebP Express plugin for WordPress is vulnerable to Authorization Bypass via Malformed Bcrypt Salt in all versions up to, and including, 0.25.15. This is due to insufficient validation of the attacker-supplied `salt` POST parameter in the `runAccessChecks()` function, which passes the unvalidated salt directly to PHP's `crypt()` \u2014 causing it to return an empty string when the salt contains characters outside the valid bcrypt alphabet `[./0-9A-Za-z]` \u2014 and then loosely compares the resulting empty string against the attacker-controlled `api-key-crypted` POST parameter using `==`, allowing an empty submission to match and satisfy the check. This makes it possible for unauthenticated attackers to bypass the web service API-key authentication check and upload arbitrary image files to the cloud-conversion endpoint, where they persist at a predictable, publicly reachable path under `wp-content/webp-express/webp-images/wpc/`. The 'Require api-key to be crypted in transfer?' whitelist setting does not mitigate this bypass, as it only gates the plaintext API-key comparison branch and has no effect on the crypted-key branch containing the vulnerable logic.",
+      "state": "published",
+      "id": "41003160",
+      "mode": "deny",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2025-1507",
@@ -24057,24 +24078,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-134973",
-      "type": "plugin",
-      "slug": "download-monitor",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.3.9",
-      "affected_op": "le",
-      "fixed_version": "5.3.10",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-25",
-      "title": "WordPress Download Monitor plugin <= 5.3.9 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WP Chill Download Monitor download-monitor allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Download Monitor: from n/a through 5.3.9.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-17567",
       "type": "plugin",
       "slug": "fluentform",
@@ -25299,24 +25302,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-90962",
-      "type": "plugin",
-      "slug": "webp-express",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "0.25.15",
-      "affected_op": "le",
-      "fixed_version": "0.25.16",
-      "first_seen": "2026-12-07",
-      "published": "2026-11-26",
-      "title": "WebP Express <= 0.25.15 - Unauthenticated Authorization Bypass via Malformed Bcrypt Salt via 'salt' and 'api-key-crypted' Parameters",
-      "description": "The WebP Express plugin for WordPress is vulnerable to Authorization Bypass via Malformed Bcrypt Salt in all versions up to, and including, 0.25.15. This is due to insufficient validation of the attacker-supplied `salt` POST parameter in the `runAccessChecks()` function, which passes the unvalidated salt directly to PHP's `crypt()` \u2014 causing it to return an empty string when the salt contains characters outside the valid bcrypt alphabet `[./0-9A-Za-z]` \u2014 and then loosely compares the resulting empty string against the attacker-controlled `api-key-crypted` POST parameter using `==`, allowing an empty submission to match and satisfy the check. This makes it possible for unauthenticated attackers to bypass the web service API-key authentication check and upload arbitrary image files to the cloud-conversion endpoint, where they persist at a predictable, publicly reachable path under `wp-content/webp-express/webp-images/wpc/`. The 'Require api-key to be crypted in transfer?' whitelist setting does not mitigate this bypass, as it only gates the plaintext API-key comparison branch and has no effect on the crypted-key branch containing the vulnerable logic.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2022-28666",
       "type": "plugin",
       "slug": "yikes-inc-easy-custom-woocommerce-product-tabs",
@@ -25821,24 +25806,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-135826",
-      "type": "plugin",
-      "slug": "strong-testimonials",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.21",
-      "affected_op": "le",
-      "fixed_version": "3.3.22",
-      "first_seen": "2026-12-08",
-      "published": "2026-11-25",
-      "title": "WordPress Strong Testimonials plugin <= 3.3.21 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WP Chill Strong Testimonials strong-testimonials allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Strong Testimonials: from n/a through 3.3.21.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-64632",
       "type": "plugin",
       "slug": "google-sitemap-generator",
@@ -26070,24 +26037,6 @@
       "published": "2026-11-07",
       "title": "WordPress Cool Formkit Lite plugin <= 2.7.10 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Cool Plugins Cool Formkit Lite extensions-for-elementor-form allows Code Injection.This issue affects Cool Formkit Lite: from n/a through 2.7.10.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-135807",
-      "type": "plugin",
-      "slug": "cartflows",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.3",
-      "affected_op": "le",
-      "fixed_version": "3.3.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-11-25",
-      "title": "WordPress CartFlows plugin <= 3.3.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Brainstorm Force CartFlows cartflows allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects CartFlows: from n/a through 3.3.3.",
       "state": "testing"
     },
     {
@@ -36728,6 +36677,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-134973",
+      "type": "plugin",
+      "slug": "download-monitor",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.9",
+      "affected_op": "le",
+      "fixed_version": "5.3.10",
+      "first_seen": "2026-12-07",
+      "published": "2026-11-25",
+      "title": "WordPress Download Monitor plugin <= 5.3.9 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WP Chill Download Monitor download-monitor allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Download Monitor: from n/a through 5.3.9.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Download Monitor 5.3.9 left the full-size original of large images in the public uploads folder when it moved a file into its protected download folder. Anyone could then fetch that original directly. This is the same plain file request that normal visitors make, so a WAF rule cannot tell an attack from normal use.",
+      "tested": "2026-12-31"
+    },
+    {
       "cve": "CVE-2026-23543",
       "type": "plugin",
       "slug": "essential-addons-for-elementor-lite",
@@ -37043,6 +37013,27 @@
       "tested": "2026-12-28"
     },
     {
+      "cve": "CVE-2026-135826",
+      "type": "plugin",
+      "slug": "strong-testimonials",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.21",
+      "affected_op": "le",
+      "fixed_version": "3.3.22",
+      "first_seen": "2026-12-08",
+      "published": "2026-11-25",
+      "title": "WordPress Strong Testimonials plugin <= 3.3.21 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WP Chill Strong Testimonials strong-testimonials allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Strong Testimonials: from n/a through 3.3.21.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin let logged-out visitors submit testimonials through a form that the site owner had set to \"members only\". A WAF cannot tell this attack from normal use, because it is the same request that every public visitor sends to a public form. Whether the form is members-only is a site setting the WAF cannot see.",
+      "tested": "2026-12-31"
+    },
+    {
       "cve": "CVE-2026-12122",
       "type": "plugin",
       "slug": "kirki",
@@ -37167,6 +37158,27 @@
       "result": "Could not reproduce",
       "reason": "on a live test, guessing sequential entry numbers in the 'draft' parameter did not load anyone's saved draft; only the long random draft link works.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-135807",
+      "type": "plugin",
+      "slug": "cartflows",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.3",
+      "affected_op": "le",
+      "fixed_version": "3.3.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-11-25",
+      "title": "WordPress CartFlows plugin <= 3.3.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Brainstorm Force CartFlows cartflows allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects CartFlows: from n/a through 3.3.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "CartFlows lets any visitor choose which configured products go into the cart by adding a \"wcf-default\" parameter to the checkout URL, even when the store owner has not enabled that choice. This is an ordinary public checkout request, and the same parameter is used legitimately where product selection is enabled, so a WAF cannot tell the abuse from normal use.",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2026-2729",
