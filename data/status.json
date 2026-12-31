@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T14:04:35Z",
-  "last_checked": "2026-12-31T14:04:35Z",
+  "generated": "2026-12-31T14:18:21Z",
+  "last_checked": "2026-12-31T14:18:21Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -28153,24 +28153,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-159320",
-      "type": "plugin",
-      "slug": "qi-addons-for-elementor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.11.6",
-      "affected_op": "lt",
-      "fixed_version": "1.11.6",
-      "first_seen": "2026-12-31",
-      "published": "2026-12-31",
-      "title": "WordPress Qi Addons For Elementor plugin < 1.11.6 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Qode Interactive Qi Addons For Elementor qi-addons-for-elementor allows Code Injection.This issue affects Qi Addons For Elementor: from n/a before 1.11.6.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-159780",
       "type": "plugin",
       "slug": "powerpack-lite-for-elementor",
@@ -40485,6 +40467,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The unauthenticated content-injection flaw (shortcodes written into a Post Grid pagination URL) could not be reproduced on the current WordPress version used for testing.",
+      "tested": "2026-12-31"
+    },
+    {
+      "cve": "CVE-2026-159320",
+      "type": "plugin",
+      "slug": "qi-addons-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.11.6",
+      "affected_op": "lt",
+      "fixed_version": "1.11.6",
+      "first_seen": "2026-12-31",
+      "published": "2026-12-31",
+      "title": "WordPress Qi Addons For Elementor plugin < 1.11.6 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Qode Interactive Qi Addons For Elementor qi-addons-for-elementor allows Code Injection.This issue affects Qi Addons For Elementor: from n/a before 1.11.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The fixed issues are about widget content (FAQ/How-To schema text, typing-text cursor, slider data attributes) that is saved by users who can edit pages and then printed unsafely. A WAF cannot tell this apart from normal page editing, so no rule was written.",
       "tested": "2026-12-31"
     },
     {
