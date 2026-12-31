@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T21:38:55Z",
-  "last_checked": "2026-12-31T21:38:55Z",
+  "generated": "2026-12-31T22:34:49Z",
+  "last_checked": "2026-12-31T22:34:49Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -5630,6 +5630,27 @@
       "id": "41002590",
       "mode": "deny",
       "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-11396",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.4.6",
+      "affected_op": "le",
+      "fixed_version": "3.4.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-31",
+      "title": "Product Filter for WooCommerce by WBW <= 3.4.6 - Missing Authorization to Unauthenticated Information Disclosure via filterSettings[default_query] Parameter",
+      "description": "The Product Filter for WooCommerce by WBW plugin for WordPress is vulnerable to Missing Authorization / Information Disclosure in all versions up to, and including, 3.4.6 via the 'filterSettings[default_query]' parameter of the 'filtersFrontend' AJAX action. The handler is registered as 'wp_ajax_nopriv_filtersFrontend' and performs no capability or nonce check; raw POST data is JSON-decoded into $filterSettings and the attacker-controlled 'default_query' array is unconditionally array_merge()'d into the WP_Query arguments, overriding the plugin's safe defaults (most notably post_status, post_type, posts_per_page, and nopaging). This makes it possible for unauthenticated attackers to enumerate non-public WooCommerce products (draft, future, pending) \u2014 including their count and rendered listing markup \u2014 and to force unbounded queries that load all products in a single request.",
+      "state": "published",
+      "id": "41003290",
+      "mode": "deny",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2026-135931",
@@ -11538,24 +11559,6 @@
       "published": "2026-10-04",
       "title": "WordPress Unlimited Elements For Elementor (Free Widgets, Addons, Templates) plugin <= 2.0.20 - SQL Injection vulnerability",
       "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in Unlimited Elements Unlimited Elements For Elementor (Free Widgets, Addons, Templates) unlimited-elements-for-elementor allows Blind SQL Injection.This issue affects Unlimited Elements For Elementor (Free Widgets, Addons, Templates): from n/a through 2.0.20.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-112866",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "sqli",
-      "score": 9.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.4.6",
-      "affected_op": "le",
-      "fixed_version": "3.4.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-24",
-      "title": "WordPress Product Filter by WBW plugin <= 3.4.6 - SQL Injection vulnerability",
-      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Blind SQL Injection.This issue affects Product Filter by WBW: from n/a through 3.4.6.",
       "state": "testing"
     },
     {
@@ -22737,24 +22740,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-88942",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "3.4.6",
-      "affected_op": "le",
-      "fixed_version": "3.4.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-31",
-      "title": "Product Filter for WooCommerce by WBW <= 3.4.6 - Reflected Cross-Site Scripting via 'wpf_fid' JSON Parameter",
-      "description": "The Product Filter for WooCommerce by WBW plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via 'wpf_fid' JSON Parameter in all versions up to, and including, 3.4.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. The vulnerability persists in versions that received the 3.4.3 patch because absint() was applied only to the getVar() read path, leaving the wpf_fid value read from the JSON-decoded filterSettings payload entirely unsanitized.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-92554",
       "type": "plugin",
       "slug": "woolentor-addons",
@@ -24663,24 +24648,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-62056",
-      "type": "plugin",
-      "slug": "fluent-crm",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.2.6",
-      "affected_op": "le",
-      "fixed_version": "3.3.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-30",
-      "title": "WordPress Fluent CRM plugin <= 3.2.6 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WP ManageNinja LLC Fluent CRM fluent-crm allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Fluent CRM: from n/a through 3.2.6.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-65567",
       "type": "plugin",
       "slug": "event-tickets",
@@ -25632,24 +25599,6 @@
       "published": "2026-01-10",
       "title": "Templately <= 3.4.8 - Unauthenticated Limited Arbitrary JSON File Write",
       "description": "The Templately plugin for WordPress is vulnerable to Arbitrary File Write in all versions up to, and including, 3.4.8. This is due to inadequate input validation in the `save_template_to_file()` function where user-controlled parameters like `session_id`, `content_id`, and `ai_page_ids` are used to construct file paths without proper sanitization. This makes it possible for unauthenticated attackers to write arbitrary `.ai.json` files to locations within the uploads directory.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-11396",
-      "type": "plugin",
-      "slug": "woo-product-filter",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.4.6",
-      "affected_op": "le",
-      "fixed_version": "3.4.7",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-31",
-      "title": "Product Filter for WooCommerce by WBW <= 3.4.6 - Missing Authorization to Unauthenticated Information Disclosure via filterSettings[default_query] Parameter",
-      "description": "The Product Filter for WooCommerce by WBW plugin for WordPress is vulnerable to Missing Authorization / Information Disclosure in all versions up to, and including, 3.4.6 via the 'filterSettings[default_query]' parameter of the 'filtersFrontend' AJAX action. The handler is registered as 'wp_ajax_nopriv_filtersFrontend' and performs no capability or nonce check; raw POST data is JSON-decoded into $filterSettings and the attacker-controlled 'default_query' array is unconditionally array_merge()'d into the WP_Query arguments, overriding the plugin's safe defaults (most notably post_status, post_type, posts_per_page, and nopaging). This makes it possible for unauthenticated attackers to enumerate non-public WooCommerce products (draft, future, pending) \u2014 including their count and rendered listing markup \u2014 and to force unbounded queries that load all products in a single request.",
       "state": "testing"
     },
     {
@@ -29730,6 +29679,27 @@
       "result": "Could not reproduce",
       "reason": "The endpoint named in the CVE (a Mailchimp \"subscribe\" route that takes client-supplied API credentials) does not exist in this plugin version, and the 3.7.9 release does not change any Mailchimp code, so the flaw could not be shown.",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-112866",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "sqli",
+      "score": 9.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.4.6",
+      "affected_op": "le",
+      "fixed_version": "3.4.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-24",
+      "title": "WordPress Product Filter by WBW plugin <= 3.4.6 - SQL Injection vulnerability",
+      "description": "Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPFactory Product Filter by WBW woo-product-filter allows Blind SQL Injection.This issue affects Product Filter by WBW: from n/a through 3.4.6.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The SQL injection described for this plugin could not be triggered on a test site, so no rule was written.",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2026-157129",
@@ -35948,6 +35918,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-88942",
+      "type": "plugin",
+      "slug": "woo-product-filter",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "3.4.6",
+      "affected_op": "le",
+      "fixed_version": "3.4.7",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-31",
+      "title": "Product Filter for WooCommerce by WBW <= 3.4.6 - Reflected Cross-Site Scripting via 'wpf_fid' JSON Parameter",
+      "description": "The Product Filter for WooCommerce by WBW plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via 'wpf_fid' JSON Parameter in all versions up to, and including, 3.4.6 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link. The vulnerability persists in versions that received the 3.4.3 patch because absint() was applied only to the getVar() read path, leaving the wpf_fid value read from the JSON-decoded filterSettings payload entirely unsanitized.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "cannot-reproduce",
+      "tested": "2026-12-31"
+    },
+    {
       "cve": "CVE-2026-89047",
       "type": "plugin",
       "slug": "ultimate-social-media-icons",
@@ -37437,6 +37428,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The public Stripe amount-update AJAX action recalculates the payment amount from submitted form values, so a visitor can alter the price on forms with dynamic pricing. The request is the one the public payment form itself sends (with the page's public nonce), and only the submitted field values differ, which are indistinguishable from legitimate input for a WAF.",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-62056",
+      "type": "plugin",
+      "slug": "fluent-crm",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.2.6",
+      "affected_op": "le",
+      "fixed_version": "3.3.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-30",
+      "title": "WordPress Fluent CRM plugin <= 3.2.6 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WP ManageNinja LLC Fluent CRM fluent-crm allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Fluent CRM: from n/a through 3.2.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The fix tightens several access and logic checks in FluentCRM. The ones reachable without an account are requests that look the same as normal use, so a WAF cannot tell them apart.",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2026-7665",
