@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T10:25:43Z",
-  "last_checked": "2026-12-31T10:25:43Z",
+  "generated": "2026-12-31T10:32:03Z",
+  "last_checked": "2026-12-31T10:32:03Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -11558,24 +11558,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-22193",
-      "type": "plugin",
-      "slug": "wpdiscuz",
-      "class": "sqli",
-      "score": 9.2,
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.6.47",
-      "affected_op": "lt",
-      "fixed_version": "7.6.47",
-      "first_seen": "2026-12-31",
-      "published": "2026-03-13",
-      "title": "wpDiscuz before 7.6.47 - SQL Injection in getAllSubscriptions()",
-      "description": "wpDiscuz before 7.6.47 contains an SQL injection vulnerability in the getAllSubscriptions() function where string parameters lack proper quote escaping in SQL queries. Attackers can inject malicious SQL code through email, activation_key, subscription_date, and imported_from parameters to manipulate database queries and extract sensitive information.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-30226",
       "type": "plugin",
       "slug": "betterdocs",
@@ -13085,24 +13067,6 @@
       "published": "2026-02-11",
       "title": "wpForo Forum <= 2.4.13 - Authenticated (Subscriber+) PHP Object Injection",
       "description": "The wpForo Forum plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 2.4.13 via deserialization of untrusted input in the 'wpforo_display_array_data' function. This makes it possible for authenticated attackers, with Subscriber-level access and above, to inject a PHP Object. No known POP chain is present in the vulnerable software, which means this vulnerability has no impact unless another plugin or theme containing a POP chain is installed on the site. If a POP chain is present via an additional plugin or theme installed on the target system, it may allow the attacker to perform actions like delete arbitrary files, retrieve sensitive data, or execute code depending on the POP chain present.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-22182",
-      "type": "plugin",
-      "slug": "wpdiscuz",
-      "class": "authz",
-      "score": 8.7,
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.6.47",
-      "affected_op": "lt",
-      "fixed_version": "7.6.47",
-      "first_seen": "2026-12-31",
-      "published": "2026-03-13",
-      "title": "wpDiscuz before 7.6.47 - Unauthenticated Email Notification Flood via wpdCheckNotificationType",
-      "description": "wpDiscuz before 7.6.47 contains an unauthenticated denial of service vulnerability that allows anonymous users to trigger mass notification emails by exploiting the checkNotificationType() function. Attackers can repeatedly call the wpdiscuz-ajax.php endpoint with arbitrary postId and comment_id parameters to flood subscribers with notifications, as the handler lacks nonce verification, authentication checks, and rate limiting.",
       "state": "testing"
     },
     {
@@ -28028,24 +27992,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-22183",
-      "type": "plugin",
-      "slug": "wpdiscuz",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
-      "pr": "N",
-      "ui": "P",
-      "affected_max": "7.6.47",
-      "affected_op": "lt",
-      "fixed_version": "7.6.47",
-      "first_seen": "2026-12-31",
-      "published": "2026-03-13",
-      "title": "wpDiscuz before 7.6.47 - Stored Cross-Site Scripting in Inline Comment Preview",
-      "description": "wpDiscuz before 7.6.47 contains a stored cross-site scripting vulnerability in the inline comment preview functionality that allows authenticated users to inject malicious scripts by submitting comments with unescaped content. Attackers with unfiltered_html capabilities can inject JavaScript directly through comment content rendered in the AJAX response from the getLastInlineComments() function in class.WpdiscuzHelperAjax.php without proper HTML escaping.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-51667",
       "type": "plugin",
       "slug": "rate-my-post",
@@ -29935,6 +29881,27 @@
       "tested": "2026-12-27"
     },
     {
+      "cve": "CVE-2026-22193",
+      "type": "plugin",
+      "slug": "wpdiscuz",
+      "class": "sqli",
+      "score": 9.2,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.6.47",
+      "affected_op": "lt",
+      "fixed_version": "7.6.47",
+      "first_seen": "2026-12-31",
+      "published": "2026-03-13",
+      "title": "wpDiscuz before 7.6.47 - SQL Injection in getAllSubscriptions()",
+      "description": "wpDiscuz before 7.6.47 contains an SQL injection vulnerability in the getAllSubscriptions() function where string parameters lack proper quote escaping in SQL queries. Attackers can inject malicious SQL code through email, activation_key, subscription_date, and imported_from parameters to manipulate database queries and extract sensitive information.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The SQL injection flaw is in a helper function that wpDiscuz itself never calls with visitor input, so there is no web request that reaches it. The function would only be exploitable through a separate add-on that uses it, which is not available here.",
+      "tested": "2026-12-31"
+    },
+    {
       "cve": "CVE-2026-92229",
       "type": "plugin",
       "slug": "forminator",
@@ -30500,6 +30467,27 @@
       "result": "Inconclusive",
       "reason": "no conclusion written",
       "tested": "2026-12-11"
+    },
+    {
+      "cve": "CVE-2026-22182",
+      "type": "plugin",
+      "slug": "wpdiscuz",
+      "class": "authz",
+      "score": 8.7,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.6.47",
+      "affected_op": "lt",
+      "fixed_version": "7.6.47",
+      "first_seen": "2026-12-31",
+      "published": "2026-03-13",
+      "title": "wpDiscuz before 7.6.47 - Unauthenticated Email Notification Flood via wpdCheckNotificationType",
+      "description": "wpDiscuz before 7.6.47 contains an unauthenticated denial of service vulnerability that allows anonymous users to trigger mass notification emails by exploiting the checkNotificationType() function. Attackers can repeatedly call the wpdiscuz-ajax.php endpoint with arbitrary postId and comment_id parameters to flood subscribers with notifications, as the handler lacks nonce verification, authentication checks, and rate limiting.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets anyone repeatedly trigger the plugin's \"new comment\" notification emails because that step has no nonce check or rate limit. A WAF cannot tell this request from the one every visitor's browser sends right after posting a comment, so no rule can block it without breaking normal commenting.",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2023-52233",
@@ -40181,6 +40169,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The fix mostly hardens Profile Builder against information disclosure, such as the resend-activation form revealing which email addresses have pending sign-ups. The malicious requests are identical to what normal logged-out visitors send, so a WAF cannot tell them apart.",
       "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-22183",
+      "type": "plugin",
+      "slug": "wpdiscuz",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:N/SC:L/SI:L/SA:N",
+      "pr": "N",
+      "ui": "P",
+      "affected_max": "7.6.47",
+      "affected_op": "lt",
+      "fixed_version": "7.6.47",
+      "first_seen": "2026-12-31",
+      "published": "2026-03-13",
+      "title": "wpDiscuz before 7.6.47 - Stored Cross-Site Scripting in Inline Comment Preview",
+      "description": "wpDiscuz before 7.6.47 contains a stored cross-site scripting vulnerability in the inline comment preview functionality that allows authenticated users to inject malicious scripts by submitting comments with unescaped content. Attackers with unfiltered_html capabilities can inject JavaScript directly through comment content rendered in the AJAX response from the getLastInlineComments() function in class.WpdiscuzHelperAjax.php without proper HTML escaping.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is real, but only a user allowed to post unfiltered HTML (an administrator or editor) can plant the script, because WordPress strips scripts from guest and ordinary-user comments. The request that later shows the script is the plain public request the comment section already sends, so a WAF has nothing to match.",
+      "tested": "2026-12-31"
     },
     {
       "cve": "CVE-2026-138138",
