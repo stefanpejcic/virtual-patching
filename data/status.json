@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T15:35:09Z",
-  "last_checked": "2027-01-01T15:35:09Z",
+  "generated": "2027-01-01T16:31:31Z",
+  "last_checked": "2027-01-01T16:31:31Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -24175,24 +24175,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-32469",
-      "type": "plugin",
-      "slug": "advanced-nocaptcha-recaptcha",
-      "class": "auth-bypass",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.6.0",
-      "affected_op": "le",
-      "fixed_version": "7.6.1",
-      "first_seen": "2026-12-04",
-      "published": "2026-08-06",
-      "title": "WordPress CAPTCHA 4WP plugin <= 7.6.0 - Captcha Bypass vulnerability",
-      "description": "Unauthenticated Bypass Vulnerability in CAPTCHA 4WP <= 7.6.0 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-4812",
       "type": "plugin",
       "slug": "advanced-custom-fields",
@@ -24370,24 +24352,6 @@
       "published": "2026-04-29",
       "title": "Complianz \u2013 GDPR/CCPA Cookie Consent <= 7.4.5 - Missing Authorization to Unauthenticated Private Post Content Disclosure via Consent Area REST Endpoint",
       "description": "The Complianz \u2013 GDPR/CCPA Cookie Consent plugin for WordPress is vulnerable to unauthorized data access in all versions up to, and including, 7.4.5 This is due to the REST API endpoint at /wp-json/complianz/v1/consent-area/{post_id}/{block_id} using __return_true as the permission_callback, allowing any unauthenticated user to access it. The cmplz_rest_consented_content() function retrieves a post by ID via get_post() and returns the consentedContent attribute of any complianz/consent-area block found in it, without checking if the post is published or if the user has permission to read it. This makes it possible for unauthenticated attackers to read the consent area block content from private, draft, or unpublished posts.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-65502",
-      "type": "plugin",
-      "slug": "bdthemes-element-pack-lite",
-      "class": "auth-bypass",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.7.13",
-      "affected_op": "le",
-      "fixed_version": "8.7.14",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-06",
-      "title": "WordPress Element Pack Elementor Addons plugin <= 8.7.13 - Captcha Bypass vulnerability",
-      "description": "Unauthenticated Bypass Vulnerability in Element Pack Elementor Addons <= 8.7.13 versions.",
       "state": "testing"
     },
     {
@@ -36159,6 +36123,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-32469",
+      "type": "plugin",
+      "slug": "advanced-nocaptcha-recaptcha",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.6.0",
+      "affected_op": "le",
+      "fixed_version": "7.6.1",
+      "first_seen": "2026-12-04",
+      "published": "2026-08-06",
+      "title": "WordPress CAPTCHA 4WP plugin <= 7.6.0 - Captcha Bypass vulnerability",
+      "description": "Unauthenticated Bypass Vulnerability in CAPTCHA 4WP <= 7.6.0 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's CAPTCHA check on login, registration and comment forms can be skipped by sending a form field that is meant to say \"already verified by the page's script\". A WAF cannot tell a forged field from a real one, so it cannot block this without also breaking genuine CAPTCHA use.",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2026-134977",
       "type": "plugin",
       "slug": "ai-engine",
@@ -36829,6 +36814,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The diff has no unauthenticated flaw that a WAF could tell apart from normal use. The security changes are an added nonce on an admin-only migration trigger and a server-side API URL for the theme-kit fetch, which already required a logged-in editor.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-65502",
+      "type": "plugin",
+      "slug": "bdthemes-element-pack-lite",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.7.13",
+      "affected_op": "le",
+      "fixed_version": "8.7.14",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-06",
+      "title": "WordPress Element Pack Elementor Addons plugin <= 8.7.13 - Captcha Bypass vulnerability",
+      "description": "Unauthenticated Bypass Vulnerability in Element Pack Elementor Addons <= 8.7.13 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin skips its reCAPTCHA check on contact and registration forms when the submitted widget ID cannot be found. An attacker can therefore submit the form without solving the captcha. A WAF cannot tell this request from a normal visitor's form submission.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-92799",
