@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T12:49:09Z",
-  "last_checked": "2027-01-01T12:49:09Z",
+  "generated": "2027-01-01T13:01:31Z",
+  "last_checked": "2027-01-01T13:01:31Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -27483,24 +27483,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2027-26709",
-      "type": "plugin",
-      "slug": "sastra-essential-addons-for-elementor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.40",
-      "affected_op": "lt",
-      "fixed_version": "1.0.40",
-      "first_seen": "2027-01-01",
-      "published": "2027-01-01",
-      "title": "WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Sastra Addons & Themes Sastra Essential Addons for Elementor sastra-essential-addons-for-elementor allows Code Injection.This issue affects Sastra Essential Addons for Elementor: from n/a before 1.0.40.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -40799,6 +40781,27 @@
       "state": "reviewed",
       "result": "Could not reproduce",
       "reason": "The flaw lets a visitor's search term be run as a shortcode when a search page is built with this plugin's Elementor widgets. That setup could not be created on the test site, so the exploit could not be shown.",
+      "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2027-26709",
+      "type": "plugin",
+      "slug": "sastra-essential-addons-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.40",
+      "affected_op": "lt",
+      "fixed_version": "1.0.40",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Sastra Addons & Themes Sastra Essential Addons for Elementor sastra-essential-addons-for-elementor allows Code Injection.This issue affects Sastra Essential Addons for Elementor: from n/a before 1.0.40.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix makes the plugin's search-result widgets stop a search term from being run as a shortcode. Those widgets only render inside theme templates that the plugin's own Spexo theme provides, and the test site could not show the flaw.",
       "tested": "2027-01-01"
     },
     {
