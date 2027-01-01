@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T07:30:31Z",
-  "last_checked": "2027-01-01T07:30:31Z",
+  "generated": "2027-01-01T10:34:31Z",
+  "last_checked": "2027-01-01T10:34:31Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -18591,24 +18591,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-96830",
-      "type": "plugin",
-      "slug": "give",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "4.16.9",
-      "affected_op": "le",
-      "fixed_version": "4.17.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-30",
-      "title": "WordPress GiveWP plugin <= 4.16.9 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Unauthenticated Cross Site Scripting (XSS) in GiveWP <= 4.16.9 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2022-45084",
       "type": "plugin",
       "slug": "loginizer",
@@ -24297,24 +24279,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-93623",
-      "type": "plugin",
-      "slug": "ai-engine",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.7.8",
-      "affected_op": "le",
-      "fixed_version": "3.7.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-23",
-      "title": "WordPress AI Engine plugin <= 3.7.8 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Unauthenticated Insecure Direct Object References (IDOR) in AI Engine <= 3.7.8 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-41952",
       "type": "plugin",
       "slug": "fluentform",
@@ -24870,24 +24834,6 @@
       "published": "2026-04-29",
       "title": "WordPress GiveWP plugin <= 4.14.5 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in StellarWP GiveWP give allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects GiveWP: from n/a through <= 4.14.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-97066",
-      "type": "plugin",
-      "slug": "give",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.16.9",
-      "affected_op": "le",
-      "fixed_version": "4.17.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-09-30",
-      "title": "WordPress GiveWP plugin <= 4.16.9 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Unauthenticated Insecure Direct Object References (IDOR) in GiveWP <= 4.16.9 versions.",
       "state": "testing"
     },
     {
@@ -27534,24 +27480,6 @@
       "published": "2024-04-24",
       "title": "WordPress Rate My Post plugin <= 3.4.4 - Insecure Direct Object References (IDOR) vulnerability",
       "description": "Authorization Bypass Through User-Controlled Key vulnerability in FeedbackWP Rate my Post \u2013 WP Rating System.This issue affects Rate my Post \u2013 WP Rating System: from n/a through 3.4.4.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2027-26666",
-      "type": "plugin",
-      "slug": "sastra-essential-addons-for-elementor",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.0.40",
-      "affected_op": "lt",
-      "fixed_version": "1.0.40",
-      "first_seen": "2027-01-01",
-      "published": "2027-01-01",
-      "title": "WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Sastra Addons & Themes Sastra Essential Addons for Elementor sastra-essential-addons-for-elementor allows Code Injection.This issue affects Sastra Essential Addons for Elementor: from n/a before 1.0.40.",
       "state": "testing"
     },
     {
@@ -33695,6 +33623,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-96830",
+      "type": "plugin",
+      "slug": "give",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "4.16.9",
+      "affected_op": "le",
+      "fixed_version": "4.17.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-30",
+      "title": "WordPress GiveWP plugin <= 4.16.9 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Unauthenticated Cross Site Scripting (XSS) in GiveWP <= 4.16.9 versions.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The fix escapes saved billing-address values (address, city, state, zip) that GiveWP printed unescaped when it pre-filled the classic donation form. A single request could not demonstrate the flaw here, because the value only appears on a later page load in the same donor session.",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2024-47374",
       "type": "plugin",
       "slug": "litespeed-cache",
@@ -36887,6 +36836,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-93623",
+      "type": "plugin",
+      "slug": "ai-engine",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.7.8",
+      "affected_op": "le",
+      "fixed_version": "3.7.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-23",
+      "title": "WordPress AI Engine plugin <= 3.7.8 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Unauthenticated Insecure Direct Object References (IDOR) in AI Engine <= 3.7.8 versions.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The advisory only says \"unauthenticated IDOR\" and gives no detail. The closest fixed code is a missing read-permission check on media IDs in the image-edit path. That path needs a configured AI provider and sends the file to that external service, so no leak can be seen here.",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2023-40005",
       "type": "plugin",
       "slug": "easy-digital-downloads",
@@ -37326,6 +37296,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The 4.16.6 release adds several small access-control and permission checks (email preview, onboarding form preview, donation form-ID validation, donor password route). The CVE record does not say which one applies, and none could be tied to a request carrying a payload a WAF can match.",
       "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-97066",
+      "type": "plugin",
+      "slug": "give",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.16.9",
+      "affected_op": "le",
+      "fixed_version": "4.17.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-09-30",
+      "title": "WordPress GiveWP plugin <= 4.16.9 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Unauthenticated Insecure Direct Object References (IDOR) in GiveWP <= 4.16.9 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The 4.17.0 changes that fit an object-reference flaw only let a logged-in donor or the donor's own account add extra email addresses to a donor record. A firewall cannot tell which account is making that request, so it cannot block it without blocking normal use.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-4945",
@@ -40707,6 +40698,27 @@
       "result": "Could not reproduce",
       "reason": "The fix adds bracket-encoding to pagination links and tightens a table-of-contents attribute, but I could not make either one inject content on a test site.",
       "tested": "2026-12-31"
+    },
+    {
+      "cve": "CVE-2027-26666",
+      "type": "plugin",
+      "slug": "sastra-essential-addons-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.40",
+      "affected_op": "lt",
+      "fixed_version": "1.0.40",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Sastra Addons & Themes Sastra Essential Addons for Elementor sastra-essential-addons-for-elementor allows Code Injection.This issue affects Sastra Essential Addons for Elementor: from n/a before 1.0.40.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw lets a visitor's search term be run as a shortcode when a search page is built with this plugin's Elementor widgets. That setup could not be created on the test site, so the exploit could not be shown.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-138138",
