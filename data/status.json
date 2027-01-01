@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T00:46:37Z",
-  "last_checked": "2027-01-01T00:46:37Z",
+  "generated": "2027-01-01T01:16:40Z",
+  "last_checked": "2027-01-01T01:16:40Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -24240,24 +24240,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-110360",
-      "type": "plugin",
-      "slug": "ajax-search-lite",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.14.5",
-      "affected_op": "le",
-      "fixed_version": "4.14.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-15",
-      "title": "WordPress Ajax Search Lite plugin <= 4.14.5 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in WPdreams Ajax Search Lite ajax-search-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Ajax Search Lite: from n/a through 4.14.5.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-135910",
       "type": "plugin",
       "slug": "ajax-search-lite",
@@ -36957,6 +36939,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin's CSV export link carries a key that is printed in the page source for visitors of the entries page. The flaw is that the export ignores which user's entries should be shown. A WAF cannot tell an attacker's download request from a legitimate user's, because both are the same request with the same key.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-110360",
+      "type": "plugin",
+      "slug": "ajax-search-lite",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.14.5",
+      "affected_op": "le",
+      "fixed_version": "4.14.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-15",
+      "title": "WordPress Ajax Search Lite plugin <= 4.14.5 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in WPdreams Ajax Search Lite ajax-search-lite allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Ajax Search Lite: from n/a through 4.14.5.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The record gives no specific flaw. The fix changes who may call several admin routes, how cached results are shared, and how post statuses are filtered. None of these has an attacker payload a WAF could match that normal use lacks.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-1214",
