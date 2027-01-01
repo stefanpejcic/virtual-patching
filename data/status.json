@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T17:48:48Z",
-  "last_checked": "2027-01-01T17:48:48Z",
+  "generated": "2027-01-01T18:46:34Z",
+  "last_checked": "2027-01-01T18:46:34Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -24850,24 +24850,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-13450",
-      "type": "plugin",
-      "slug": "gamipress",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.9.4",
-      "affected_op": "le",
-      "fixed_version": "8.2.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-09",
-      "title": "GamiPress <= 7.9.4 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Disclosure via 'access' Parameter",
-      "description": "The GamiPress \u2013 Gamification plugin to reward points, achievements, badges & ranks in WordPress plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 7.9.4 via the 'access' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to view private GamiPress activity log entries belonging to any user, including badge earnings, points balance changes, and event records from integrated plugins such as WooCommerce, LearnDash, and BuddyPress. This is exploitable by any unauthenticated visitor because the required 'gamipress' nonce is broadcast to all front-end users via wp_localize_script on the wp_enqueue_scripts hook, making the sole authentication barrier trivially bypassable.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-24546",
       "type": "plugin",
       "slug": "gamipress",
@@ -25711,24 +25693,6 @@
       "published": "2026-02-19",
       "title": "WordPress WP Job Manager plugin <= 2.4.0 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Automattic WP Job Manager wp-job-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Job Manager: from n/a through <= 2.4.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-25466",
-      "type": "plugin",
-      "slug": "wp-google-maps",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.1.04",
-      "affected_op": "le",
-      "fixed_version": "10.1.05",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-23",
-      "title": "WordPress WP Go Maps plugin <= 10.1.04 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in WP Go Maps <= 10.1.04 versions.",
       "state": "testing"
     },
     {
@@ -27061,24 +27025,6 @@
       "published": "2025-05-14",
       "title": "Latepoint <= 5.1.92 - Unauthenticated Insecure Direct Object Reference",
       "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.92 via the 'view_booking_summary_in_lightbox' due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to retrieve appointment details such as customer names and email addresses.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-11398",
-      "type": "plugin",
-      "slug": "latepoint",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.6.1",
-      "affected_op": "le",
-      "fixed_version": "5.6.2",
-      "first_seen": "2026-12-23",
-      "published": "2026-07-03",
-      "title": "LatePoint <= 5.6.1 - Missing Authorization to Unauthenticated Arbitrary Customer Data Modification via process_step_customer() Booking Form Customer Step",
-      "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 5.6.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to modify the personally identifiable information (first name, last name, phone number, and notes) of any existing customer record, including those linked to administrator accounts, by submitting the booking form with a known customer's email address. Exploitation requires the plugin to be configured with guest bookings enabled (is_customer_auth_disabled() returning true), which is necessary for the vulnerable unauthenticated code path in process_step_customer() to be reached.",
       "state": "testing"
     },
     {
@@ -37299,6 +37245,27 @@
       "tested": "2026-12-31"
     },
     {
+      "cve": "CVE-2026-13450",
+      "type": "plugin",
+      "slug": "gamipress",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.9.4",
+      "affected_op": "le",
+      "fixed_version": "8.2.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-09",
+      "title": "GamiPress <= 7.9.4 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Disclosure via 'access' Parameter",
+      "description": "The GamiPress \u2013 Gamification plugin to reward points, achievements, badges & ranks in WordPress plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 7.9.4 via the 'access' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to view private GamiPress activity log entries belonging to any user, including badge earnings, points balance changes, and event records from integrated plugins such as WooCommerce, LearnDash, and BuddyPress. This is exploitable by any unauthenticated visitor because the required 'gamipress' nonce is broadcast to all front-end users via wp_localize_script on the wp_enqueue_scripts hook, making the sole authentication barrier trivially bypassable.",
+      "state": "reviewed",
+      "result": "Vulnerable version unavailable",
+      "reason": "The vulnerable version is no longer available on wordpress.org, so it cannot be installed and tested.",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2026-73349",
       "type": "plugin",
       "slug": "give",
@@ -37800,6 +37767,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "Zero Spam's anti-spam checks could be bypassed by unauthenticated visitors (a reusable shared key, spoofable country headers, and a login-intent check that could be skipped). The flaw is in the anti-abuse logic itself, and the bypassing requests look the same as ordinary visitor requests, so a WAF rule cannot tell them apart.",
+      "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2026-25466",
+      "type": "plugin",
+      "slug": "wp-google-maps",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.1.04",
+      "affected_op": "le",
+      "fixed_version": "10.1.05",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-23",
+      "title": "WordPress WP Go Maps plugin <= 10.1.04 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in WP Go Maps <= 10.1.04 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's public data endpoint returned markers and other data for maps that are marked inactive, when it should have limited results to active maps. A WAF cannot stop this, because the attacker's request is the same as the one every visitor's map sends. Only the map ID differs, and the WAF has no way to know which maps are inactive.",
       "tested": "2027-01-01"
     },
     {
@@ -40153,6 +40141,27 @@
       "result": "Inconclusive",
       "reason": "The automated test did not reach a verified result.",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-11398",
+      "type": "plugin",
+      "slug": "latepoint",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.6.1",
+      "affected_op": "le",
+      "fixed_version": "5.6.2",
+      "first_seen": "2026-12-23",
+      "published": "2026-07-03",
+      "title": "LatePoint <= 5.6.1 - Missing Authorization to Unauthenticated Arbitrary Customer Data Modification via process_step_customer() Booking Form Customer Step",
+      "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 5.6.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to modify the personally identifiable information (first name, last name, phone number, and notes) of any existing customer record, including those linked to administrator accounts, by submitting the booking form with a known customer's email address. Exploitation requires the plugin to be configured with guest bookings enabled (is_customer_auth_disabled() returning true), which is necessary for the vulnerable unauthenticated code path in process_step_customer() to be reached.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "LatePoint lets a logged-out visitor overwrite the name, phone and notes of an existing customer by submitting the public booking form with that customer's email, when guest bookings are enabled. A WAF cannot block this, because the attack is the same request a returning guest customer sends when they book, and it carries no malicious payload.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-94432",
