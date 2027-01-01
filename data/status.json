@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T10:34:31Z",
-  "last_checked": "2027-01-01T10:34:31Z",
+  "generated": "2027-01-01T11:15:31Z",
+  "last_checked": "2027-01-01T11:15:31Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -14163,6 +14163,24 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-159985",
+      "type": "plugin",
+      "slug": "wdesignkit",
+      "class": "rce",
+      "score": 8.0,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "R",
+      "affected_max": "2.9.1",
+      "affected_op": "lt",
+      "fixed_version": "2.9.1",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress WDesignkit plugin < 2.9.1 - Remote Code Execution (RCE) vulnerability",
+      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in POSIMYTH Innovations WDesignkit wdesignkit allows Remote Code Inclusion.This issue affects WDesignkit: from n/a before 2.9.1.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2023-26526",
       "type": "plugin",
       "slug": "bookly-responsive-appointment-booking-tool",
@@ -20985,6 +21003,42 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-159832",
+      "type": "plugin",
+      "slug": "better-post-filter-widgets-for-elementor",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.9.6",
+      "affected_op": "lt",
+      "fixed_version": "1.9.6",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress Better Post & Filter Widgets for Elementor plugin < 1.9.6 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Smart Widgets Better Post & Filter Widgets for Elementor better-post-filter-widgets-for-elementor allows Reflected XSS.This issue affects Better Post & Filter Widgets for Elementor: from n/a before 1.9.6.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-159977",
+      "type": "plugin",
+      "slug": "ecpay-ecommerce-for-woocommerce",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.1.2612280",
+      "affected_op": "lt",
+      "fixed_version": "1.1.2612281",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress ECPay Ecommerce for WooCommerce plugin < 1.1.2612280 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Techsupport ECPay Ecommerce for WooCommerce ecpay-ecommerce-for-woocommerce allows Stored XSS.This issue affects ECPay Ecommerce for WooCommerce: from n/a before 1.1.2612280.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2024-8725",
       "type": "plugin",
       "slug": "file-manager-advanced",
@@ -27480,6 +27534,24 @@
       "published": "2024-04-24",
       "title": "WordPress Rate My Post plugin <= 3.4.4 - Insecure Direct Object References (IDOR) vulnerability",
       "description": "Authorization Bypass Through User-Controlled Key vulnerability in FeedbackWP Rate my Post \u2013 WP Rating System.This issue affects Rate my Post \u2013 WP Rating System: from n/a through 3.4.4.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2027-26709",
+      "type": "plugin",
+      "slug": "sastra-essential-addons-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.40",
+      "affected_op": "lt",
+      "fixed_version": "1.0.40",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Sastra Addons & Themes Sastra Essential Addons for Elementor sastra-essential-addons-for-elementor allows Code Injection.This issue affects Sastra Essential Addons for Elementor: from n/a before 1.0.40.",
       "state": "testing"
     },
     {
