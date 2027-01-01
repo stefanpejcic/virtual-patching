@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T21:52:12Z",
-  "last_checked": "2027-01-01T21:52:12Z",
+  "generated": "2027-01-01T22:46:13Z",
+  "last_checked": "2027-01-01T22:46:13Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -26033,24 +26033,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-27329",
-      "type": "plugin",
-      "slug": "yith-woocommerce-wishlist",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.12.0",
-      "affected_op": "le",
-      "fixed_version": "4.13.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-05-07",
-      "title": "WordPress YITH WooCommerce Wishlist plugin <= 4.12.0 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in YITH YITH WooCommerce Wishlist allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects YITH WooCommerce Wishlist: from n/a through 4.12.0.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-23735",
       "type": "plugin",
       "slug": "ultimate-addons-for-gutenberg",
@@ -38075,6 +38057,27 @@
       "result": "Not fixable by a WAF",
       "reason": "Forminator's public payment form can accept a Stripe payment ID that was already used for a smaller payment, so a high-value form is treated as paid. The attack request looks the same as a normal paid submission, and only the server's record of used payments can tell them apart, so a WAF rule cannot block it.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-27329",
+      "type": "plugin",
+      "slug": "yith-woocommerce-wishlist",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.12.0",
+      "affected_op": "le",
+      "fixed_version": "4.13.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-05-07",
+      "title": "WordPress YITH WooCommerce Wishlist plugin <= 4.12.0 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in YITH YITH WooCommerce Wishlist allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects YITH WooCommerce Wishlist: from n/a through 4.12.0.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The wishlist rename action does not check that the wishlist belongs to the person renaming it, so a visitor can rename someone else's wishlist. A WAF cannot fix this because the attack request looks the same as a guest renaming their own wishlist.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-65529",
