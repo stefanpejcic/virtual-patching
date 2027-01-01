@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T11:15:31Z",
-  "last_checked": "2027-01-01T11:15:31Z",
+  "generated": "2027-01-01T11:51:35Z",
+  "last_checked": "2027-01-01T11:51:35Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -14163,24 +14163,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-159985",
-      "type": "plugin",
-      "slug": "wdesignkit",
-      "class": "rce",
-      "score": 8.0,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
-      "pr": "L",
-      "ui": "R",
-      "affected_max": "2.9.1",
-      "affected_op": "lt",
-      "fixed_version": "2.9.1",
-      "first_seen": "2027-01-01",
-      "published": "2027-01-01",
-      "title": "WordPress WDesignkit plugin < 2.9.1 - Remote Code Execution (RCE) vulnerability",
-      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in POSIMYTH Innovations WDesignkit wdesignkit allows Remote Code Inclusion.This issue affects WDesignkit: from n/a before 2.9.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-26526",
       "type": "plugin",
       "slug": "bookly-responsive-appointment-booking-tool",
@@ -21000,24 +20982,6 @@
       "published": "2026-04-11",
       "title": "wpForo Forum <= 3.0.2 - Authenticated (Subscriber+) Arbitrary File Deletion via 'data[body][fileurl]' Parameter",
       "description": "The wpForo Forum plugin for WordPress is vulnerable to Arbitrary File Deletion in versions up to and including 3.0.2. This is due to a two-step logic flaw: the topic_add() and topic_edit() action handlers accept arbitrary user-supplied data[*] arrays from $_REQUEST and store them as postmeta without restricting which fields may contain array values. Because 'body' is included in the allowed topic fields list, an attacker can supply data[body][fileurl] with an arbitrary file path (e.g., wp-config.php or an absolute server path). This poisoned fileurl is persisted to the plugin's custom postmeta database table. Subsequently, when the attacker submits wpftcf_delete[]=body on a topic_edit request, the add_file() method retrieves the stored postmeta record, extracts the attacker-controlled fileurl, passes it through wpforo_fix_upload_dir() which only rewrites legitimate wpforo upload paths and returns all other paths unchanged, and then calls wp_delete_file() on the unvalidated path. This makes it possible for authenticated attackers, with subscriber-level access and above, to delete arbitrary files writable by the PHP process on the server, including critical files such as wp-config.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-159832",
-      "type": "plugin",
-      "slug": "better-post-filter-widgets-for-elementor",
-      "class": "xss",
-      "score": 7.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "1.9.6",
-      "affected_op": "lt",
-      "fixed_version": "1.9.6",
-      "first_seen": "2027-01-01",
-      "published": "2027-01-01",
-      "title": "WordPress Better Post & Filter Widgets for Elementor plugin < 1.9.6 - Cross Site Scripting (XSS) vulnerability",
-      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Smart Widgets Better Post & Filter Widgets for Elementor better-post-filter-widgets-for-elementor allows Reflected XSS.This issue affects Better Post & Filter Widgets for Elementor: from n/a before 1.9.6.",
       "state": "testing"
     },
     {
@@ -30755,6 +30719,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-159985",
+      "type": "plugin",
+      "slug": "wdesignkit",
+      "class": "rce",
+      "score": 8.0,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+      "pr": "L",
+      "ui": "R",
+      "affected_max": "2.9.1",
+      "affected_op": "lt",
+      "fixed_version": "2.9.1",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress WDesignkit plugin < 2.9.1 - Remote Code Execution (RCE) vulnerability",
+      "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in POSIMYTH Innovations WDesignkit wdesignkit allows Remote Code Inclusion.This issue affects WDesignkit: from n/a before 2.9.1.",
+      "state": "reviewed",
+      "result": "Could not reproduce",
+      "reason": "The flaw is in how the widget builder turns an administrator's widget definition into a PHP file. I could not make a crafted field name run code on the test site, so I cannot confirm the issue or write a rule I can check.",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2023-23888",
       "type": "plugin",
       "slug": "seo-by-rank-math",
@@ -34575,6 +34560,27 @@
       "result": "Could not reproduce",
       "reason": "The fix changes how Breeze's CDN rewriting treats page content. I could not find a request an attacker can send that turns this into script injection.",
       "tested": "2026-12-30"
+    },
+    {
+      "cve": "CVE-2026-159832",
+      "type": "plugin",
+      "slug": "better-post-filter-widgets-for-elementor",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "1.9.6",
+      "affected_op": "lt",
+      "fixed_version": "1.9.6",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress Better Post & Filter Widgets for Elementor plugin < 1.9.6 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WP Smart Widgets Better Post & Filter Widgets for Elementor better-post-filter-widgets-for-elementor allows Reflected XSS.This issue affects Better Post & Filter Widgets for Elementor: from n/a before 1.9.6.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is in how the plugin rewrites pagination links in the filtered-results HTML it returns. The unsafe markup comes from the site's own stored content, not from anything the visitor sends. A WAF has no attacker-supplied value to match on.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-134748",
