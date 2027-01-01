@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T17:32:32Z",
-  "last_checked": "2027-01-01T17:32:32Z",
+  "generated": "2027-01-01T17:48:48Z",
+  "last_checked": "2027-01-01T17:48:48Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -6090,6 +6090,27 @@
       "description": "Missing Authorization vulnerability in myCred New User Approve allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects New User Approve: from n/a through 3.2.8.",
       "state": "published",
       "id": "41003400",
+      "mode": "deny",
+      "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2026-65485",
+      "type": "plugin",
+      "slug": "content-control",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.6.5",
+      "affected_op": "le",
+      "fixed_version": "2.6.6",
+      "first_seen": "2026-12-08",
+      "published": "2026-07-23",
+      "title": "WordPress Content Control plugin <= 2.6.5 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Content Control <= 2.6.5 versions.",
+      "state": "published",
+      "id": "41003450",
       "mode": "deny",
       "tested": "2027-01-01"
     },
@@ -24667,24 +24688,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-65567",
-      "type": "plugin",
-      "slug": "event-tickets",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.29.0.1",
-      "affected_op": "le",
-      "fixed_version": "5.29.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-27",
-      "title": "WordPress Event Tickets plugin <= 5.29.0.1 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Event Tickets <= 5.29.0.1 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-47183",
       "type": "plugin",
       "slug": "give",
@@ -25981,24 +25984,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-13464",
-      "type": "plugin",
-      "slug": "kirki",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.0.14",
-      "affected_op": "le",
-      "fixed_version": "6.1.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-07-24",
-      "title": "Kirki <= 6.0.14 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Disclosure via 'context' Parameter",
-      "description": "The Kirki \u2013 Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.0.14 via the 'context' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to read the full title, content, and excerpt of any WordPress post \u2014 including drafts, pending, privately published, password-protected, and trashed posts \u2014 regardless of author, by supplying an arbitrary post ID via the context parameter alongside an attacker-controlled block template.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-5488",
       "type": "plugin",
       "slug": "google-analytics-dashboard-for-wp",
@@ -26662,24 +26647,6 @@
       "published": "2026-05-12",
       "title": "WordPress Asset CleanUp: Page Speed Booster plugin <= 1.4.0.3 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Gabe Livan Asset CleanUp: Page Speed Booster wp-asset-clean-up allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Asset CleanUp: Page Speed Booster: from n/a through <= 1.4.0.3.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-65485",
-      "type": "plugin",
-      "slug": "content-control",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.6.5",
-      "affected_op": "le",
-      "fixed_version": "2.6.6",
-      "first_seen": "2026-12-08",
-      "published": "2026-07-23",
-      "title": "WordPress Content Control plugin <= 2.6.5 - Broken Access Control vulnerability",
-      "description": "Unauthenticated Broken Access Control in Content Control <= 2.6.5 versions.",
       "state": "testing"
     },
     {
@@ -37206,6 +37173,27 @@
       "tested": "2026-12-31"
     },
     {
+      "cve": "CVE-2026-65567",
+      "type": "plugin",
+      "slug": "event-tickets",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.29.0.1",
+      "affected_op": "le",
+      "fixed_version": "5.29.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-27",
+      "title": "WordPress Event Tickets plugin <= 5.29.0.1 - Broken Access Control vulnerability",
+      "description": "Unauthenticated Broken Access Control in Event Tickets <= 5.29.0.1 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets visitors submit RSVPs for events they should not be able to see (private, draft or password-protected). The malicious request is identical to a normal RSVP sent for a public event, so a WAF cannot tell them apart.",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2026-66699",
       "type": "plugin",
       "slug": "dokan-lite",
@@ -37918,6 +37906,27 @@
       "result": "Could not reproduce",
       "reason": "On the test site, logged-out requests to the symbol-fetching action are refused with \"Not authorized\". They only work with a valid preview token that an admin creates when read-only sharing is switched on.",
       "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-13464",
+      "type": "plugin",
+      "slug": "kirki",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.0.14",
+      "affected_op": "le",
+      "fixed_version": "6.1.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-07-24",
+      "title": "Kirki <= 6.0.14 - Insecure Direct Object Reference to Unauthenticated Sensitive Information Disclosure via 'context' Parameter",
+      "description": "The Kirki \u2013 Freeform Page Builder, Website Builder & Customizer plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.0.14 via the 'context' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to read the full title, content, and excerpt of any WordPress post \u2014 including drafts, pending, privately published, password-protected, and trashed posts \u2014 regardless of author, by supplying an arbitrary post ID via the context parameter alongside an attacker-controlled block template.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Kirki's public \"collection\" endpoint lets a visitor read the title and text of a password-protected post, because the plugin only checks that the post is published. A WAF cannot block this, since the malicious request looks exactly like the ordinary requests Kirki's own front end sends.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2023-35777",
