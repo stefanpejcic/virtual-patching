@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T18:46:34Z",
-  "last_checked": "2027-01-01T18:46:34Z",
+  "generated": "2027-01-01T20:42:15Z",
+  "last_checked": "2027-01-01T20:42:15Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -5254,6 +5254,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-8382",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.8.1",
+      "affected_op": "le",
+      "fixed_version": "6.8.2",
+      "first_seen": "2026-12-04",
+      "published": "2026-05-31",
+      "title": "Advanced Custom Fields (ACF\u00ae) <= 6.8.1 - Unauthenticated Arbitrary Post Modification via Front-End Form '_post_title' and '_post_content' Parameters",
+      "description": "The Advanced Custom Fields (ACF\u00ae) plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.8.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to overwrite the post_title and post_content of any post bound to a publicly accessible acf_form() instance by injecting values into the _post_title and _post_content parameters of a form submission request.",
+      "state": "published",
+      "id": "41003470",
+      "mode": "deny",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2026-134976",
       "type": "plugin",
       "slug": "advanced-woo-search",
@@ -6029,6 +6050,27 @@
       "id": "41000860",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-13459",
+      "type": "plugin",
+      "slug": "jetformbuilder",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.3",
+      "affected_op": "le",
+      "fixed_version": "3.6.3.1",
+      "first_seen": "2026-12-08",
+      "published": "2026-07-02",
+      "title": "JetFormBuilder <= 3.6.3 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via 'context' Parameter",
+      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 3.6.3. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to retrieve every distinct value stored under any arbitrary wp_postmeta key on the site \u2014 including WooCommerce billing PII such as _billing_email, _billing_phone, and _billing_address fields, order totals, attachment paths, and any third-party plugin credentials or tokens stored in post meta \u2014 provided at least one published JetFormBuilder form with a get_from_db generator field exists on the site. Exploitation requires that the target site has at least one published jet-form-builder post containing a field whose generator_function is set to get_from_db; an attacker must supply a matching form ID, field name, and generator ID in the request, but all of these can be discovered by browsing the site's public forms.",
+      "state": "published",
+      "id": "41003460",
+      "mode": "deny",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-85309",
@@ -10213,6 +10255,28 @@
         "941390"
       ],
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-12238",
+      "type": "plugin",
+      "slug": "wp-google-maps",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.1.01",
+      "affected_op": "le",
+      "fixed_version": "10.1.02",
+      "first_seen": "2026-12-07",
+      "published": "2026-06-19",
+      "title": "WP Go Maps <= 10.1.01 - Unauthenticated Arbitrary Record Creation",
+      "description": "The WP Go Maps \u2013 Most Popular Map Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 10.1.01. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to create arbitrary records in plugin database tables (maps, markers, circles, polygons, polylines, rectangles, and point labels) by supplying a WPGMZA-namespaced CRUD-backed class name via the phpClass parameter. The namespace validation check (requiring the 'WPGMZA' prefix) does not prevent exploitation because classes such as WPGMZA\\Map and WPGMZA\\Marker satisfy it while still triggering an INSERT into the corresponding plugin table before the route rejects the request.",
+      "state": "crs-covered",
+      "crs_rules": [
+        "941180"
+      ],
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-144179",
@@ -24238,24 +24302,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-8382",
-      "type": "plugin",
-      "slug": "advanced-custom-fields",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.8.1",
-      "affected_op": "le",
-      "fixed_version": "6.8.2",
-      "first_seen": "2026-12-04",
-      "published": "2026-05-31",
-      "title": "Advanced Custom Fields (ACF\u00ae) <= 6.8.1 - Unauthenticated Arbitrary Post Modification via Front-End Form '_post_title' and '_post_content' Parameters",
-      "description": "The Advanced Custom Fields (ACF\u00ae) plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 6.8.1. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to overwrite the post_title and post_content of any post bound to a publicly accessible acf_form() instance by injecting values into the _post_title and _post_content parameters of a form submission request.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-10861",
       "type": "plugin",
       "slug": "ays-popup-box",
@@ -25642,24 +25688,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-12238",
-      "type": "plugin",
-      "slug": "wp-google-maps",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.1.01",
-      "affected_op": "le",
-      "fixed_version": "10.1.02",
-      "first_seen": "2026-12-07",
-      "published": "2026-06-19",
-      "title": "WP Go Maps <= 10.1.01 - Unauthenticated Arbitrary Record Creation",
-      "description": "The WP Go Maps \u2013 Most Popular Map Plugin plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 10.1.01. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to create arbitrary records in plugin database tables (maps, markers, circles, polygons, polylines, rectangles, and point labels) by supplying a WPGMZA-namespaced CRUD-backed class name via the phpClass parameter. The namespace validation check (requiring the 'WPGMZA' prefix) does not prevent exploitation because classes such as WPGMZA\\Map and WPGMZA\\Marker satisfy it while still triggering an INSERT into the corresponding plugin table before the route rejects the request.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-24366",
       "type": "plugin",
       "slug": "yith-woocommerce-request-a-quote",
@@ -26251,24 +26279,6 @@
       "published": "2026-11-07",
       "title": "WordPress JetFormBuilder plugin <= 3.6.8 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Crocoblock JetFormBuilder jetformbuilder allows Code Injection.This issue affects JetFormBuilder: from n/a through 3.6.8.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-13459",
-      "type": "plugin",
-      "slug": "jetformbuilder",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.3",
-      "affected_op": "le",
-      "fixed_version": "3.6.3.1",
-      "first_seen": "2026-12-08",
-      "published": "2026-07-02",
-      "title": "JetFormBuilder <= 3.6.3 - Missing Authorization to Unauthenticated Sensitive Information Disclosure via 'context' Parameter",
-      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 3.6.3. This is due to the plugin not properly verifying that a user is authorized to perform an action. This makes it possible for unauthenticated attackers to retrieve every distinct value stored under any arbitrary wp_postmeta key on the site \u2014 including WooCommerce billing PII such as _billing_email, _billing_phone, and _billing_address fields, order totals, attachment paths, and any third-party plugin credentials or tokens stored in post meta \u2014 provided at least one published JetFormBuilder form with a get_from_db generator field exists on the site. Exploitation requires that the target site has at least one published jet-form-builder post containing a field whose generator_function is set to get_from_db; an attacker must supply a matching form ID, field name, and generator ID in the request, but all of these can be discovered by browsing the site's public forms.",
       "state": "testing"
     },
     {
@@ -27025,24 +27035,6 @@
       "published": "2025-05-14",
       "title": "Latepoint <= 5.1.92 - Unauthenticated Insecure Direct Object Reference",
       "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.92 via the 'view_booking_summary_in_lightbox' due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to retrieve appointment details such as customer names and email addresses.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-12657",
-      "type": "plugin",
-      "slug": "latepoint",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.6.2",
-      "affected_op": "le",
-      "fixed_version": "5.6.3",
-      "first_seen": "2026-12-23",
-      "published": "2026-07-02",
-      "title": "LatePoint <= 5.6.2 - Unauthenticated Insecure Direct Object Reference to Arbitrary Creation via 'service_id' Parameter",
-      "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.6.2 via the 'service_id' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to create approved bookings against services explicitly restricted to admins and agents, consuming restricted appointment capacity and triggering unauthorized bookings for admin/agent-only services. The bypass works via both the params[booking][service_id] parameter in steps__load_step and the presets[selected_service] parameter in steps__start, both of which are publicly accessible without authentication.",
       "state": "testing"
     },
     {
@@ -40161,6 +40153,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "LatePoint lets a logged-out visitor overwrite the name, phone and notes of an existing customer by submitting the public booking form with that customer's email, when guest bookings are enabled. A WAF cannot block this, because the attack is the same request a returning guest customer sends when they book, and it carries no malicious payload.",
+      "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2026-12657",
+      "type": "plugin",
+      "slug": "latepoint",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.6.2",
+      "affected_op": "le",
+      "fixed_version": "5.6.3",
+      "first_seen": "2026-12-23",
+      "published": "2026-07-02",
+      "title": "LatePoint <= 5.6.2 - Unauthenticated Insecure Direct Object Reference to Arbitrary Creation via 'service_id' Parameter",
+      "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.6.2 via the 'service_id' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to create approved bookings against services explicitly restricted to admins and agents, consuming restricted appointment capacity and triggering unauthorized bookings for admin/agent-only services. The bypass works via both the params[booking][service_id] parameter in steps__load_step and the presets[selected_service] parameter in steps__start, both of which are publicly accessible without authentication.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "LatePoint lets anyone on the public booking form pick a service that is marked hidden (admin/agent-only) by sending its ID, and the plugin does not check that the service is hidden. A WAF cannot tell this request from a normal booking, because it is the same public request with a different service number.",
       "tested": "2027-01-01"
     },
     {
