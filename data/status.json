@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T16:48:14Z",
-  "last_checked": "2027-01-01T16:48:14Z",
+  "generated": "2027-01-01T17:32:32Z",
+  "last_checked": "2027-01-01T17:32:32Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -4664,6 +4664,27 @@
       "id": "41001740",
       "mode": "deny",
       "tested": "2026-12-26"
+    },
+    {
+      "cve": "CVE-2026-17571",
+      "type": "plugin",
+      "slug": "fluentform",
+      "class": "xss",
+      "score": 6.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.2.8",
+      "affected_op": "le",
+      "fixed_version": "6.2.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-01",
+      "title": "Fluent Forms <= 6.2.8 - Reflected Cross-Site Scripting via 'param'",
+      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via 'param' in all versions up to, and including, 6.2.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
+      "state": "published",
+      "id": "41003440",
+      "mode": "deny",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-92826",
@@ -22558,24 +22579,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-17571",
-      "type": "plugin",
-      "slug": "fluentform",
-      "class": "xss",
-      "score": 6.1,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
-      "pr": "N",
-      "ui": "R",
-      "affected_max": "6.2.8",
-      "affected_op": "le",
-      "fixed_version": "6.2.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-01",
-      "title": "Fluent Forms <= 6.2.8 - Reflected Cross-Site Scripting via 'param'",
-      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via 'param' in all versions up to, and including, 6.2.8 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-6632",
       "type": "plugin",
       "slug": "happy-elementor-addons",
@@ -24643,24 +24646,6 @@
       "published": "2026-01-22",
       "title": "WordPress FluentForm plugin <= 6.1.11 - Arbitrary Shortcode Execution vulnerability",
       "description": "Improper Control of Generation of Code ('Code Injection') vulnerability in Shahjahan Jewel FluentForm fluentform allows Code Injection.This issue affects FluentForm: from n/a through <= 6.1.11.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-17567",
-      "type": "plugin",
-      "slug": "fluentform",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.2.8",
-      "affected_op": "le",
-      "fixed_version": "6.2.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-07-31",
-      "title": "Fluent Forms <= 6.2.8 - Unauthenticated Sensitive Information Exposure via Insecure Direct Object Reference and Weak Transaction Hash in 'transaction' Parameter",
-      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.2.8 via the 'transaction' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to brute-force valid transaction hashes and view sensitive payment receipt data including customer name, email address, billing address, order items, payment method, and payment status belonging to other users. Because submission ID, form ID, and transaction creation time are either observable or guessable by an attacker, the effective brute-force space is bounded to approximately 900 candidates per second per (submission, form) pair, making exploitation practical without any prior authentication or account.",
       "state": "testing"
     },
     {
@@ -37114,6 +37099,27 @@
       "result": "Not fixable by a WAF",
       "reason": "Download Monitor 5.3.9 left the full-size original of large images in the public uploads folder when it moved a file into its protected download folder. Anyone could then fetch that original directly. This is the same plain file request that normal visitors make, so a WAF rule cannot tell an attack from normal use.",
       "tested": "2026-12-31"
+    },
+    {
+      "cve": "CVE-2026-17567",
+      "type": "plugin",
+      "slug": "fluentform",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.2.8",
+      "affected_op": "le",
+      "fixed_version": "6.2.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-07-31",
+      "title": "Fluent Forms <= 6.2.8 - Unauthenticated Sensitive Information Exposure via Insecure Direct Object Reference and Weak Transaction Hash in 'transaction' Parameter",
+      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.2.8 via the 'transaction' parameter due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to brute-force valid transaction hashes and view sensitive payment receipt data including customer name, email address, billing address, order items, payment method, and payment status belonging to other users. Because submission ID, form ID, and transaction creation time are either observable or guessable by an attacker, the effective brute-force space is bounded to approximately 900 candidates per second per (submission, form) pair, making exploitation practical without any prior authentication or account.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is that payment receipt links use a guessable hash, so an attacker could guess other customers' receipt addresses. Each guess is an ordinary receipt request that looks the same as a real customer's visit, so a WAF has nothing to match on.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-23543",
