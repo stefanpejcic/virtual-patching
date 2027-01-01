@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-31T23:45:56Z",
-  "last_checked": "2026-12-31T23:45:56Z",
+  "generated": "2027-01-01T00:04:22Z",
+  "last_checked": "2027-01-01T00:04:22Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -5546,6 +5546,27 @@
       "id": "41000490",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2026-114180",
+      "type": "plugin",
+      "slug": "metform",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.3.2",
+      "affected_op": "le",
+      "fixed_version": "4.3.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-22",
+      "title": "WordPress Metform plugin <= 4.3.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Wpmet Metform metform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Metform: from n/a through 4.3.2.",
+      "state": "published",
+      "id": "41003320",
+      "mode": "deny",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-25386",
@@ -25065,24 +25086,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-114180",
-      "type": "plugin",
-      "slug": "metform",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.3.2",
-      "affected_op": "le",
-      "fixed_version": "4.3.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-22",
-      "title": "WordPress Metform plugin <= 4.3.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Wpmet Metform metform allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Metform: from n/a through 4.3.2.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-127217",
       "type": "plugin",
       "slug": "post-to-google-my-business",
@@ -25422,24 +25425,6 @@
       "published": "2026-09-03",
       "title": "WordPress SureForms plugin <= 2.12.5 - Insecure Direct Object References (IDOR) vulnerability",
       "description": "Authorization Bypass Through User-Controlled Key vulnerability in Brainstorm Force SureForms allows Exploiting Incorrectly Configured Access Control Security Levels.\n\nThis issue affects SureForms: from n/a through 2.12.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-97255",
-      "type": "plugin",
-      "slug": "royal-elementor-addons",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.7.1069",
-      "affected_op": "le",
-      "fixed_version": "1.7.1070",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-26",
-      "title": "WordPress Royal Elementor Addons plugin <= 1.7.1069 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in WProyal Royal Elementor Addons royal-elementor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Royal Elementor Addons: from n/a through 1.7.1069.",
       "state": "testing"
     },
     {
@@ -37701,6 +37686,27 @@
       "result": "Could not reproduce",
       "reason": "The flaw lets an attacker skip the plugin's Turnstile check on the login form by sending a nonce that is meant for another plugin's login form. The test site cannot reach Cloudflare to verify tokens, so the check itself does not work there, and the bypass cannot be shown.",
       "tested": "2026-12-31"
+    },
+    {
+      "cve": "CVE-2026-97255",
+      "type": "plugin",
+      "slug": "royal-elementor-addons",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.7.1069",
+      "affected_op": "le",
+      "fixed_version": "1.7.1070",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-26",
+      "title": "WordPress Royal Elementor Addons plugin <= 1.7.1069 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in WProyal Royal Elementor Addons royal-elementor-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Royal Elementor Addons: from n/a through 1.7.1069.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets a visitor pass an object ID (for example a page ID in the compare popup or a form ID in the form settings lookup) and get data the plugin should not give out. The attack request has the same shape as the request a normal visitor's browser sends, and only the ID value differs, so a WAF cannot tell them apart.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-103341",
