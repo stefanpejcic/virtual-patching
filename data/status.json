@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T16:31:31Z",
-  "last_checked": "2027-01-01T16:31:31Z",
+  "generated": "2027-01-01T16:48:14Z",
+  "last_checked": "2027-01-01T16:48:14Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -5840,6 +5840,27 @@
       "id": "41000710",
       "mode": "deny",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-14073",
+      "type": "plugin",
+      "slug": "woocommerce-paypal-payments",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.3.2",
+      "affected_op": "le",
+      "fixed_version": "3.4.0",
+      "first_seen": "2026-12-08",
+      "published": "2026-08-01",
+      "title": "WooCommerce PayPal Payments <= 3.3.2 - Unauthenticated Sensitive Information Disclosure",
+      "description": "The WooCommerce PayPal Payments plugin for WordPress is vulnerable to Sensitive Information Disclosure due to an Insecure Direct Object Reference in all versions up to, and including, 3.3.2 via the `enqueue_paypal_insights_script_on_order_received()` function due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to obtain sensitive order information including order keys, which can then be leveraged to access full customer billing details (name, email, phone, address) via the WooCommerce Store API within a 10-minute grace period after order creation.",
+      "state": "published",
+      "id": "41003420",
+      "mode": "deny",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-119368",
@@ -25471,24 +25492,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-28180",
-      "type": "plugin",
-      "slug": "woocommerce-mercadopago",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "8.9.0",
-      "affected_op": "le",
-      "fixed_version": "8.9.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-08-06",
-      "title": "WordPress Mercado Pago payments for WooCommerce plugin <= 8.9.0 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Unauthenticated Insecure Direct Object References (IDOR) in Mercado Pago payments for WooCommerce <= 8.9.0 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-3208",
       "type": "plugin",
       "slug": "woocommerce-mercadopago",
@@ -26098,24 +26101,6 @@
       "published": "2025-11-19",
       "title": "YITH WooCommerce Wishlist <= 4.10.0 - Unauthenticated Wishlist Token Disclosure to Wishlist Item Deletion",
       "description": "The YITH WooCommerce Wishlist plugin for WordPress is vulnerable to authorization bypass in all versions up to, and including, 4.10.0. This is due to the plugin not properly verifying that a user is authorized to perform actions on the REST API /wp-json/yith/wishlist/v1/lists endpoint (which uses permission_callback => '__return_true') and the AJAX delete_item handler (which only checks nonce validity without verifying object-level authorization). This makes it possible for unauthenticated attackers to disclose wishlist tokens for any user and subsequently delete wishlist items by chaining the REST API authorization bypass with the exposed delete_item nonce on shared wishlist pages and the AJAX handler's missing object-level authorization check.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-14073",
-      "type": "plugin",
-      "slug": "woocommerce-paypal-payments",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.3.2",
-      "affected_op": "le",
-      "fixed_version": "3.4.0",
-      "first_seen": "2026-12-08",
-      "published": "2026-08-01",
-      "title": "WooCommerce PayPal Payments <= 3.3.2 - Unauthenticated Sensitive Information Disclosure",
-      "description": "The WooCommerce PayPal Payments plugin for WordPress is vulnerable to Sensitive Information Disclosure due to an Insecure Direct Object Reference in all versions up to, and including, 3.3.2 via the `enqueue_paypal_insights_script_on_order_received()` function due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to obtain sensitive order information including order keys, which can then be leveraged to access full customer billing details (name, email, phone, address) via the WooCommerce Store API within a 10-minute grace period after order creation.",
       "state": "testing"
     },
     {
@@ -37759,6 +37744,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin's public submission form accepts a category ID without checking it against the categories the site owner allowed, so a visitor can file a post under a restricted category. The malicious request looks exactly like a normal form submission, differing only in a category number, so a WAF cannot tell it apart from normal use.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-28180",
+      "type": "plugin",
+      "slug": "woocommerce-mercadopago",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "8.9.0",
+      "affected_op": "le",
+      "fixed_version": "8.9.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-08-06",
+      "title": "WordPress Mercado Pago payments for WooCommerce plugin <= 8.9.0 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Unauthenticated Insecure Direct Object References (IDOR) in Mercado Pago payments for WooCommerce <= 8.9.0 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is in the Pix payment status check, which looks up any order by its number without proving the visitor owns it. A WAF cannot tell an attacker's request from the one the checkout page sends for a real customer.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-85304",
