@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T04:16:39Z",
-  "last_checked": "2027-01-01T04:16:39Z",
+  "generated": "2027-01-01T07:30:31Z",
+  "last_checked": "2027-01-01T07:30:31Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -27534,6 +27534,24 @@
       "published": "2024-04-24",
       "title": "WordPress Rate My Post plugin <= 3.4.4 - Insecure Direct Object References (IDOR) vulnerability",
       "description": "Authorization Bypass Through User-Controlled Key vulnerability in FeedbackWP Rate my Post \u2013 WP Rating System.This issue affects Rate my Post \u2013 WP Rating System: from n/a through 3.4.4.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2027-26666",
+      "type": "plugin",
+      "slug": "sastra-essential-addons-for-elementor",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.0.40",
+      "affected_op": "lt",
+      "fixed_version": "1.0.40",
+      "first_seen": "2027-01-01",
+      "published": "2027-01-01",
+      "title": "WordPress Sastra Essential Addons for Elementor plugin < 1.0.40 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Sastra Addons & Themes Sastra Essential Addons for Elementor sastra-essential-addons-for-elementor allows Code Injection.This issue affects Sastra Essential Addons for Elementor: from n/a before 1.0.40.",
       "state": "testing"
     },
     {
