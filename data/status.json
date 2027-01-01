@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-01T02:17:53Z",
-  "last_checked": "2027-01-01T02:17:53Z",
+  "generated": "2027-01-01T03:16:20Z",
+  "last_checked": "2027-01-01T03:16:20Z",
   "openpanel_version": "2.1.3",
   "rules": [
     {
@@ -24081,24 +24081,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-100518",
-      "type": "plugin",
-      "slug": "advanced-google-recaptcha",
-      "class": "auth-bypass",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.40",
-      "affected_op": "le",
-      "fixed_version": "5.41",
-      "first_seen": "2026-12-04",
-      "published": "2026-10-06",
-      "title": "WordPress Advanced Google reCAPTCHA plugin <= 5.40 - Broken Authentication vulnerability",
-      "description": "Unauthenticated Broken Authentication in Advanced Google reCAPTCHA <= 5.40 versions.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-32469",
       "type": "plugin",
       "slug": "advanced-nocaptcha-recaptcha",
@@ -25716,24 +25698,6 @@
       "published": "2026-02-03",
       "title": "WP ULike <= 4.8.3.1 - Insecure Direct Object Reference to Authenticated (Subscriber+) Arbitrary Log Deletion via 'id' Parameter",
       "description": "The WP ULike plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 4.8.3.1. This is due to the `wp_ulike_delete_history_api` AJAX action not verifying that the log entry being deleted belongs to the current user. This makes it possible for authenticated attackers, with Subscriber-level access and above (granted the 'stats' capability is assigned to their role), to delete arbitrary log entries belonging to other users via the 'id' parameter.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-105057",
-      "type": "plugin",
-      "slug": "zero-spam",
-      "class": "auth-bypass",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.7.11",
-      "affected_op": "le",
-      "fixed_version": "5.7.12",
-      "first_seen": "2026-12-07",
-      "published": "2026-10-06",
-      "title": "WordPress Zero Spam plugin <= 5.7.11 - Bypass vulnerability vulnerability",
-      "description": "Unauthenticated Bypass Vulnerability in Zero Spam <= 5.7.11 versions.",
       "state": "testing"
     },
     {
@@ -36224,6 +36188,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-100518",
+      "type": "plugin",
+      "slug": "advanced-google-recaptcha",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.40",
+      "affected_op": "le",
+      "fixed_version": "5.41",
+      "first_seen": "2026-12-04",
+      "published": "2026-10-06",
+      "title": "WordPress Advanced Google reCAPTCHA plugin <= 5.40 - Broken Authentication vulnerability",
+      "description": "Unauthenticated Broken Authentication in Advanced Google reCAPTCHA <= 5.40 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's login protection (captcha and lockout checks) could be bypassed because it replaced WordPress's own login check with a custom one. The attacking request looks exactly like a normal login attempt, so a WAF has nothing to match on.",
+      "tested": "2027-01-01"
+    },
+    {
       "cve": "CVE-2026-2839",
       "type": "plugin",
       "slug": "acf-extended",
@@ -37755,6 +37740,27 @@
       "result": "Could not reproduce",
       "reason": "the vulnerable plugin version could not be run in the test environment, and the record does not name the affected function.",
       "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2026-105057",
+      "type": "plugin",
+      "slug": "zero-spam",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.7.11",
+      "affected_op": "le",
+      "fixed_version": "5.7.12",
+      "first_seen": "2026-12-07",
+      "published": "2026-10-06",
+      "title": "WordPress Zero Spam plugin <= 5.7.11 - Bypass vulnerability vulnerability",
+      "description": "Unauthenticated Bypass Vulnerability in Zero Spam <= 5.7.11 versions.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "Zero Spam's anti-spam checks could be bypassed by unauthenticated visitors (a reusable shared key, spoofable country headers, and a login-intent check that could be skipped). The flaw is in the anti-abuse logic itself, and the bypassing requests look the same as ordinary visitor requests, so a WAF rule cannot tell them apart.",
+      "tested": "2027-01-01"
     },
     {
       "cve": "CVE-2026-110366",
