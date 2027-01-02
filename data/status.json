@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T14:31:35Z",
-  "last_checked": "2027-01-02T14:31:35Z",
+  "generated": "2027-01-02T15:31:12Z",
+  "last_checked": "2027-01-02T15:31:12Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -24593,24 +24593,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13722",
-      "type": "plugin",
-      "slug": "fluentform",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.1.7",
-      "affected_op": "le",
-      "fixed_version": "6.1.8",
-      "first_seen": "2026-12-07",
-      "published": "2026-01-07",
-      "title": "Fluent Forms <= 6.1.7 - Missing Authorization to Authenticated (Subscriber+) Arbitrary Form Creation via AI Builder",
-      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 6.1.7. This is due to missing capability checks on the `fluentform_ai_create_form` AJAX action. This makes it possible for authenticated attackers, with Subscriber-level access and above, to create arbitrary forms via the publicly exposed AI builder.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-13748",
       "type": "plugin",
       "slug": "fluentform",
@@ -25220,24 +25202,6 @@
       "published": "2025-01-14",
       "title": "W3 Total Cache <= 2.8.1 Missing Authorization to Unauthenticated Plugin Deactivation and Extensions Activation/Deactivation",
       "description": "The W3 Total Cache plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on several functions in all versions up to, and including, 2.8.1. This makes it possible for unauthenticated attackers to deactivate the plugin as well as activate and deactivate plugin extensions.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-0831",
-      "type": "plugin",
-      "slug": "templately",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.4.8",
-      "affected_op": "le",
-      "fixed_version": "3.4.9",
-      "first_seen": "2026-12-07",
-      "published": "2026-01-10",
-      "title": "Templately <= 3.4.8 - Unauthenticated Limited Arbitrary JSON File Write",
-      "description": "The Templately plugin for WordPress is vulnerable to Arbitrary File Write in all versions up to, and including, 3.4.8. This is due to inadequate input validation in the `save_template_to_file()` function where user-controlled parameters like `session_id`, `content_id`, and `ai_page_ids` are used to construct file paths without proper sanitization. This makes it possible for unauthenticated attackers to write arbitrary `.ai.json` files to locations within the uploads directory.",
       "state": "testing"
     },
     {
@@ -36355,6 +36319,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2025-13722",
+      "type": "plugin",
+      "slug": "fluentform",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.1.7",
+      "affected_op": "le",
+      "fixed_version": "6.1.8",
+      "first_seen": "2026-12-07",
+      "published": "2026-01-07",
+      "title": "Fluent Forms <= 6.1.7 - Missing Authorization to Authenticated (Subscriber+) Arbitrary Form Creation via AI Builder",
+      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 6.1.7. This is due to missing capability checks on the `fluentform_ai_create_form` AJAX action. This makes it possible for authenticated attackers, with Subscriber-level access and above, to create arbitrary forms via the publicly exposed AI builder.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2025-69001",
       "type": "plugin",
       "slug": "fluentform",
@@ -37423,6 +37408,27 @@
       "state": "reviewed",
       "result": "Not fixable by a WAF",
       "reason": "The plugin lets anyone delete order attachments on guest orders because its ownership check was inverted. The attack is the same request a real guest customer sends to remove their own uploads, so a WAF cannot tell them apart.",
+      "tested": "2027-01-02"
+    },
+    {
+      "cve": "CVE-2026-0831",
+      "type": "plugin",
+      "slug": "templately",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.4.8",
+      "affected_op": "le",
+      "fixed_version": "3.4.9",
+      "first_seen": "2026-12-07",
+      "published": "2026-01-10",
+      "title": "Templately <= 3.4.8 - Unauthenticated Limited Arbitrary JSON File Write",
+      "description": "The Templately plugin for WordPress is vulnerable to Arbitrary File Write in all versions up to, and including, 3.4.8. This is due to inadequate input validation in the `save_template_to_file()` function where user-controlled parameters like `session_id`, `content_id`, and `ai_page_ids` are used to construct file paths without proper sanitization. This makes it possible for unauthenticated attackers to write arbitrary `.ai.json` files to locations within the uploads directory.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
       "tested": "2027-01-02"
     },
     {
