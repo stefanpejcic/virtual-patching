@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T04:30:52Z",
-  "last_checked": "2027-01-02T04:30:52Z",
+  "generated": "2027-01-02T10:15:30Z",
+  "last_checked": "2027-01-02T10:15:30Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -22178,6 +22178,24 @@
       "published": "2026-11-07",
       "title": "wpForo Forum <= 3.2.2 - Authenticated (Subscriber+) Arbitrary File Deletion via Path Traversal via 'theme' Parameter",
       "description": "The wpForo Forum plugin for WordPress is vulnerable to arbitrary file deletion due to insufficient file path validation in the theme_delete function in all versions up to, and including, 3.2.2 This makes it possible for authenticated attackers, with subscriber-level access and above, to delete arbitrary files on the server, which can easily lead to remote code execution when the right file is deleted (such as wp-config.php). This exploit chain is reachable only on sites where an administrator has created a custom wpForo secondary usergroup with a blank WordPress role and the 'mth' (Manage Themes) capability; on such sites, an attacker can self-register and claim that group via the unguarded wpforo_secondary_groupids[] POST field, bypassing the role-based group filter and gaining theme-management access as a Subscriber.",
+      "state": "testing"
+    },
+    {
+      "cve": "CVE-2026-162614",
+      "type": "plugin",
+      "slug": "visualcomposer",
+      "class": "lfi",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "45.16.8",
+      "affected_op": "lt",
+      "fixed_version": "45.16.8",
+      "first_seen": "2027-01-02",
+      "published": "2027-01-02",
+      "title": "WordPress Visual Composer Website Builder plugin < 45.16.8 - Arbitrary File Download vulnerability",
+      "description": "Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') vulnerability in Visual Composer Visual Composer Website Builder visualcomposer allows Path Traversal.This issue affects Visual Composer Website Builder: from n/a before 45.16.8.",
       "state": "testing"
     },
     {
