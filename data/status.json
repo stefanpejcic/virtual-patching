@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T17:30:50Z",
-  "last_checked": "2027-01-02T17:30:50Z",
+  "generated": "2027-01-02T18:01:40Z",
+  "last_checked": "2027-01-02T18:01:40Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -24647,24 +24647,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-63008",
-      "type": "plugin",
-      "slug": "erp",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.16.7",
-      "affected_op": "le",
-      "fixed_version": "1.16.8",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-09",
-      "title": "WordPress WP ERP plugin <= 1.16.7 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in weDevs WP ERP erp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP ERP: from n/a through <= 1.16.7.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-64296",
       "type": "plugin",
       "slug": "facebook-for-woocommerce",
@@ -25691,24 +25673,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-11991",
-      "type": "plugin",
-      "slug": "jetformbuilder",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.5.3",
-      "affected_op": "le",
-      "fixed_version": "3.5.4",
-      "first_seen": "2026-12-08",
-      "published": "2025-12-16",
-      "title": "JetFormBuilder <= 3.5.3 - Missing Authorization to Unauthenticated Form Generation",
-      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the run_callback function in all versions up to, and including, 3.5.3. This makes it possible for unauthenticated attackers to generate forms using AI, consuming site's AI usage limits.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-3281",
       "type": "plugin",
       "slug": "user-registration",
@@ -26318,24 +26282,6 @@
       "published": "2025-05-14",
       "title": "Latepoint <= 5.1.92 - Unauthenticated Insecure Direct Object Reference",
       "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.1.92 via the 'view_booking_summary_in_lightbox' due to missing validation on a user controlled key. This makes it possible for unauthenticated attackers to retrieve appointment details such as customer names and email addresses.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-63063",
-      "type": "plugin",
-      "slug": "wp-yandex-metrika",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.2.2",
-      "affected_op": "le",
-      "fixed_version": "1.2.3",
-      "first_seen": "2026-12-26",
-      "published": "2025-12-09",
-      "title": "WordPress Yandex.Metrica plugin <= 1.2.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Yandex Metrika Yandex.Metrica wp-yandex-metrika allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Yandex.Metrica: from n/a through <= 1.2.2.",
       "state": "testing"
     },
     {
@@ -36214,6 +36160,27 @@
       "tested": "2027-01-02"
     },
     {
+      "cve": "CVE-2025-63008",
+      "type": "plugin",
+      "slug": "erp",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.16.7",
+      "affected_op": "le",
+      "fixed_version": "1.16.8",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-09",
+      "title": "WordPress WP ERP plugin <= 1.16.7 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in weDevs WP ERP erp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP ERP: from n/a through <= 1.16.7.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2025-69001",
       "type": "plugin",
       "slug": "fluentform",
@@ -38102,6 +38069,27 @@
       "result": "Could not reproduce",
       "reason": "The flaw is in the PayPal webhook handler, which accepts a forged \"recurring\" payment notice without checking it came from PayPal. The handler can't be reached in the test environment because it needs working PayPal API credentials first.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2025-11991",
+      "type": "plugin",
+      "slug": "jetformbuilder",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.5.3",
+      "affected_op": "le",
+      "fixed_version": "3.5.4",
+      "first_seen": "2026-12-08",
+      "published": "2025-12-16",
+      "title": "JetFormBuilder <= 3.5.3 - Missing Authorization to Unauthenticated Form Generation",
+      "description": "The JetFormBuilder \u2014 Dynamic Blocks Form Builder plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the run_callback function in all versions up to, and including, 3.5.3. This makes it possible for unauthenticated attackers to generate forms using AI, consuming site's AI usage limits.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-106597",
@@ -40454,6 +40442,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin let visitors submit its public form against draft, private or password-protected pages. The fix adds a check on the page's status. A WAF cannot tell this attack from a normal form submission, because the request is the same and only the page's status on the server differs.",
       "tested": "2026-12-25"
+    },
+    {
+      "cve": "CVE-2025-63063",
+      "type": "plugin",
+      "slug": "wp-yandex-metrika",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.2.2",
+      "affected_op": "le",
+      "fixed_version": "1.2.3",
+      "first_seen": "2026-12-26",
+      "published": "2025-12-09",
+      "title": "WordPress Yandex.Metrica plugin <= 1.2.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Yandex Metrika Yandex.Metrica wp-yandex-metrika allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Yandex.Metrica: from n/a through <= 1.2.2.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-148760",
