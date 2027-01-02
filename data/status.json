@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T02:16:33Z",
-  "last_checked": "2027-01-02T02:16:33Z",
+  "generated": "2027-01-02T02:47:27Z",
+  "last_checked": "2027-01-02T02:47:27Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -24995,24 +24995,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-32413",
-      "type": "plugin",
-      "slug": "permalink-manager",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.5.3",
-      "affected_op": "le",
-      "fixed_version": "2.5.3.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-03-13",
-      "title": "WordPress Permalink Manager Lite plugin < 2.5.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Maciej Bis Permalink Manager Lite permalink-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Permalink Manager Lite: from n/a through < 2.5.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-12713",
       "type": "plugin",
       "slug": "sureforms",
@@ -26594,24 +26576,6 @@
       "published": "2026-12-15",
       "title": "WordPress Astra WordPress Theme theme < 4.14.4 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Brainstorm Force Astra WordPress Theme astra allows Code Injection.This issue affects Astra WordPress Theme: from n/a before 4.14.4.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-32565",
-      "type": "plugin",
-      "slug": "contextual-related-posts",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.2.2",
-      "affected_op": "le",
-      "fixed_version": "4.2.3",
-      "first_seen": "2026-12-15",
-      "published": "2026-03-18",
-      "title": "WordPress Contextual Related Posts plugin < 4.2.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Ajay Contextual Related Posts contextual-related-posts allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Contextual Related Posts: from n/a through < 4.2.2.",
       "state": "testing"
     },
     {
@@ -37078,6 +37042,27 @@
       "tested": "2027-01-01"
     },
     {
+      "cve": "CVE-2026-32413",
+      "type": "plugin",
+      "slug": "permalink-manager",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.5.3",
+      "affected_op": "le",
+      "fixed_version": "2.5.3.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-03-13",
+      "title": "WordPress Permalink Manager Lite plugin < 2.5.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Maciej Bis Permalink Manager Lite permalink-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Permalink Manager Lite: from n/a through < 2.5.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The record describes a missing-authorization flaw in Permalink Manager Lite, but the fix changes no permission check or route, so there is no request a WAF could tell apart from normal use.",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2026-4299",
       "type": "plugin",
       "slug": "mainwp-child-reports",
@@ -39764,6 +39749,27 @@
       "result": "Not fixable by a WAF",
       "reason": "This flaw lets a visitor leave a blog comment whose name, email or text contains WordPress/Elementor \"shortcode\" brackets (text wrapped in [ ... ]). When a page built with Templately's Elementor comment widget later displays that comment, those brackets are processed and can inject unwanted content or script. The attacker's request is an ordinary comment submission that is byte-for-byte indistinguishable from a legitimate one \u2014 square brackets are normal characters that appear in countless real comments \u2014 and the harmful part only happens later, when the widget renders the stored comm",
       "tested": "2026-12-18"
+    },
+    {
+      "cve": "CVE-2026-32565",
+      "type": "plugin",
+      "slug": "contextual-related-posts",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.2.2",
+      "affected_op": "le",
+      "fixed_version": "4.2.3",
+      "first_seen": "2026-12-15",
+      "published": "2026-03-18",
+      "title": "WordPress Contextual Related Posts plugin < 4.2.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Ajay Contextual Related Posts contextual-related-posts allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Contextual Related Posts: from n/a through < 4.2.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's only request-handling endpoint in this update is a post-search action for logged-in users, and a WAF cannot tell which user role is making the request. The fix diff shows no payload, and no specific request the attack sends that normal use doesn't.",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-150996",
