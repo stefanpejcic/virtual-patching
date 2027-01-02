@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T01:33:13Z",
-  "last_checked": "2027-01-02T01:33:13Z",
+  "generated": "2027-01-02T02:16:33Z",
+  "last_checked": "2027-01-02T02:16:33Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -25013,24 +25013,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-4299",
-      "type": "plugin",
-      "slug": "mainwp-child-reports",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.2.6",
-      "affected_op": "le",
-      "fixed_version": "2.3",
-      "first_seen": "2026-12-07",
-      "published": "2026-04-08",
-      "title": "MainWP Child Reports <= 2.2.6 - Missing Authorization to Authenticated (Subscriber+) Information Disclosure via Heartbeat API",
-      "description": "The MainWP Child Reports plugin for WordPress is vulnerable to Missing Authorization in all versions up to and including 2.2.6. This is due to a missing capability check in the heartbeat_received() function in the Live_Update class. This makes it possible for authenticated attackers, with Subscriber-level access and above, to obtain MainWP Child Reports activity log entries (including action summaries, user information, IP addresses, and contextual data) via the WordPress Heartbeat API by sending a crafted heartbeat request with the 'wp-mainwp-stream-heartbeat' data key.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-12713",
       "type": "plugin",
       "slug": "sureforms",
@@ -25334,24 +25316,6 @@
       "published": "2026-11-20",
       "title": "WordPress Hustle plugin <= 7.8.14.5 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WPMU DEV Hustle wordpress-popup allows Code Injection.This issue affects Hustle: from n/a through 7.8.14.5.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-2263",
-      "type": "plugin",
-      "slug": "wordpress-popup",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.8.10.2",
-      "affected_op": "le",
-      "fixed_version": "7.8.11",
-      "first_seen": "2026-12-07",
-      "published": "2026-04-07",
-      "title": "Hustle \u2013 Email Marketing, Lead Generation, Optins, Popups <= 7.8.10.2 - Missing Authorization to Unauthenticated Conversion Tracking Data Manipulation",
-      "description": "The Hustle \u2013 Email Marketing, Lead Generation, Optins, Popups plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the 'hustle_module_converted' AJAX action in all versions up to, and including, 7.8.10.2. This makes it possible for unauthenticated attackers to forge conversion tracking events for any Hustle module, including draft modules that are never displayed to users, thereby manipulating marketing analytics and conversion statistics.",
       "state": "testing"
     },
     {
@@ -37114,6 +37078,27 @@
       "tested": "2027-01-01"
     },
     {
+      "cve": "CVE-2026-4299",
+      "type": "plugin",
+      "slug": "mainwp-child-reports",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.2.6",
+      "affected_op": "le",
+      "fixed_version": "2.3",
+      "first_seen": "2026-12-07",
+      "published": "2026-04-08",
+      "title": "MainWP Child Reports <= 2.2.6 - Missing Authorization to Authenticated (Subscriber+) Information Disclosure via Heartbeat API",
+      "description": "The MainWP Child Reports plugin for WordPress is vulnerable to Missing Authorization in all versions up to and including 2.2.6. This is due to a missing capability check in the heartbeat_received() function in the Live_Update class. This makes it possible for authenticated attackers, with Subscriber-level access and above, to obtain MainWP Child Reports activity log entries (including action summaries, user information, IP addresses, and contextual data) via the WordPress Heartbeat API by sending a crafted heartbeat request with the 'wp-mainwp-stream-heartbeat' data key.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin lets any logged-in user, even a Subscriber, read the activity log through WordPress's built-in Heartbeat feature. A WAF cannot tell a Subscriber's request from an administrator's, so it cannot block this without also breaking the plugin's normal use.",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2026-4945",
       "type": "plugin",
       "slug": "otter-blocks",
@@ -37574,6 +37559,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin's public submission form accepts a category ID without checking it against the categories the site owner allowed, so a visitor can file a post under a restricted category. The malicious request looks exactly like a normal form submission, differing only in a category number, so a WAF cannot tell it apart from normal use.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-2263",
+      "type": "plugin",
+      "slug": "wordpress-popup",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.8.10.2",
+      "affected_op": "le",
+      "fixed_version": "7.8.11",
+      "first_seen": "2026-12-07",
+      "published": "2026-04-07",
+      "title": "Hustle \u2013 Email Marketing, Lead Generation, Optins, Popups <= 7.8.10.2 - Missing Authorization to Unauthenticated Conversion Tracking Data Manipulation",
+      "description": "The Hustle \u2013 Email Marketing, Lead Generation, Optins, Popups plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the 'hustle_module_converted' AJAX action in all versions up to, and including, 7.8.10.2. This makes it possible for unauthenticated attackers to forge conversion tracking events for any Hustle module, including draft modules that are never displayed to users, thereby manipulating marketing analytics and conversion statistics.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw lets anyone report a \"conversion\" for any Hustle module, which skews marketing statistics. A WAF cannot block it because the forged request is the same one the plugin's front-end script sends for every real visitor.",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-25431",
