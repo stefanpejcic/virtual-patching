@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T10:47:11Z",
-  "last_checked": "2027-01-02T10:47:11Z",
+  "generated": "2027-01-02T11:46:55Z",
+  "last_checked": "2027-01-02T11:46:55Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -26807,24 +26807,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-163052",
-      "type": "plugin",
-      "slug": "jetformbuilder",
-      "class": "xss",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.9.3",
-      "affected_op": "lt",
-      "fixed_version": "3.6.9.3",
-      "first_seen": "2027-01-02",
-      "published": "2027-01-02",
-      "title": "WordPress JetFormBuilder plugin < 3.6.9.3 - Content Injection vulnerability",
-      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Crocoblock JetFormBuilder jetformbuilder allows Code Injection.This issue affects JetFormBuilder: from n/a before 3.6.9.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2020-36919",
       "type": "plugin",
       "slug": "wpforms-lite",
@@ -41065,6 +41047,27 @@
       "published": "2027-01-02",
       "title": "WordPress Strong Testimonials plugin < 3.4.0 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in WP Chill Strong Testimonials strong-testimonials allows Code Injection.This issue affects Strong Testimonials: from n/a before 3.4.0.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
+    },
+    {
+      "cve": "CVE-2026-163052",
+      "type": "plugin",
+      "slug": "jetformbuilder",
+      "class": "xss",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.9.3",
+      "affected_op": "lt",
+      "fixed_version": "3.6.9.3",
+      "first_seen": "2027-01-02",
+      "published": "2027-01-02",
+      "title": "WordPress JetFormBuilder plugin < 3.6.9.3 - Content Injection vulnerability",
+      "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Crocoblock JetFormBuilder jetformbuilder allows Code Injection.This issue affects JetFormBuilder: from n/a before 3.6.9.3.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
