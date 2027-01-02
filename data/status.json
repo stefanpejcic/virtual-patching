@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T03:20:16Z",
-  "last_checked": "2027-01-02T03:20:16Z",
+  "generated": "2027-01-02T04:07:41Z",
+  "last_checked": "2027-01-02T04:07:41Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -4036,6 +4036,27 @@
       "tested": "2026-12-26"
     },
     {
+      "cve": "CVE-2026-0683",
+      "type": "plugin",
+      "slug": "supportcandy",
+      "class": "sqli",
+      "score": 6.5,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "pr": "L",
+      "ui": "N",
+      "affected_max": "3.4.4",
+      "affected_op": "le",
+      "fixed_version": "3.4.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-01-31",
+      "title": "SupportCandy \u2013 Helpdesk & Customer Support Ticket System <= 3.4.4 - Authenticated (Subscriber+) SQL Injection via Number Field Filter",
+      "description": "The SupportCandy \u2013 Helpdesk & Customer Support Ticket System plugin for WordPress is vulnerable to SQL Injection via the Number-type custom field filter in all versions up to, and including, 3.4.4. This is due to insufficient escaping on the user-supplied operand value when using the equals operator and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with Subscriber-level access and above (customers), to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
+      "state": "published",
+      "id": "41003550",
+      "mode": "deny",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2026-119515",
       "type": "plugin",
       "slug": "radius-booking",
@@ -5399,6 +5420,27 @@
       "id": "41000350",
       "mode": "deny",
       "tested": "2026-12-23"
+    },
+    {
+      "cve": "CVE-2025-13842",
+      "type": "plugin",
+      "slug": "breadcrumb-navxt",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.5.0",
+      "affected_op": "le",
+      "fixed_version": "7.5.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-19",
+      "title": "Breadcrumb NavXT <= 7.5.0 - Missing Authorization to Sensitive Information Exposure",
+      "description": "The Breadcrumb NavXT plugin for WordPress is vulnerable to authorization bypass through user-controlled key in versions up to and including 7.5.0. This is due to the Gutenberg block renderer trusting the $_REQUEST['post_id'] parameter without verification in the includes/blocks/build/breadcrumb-trail/render.php file. This makes it possible for unauthenticated attackers to enumerate and view breadcrumb trails for draft or private posts by manipulating the post_id parameter, revealing post titles and hierarchy that should remain hidden.",
+      "state": "published",
+      "id": "41003560",
+      "mode": "deny",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2025-14351",
@@ -21599,24 +21641,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-0683",
-      "type": "plugin",
-      "slug": "supportcandy",
-      "class": "sqli",
-      "score": 6.5,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "pr": "L",
-      "ui": "N",
-      "affected_max": "3.4.4",
-      "affected_op": "le",
-      "fixed_version": "3.4.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-01-31",
-      "title": "SupportCandy \u2013 Helpdesk & Customer Support Ticket System <= 3.4.4 - Authenticated (Subscriber+) SQL Injection via Number Field Filter",
-      "description": "The SupportCandy \u2013 Helpdesk & Customer Support Ticket System plugin for WordPress is vulnerable to SQL Injection via the Number-type custom field filter in all versions up to, and including, 3.4.4. This is due to insufficient escaping on the user-supplied operand value when using the equals operator and lack of sufficient preparation on the existing SQL query. This makes it possible for authenticated attackers, with Subscriber-level access and above (customers), to append additional SQL queries into already existing queries that can be used to extract sensitive information from the database.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-8118",
       "type": "plugin",
       "slug": "royal-elementor-addons",
@@ -24371,24 +24395,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13842",
-      "type": "plugin",
-      "slug": "breadcrumb-navxt",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.5.0",
-      "affected_op": "le",
-      "fixed_version": "7.5.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-19",
-      "title": "Breadcrumb NavXT <= 7.5.0 - Missing Authorization to Sensitive Information Exposure",
-      "description": "The Breadcrumb NavXT plugin for WordPress is vulnerable to authorization bypass through user-controlled key in versions up to and including 7.5.0. This is due to the Gutenberg block renderer trusting the $_REQUEST['post_id'] parameter without verification in the includes/blocks/build/breadcrumb-trail/render.php file. This makes it possible for unauthenticated attackers to enumerate and view breadcrumb trails for draft or private posts by manipulating the post_id parameter, revealing post titles and hierarchy that should remain hidden.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-63068",
       "type": "plugin",
       "slug": "contact-form-7-dynamic-text-extension",
@@ -25160,24 +25166,6 @@
       "published": "2026-11-20",
       "title": "WordPress ShopEngine plugin <= 4.9.9 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Wpmet ShopEngine shopengine allows Code Injection.This issue affects ShopEngine: from n/a through 4.9.9.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-25321",
-      "type": "plugin",
-      "slug": "supportcandy",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.4.4",
-      "affected_op": "le",
-      "fixed_version": "3.4.5",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-19",
-      "title": "WordPress SupportCandy plugin <= 3.4.4 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in PSM Plugins SupportCandy supportcandy allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects SupportCandy: from n/a through <= 3.4.4.",
       "state": "testing"
     },
     {
@@ -37340,6 +37328,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin's AI content endpoint lets logged-in Contributors trigger saving AI-generated images to the media library, even though their role has no upload permission. The request is identical to what permitted users send, and a WAF cannot see the user's role, so it cannot tell the two apart.",
       "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2026-25321",
+      "type": "plugin",
+      "slug": "supportcandy",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.4.4",
+      "affected_op": "le",
+      "fixed_version": "3.4.5",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-19",
+      "title": "WordPress SupportCandy plugin <= 3.4.4 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in PSM Plugins SupportCandy supportcandy allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects SupportCandy: from n/a through <= 3.4.4.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The record only says \"missing authorization\"; the fix adds permission checks on ticket attachments and the agent-collision (live agents) action, which are used by signed-in users. A WAF cannot tell an allowed user from one lacking the right ticket permission, so it cannot block this.",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-25436",
