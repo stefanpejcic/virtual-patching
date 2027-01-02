@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T15:31:12Z",
-  "last_checked": "2027-01-02T15:31:12Z",
+  "generated": "2027-01-02T15:47:16Z",
+  "last_checked": "2027-01-02T15:47:16Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -24935,24 +24935,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-63053",
-      "type": "plugin",
-      "slug": "master-addons",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.0.9.9.4",
-      "affected_op": "le",
-      "fixed_version": "2.1.0",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-31",
-      "title": "WordPress Master Addons for Elementor plugin <= 2.0.9.9.4 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in Liton Arefin Master Addons for Elementor master-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Master Addons for Elementor: from n/a through <= 2.0.9.9.4.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-127217",
       "type": "plugin",
       "slug": "post-to-google-my-business",
@@ -26534,24 +26516,6 @@
       "published": "2024-08-02",
       "title": "Comments \u2013 wpDiscuz <= 7.6.21 - Unauthenticated HTML Injection",
       "description": "The Comments \u2013 wpDiscuz plugin for WordPress is vulnerable to HTML Injection in all versions up to, and including, 7.6.21. This is due to a lack of filtering of HTML tags in comments. This makes it possible for unauthenticated attackers to add HTML such as hyperlinks to comments when rich editing is disabled.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2025-68997",
-      "type": "plugin",
-      "slug": "wpdiscuz",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.6.43",
-      "affected_op": "le",
-      "fixed_version": "7.6.44",
-      "first_seen": "2026-12-31",
-      "published": "2025-12-30",
-      "title": "WordPress wpDiscuz plugin <= 7.6.43 - Insecure Direct Object References (IDOR) vulnerability",
-      "description": "Authorization Bypass Through User-Controlled Key vulnerability in AdvancedCoding wpDiscuz wpdiscuz allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects wpDiscuz: from n/a through <= 7.6.43.",
       "state": "testing"
     },
     {
@@ -36907,6 +36871,27 @@
       "tested": "2027-01-01"
     },
     {
+      "cve": "CVE-2025-63053",
+      "type": "plugin",
+      "slug": "master-addons",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.0.9.9.4",
+      "affected_op": "le",
+      "fixed_version": "2.1.0",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-31",
+      "title": "WordPress Master Addons for Elementor plugin <= 2.0.9.9.4 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in Liton Arefin Master Addons for Elementor master-addons allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Master Addons for Elementor: from n/a through <= 2.0.9.9.4.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2026-32413",
       "type": "plugin",
       "slug": "permalink-manager",
@@ -40853,6 +40838,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw lets email templates resolve placeholder tokens (server, request and user-meta values) that come from stored or user-supplied data, so sensitive values can end up in an email. The result only shows up in an outgoing email, never in the web response, and the sensitive values come from the request that triggers the email. A WAF has no reliable, narrow way to tell this from normal use.",
       "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2025-68997",
+      "type": "plugin",
+      "slug": "wpdiscuz",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.6.43",
+      "affected_op": "le",
+      "fixed_version": "7.6.44",
+      "first_seen": "2026-12-31",
+      "published": "2025-12-30",
+      "title": "WordPress wpDiscuz plugin <= 7.6.43 - Insecure Direct Object References (IDOR) vulnerability",
+      "description": "Authorization Bypass Through User-Controlled Key vulnerability in AdvancedCoding wpDiscuz wpdiscuz allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects wpDiscuz: from n/a through <= 7.6.43.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-22183",
