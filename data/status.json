@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T01:06:06Z",
-  "last_checked": "2027-01-02T01:06:06Z",
+  "generated": "2027-01-02T01:33:13Z",
+  "last_checked": "2027-01-02T01:33:13Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -26093,24 +26093,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-39669",
-      "type": "plugin",
-      "slug": "nitropack",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.19.3",
-      "affected_op": "le",
-      "fixed_version": "1.19.4",
-      "first_seen": "2026-12-08",
-      "published": "2026-04-08",
-      "title": "WordPress NitroPack plugin <= 1.19.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in NitroPack allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects NitroPack: from n/a through 1.19.3.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-35875",
       "type": "plugin",
       "slug": "gutenverse",
@@ -26342,24 +26324,6 @@
       "published": "2026-11-17",
       "title": "WordPress Ad Inserter plugin <= 2.8.19 - Content Injection vulnerability",
       "description": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in Igor Funa Ad Inserter ad-inserter allows Code Injection.This issue affects Ad Inserter: from n/a through 2.8.19.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-39656",
-      "type": "plugin",
-      "slug": "woo-razorpay",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.8.2",
-      "affected_op": "le",
-      "fixed_version": "4.8.3",
-      "first_seen": "2026-12-08",
-      "published": "2026-04-08",
-      "title": "WordPress Razorpay for WooCommerce plugin <= 4.8.2 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Razorpay Razorpay for WooCommerce woo-razorpay allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Razorpay for WooCommerce: from n/a through <= 4.8.2.",
       "state": "testing"
     },
     {
@@ -38515,6 +38479,27 @@
       "tested": "2026-12-31"
     },
     {
+      "cve": "CVE-2026-39669",
+      "type": "plugin",
+      "slug": "nitropack",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.19.3",
+      "affected_op": "le",
+      "fixed_version": "1.19.4",
+      "first_seen": "2026-12-08",
+      "published": "2026-04-08",
+      "title": "WordPress NitroPack plugin <= 1.19.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in NitroPack allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects NitroPack: from n/a through 1.19.3.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The flaw is that NitroPack's public AJAX endpoints, which load widget and Gravity Forms content on the front end, did not check a security token. A WAF cannot block this, because the attacker's request is the same one every normal visitor's browser sends in the vulnerable version.",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2026-54853",
       "type": "plugin",
       "slug": "profile-builder",
@@ -38849,6 +38834,27 @@
       "result": "Could not reproduce",
       "reason": "The record gives no detail about where the script injection happens, and I could not trigger it in the vulnerable version with a typical ad block configuration, so no rule was written.",
       "tested": "2026-12-29"
+    },
+    {
+      "cve": "CVE-2026-39656",
+      "type": "plugin",
+      "slug": "woo-razorpay",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.8.2",
+      "affected_op": "le",
+      "fixed_version": "4.8.3",
+      "first_seen": "2026-12-08",
+      "published": "2026-04-08",
+      "title": "WordPress Razorpay for WooCommerce plugin <= 4.8.2 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Razorpay Razorpay for WooCommerce woo-razorpay allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Razorpay for WooCommerce: from n/a through <= 4.8.2.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin's public checkout endpoints and its payment-transfer actions have no capability checks, but the 4.8.3 update didn't change them, and a WAF can't tell a real call from an attack.",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-45212",
