@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T12:46:51Z",
-  "last_checked": "2027-01-02T12:46:51Z",
+  "generated": "2027-01-02T13:17:11Z",
+  "last_checked": "2027-01-02T13:17:11Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -25403,24 +25403,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-0593",
-      "type": "plugin",
-      "slug": "wp-google-maps",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "10.0.04",
-      "affected_op": "le",
-      "fixed_version": "10.0.05",
-      "first_seen": "2026-12-07",
-      "published": "2026-01-24",
-      "title": "WP Go Maps (formerly WP Google Maps) <= 10.0.04 - Missing Authorization to Authenticated (Subscriber+) Map Engine Setting Modification",
-      "description": "The WP Go Maps (formerly WP Google Maps) plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the processBackgroundAction() function in all versions up to, and including, 10.0.04. This makes it possible for authenticated attackers, with Subscriber-level access and above, to modify global map engine settings.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-24366",
       "type": "plugin",
       "slug": "yith-woocommerce-request-a-quote",
@@ -26408,24 +26390,6 @@
       "published": "2025-02-26",
       "title": "WordPress Events Manager plugin <= 6.6.4.1 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Marcus (aka @msykes) Events Manager events-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Events Manager: from n/a through <= 6.6.4.1.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-24625",
-      "type": "plugin",
-      "slug": "woo-addon-uploads",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.7.3",
-      "affected_op": "le",
-      "fixed_version": "1.7.4",
-      "first_seen": "2026-12-13",
-      "published": "2026-01-23",
-      "title": "WordPress File Uploads Addon for WooCommerce plugin <= 1.7.3 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Imaginate Solutions File Uploads Addon for WooCommerce woo-addon-uploads allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects File Uploads Addon for WooCommerce: from n/a through <= 1.7.3.",
       "state": "testing"
     },
     {
@@ -37621,6 +37585,27 @@
       "tested": "2026-12-28"
     },
     {
+      "cve": "CVE-2026-0593",
+      "type": "plugin",
+      "slug": "wp-google-maps",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "10.0.04",
+      "affected_op": "le",
+      "fixed_version": "10.0.05",
+      "first_seen": "2026-12-07",
+      "published": "2026-01-24",
+      "title": "WP Go Maps (formerly WP Google Maps) <= 10.0.04 - Missing Authorization to Authenticated (Subscriber+) Map Engine Setting Modification",
+      "description": "The WP Go Maps (formerly WP Google Maps) plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the processBackgroundAction() function in all versions up to, and including, 10.0.04. This makes it possible for authenticated attackers, with Subscriber-level access and above, to modify global map engine settings.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2026-0909",
       "type": "plugin",
       "slug": "wp-ulike",
@@ -39320,6 +39305,27 @@
       "result": "Not fixable by a WAF",
       "reason": "Visual Composer checked read permission on posts and templates with a function result that is always true, so a user who can open the editor could read posts or templates they should not see. A WAF cannot tell this request from a normal editor request, so it cannot block it.",
       "tested": "2026-12-24"
+    },
+    {
+      "cve": "CVE-2026-24625",
+      "type": "plugin",
+      "slug": "woo-addon-uploads",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.7.3",
+      "affected_op": "le",
+      "fixed_version": "1.7.4",
+      "first_seen": "2026-12-13",
+      "published": "2026-01-23",
+      "title": "WordPress File Uploads Addon for WooCommerce plugin <= 1.7.3 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Imaginate Solutions File Uploads Addon for WooCommerce woo-addon-uploads allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects File Uploads Addon for WooCommerce: from n/a through <= 1.7.3.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-150900",
