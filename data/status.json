@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T18:46:58Z",
-  "last_checked": "2027-01-02T18:46:58Z",
+  "generated": "2027-01-02T19:00:50Z",
+  "last_checked": "2027-01-02T19:00:50Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -24593,24 +24593,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13748",
-      "type": "plugin",
-      "slug": "fluentform",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.1.7",
-      "affected_op": "le",
-      "fixed_version": "6.1.8",
-      "first_seen": "2026-12-07",
-      "published": "2025-12-06",
-      "title": "Fluent Forms <= 6.1.7 - Unauthenticated Insecure Direct Object Reference to Payment Status Tampering via submission_id",
-      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.1.7 via the 'submission_id' parameter due to missing validation on a user controlled key within the confirmScaPayment() function. This makes it possible for unauthenticated attackers to mark arbitrary submissions as failed via crafted requests to the endpoint granted they can guess or enumerate a valid submission identifier.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-1402",
       "type": "plugin",
       "slug": "event-tickets",
@@ -36136,6 +36118,27 @@
       "published": "2026-01-07",
       "title": "Fluent Forms <= 6.1.7 - Missing Authorization to Authenticated (Subscriber+) Arbitrary Form Creation via AI Builder",
       "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Missing Authorization in all versions up to, and including, 6.1.7. This is due to missing capability checks on the `fluentform_ai_create_form` AJAX action. This makes it possible for authenticated attackers, with Subscriber-level access and above, to create arbitrary forms via the publicly exposed AI builder.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
+    },
+    {
+      "cve": "CVE-2025-13748",
+      "type": "plugin",
+      "slug": "fluentform",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.1.7",
+      "affected_op": "le",
+      "fixed_version": "6.1.8",
+      "first_seen": "2026-12-07",
+      "published": "2025-12-06",
+      "title": "Fluent Forms <= 6.1.7 - Unauthenticated Insecure Direct Object Reference to Payment Status Tampering via submission_id",
+      "description": "The Fluent Forms \u2013 Customizable Contact Forms, Survey, Quiz, & Conversational Form Builder plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 6.1.7 via the 'submission_id' parameter due to missing validation on a user controlled key within the confirmScaPayment() function. This makes it possible for unauthenticated attackers to mark arbitrary submissions as failed via crafted requests to the endpoint granted they can guess or enumerate a valid submission identifier.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
