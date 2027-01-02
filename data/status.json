@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T13:30:52Z",
-  "last_checked": "2027-01-02T13:30:52Z",
+  "generated": "2027-01-02T14:16:55Z",
+  "last_checked": "2027-01-02T14:16:55Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -21353,6 +21353,24 @@
       "state": "testing"
     },
     {
+      "cve": "CVE-2026-131771",
+      "type": "plugin",
+      "slug": "shortpixel-image-optimiser",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "6.6.2",
+      "affected_op": "le",
+      "fixed_version": "6.6.3",
+      "first_seen": "2027-01-02",
+      "published": "2027-01-02",
+      "title": "WordPress ShortPixel Image Optimizer plugin <= 6.6.2 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ShortPixel ShortPixel Image Optimizer shortpixel-image-optimiser allows Stored XSS.This issue affects ShortPixel Image Optimizer: from n/a through 6.6.2.",
+      "state": "testing"
+    },
+    {
       "cve": "CVE-2024-8725",
       "type": "plugin",
       "slug": "file-manager-advanced",
@@ -33827,6 +33845,27 @@
       "result": "Could not reproduce",
       "reason": "I tested the plugin's checkout and callback inputs on a running copy. Visitors can store HTML in an order, but the admin page strips every script before it is shown, so I could not get JavaScript to run.",
       "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2026-144103",
+      "type": "plugin",
+      "slug": "user-registration",
+      "class": "xss",
+      "score": 7.1,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:L",
+      "pr": "N",
+      "ui": "R",
+      "affected_max": "5.3.3",
+      "affected_op": "le",
+      "fixed_version": "5.3.4",
+      "first_seen": "2027-01-02",
+      "published": "2027-01-02",
+      "title": "WordPress User Registration plugin <= 5.3.3 - Cross Site Scripting (XSS) vulnerability",
+      "description": "Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in ThemeGrill User Registration user-registration allows Stored XSS.This issue affects User Registration: from n/a through 5.3.3.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-134748",
