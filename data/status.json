@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T12:02:36Z",
-  "last_checked": "2027-01-02T12:02:36Z",
+  "generated": "2027-01-02T12:46:51Z",
+  "last_checked": "2027-01-02T12:46:51Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -25421,24 +25421,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-0909",
-      "type": "plugin",
-      "slug": "wp-ulike",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.8.3.1",
-      "affected_op": "le",
-      "fixed_version": "5.0.0",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-03",
-      "title": "WP ULike <= 4.8.3.1 - Insecure Direct Object Reference to Authenticated (Subscriber+) Arbitrary Log Deletion via 'id' Parameter",
-      "description": "The WP ULike plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 4.8.3.1. This is due to the `wp_ulike_delete_history_api` AJAX action not verifying that the log entry being deleted belongs to the current user. This makes it possible for authenticated attackers, with Subscriber-level access and above (granted the 'stats' capability is assigned to their role), to delete arbitrary log entries belonging to other users via the 'id' parameter.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-24366",
       "type": "plugin",
       "slug": "yith-woocommerce-request-a-quote",
@@ -37637,6 +37619,27 @@
       "result": "Could not reproduce",
       "reason": "the vulnerable plugin version could not be run in the test environment, and the record does not name the affected function.",
       "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2026-0909",
+      "type": "plugin",
+      "slug": "wp-ulike",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.8.3.1",
+      "affected_op": "le",
+      "fixed_version": "5.0.0",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-03",
+      "title": "WP ULike <= 4.8.3.1 - Insecure Direct Object Reference to Authenticated (Subscriber+) Arbitrary Log Deletion via 'id' Parameter",
+      "description": "The WP ULike plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 4.8.3.1. This is due to the `wp_ulike_delete_history_api` AJAX action not verifying that the log entry being deleted belongs to the current user. This makes it possible for authenticated attackers, with Subscriber-level access and above (granted the 'stats' capability is assigned to their role), to delete arbitrary log entries belonging to other users via the 'id' parameter.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-105057",
