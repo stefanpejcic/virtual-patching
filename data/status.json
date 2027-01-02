@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T04:17:01Z",
-  "last_checked": "2027-01-02T04:17:01Z",
+  "generated": "2027-01-02T04:30:52Z",
+  "last_checked": "2027-01-02T04:30:52Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -26177,24 +26177,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-14294",
-      "type": "plugin",
-      "slug": "woo-razorpay",
-      "class": "auth-bypass",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "4.7.8",
-      "affected_op": "le",
-      "fixed_version": "4.7.9",
-      "first_seen": "2026-12-08",
-      "published": "2026-02-19",
-      "title": "Razorpay for WooCommerce <= 4.7.8 - Missing Authentication to Unauthenticated Order Modification",
-      "description": "The Razorpay for WooCommerce plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the getCouponList() function in all versions up to, and including, 4.7.8. This is due to the checkAuthCredentials() permission callback always returning true, providing no actual authentication. This makes it possible for unauthenticated attackers to modify the billing and shipping contact information (email and phone) of any WooCommerce order by knowing or guessing the order ID.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-49989",
       "type": "plugin",
       "slug": "app-builder",
@@ -38801,6 +38783,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The plugin's public template endpoint returned the content of password-protected templates and posts to anyone, because the fix only adds a password check. The malicious request is identical to a normal visitor request for a public template, so a WAF cannot tell them apart.",
       "tested": "2026-12-28"
+    },
+    {
+      "cve": "CVE-2025-14294",
+      "type": "plugin",
+      "slug": "woo-razorpay",
+      "class": "auth-bypass",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "4.7.8",
+      "affected_op": "le",
+      "fixed_version": "4.7.9",
+      "first_seen": "2026-12-08",
+      "published": "2026-02-19",
+      "title": "Razorpay for WooCommerce <= 4.7.8 - Missing Authentication to Unauthenticated Order Modification",
+      "description": "The Razorpay for WooCommerce plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the getCouponList() function in all versions up to, and including, 4.7.8. This is due to the checkAuthCredentials() permission callback always returning true, providing no actual authentication. This makes it possible for unauthenticated attackers to modify the billing and shipping contact information (email and phone) of any WooCommerce order by knowing or guessing the order ID.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-120659",
