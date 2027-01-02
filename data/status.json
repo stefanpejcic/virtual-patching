@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T02:47:27Z",
-  "last_checked": "2027-01-02T02:47:27Z",
+  "generated": "2027-01-02T03:20:16Z",
+  "last_checked": "2027-01-02T03:20:16Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -5464,6 +5464,27 @@
       "tested": "2026-12-24"
     },
     {
+      "cve": "CVE-2026-25348",
+      "type": "plugin",
+      "slug": "alttext-ai",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "1.10.15",
+      "affected_op": "le",
+      "fixed_version": "1.10.18",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-19",
+      "title": "WordPress Download Alt Text AI plugin <= 1.10.15 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in alttextai Download Alt Text AI alttext-ai allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Download Alt Text AI: from n/a through <= 1.10.15.",
+      "state": "published",
+      "id": "41003530",
+      "mode": "deny",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2025-12349",
       "type": "plugin",
       "slug": "email-subscribers",
@@ -5840,6 +5861,27 @@
       "id": "41003160",
       "mode": "deny",
       "tested": "2026-12-31"
+    },
+    {
+      "cve": "CVE-2026-25404",
+      "type": "plugin",
+      "slug": "wp-job-manager",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "2.4.0",
+      "affected_op": "le",
+      "fixed_version": "2.4.1",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-19",
+      "title": "WordPress WP Job Manager plugin <= 2.4.0 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Automattic WP Job Manager wp-job-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Job Manager: from n/a through <= 2.4.0.",
+      "state": "published",
+      "id": "41003520",
+      "mode": "deny",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2025-1507",
@@ -24401,24 +24443,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-25348",
-      "type": "plugin",
-      "slug": "alttext-ai",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "1.10.15",
-      "affected_op": "le",
-      "fixed_version": "1.10.18",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-19",
-      "title": "WordPress Download Alt Text AI plugin <= 1.10.15 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in alttextai Download Alt Text AI alttext-ai allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Download Alt Text AI: from n/a through <= 1.10.15.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2023-41952",
       "type": "plugin",
       "slug": "fluentform",
@@ -25478,24 +25502,6 @@
       "published": "2026-01-22",
       "title": "WordPress YITH WooCommerce Request A Quote plugin <= 2.46.0 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in YITHEMES YITH WooCommerce Request A Quote yith-woocommerce-request-a-quote allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects YITH WooCommerce Request A Quote: from n/a through <= 2.46.0.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-25404",
-      "type": "plugin",
-      "slug": "wp-job-manager",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "2.4.0",
-      "affected_op": "le",
-      "fixed_version": "2.4.1",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-19",
-      "title": "WordPress WP Job Manager plugin <= 2.4.0 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Automattic WP Job Manager wp-job-manager allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects WP Job Manager: from n/a through <= 2.4.0.",
       "state": "testing"
     },
     {
