@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T04:07:41Z",
-  "last_checked": "2027-01-02T04:07:41Z",
+  "generated": "2027-01-02T04:17:01Z",
+  "last_checked": "2027-01-02T04:17:01Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -25259,24 +25259,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-13930",
-      "type": "plugin",
-      "slug": "woocommerce-checkout-manager",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "7.8.5",
-      "affected_op": "le",
-      "fixed_version": "7.8.6",
-      "first_seen": "2026-12-07",
-      "published": "2026-02-19",
-      "title": "Checkout Field Manager (Checkout Manager) for WooCommerce <= 7.8.5 - Missing Authorization to Unauthenticated Arbitrary Attachment Deletion",
-      "description": "The Checkout Field Manager (Checkout Manager) for WooCommerce plugin for WordPress is vulnerable to authorization bypass in versions up to, and including, 7.8.5. This is due to the plugin not properly verifying that a user is authorized to delete an attachment combined with flawed guest order ownership validation. This makes it possible for unauthenticated attackers to delete attachments associated with guest orders using only the publicly available wooccm_upload nonce and attachment ID.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2026-0831",
       "type": "plugin",
       "slug": "templately",
@@ -37496,6 +37478,27 @@
       "result": "Not fixable by a WAF",
       "reason": "The flaw lets a visitor pass an object ID (for example a page ID in the compare popup or a form ID in the form settings lookup) and get data the plugin should not give out. The attack request has the same shape as the request a normal visitor's browser sends, and only the ID value differs, so a WAF cannot tell them apart.",
       "tested": "2027-01-01"
+    },
+    {
+      "cve": "CVE-2025-13930",
+      "type": "plugin",
+      "slug": "woocommerce-checkout-manager",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "7.8.5",
+      "affected_op": "le",
+      "fixed_version": "7.8.6",
+      "first_seen": "2026-12-07",
+      "published": "2026-02-19",
+      "title": "Checkout Field Manager (Checkout Manager) for WooCommerce <= 7.8.5 - Missing Authorization to Unauthenticated Arbitrary Attachment Deletion",
+      "description": "The Checkout Field Manager (Checkout Manager) for WooCommerce plugin for WordPress is vulnerable to authorization bypass in versions up to, and including, 7.8.5. This is due to the plugin not properly verifying that a user is authorized to delete an attachment combined with flawed guest order ownership validation. This makes it possible for unauthenticated attackers to delete attachments associated with guest orders using only the publicly available wooccm_upload nonce and attachment ID.",
+      "state": "reviewed",
+      "result": "Not fixable by a WAF",
+      "reason": "The plugin lets anyone delete order attachments on guest orders because its ownership check was inverted. The attack is the same request a real guest customer sends to remove their own uploads, so a WAF cannot tell them apart.",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-103341",
