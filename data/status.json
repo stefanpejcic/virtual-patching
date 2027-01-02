@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T00:04:29Z",
-  "last_checked": "2027-01-02T00:04:29Z",
+  "generated": "2027-01-02T01:06:06Z",
+  "last_checked": "2027-01-02T01:06:06Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -5254,6 +5254,27 @@
       "tested": "2026-12-23"
     },
     {
+      "cve": "CVE-2026-4812",
+      "type": "plugin",
+      "slug": "advanced-custom-fields",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "6.7.0",
+      "affected_op": "le",
+      "fixed_version": "6.7.1",
+      "first_seen": "2026-12-04",
+      "published": "2026-04-15",
+      "title": "Advanced Custom Fields (ACF\u00ae) <= 6.7.0 - Unauthenticated Missing Authorization to Arbitrary Post/Page Disclosure via AJAX Field Query Parameters",
+      "description": "The Advanced Custom Fields (ACF) plugin for WordPress is vulnerable to Missing Authorization to Arbitrary Post/Page Disclosure in versions up to and including 6.7.0. This is due to AJAX field query endpoints accepting user-supplied filter parameters that override field-configured restrictions without proper authorization checks. This makes it possible for unauthenticated attackers with access to a frontend ACF form to enumerate and disclose information about draft/private posts, restricted post types, and other data that should be restricted by field configuration.",
+      "state": "published",
+      "id": "41003510",
+      "mode": "deny",
+      "tested": "2027-01-02"
+    },
+    {
       "cve": "CVE-2026-8382",
       "type": "plugin",
       "slug": "advanced-custom-fields",
@@ -6617,6 +6638,27 @@
       "id": "41000180",
       "mode": "deny",
       "tested": "2026-12-22"
+    },
+    {
+      "cve": "CVE-2026-5234",
+      "type": "plugin",
+      "slug": "latepoint",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "5.3.2",
+      "affected_op": "le",
+      "fixed_version": "5.4.0",
+      "first_seen": "2026-12-23",
+      "published": "2026-04-17",
+      "title": "LatePoint <= 5.3.2 - Insecure Direct Object Reference to Unauthenticated Sensitive Financial Data Exposure via Sequential Invoice ID",
+      "description": "The LatePoint plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.3.2. The vulnerability exists because the OsStripeConnectController::create_payment_intent_for_transaction action is registered as a public action (no authentication required) and loads invoices by sequential integer invoice_id without any access_key or ownership verification. This is in contrast to other invoice-related actions (view_by_key, payment_form, summary_before_payment) in OsInvoicesController which properly require a cryptographic UUID access_key. This makes it possible for unauthenticated attackers to enumerate valid invoice IDs via an error message oracle, create unauthorized transaction intent records in the database containing sensitive financial data (invoice_id, order_id, customer_id, charge_amount), and on sites with Stripe Connect configured, the response also leaks Stripe payment_intent_client_secret tokens, transaction_intent_key values, and payment amounts for any invoice.",
+      "state": "published",
+      "id": "41003501",
+      "mode": "deny",
+      "tested": "2027-01-02"
     },
     {
       "cve": "CVE-2026-152406",
@@ -24251,24 +24293,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2026-4812",
-      "type": "plugin",
-      "slug": "advanced-custom-fields",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "6.7.0",
-      "affected_op": "le",
-      "fixed_version": "6.7.1",
-      "first_seen": "2026-12-04",
-      "published": "2026-04-15",
-      "title": "Advanced Custom Fields (ACF\u00ae) <= 6.7.0 - Unauthenticated Missing Authorization to Arbitrary Post/Page Disclosure via AJAX Field Query Parameters",
-      "description": "The Advanced Custom Fields (ACF) plugin for WordPress is vulnerable to Missing Authorization to Arbitrary Post/Page Disclosure in versions up to and including 6.7.0. This is due to AJAX field query endpoints accepting user-supplied filter parameters that override field-configured restrictions without proper authorization checks. This makes it possible for unauthenticated attackers with access to a frontend ACF form to enumerate and disclose information about draft/private posts, restricted post types, and other data that should be restricted by field configuration.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2024-10861",
       "type": "plugin",
       "slug": "ays-popup-box",
@@ -26750,24 +26774,6 @@
       "published": "2026-02-12",
       "title": "LatePoint \u2013 Calendar Booking Plugin for Appointments and Events <= 5.2.6 - Missing Authorization to Booking Details Exposure",
       "description": "The LatePoint \u2013 Calendar Booking Plugin for Appointments and Events plugin for WordPress is vulnerable to unauthorized access of data due to a missing capability check on the load_step() function in all versions up to, and including, 5.2.6. This makes it possible for unauthenticated attackers to view booking information including customer names, email addresses, phone numbers, appointment times, and service details.",
-      "state": "testing"
-    },
-    {
-      "cve": "CVE-2026-5234",
-      "type": "plugin",
-      "slug": "latepoint",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "5.3.2",
-      "affected_op": "le",
-      "fixed_version": "5.4.0",
-      "first_seen": "2026-12-23",
-      "published": "2026-04-17",
-      "title": "LatePoint <= 5.3.2 - Insecure Direct Object Reference to Unauthenticated Sensitive Financial Data Exposure via Sequential Invoice ID",
-      "description": "The LatePoint plugin for WordPress is vulnerable to Insecure Direct Object Reference in all versions up to, and including, 5.3.2. The vulnerability exists because the OsStripeConnectController::create_payment_intent_for_transaction action is registered as a public action (no authentication required) and loads invoices by sequential integer invoice_id without any access_key or ownership verification. This is in contrast to other invoice-related actions (view_by_key, payment_form, summary_before_payment) in OsInvoicesController which properly require a cryptographic UUID access_key. This makes it possible for unauthenticated attackers to enumerate valid invoice IDs via an error message oracle, create unauthorized transaction intent records in the database containing sensitive financial data (invoice_id, order_id, customer_id, charge_amount), and on sites with Stripe Connect configured, the response also leaks Stripe payment_intent_client_secret tokens, transaction_intent_key values, and payment amounts for any invoice.",
       "state": "testing"
     },
     {
