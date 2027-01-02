@@ -1,6 +1,6 @@
 {
-  "generated": "2027-01-02T18:01:40Z",
-  "last_checked": "2027-01-02T18:01:40Z",
+  "generated": "2027-01-02T18:46:58Z",
+  "last_checked": "2027-01-02T18:46:58Z",
   "openpanel_version": "2.2.0",
   "rules": [
     {
@@ -25475,24 +25475,6 @@
       "state": "testing"
     },
     {
-      "cve": "CVE-2025-67563",
-      "type": "plugin",
-      "slug": "post-smtp",
-      "class": "authz",
-      "score": 5.3,
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "pr": "N",
-      "ui": "N",
-      "affected_max": "3.6.1",
-      "affected_op": "le",
-      "fixed_version": "3.6.2",
-      "first_seen": "2026-12-08",
-      "published": "2025-12-09",
-      "title": "WordPress Post SMTP plugin <= 3.6.1 - Broken Access Control vulnerability",
-      "description": "Missing Authorization vulnerability in Saad Iqbal Post SMTP post-smtp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Post SMTP: from n/a through <= 3.6.1.",
-      "state": "testing"
-    },
-    {
       "cve": "CVE-2025-8999",
       "type": "theme",
       "slug": "sydney",
@@ -37708,6 +37690,27 @@
       "published": "2025-12-16",
       "title": "WordPress Google XML Sitemaps plugin <= 4.1.22 - Broken Access Control vulnerability",
       "description": "Missing Authorization vulnerability in Auctollo Google XML Sitemaps google-sitemap-generator allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Google XML Sitemaps: from n/a through <= 4.1.22.",
+      "state": "reviewed",
+      "result": "Inconclusive",
+      "reason": "no conclusion written",
+      "tested": "2027-01-02"
+    },
+    {
+      "cve": "CVE-2025-67563",
+      "type": "plugin",
+      "slug": "post-smtp",
+      "class": "authz",
+      "score": 5.3,
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "pr": "N",
+      "ui": "N",
+      "affected_max": "3.6.1",
+      "affected_op": "le",
+      "fixed_version": "3.6.2",
+      "first_seen": "2026-12-08",
+      "published": "2025-12-09",
+      "title": "WordPress Post SMTP plugin <= 3.6.1 - Broken Access Control vulnerability",
+      "description": "Missing Authorization vulnerability in Saad Iqbal Post SMTP post-smtp allows Exploiting Incorrectly Configured Access Control Security Levels.This issue affects Post SMTP: from n/a through <= 3.6.1.",
       "state": "reviewed",
       "result": "Inconclusive",
       "reason": "no conclusion written",
